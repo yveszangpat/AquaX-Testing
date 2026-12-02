@@ -1,9 +1,10 @@
 # Owner: open the farm list, the farm FARM_NAME, then the pond POND_NAME.
 # FARM_NAME / POND_NAME come from AQX_DATA_FARM_NAME / AQX_DATA_POND_NAME (or the caller's env).
-# TODO calibrate: the label of the Farms tab (Mobile_Architecture §7.3 names the route "Farms").
+# Calibrated on build 1.0.0 (202609241355), 2026-12-02: bottom tab "Trang trại"; the farm card and the pond card are
+# buttons named "Xem chi tiết <name>", so ".*<name>.*" matches them.
 appId: ${APP_ID}
 ---
-- tapOn: "(?i)(trang trại|farms?)"
+- tapOn: "(?i)(trang trại|farms?)"          # the tab (the home screen only has "Tất cả trang trại")
 - waitForAnimationToEnd
 - runFlow: assert-no-error.yaml
 - tapOn: ".*${FARM_NAME}.*"
