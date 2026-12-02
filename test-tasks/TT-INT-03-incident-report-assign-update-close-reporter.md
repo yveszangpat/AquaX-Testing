@@ -6,7 +6,7 @@
 | Verifies | US-TK-001, US-TK-004, US-TK-005 · AC-08 · FR-09-001, FR-09-004, FR-09-005 |
 | Trace fit | Direct |
 | Surface | Web – Playwright; iOS app – Maestro on iOS Simulator; API – Playwright `request` / curl |
-| URL | Web (Dev): **https://dev-admin-portal.aquax.vn** (page per case, see Steps) · API (Dev): **https://dev-api.aquax.vn** · iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · on UAT: the value of `$AQX_WEB_URL` / `$AQX_API_BASE` |
+| URL | Web (Dev): **https://dev-admin-portal.aquax.vn/tickets** (pages taken from the case steps; check on the first run) · API (Dev): **https://dev-api.aquax.vn** · iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · on UAT: the value of `$AQX_WEB_URL` / `$AQX_API_BASE` |
 | Phase | Phase 2 |
 | Priority | P0 (cases: P0 1 · P1 0 · P2 0) |
 | Depends on | TT-3198-06, TT-3216-04 (related screens passed) |

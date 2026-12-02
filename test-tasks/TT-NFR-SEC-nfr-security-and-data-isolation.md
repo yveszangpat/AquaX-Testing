@@ -6,7 +6,7 @@
 | Verifies | US-AU-004, US-AU-006, US-NFR-001, US-NFR-002, US-RP-006, US-TK-002 · AC-01, AC-08 · FR-09-002, NFR-04, NFR-05, NFR-06, NFR-10 |
 | Trace fit | Direct |
 | Surface | Web – Playwright; API – Playwright `request` / curl |
-| URL | Web (Dev): **https://dev-admin-portal.aquax.vn** (page per case, see Steps) · API (Dev): **https://dev-api.aquax.vn** · on UAT: the value of `$AQX_WEB_URL` / `$AQX_API_BASE` |
+| URL | Web (Dev): **https://dev-admin-portal.aquax.vn/** (http:// and https://), **https://dev-admin-portal.aquax.vn/dashboard**, **https://dev-admin-portal.aquax.vn/reports**, **https://dev-admin-portal.aquax.vn/tickets** (pages taken from the case steps; check on the first run) · API (Dev): **https://dev-api.aquax.vn** · on UAT: the value of `$AQX_WEB_URL` / `$AQX_API_BASE` |
 | Phase | Phase 5 |
 | Priority | P0 (cases: P0 4 · P1 0 · P2 0) |
 | Depends on | screens stable (Phase 2 done) |

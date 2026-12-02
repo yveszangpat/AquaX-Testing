@@ -6,7 +6,7 @@
 | Verifies | US-AL-001, US-SC-001, US-WM-002 · AC-02, AC-03, AC-04 · FR-03-002, FR-04-001, FR-13-001 |
 | Trace fit | Direct |
 | Surface | Web – Playwright; iOS app – Maestro on iOS Simulator; API – Playwright `request` / curl |
-| URL | Web (Dev): **https://dev-admin-portal.aquax.vn** (page per case, see Steps) · API (Dev): **https://dev-api.aquax.vn** · iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · on UAT: the value of `$AQX_WEB_URL` / `$AQX_API_BASE` |
+| URL | Web (Dev): **https://dev-admin-portal.aquax.vn/dashboard**, **https://dev-admin-portal.aquax.vn/alerts** (pages taken from the case steps; check on the first run) · API (Dev): **https://dev-api.aquax.vn** · iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · on UAT: the value of `$AQX_WEB_URL` / `$AQX_API_BASE` |
 | Phase | Phase 1 |
 | Priority | P0 (cases: P0 7 · P1 0 · P2 0) |
 | Depends on | sensor-data channel (Q-18) |

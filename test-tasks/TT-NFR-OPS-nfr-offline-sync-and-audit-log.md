@@ -6,7 +6,7 @@
 | Verifies | US-AU-008, US-FD-001, US-IOT-003, US-NFR-006 · AC-11, AC-12 · FR-01-008, NFR-11, NFR-13 |
 | Trace fit | Direct |
 | Surface | Web – Playwright; iOS app – Maestro on iOS Simulator (+ real iPhone for push/offline/camera) |
-| URL | Web (Dev): **https://dev-admin-portal.aquax.vn** (page per case, see Steps) · iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · on UAT: the value of `$AQX_WEB_URL` |
+| URL | Web (Dev): **https://dev-admin-portal.aquax.vn/ponds**, **https://dev-admin-portal.aquax.vn/activity-logs** (pages taken from the case steps; check on the first run) · iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · on UAT: the value of `$AQX_WEB_URL` |
 | Phase | Phase 5 |
 | Priority | P1 (cases: P0 0 · P1 2 · P2 0) |
 | Depends on | screens stable (Phase 2 done) |
