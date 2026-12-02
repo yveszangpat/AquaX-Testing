@@ -55,7 +55,7 @@ Story and AC text:
 
 | | |
 |---|---|
-| iOS app | bundle `com.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI |
+| iOS app | bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI |
 | Accounts | from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below |
 | Build record | build number and environment (Dev / UAT) written at the top of `test-report.md` |
 | Recording | iOS: `xcrun simctl io booted recordVideo` |

@@ -10,6 +10,8 @@ loadEnv();
 const skip: string[] = ['@agent-run'];
 if (!process.env.INCLUDE_DRAFT) skip.push('@draft');
 if (!process.env.ALLOW_WRITE) skip.push('@writes-data');
+// @data-reset: tests/data-reset.spec.ts creates the test data on Dev through the Admin web; only with DATA_RESET=1.
+if (!process.env.DATA_RESET) skip.push('@data-reset');
 
 // Test plan §6.10: Chrome at 1366×768 by default; BROWSERS=all adds Safari (WebKit) and Edge.
 const desktop = { viewport: { width: 1366, height: 768 } };

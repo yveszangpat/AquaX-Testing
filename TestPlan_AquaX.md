@@ -96,7 +96,7 @@ Out of scope: §5.
 | Item ID | Item | Platform | Main users | Executed with |
 |---|---|---|---|---|
 | SI-001 | AquaX Admin Portal | Web: Chrome, Safari, Edge | Admin; farm owner (Dashboard #3188) | Playwright |
-| SI-002 | AquaX mobile app | iOS, bundle `com.aquax.app`; Android TBD (Q-14) | Farm owner, pond assistant, on-site technician, central technical team | Maestro on iOS Simulator; real iPhone for push / offline / camera |
+| SI-002 | AquaX mobile app | iOS, bundle `vn.aquax.app`; Android TBD (Q-14) | Farm owner, pond assistant, on-site technician, central technical team | Maestro on iOS Simulator; real iPhone for push / offline / camera |
 | SI-003 | Back-end REST API | Used by web and app | All roles | Playwright `request` / curl |
 
 ### 3.2 Roles

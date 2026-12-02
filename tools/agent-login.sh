@@ -38,13 +38,13 @@ fi
 
 command -v maestro >/dev/null || die "Maestro is not installed (maestro/README.md)."
 if [[ "$PLATFORM" == android ]]; then
-  APP_ID="${AQX_ANDROID_PACKAGE:-${AQX_IOS_BUNDLE_ID:-com.aquax.app}}"
+  APP_ID="${AQX_ANDROID_PACKAGE:-${AQX_IOS_BUNDLE_ID:-vn.aquax.app}}"
   SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"
   ADB="$(command -v adb || echo "$SDK/platform-tools/adb")"
   UDID="${DEVICE:-$("$ADB" devices | awk '$2 == "device" && $1 ~ /^emulator-/ {print $1; exit}')}"
   [[ -n "$UDID" ]] || die "No running Android emulator (start one, or run ./maestro/run-android.sh once)."
 else
-  APP_ID="${AQX_IOS_BUNDLE_ID:-com.aquax.app}"
+  APP_ID="${AQX_IOS_BUNDLE_ID:-vn.aquax.app}"
   UDID="${DEVICE:-$(xcrun simctl list devices booted | grep -m1 -oE '[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}' || true)}"
   [[ -n "$UDID" ]] || die "No booted iOS Simulator (boot one, or run ./maestro/run.sh once)."
 fi

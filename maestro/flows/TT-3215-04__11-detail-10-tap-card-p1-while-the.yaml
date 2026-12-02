@@ -1,16 +1,15 @@
-# TC-3215-DETAIL-10 · TT-3215-04 · P1 · Happy · GENERATED DRAFT
+# TC-3215-DETAIL-10 · TT-3215-04 · P1 · Happy · calibrated 2026-12-02 (build 1.0.0)
 # Task: #3215 §4.4 Farm detail screen
 # Steps:
 #   1. Tap card P1 while the assignment is valid.
 # Expected: Navigates to P1's pond detail. Pond detail is handled by its own task.
-# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Account: U1 -> ${MANAGER_EMAIL} / ${MANAGER_PASSWORD}  (TT-3215 is the pond-assistant view)
 # Test data codes: see test-tasks/TT-3215-04-farm-detail-screen.md (Test data) and test plan Q-19
-# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+# Covers: Tapping the P1 card opens P1 pond detail in F1.
 appId: ${APP_ID}
 name: "TC-3215-DETAIL-10 1. Tap card P1 while the assignment is valid."
 tags:
   - generated
-  - draft
   - P1
   - read-only
 ---
@@ -18,11 +17,16 @@ tags:
 - runFlow:
     file: ../subflows/login.yaml
     env:
-      EMAIL: ${OWNER_EMAIL}
-      PASSWORD: ${OWNER_PASSWORD}
-- assertTrue:
-    condition: ${false}
-    label: "NOT AUTOMATED YET: TC-3215-DETAIL-10 - write the steps in this flow"
-# TODO step 1: 1. Tap card P1 while the assignment is valid.
+      EMAIL: ${MANAGER_EMAIL}
+      PASSWORD: ${MANAGER_PASSWORD}
+- tapOn: "(?i)(trang trại|farms?)"          # bottom tab (from Home it is the only match)
+- waitForAnimationToEnd
+- tapOn: ".*${FARM_NAME}.*"                  # farm card "Xem chi tiết <name>"
+- waitForAnimationToEnd
+- tapOn: ".*${POND_NAME}.*"                  # pond card "Xem chi tiết <name>"
+- waitForAnimationToEnd
+- assertVisible: "${POND_NAME}"
+- assertVisible: "${FARM_NAME}"
+- assertVisible: "(?i)chỉ số môi trường"
 - runFlow: ../subflows/assert-no-error.yaml
 - takeScreenshot: ${SHOT_DIR}/11-detail-10-tap-card-p1-while-the

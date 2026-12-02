@@ -29,6 +29,18 @@ Cases: **293** (223 app flows, 70 web/API tests). Most are still drafts.
 | [Attempts that must be rejected (permission, scope, tampered requests)](#neg) | 33 | Nothing if the app works. If the attempt is wrongly accepted, the data the request names (another farm's pond, a device master, another user's ticket) is changed. | If the case FAILs, note exactly what was changed in the bug report and ask Dev to restore it. Do not retry until it is restored. | Dev (only after a FAIL) | — |
 | [Probably read-only: tag reviewed](#review) | 34 | The steps only open, filter, close or look at screens; no save is described. | 32 moved to read-only on 2026-12-02; UI-16 and ALT-06 stay writes-data. | Tester | — |
 
+## Made by script before a round (Admin web, no API)
+
+`cd playwright && DATA_RESET=1 npx playwright test data-reset --project=chromium` (tests/data-reset.spec.ts). Each step
+looks first and only creates what is missing, so it is safe to run before every round. Verified on Dev 2026-12-02.
+
+| D | Record | Env variable | What the script does |
+|---|---|---|---|
+| D13 | Pond `QA-Ao không vụ 01` in F1, no crop | `AQX_DATA_POND_NO_CROP` | Creates it if missing; fails with "close the crop" when SM-03 left a crop on it (closing a crop is not scripted yet). |
+| D6 | Incident `QA-SM08 Sự cố cho KTV` on P1, assigned to the pond technician (T1) | `AQX_DATA_ASSIGNED_INCIDENT` | Creates a new one when none is open (SM-08 completes it each round) and assigns it with "Gửi thông báo" unchecked, so no email is sent. |
+
+The Dev API answers 403 to scripted calls (2026-12-02), so these use the Admin pages. Still for Dev: D1–D5, D7–D12, D14.
+
 ## Open questions for Dev
 
 - **D1** Is there an API or script to reset one user's notification settings to the defaults (all on, DND off)?
@@ -43,7 +55,7 @@ Cases: **293** (223 app flows, 70 web/API tests). Most are still drafts.
 - **D10** Can feeding records and manual environment records be deleted on Dev (UI, API or script)?
 - **D11** How do we send sensor readings to Dev (data channel or mock, Q-18), and can the test readings be removed afterwards so charts and the Dashboard are clean?
 - **D12** Can test alerts be resolved / removed in bulk, and what are the threshold values to restore after THR-07?
-- **D13** Can a crop be deleted or closed on Dev so the "no active crop" pond is empty again before every SM-03 run?
+- **D13** (pond made by script; closing its crop after SM-03 still open) Can a crop be deleted or closed on Dev so the "no active crop" pond is empty again before every SM-03 run?
 - **D14** RWD-07 needs a translation key removed or mocked on the test environment: can Dev do it on request and put it back?
 
 ## Cases per group

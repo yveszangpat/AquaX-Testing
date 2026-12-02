@@ -1,11 +1,17 @@
 # Log in with EMAIL / PASSWORD passed by the caller (role values come from the env file).
 # testID first: when Dev adds testID="login-email" / "login-password" / "login-submit" (tools/TESTID-REQUEST.md),
-# Maestro uses them; until then it falls back to the label text. Calibrate the text branch on the pilot run.
+# Maestro uses them; until then it falls back to the placeholders (calibrated 2026-12-02, see below).
 appId: ${APP_ID}
 ---
 - extendedWaitUntil:
     visible: "(?i).*(email|e-mail).*"
     timeout: 30000
+# iOS may show an "Apple Account Verification" sheet over a fresh Simulator; it is not part of the app.
+- runFlow:
+    when:
+      visible: "Not Now"
+    commands:
+      - tapOn: "Not Now"
 - runFlow:
     when:
       visible:
@@ -14,28 +20,41 @@ appId: ${APP_ID}
       - tapOn:
           id: "login-email"
       - inputText: ${EMAIL}
+      - tapOn: "(?i)(chào mừng.*|welcome.*)"
       - tapOn:
           id: "login-password"
       - inputText: ${PASSWORD}
-      - hideKeyboard
+      - tapOn: "(?i)(chào mừng.*|welcome.*)"
       - tapOn:
           id: "login-submit"
 # Text fallback: runs only while still on the login screen and the app has no testIDs.
+# Calibrated on build 1.0.0 (202609241355), 2026-12-02: the fields have no testID and their labels ("Email *",
+# "Mật khẩu *") are separate texts, so tap the placeholders. "Đăng nhập" is both the screen title and the
+# button; the button is the one below "Quên mật khẩu?".
 - runFlow:
     when:
       visible: "(?i).*(email|e-mail).*"
       notVisible:
         id: "login-email"
     commands:
-      - tapOn: "(?i).*(email|e-mail).*"
+      - tapOn: "email@aquax.vn"
       - inputText: ${EMAIL}
-      - tapOn: "(?i).*(mật khẩu|password).*"
+      # close the keyboard first: with it open, the password field's centre is under the keyboard's top bar and
+      # the tap stays in the email field (2026-12-02: the password was typed into the email field)
+      - tapOn: "(?i)(chào mừng.*|welcome.*)"
+      - tapOn: "(?i)(nhập mật khẩu|.*password.*)"
       - inputText: ${PASSWORD}
-      - runFlow:
-          when:
-            visible: "(?i)(done|xong)"
-          commands:
-            - tapOn: "(?i)(done|xong)"
-      - tapOn: "(?i)(đăng nhập|login|log in|sign in)"
+      # hideKeyboard fails on this app (no standard dismiss); a tap on static text closes the keyboard
+      - tapOn: "(?i)(chào mừng.*|welcome.*)"
+      - tapOn:
+          text: "(?i)(đăng nhập|login|log in|sign in)"
+          below: "(?i)quên mật khẩu\\?"
 - waitForAnimationToEnd:
     timeout: 15000
+# iOS offers to save the password after a successful login; never save it
+- runFlow:
+    when:
+      visible: "(?i)save password\\?"
+    commands:
+      - tapOn: "Not Now"
+      - waitForAnimationToEnd

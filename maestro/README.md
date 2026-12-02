@@ -54,7 +54,7 @@ test plan (Q-14); nothing has run on an emulator yet.
 
 ## What the Simulator build must be
 
-- A Simulator build of the Expo app (`com.aquax.app`), for example `eas build --platform ios --profile <simulator profile>` or `npx expo run:ios --configuration Release`. An `.ipa` for real phones does not install on the Simulator.
+- A Simulator build of the Expo app (`vn.aquax.app`), for example `eas build --platform ios --profile <simulator profile>` or `npx expo run:ios --configuration Release`. An `.ipa` for real phones does not install on the Simulator.
 - Built with `EXPO_PUBLIC_API_URL` pointing at the Dev API. Without it the app falls back to `localhost:3001/api` (Mobile_Architecture §5.2) and cannot log in.
 - Expo Go and dev-client builds need Metro running, so they are not used.
 

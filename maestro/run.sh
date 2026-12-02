@@ -76,18 +76,20 @@ fi
 set -a; source "$ENV_FILE"; set +a
 if [[ "$PLATFORM" == ios ]]; then
   [[ -n "${AQX_IOS_APP:-}" ]] || die "AQX_IOS_APP is empty in the env file. Ask Dev for the simulator build (.app or .zip)."
-  APP_ID="${AQX_IOS_BUNDLE_ID:-com.aquax.app}"
+  APP_ID="${AQX_IOS_BUNDLE_ID:-vn.aquax.app}"
 else
   [[ -n "${AQX_ANDROID_APK:-}" ]] || die "AQX_ANDROID_APK is empty in the env file. Ask Dev for the APK (not an .aab)."
-  APP_ID="${AQX_ANDROID_PACKAGE:-${AQX_IOS_BUNDLE_ID:-com.aquax.app}}"
+  APP_ID="${AQX_ANDROID_PACKAGE:-${AQX_IOS_BUNDLE_ID:-vn.aquax.app}}"
 fi
 
 # Every AQX_<ROLE>_EMAIL / AQX_<ROLE>_PASSWORD becomes a Maestro variable <ROLE>_EMAIL / <ROLE>_PASSWORD.
 MAESTRO_ENV=(-e "APP_ID=$APP_ID" -e "PLATFORM=$PLATFORM")
 SECRETS=()
+EMAILS=()   # "email=<ROLE_EMAIL>": Maestro debug files (commands.json, logs) hold the typed email
 for v in $(compgen -A variable | grep -E '^AQX_[A-Z0-9]+_(EMAIL|PASSWORD)$' || true); do
   MAESTRO_ENV+=(-e "${v#AQX_}=${!v}")
   [[ "$v" == *_PASSWORD && -n "${!v}" ]] && SECRETS+=("${!v}")
+  [[ "$v" == *_EMAIL && -n "${!v}" ]] && EMAILS+=("${!v}=<${v#AQX_}>")
 done
 # Every AQX_DATA_<NAME> (test data such as farm / pond names) becomes a Maestro variable <NAME>.
 for v in $(compgen -A variable | grep -E '^AQX_DATA_[A-Z0-9_]+$' || true); do
@@ -191,6 +193,11 @@ scrub() {  # replace every password value in text output with ****
       PW="$s" perl -pi -e 's/\Q$ENV{PW}\E/****/g' "$f"
     done || true  # grep finds nothing -> exit 1; without this, set -e stops the run before the report
   done
+  for s in "${EMAILS[@]+"${EMAILS[@]}"}"; do
+    grep -rlF -- "${s%%=*}" "$dir" 2>/dev/null | while read -r f; do
+      EM="${s%%=*}" CODE="${s#*=}" perl -pi -e 's/\Q$ENV{EM}\E/$ENV{CODE}/g' "$f"
+    done || true
+  done
 }
 
 # Screen recording. iOS: one simctl recording. Android: screenrecord stops after 3 minutes, so record
@@ -253,13 +260,16 @@ for TASK in "${TASKS[@]}"; do
   [[ -z "${NO_VIDEO:-}" ]] && start_video "$OUT/video/$TASK.mp4"
 
   set +e
-  maestro --device "$UDID" test "${MAESTRO_ENV[@]}" -e "SHOT_DIR=$OUT/screenshots" \
+  # Maestro 2.x refuses absolute takeScreenshot paths: a relative one lands in
+  # $OUT/maestro/<time>/<flow>/takeScreenshot/screenshots/, and is moved to $OUT/screenshots/ below.
+  maestro --device "$UDID" test "${MAESTRO_ENV[@]}" -e "SHOT_DIR=screenshots" \
     --format junit --output "$OUT/junit.xml" --test-output-dir "$OUT/maestro" \
     "${FILES[@]}" 2>&1 | tee "$OUT/maestro/console.log"
   RC=${PIPESTATUS[0]}
   set -e
 
   stop_video "$OUT/video/$TASK.mp4"
+  find "$OUT/maestro" -path '*/takeScreenshot/*' -name '*.png' -exec mv {} "$OUT/screenshots/" \; 2>/dev/null || true
   scrub "$OUT"
 
   TOTAL=$(grep -m1 -oE 'tests="[0-9]+"'    "$OUT/junit.xml" 2>/dev/null | grep -oE '[0-9]+' || echo 0)

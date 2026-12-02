@@ -4,7 +4,8 @@
 # Data: AQX_DATA_FARM_NAME, AQX_DATA_POND_NAME.
 # Labels "Tạo mới sự cố" (TT-3216-04), "Loại sự cố", "Tiêu đề", "Mức độ nghiêm trọng", "Mô tả sự cố",
 # "Gửi phiếu" (TT-3198-03) come from the task files. DRAFT: the incident-type options and the label of the
-# Ticket tab are not in the docs.
+# Ticket tab are not in the docs. 2026-12-02 build 1.0.0: the pond detail button is "Báo sự cố" (not "Tạo mới sự cố");
+# the form itself is not calibrated yet (writes data).
 appId: ${APP_ID}
 name: TC-SM-06 Create a fault report and see it in the incident list
 tags:
@@ -20,10 +21,10 @@ tags:
       PASSWORD: ${OWNER_PASSWORD}
 - runFlow: ../subflows/open-pond.yaml
 - scrollUntilVisible:
-    element: "(?i)tạo mới sự cố"
+    element: "(?i)(báo sự cố|tạo mới sự cố)"
     direction: DOWN
     timeout: 15000
-- tapOn: "(?i)tạo mới sự cố"
+- tapOn: "(?i)(báo sự cố|tạo mới sự cố)"
 - waitForAnimationToEnd
 - evalScript: ${output.title = 'SMOKE ' + new Date().toISOString().slice(0, 16).replace('T', ' ')}
 - tapOn: "(?i)loại sự cố"

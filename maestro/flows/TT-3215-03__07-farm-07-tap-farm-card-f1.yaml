@@ -1,16 +1,15 @@
-# TC-3215-FARM-07 · TT-3215-03 · P1 · Happy · GENERATED DRAFT
+# TC-3215-FARM-07 · TT-3215-03 · P1 · Happy · calibrated 2026-12-02 (build 1.0.0)
 # Task: #3215 §4.3 Farm list screen
 # Steps:
 #   1. Tap farm card F1.
 # Expected: Opens the farm detail of F1, not another farm via index/cache.
-# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Account: U1 -> ${MANAGER_EMAIL} / ${MANAGER_PASSWORD}  (TT-3215 is the pond-assistant view)
 # Test data codes: see test-tasks/TT-3215-03-farm-list-screen.md (Test data) and test plan Q-19
-# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+# Covers: Tapping the F1 card opens F1, not another farm.
 appId: ${APP_ID}
 name: "TC-3215-FARM-07 1. Tap farm card F1."
 tags:
   - generated
-  - draft
   - P1
   - read-only
 ---
@@ -18,11 +17,14 @@ tags:
 - runFlow:
     file: ../subflows/login.yaml
     env:
-      EMAIL: ${OWNER_EMAIL}
-      PASSWORD: ${OWNER_PASSWORD}
-- assertTrue:
-    condition: ${false}
-    label: "NOT AUTOMATED YET: TC-3215-FARM-07 - write the steps in this flow"
-# TODO step 1: 1. Tap farm card F1.
+      EMAIL: ${MANAGER_EMAIL}
+      PASSWORD: ${MANAGER_PASSWORD}
+- tapOn: "(?i)(trang trại|farms?)"          # bottom tab (from Home it is the only match)
+- waitForAnimationToEnd
+- tapOn: ".*${FARM_NAME}.*"                  # farm card "Xem chi tiết <name>"
+- waitForAnimationToEnd
+- assertVisible: "${FARM_NAME}"
+- assertVisible: "Hồ nuôi \\(\\d+\\)"
+- assertVisible: "Khu vực"
 - runFlow: ../subflows/assert-no-error.yaml
 - takeScreenshot: ${SHOT_DIR}/07-farm-07-tap-farm-card-f1
