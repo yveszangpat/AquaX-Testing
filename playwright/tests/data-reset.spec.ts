@@ -29,11 +29,25 @@ async function choose(page: Page, field: ReturnType<Page['locator']>, text?: str
   return label;
 }
 
+/**
+ * The search is debounced and the page polls (never network-idle). Wait until the list shows only items with the
+ * term; when nothing matching appears within 8 s, the record does not exist. (An empty-state check is not enough:
+ * other empty widgets on the page made it pass before the results loaded and a duplicate was created.)
+ */
+async function searchSettled(page: Page, items: ReturnType<Page['locator']>, term: string) {
+  void page;
+  await expect.poll(async () => {
+    const texts = await items.allInnerTexts();
+    return texts.length > 0 && texts.every((t) => t.includes(term));
+  }, { timeout: 8_000 }).toBe(true).catch(() => { /* none found */ });
+}
+
 /** Assign the open ticket in `row` to the pond's technician on the "Phân công" page, without sending a notification. */
 async function assignToTechnician(page: Page, row: ReturnType<Page['locator']>) {
   await row.click();
-  await page.getByText('Thông tin ticket').waitFor();      // detail loaded, so the assignee line is there
-  await page.waitForTimeout(1_000);
+  // detail loaded: the assignee line ("Chưa phân công" or a name) comes with the ticket info
+  await expect(page.getByRole('heading', { level: 1, name: /^TCK-/ })).toBeVisible();
+  await expect(page.getByText('Thông tin ticket')).toBeVisible();
   if (!(await page.getByText('Chưa phân công').count())) return 'already assigned';
   await page.getByRole('button', { name: 'Phân công' }).click();
   await page.getByRole('heading', { name: 'Chọn Kỹ thuật tại hồ' }).waitFor();
@@ -44,8 +58,16 @@ async function assignToTechnician(page: Page, row: ReturnType<Page['locator']>) 
   await techs.first().click();
   await page.getByPlaceholder('Nhập ghi chú cho Kỹ thuật tại hồ...').fill('QA test data for SM-08');
   await page.getByRole('checkbox', { name: 'Gửi thông báo cho người xử lý' }).uncheck();   // no real email (D9)
+  const detail = page.url().replace(/\/assign\/?$/, '');
   await page.getByRole('button', { name: 'Phân công' }).last().click();
-  await expect(page.getByText('Chưa phân công')).toHaveCount(0, { timeout: 15_000 });
+  const saved = page.waitForResponse((r) => /\/api\/tickets\/[^/]+\/assign/.test(r.url()) && r.request().method() !== 'GET');
+  await page.getByRole('button', { name: 'Xác nhận phân công' }).click();          // confirm dialog
+  expect((await saved).ok(), 'assign request accepted').toBe(true);
+  // check on the ticket itself, not on the assign page (where "Chưa phân công" is never shown)
+  await page.goto(detail);
+  await expect(page.getByText('Thông tin ticket')).toBeVisible();
+  await expect(page.getByText(tech)).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText('Chưa phân công')).toHaveCount(0);
   return `assigned to ${tech}`;
 }
 
@@ -62,7 +84,7 @@ test('D13 pond of F1 without a crop', { tag: ['@data-reset'] }, async ({ page })
   await page.goto('/ponds');
   await page.getByPlaceholder('Tìm theo tên hồ...').fill(POND_NO_CROP);
   const card = page.getByRole('button', { name: new RegExp(`^${POND_NO_CROP}\\b`) });
-  await page.waitForTimeout(2_500);   // search is debounced; the page polls, so it never goes network-idle
+  await searchSettled(page, page.getByRole('heading', { level: 3 }), POND_NO_CROP);
   if (await card.count()) {
     // exists: it must still have no crop, otherwise SM-03 cannot run (close the crop first, D13)
     await expect(card.first(), `${POND_NO_CROP} has a crop: close it before SM-03`).not.toContainText('Vụ nuôi hiện tại');
@@ -85,11 +107,12 @@ test('D6 open incident on P1 assigned to T1', { tag: ['@data-reset'] }, async ({
   await webLogin(page, 'Admin');
   await page.goto('/tickets');
   await page.getByPlaceholder('Tìm theo ID, tiêu đề, tên người xử lý...').fill(ASSIGNED_INCIDENT);
-  await page.waitForTimeout(2_500);   // search is debounced; the page polls, so it never goes network-idle
+  await searchSettled(page, page.locator('tr[data-row-key]'), ASSIGNED_INCIDENT);
   const open = page.locator('tr[data-row-key]', { hasText: ASSIGNED_INCIDENT })
     .filter({ hasNotText: /Đã giải quyết|Đã đóng|Đã xử lý|Resolved|Closed/i });
   if (await open.count()) {
     const how = await assignToTechnician(page, open.first());
+    expect(how, 'the open incident is assigned to a technician').toMatch(/assigned/);
     test.info().annotations.push({ type: 'data', description: `${ASSIGNED_INCIDENT}: an open one exists, ${how}` });
     return;
   }
@@ -100,14 +123,18 @@ test('D6 open incident on P1 assigned to T1', { tag: ['@data-reset'] }, async ({
   const device = await choose(page, page.locator('#ticket-create-device'));
   await page.locator('#ticket-create-title').fill(ASSIGNED_INCIDENT);
   await page.locator('#ticket-create-description').fill('QA test data (TEST-DATA-RESET D6) for SM-08: the technician accepts and completes it.');
-  await page.getByRole('radio', { name: /^Thấp/ }).check();
+  const low = page.getByRole('radio', { name: /^Thấp/ });   // a button with role=radio: click, then check its state
+  await low.click();
+  await expect(low).toHaveAttribute('aria-checked', 'true');
   await page.getByRole('button', { name: 'Tạo phiếu sự cố' }).click();
   await page.waitForURL((u) => !u.pathname.endsWith('/create'), { timeout: 20_000 });
   test.info().annotations.push({ type: 'data', description: `${ASSIGNED_INCIDENT}: created (${category}, ${device})` });
   // no assignee field on the create form: assign on the detail page
   await page.goto('/tickets');
   await page.getByPlaceholder('Tìm theo ID, tiêu đề, tên người xử lý...').fill(ASSIGNED_INCIDENT);
-  await page.waitForTimeout(2_500);
+  await searchSettled(page, page.locator('tr[data-row-key]'), ASSIGNED_INCIDENT);
+  await expect(open.first()).toBeVisible();
   const how = await assignToTechnician(page, open.first());
+  expect(how, 'the new incident is assigned to a technician').toMatch(/assigned to/);
   test.info().annotations.push({ type: 'data', description: `${ASSIGNED_INCIDENT}: ${how}` });
 });
