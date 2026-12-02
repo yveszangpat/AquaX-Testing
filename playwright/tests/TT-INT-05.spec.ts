@@ -7,6 +7,7 @@ const TASK = 'TT-INT-05';
 void expect; void api; void auth; void saveExchange;
 
 test('TC-INT-05 1. Record an environment entry in the app for P1.', { tag: ['@generated', '@draft', '@P0', '@writes-data'] }, async ({ page, request }) => {
+  // STAYS DRAFT: step 1 is in the iOS app (no build yet) and writes data; run by the agent once the build arrives.
   // 1. Record an environment entry in the app for P1.
   // 2. Open P1's history on the web.
   // 3. Mark a notification as read in the app, then open the web.

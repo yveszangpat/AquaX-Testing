@@ -1,22 +1,35 @@
 // GENERATED DRAFT from test-tasks/TT-NFR-SEC-nfr-security-and-data-isolation.md - NFR – security and data isolation
 // Every test fails with NOT AUTOMATED YET until its steps are written. Then remove notAutomated() and @draft.
+// TC-NFR-04 (web) calibrated 2026-12-02 (not run yet). NFR-04 [API], 05, 06, 10 stay @draft: Q-18 API permission
+// (and accounts for 06, 10).
 import { test, expect } from '../fixtures';
 import { webLogin, apiLogin, api, auth, shot, saveExchange, notAutomated } from '../support/aquax';
 
 const TASK = 'TT-NFR-SEC';
 void expect; void api; void auth; void saveExchange;
 
-test('TC-NFR-04 1. Open the website with http://.', { tag: ['@generated', '@draft', '@P0', '@read-only'] }, async ({ page, request }) => {
+test('TC-NFR-04 1. Open the website with http://.', { tag: ['@P0', '@read-only'] }, async ({ page, request }) => {
   // 1. Open the website with http://.
-  // 2. Call an API with http://.
+  // 2. Call an API with http://.  -> in the [API] test below (needs Q-18)
   // Expected: No data is served over HTTP.
-  // Account: Admin (ADMIN)
-  await webLogin(page, 'Admin');
-  notAutomated('TC-NFR-04');
+  // No login needed: the check is what the server answers to plain http. Written 2026-12-02, not run yet.
+  // the web address from the env file with its scheme switched to plain http (not hard-coded)
+  const plain = new URL('/login', process.env.AQX_WEB_URL || 'about:blank');
+  expect(plain.host, 'AQX_WEB_URL is empty in the env file').not.toBe('');
+  plain.protocol = 'http:';
+  // the server must redirect to https or refuse plain http, never answer with the page
+  const res = await request.get(plain.href, { maxRedirects: 0, failOnStatusCode: false }).catch(() => null);
+  if (res) {
+    expect([301, 302, 307, 308], `${plain.href} answered ${res.status()} instead of a redirect`).toContain(res.status());
+    expect(new URL(res.headers()['location'] ?? '', plain.href).protocol, 'redirect target is not https').toBe('https:');
+  }
+  await page.goto(plain.href).catch(() => {});
+  if (page.url() !== 'about:blank') expect(new URL(page.url()).protocol, 'browser stayed on http').toBe('https:');
   await page.screenshot({ path: shot(TASK, '01-nfr-04-open-the-website-with-http.png'), fullPage: true });
 });
 
 test('TC-NFR-04 [API] 1. Open the website with http://.', { tag: ['@generated', '@draft', '@P0', '@read-only'] }, async ({ page, request }) => {
+  // STAYS DRAFT: calling the API directly needs written permission Q-18 (and AQX_API_BASE in the env file).
   // 1. Open the website with http://.
   // 2. Call an API with http://.
   // Expected: No data is served over HTTP.
@@ -31,6 +44,7 @@ test('TC-NFR-04 [API] 1. Open the website with http://.', { tag: ['@generated', 
 });
 
 test('TC-NFR-05 1. Call the assistant list and detail APIs.', { tag: ['@generated', '@draft', '@P0', '@read-only'] }, async ({ page, request }) => {
+  // STAYS DRAFT: the steps call the assistant APIs directly: needs written permission Q-18.
   // 1. Call the assistant list and detail APIs.
   // 2. Search the bodies for password, passwordHash, token, refreshToken fields.
   // Expected: 0 sensitive fields in responses.
@@ -41,6 +55,7 @@ test('TC-NFR-05 1. Call the assistant list and detail APIs.', { tag: ['@generate
 });
 
 test('TC-NFR-05 [API] 1. Call the assistant list and detail APIs.', { tag: ['@generated', '@draft', '@P0', '@read-only'] }, async ({ page, request }) => {
+  // STAYS DRAFT: the steps call the assistant APIs directly: needs written permission Q-18.
   // 1. Call the assistant list and detail APIs.
   // 2. Search the bodies for password, passwordHash, token, refreshToken fields.
   // Expected: 0 sensitive fields in responses.
@@ -55,6 +70,7 @@ test('TC-NFR-05 [API] 1. Call the assistant list and detail APIs.', { tag: ['@ge
 });
 
 test('TC-NFR-06 1. Open the photo URL without a token (private browser window).', { tag: ['@generated', '@draft', '@P0', '@read-only'] }, async ({ page, request }) => {
+  // STAYS DRAFT: needs Q-18 permission and an incident photo URL from a test account (accounts / data Q-19).
   // 1. Open the photo URL without a token (private browser window).
   // 2. Open the photo URL with the token of a user outside P1's scope.
   // 3. Open the photo URL with an in-scope user's token.
@@ -68,6 +84,7 @@ test('TC-NFR-06 1. Open the photo URL without a token (private browser window).'
 });
 
 test('TC-NFR-10 1. With OA\'s token call the FB farm detail API, FB\'s pond list, and the dashboar', { tag: ['@generated', '@draft', '@P0', '@read-only'] }, async ({ page, request }) => {
+  // STAYS DRAFT: needs Q-18 permission and two farm owners OA / OB with farms FA / FB (accounts Q-19).
   // 1. With OA's token call the FB farm detail API, FB's pond list, and the dashboard with farmId=FB.
   // 2. With OA's token export a report with farmId=FB.
   // Expected: 0 data-isolation violations.
@@ -78,6 +95,7 @@ test('TC-NFR-10 1. With OA\'s token call the FB farm detail API, FB\'s pond list
 });
 
 test('TC-NFR-10 [API] 1. With OA\'s token call the FB farm detail API, FB\'s pond list, and the dashboar', { tag: ['@generated', '@draft', '@P0', '@read-only'] }, async ({ page, request }) => {
+  // STAYS DRAFT: needs Q-18 permission and two farm owners OA / OB with farms FA / FB (accounts Q-19).
   // 1. With OA's token call the FB farm detail API, FB's pond list, and the dashboard with farmId=FB.
   // 2. With OA's token export a report with farmId=FB.
   // Expected: 0 data-isolation violations.

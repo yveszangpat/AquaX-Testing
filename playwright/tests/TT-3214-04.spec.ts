@@ -1,7 +1,9 @@
 // GENERATED DRAFT from test-tasks/TT-3214-04-logic-permission-and-backward-compatibility-preserved.md - #3214 §4.4 Logic, permission and backward compatibility preserved
 // Every test fails with NOT AUTOMATED YET until its steps are written. Then remove notAutomated() and @draft.
+// LOGIC-18 calibrated 2026-12-02 with support/scan.ts (read-only page scan; not run yet).
 import { test, expect } from '../fixtures';
 import { webLogin, apiLogin, api, auth, shot, saveExchange, notAutomated } from '../support/aquax';
+import { readAdminPages, findOnPages } from '../support/scan';
 
 const TASK = 'TT-3214-04';
 void expect; void api; void auth; void saveExchange;
@@ -58,12 +60,21 @@ test('TC-3214-LOGIC-17 [API] 1. The API returns Manager, Technician and other va
   // await saveExchange(TASK, '19-logic-17-the-api-returns-manager-technician.json', req, res);
 });
 
-test('TC-3214-LOGIC-18 1. Check the browser console/network/UI tests after the mapping change.', { tag: ['@generated', '@draft', '@P0', '@writes-data'] }, async ({ page, request }) => {
+test('TC-3214-LOGIC-18 1. Check the browser console/network/UI tests after the mapping change.', { tag: ['@P0', '@read-only'] }, async ({ page }) => {
   // 1. Check the browser console/network/UI tests after the mapping change.
   // Expected: No JavaScript errors, missing translation keys, undefined labels or raw enums rendered directly.
-  // Account: Admin (ADMIN)
+  // Account: Admin (ADMIN). Written 2026-12-02, not run yet. Read-only: opens every admin page (support/scan.ts);
+  // the generated tag @writes-data was wrong for these steps.
+  const errors: string[] = [];
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(`console: ${m.text().slice(0, 200)}`); });
+  page.on('pageerror', (e) => errors.push(`page error: ${e.message.slice(0, 200)}`));
+  page.on('response', (r) => { if (r.status() >= 500) errors.push(`HTTP ${r.status()} ${r.request().method()} ${new URL(r.url()).pathname}`); });
   await webLogin(page, 'Admin');
-  notAutomated('TC-3214-LOGIC-18');
+  const pages = await readAdminPages(page);
+  expect(findOnPages(pages, (p) => p.text.match(/\bundefined\b|\bnull\b|\bNaN\b/g) ?? []), 'undefined / null / NaN shown').toEqual([]);
+  expect(findOnPages(pages, (p) => p.labels.filter((l) => /^(OWNER|MANAGER|TECHNICIAN|ADMIN)$/.test(l))), 'raw role enums shown').toEqual([]);
+  expect(findOnPages(pages, (p) => p.labels.filter((l) => /^[a-z][A-Za-z]*(\.[A-Za-z_]+){2,}$/.test(l))), 'translation keys shown').toEqual([]);
+  expect(errors, 'browser errors while opening the admin pages').toEqual([]);
   await page.screenshot({ path: shot(TASK, '20-logic-18-check-the-browser-console-network.png'), fullPage: true });
 });
 

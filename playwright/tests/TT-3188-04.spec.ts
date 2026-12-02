@@ -47,7 +47,7 @@ test('TC-3188-FARMFILTER-04 1. Select "Tất cả trang trại" again.', { tag: 
   await page.screenshot({ path: shot(TASK, '04-farmfilter-04-select-tat-ca-trang-trai.png'), fullPage: true });
 });
 
-test('TC-3188-FARMFILTER-05 1. F1 is revoked/deleted/locked while selected.', { tag: ['@generated', '@draft', '@P0', '@read-only'] }, async ({ page, request }) => {
+test('TC-3188-FARMFILTER-05 1. F1 is revoked/deleted/locked while selected.', { tag: ['@agent-run', '@generated', '@draft', '@P0', '@read-only'] }, async ({ page, request }) => {
   // 1. F1 is revoked/deleted/locked while selected.
   // Expected: The filter clears the invalid selection, reloads options and shows a suitable message.
   // Account: Admin (ADMIN)
