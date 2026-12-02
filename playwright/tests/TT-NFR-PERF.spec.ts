@@ -6,7 +6,7 @@ import { webLogin, apiLogin, api, auth, shot, saveExchange, notAutomated } from 
 const TASK = 'TT-NFR-PERF';
 void expect; void api; void auth; void saveExchange;
 
-test('TC-NFR-01 1. Open DevTools > Network, enable Disable cache, log in and open the Dashboard.', { tag: ['@generated', '@draft', '@P1', '@writes-data'] }, async ({ page, request }) => {
+test('TC-NFR-01 1. Open DevTools > Network, enable Disable cache, log in and open the Dashboard.', { tag: ['@generated', '@draft', '@P1', '@read-only'] }, async ({ page, request }) => {
   // 1. Open DevTools > Network, enable Disable cache, log in and open the Dashboard.
   // 2. Record the time from navigation until the last data request completes (Load/LCP); repeat 5 times.
   // Expected: Dashboard ≤ 3 s (median of 5 runs).
@@ -16,7 +16,7 @@ test('TC-NFR-01 1. Open DevTools > Network, enable Disable cache, log in and ope
   await page.screenshot({ path: shot(TASK, '01-nfr-01-open-devtools-network-enable-disable.png'), fullPage: true });
 });
 
-test('TC-NFR-01 [API] 1. Open DevTools > Network, enable Disable cache, log in and open the Dashboard.', { tag: ['@generated', '@draft', '@P1', '@writes-data'] }, async ({ page, request }) => {
+test('TC-NFR-01 [API] 1. Open DevTools > Network, enable Disable cache, log in and open the Dashboard.', { tag: ['@generated', '@draft', '@P1', '@read-only'] }, async ({ page, request }) => {
   // 1. Open DevTools > Network, enable Disable cache, log in and open the Dashboard.
   // 2. Record the time from navigation until the last data request completes (Load/LCP); repeat 5 times.
   // Expected: Dashboard ≤ 3 s (median of 5 runs).

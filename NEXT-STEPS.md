@@ -3,6 +3,22 @@
 Instructions for an AI agent (Claude Code or another) to continue the work in order. Written 2026-12-02.
 Answer the user in Thai. Read `CLAUDE.md` first: its rules apply to every step here.
 
+## Latest (2026-12-02 afternoon) — read this first
+
+- **First real run on Dev** (user allowed it): the 11 written P0 web cases ran twice with the same result.
+  PASS 7 (AUTH-01, AUTH-07, DEVICE-03, LOGIC-18, CONS-03, CONS-04, NFR-04 web) · skipped 1 (AUTH-04: `AQX_DATA_FARM_NAME`
+  empty) · FAIL 3, logged as Medium bugs in `test-reports/<Task>/agent-results.json` (not in the team Bugs List):
+  BUG-318803-01 METRIC-07 and BUG-318807-01 FARM-04 (Dashboard renders out-of-scope data injected into the response;
+  no real leak) and BUG-318813-01 COMMON-03 (8 section errors instead of one). Both wait for BA answers 7 and 8.
+- Script fixes from the run: farm cards are buttons named by the farm (`DashboardPage.farmCard`), page scans get 240 s,
+  `scan.ts` reads only visible text (Ant Design keeps a 0-px list of raw values). `write-reports.py` now copies each
+  test's video into `test-reports/<Task>/video/`.
+- 32 cases moved from `writes-data` to `read-only` (`manual/TEST-DATA-RESET.md`, section review).
+- Questions for the lead, BA and Dev drafted in `manual/QUESTIONS-TO-TEAM.md` (not sent).
+- GitHub branch protection is not available on this free private repo: rule added to `CLAUDE.md` instead
+  (one session at a time, own branch, PR to main).
+- Running tests is allowed now on Dev when the user asks; read-only cases first.
+
 ## Progress (updated 2026-12-02, about 12:00) — start from here
 
 | Step | State |

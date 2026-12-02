@@ -65,7 +65,7 @@ test('TC-3188-FARMFILTER-06 1. Combine the F1 filter with time/status.', { tag: 
   await page.screenshot({ path: shot(TASK, '06-farmfilter-06-combine-the-f1-filter-with.png'), fullPage: true });
 });
 
-test('TC-3188-FARMFILTER-07 1. Open/close a drawer while F1 is selected.', { tag: ['@generated', '@draft', '@P2', '@writes-data'] }, async ({ page, request }) => {
+test('TC-3188-FARMFILTER-07 1. Open/close a drawer while F1 is selected.', { tag: ['@generated', '@draft', '@P2', '@read-only'] }, async ({ page, request }) => {
   // 1. Open/close a drawer while F1 is selected.
   // Expected: The F1 filter is kept after closing the drawer.
   // Account: Admin (ADMIN)

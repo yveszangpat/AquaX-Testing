@@ -70,6 +70,7 @@ test('TC-3214-LOGIC-18 1. Check the browser console/network/UI tests after the m
   page.on('pageerror', (e) => errors.push(`page error: ${e.message.slice(0, 200)}`));
   page.on('response', (r) => { if (r.status() >= 500) errors.push(`HTTP ${r.status()} ${r.request().method()} ${new URL(r.url()).pathname}`); });
   await webLogin(page, 'Admin');
+  test.setTimeout(240_000); // opens about 12 admin pages one after another
   const pages = await readAdminPages(page);
   expect(findOnPages(pages, (p) => p.text.match(/\bundefined\b|\bnull\b|\bNaN\b/g) ?? []), 'undefined / null / NaN shown').toEqual([]);
   expect(findOnPages(pages, (p) => p.labels.filter((l) => /^(OWNER|MANAGER|TECHNICIAN|ADMIN)$/.test(l))), 'raw role enums shown').toEqual([]);

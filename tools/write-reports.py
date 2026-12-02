@@ -24,6 +24,7 @@ agent entry has "supersedes" (e.g. the script failed on a broken selector and th
 Task verdict: FAIL if any case FAIL, else BLOCKED if any BLOCKED, else PASS if all PASS or N/A, else INCOMPLETE.
 Passwords from the env file are masked. Nothing secret is written.
 """
+import shutil
 import datetime, glob, json, os, re, sys
 import xml.etree.ElementTree as ET
 
@@ -193,6 +194,14 @@ def from_playwright():
                     tool += f" ({t['projectName']})"
                 by_task.setdefault(task, []).append(dict(case=m.group(0) if m else "", tool=tool,
                                                          status=status, detail=detail, title=title))
+                # the run's video (playwright.config.ts video: 'on') goes into the task's video/ folder, as the
+                # report and report-lint expect it there; [API] tests have no screen to record
+                if st != "skipped" and m and "[API]" not in title and tool == "playwright":
+                    for a in last.get("attachments", []):
+                        if a.get("name") == "video" and a.get("path") and os.path.exists(a["path"]):
+                            dest = os.path.join(REPORTS, task, "video", f"{m.group(0)}.webm")
+                            os.makedirs(os.path.dirname(dest), exist_ok=True)
+                            shutil.copyfile(a["path"], dest)
         for s in suite.get("suites", []):
             walk(s, file)
 

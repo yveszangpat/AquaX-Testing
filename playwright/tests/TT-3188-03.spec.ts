@@ -84,7 +84,7 @@ test('TC-3188-METRIC-07 1. The backend returns F3/P4 metrics in the response.', 
   await expect(page.locator('body'), 'out-of-scope pond P4 / farm F3 is shown').not.toContainText(OUT_OF_SCOPE_MARK);
 });
 
-test('TC-3188-METRIC-08 1. Change the farm/time/status filter.', { tag: ['@generated', '@draft', '@P1', '@writes-data'] }, async ({ page, request }) => {
+test('TC-3188-METRIC-08 1. Change the farm/time/status filter.', { tag: ['@generated', '@draft', '@P1', '@read-only'] }, async ({ page, request }) => {
   // 1. Change the farm/time/status filter.
   // Expected: Metrics update consistently with the filtered dataset.
   // Account: Admin (ADMIN)

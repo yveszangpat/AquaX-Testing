@@ -15,6 +15,7 @@ test('TC-3214-CONS-03 1. Scan the whole Admin website after the release using th
   // role list). "Quản lý" alone as a label (badge, cell, option) is the old Manager term; page titles such as
   // "Quản lý người dùng" are longer labels and are not counted.
   await webLogin(page, 'Admin');
+  test.setTimeout(240_000); // opens about 12 admin pages one after another
   const pages = await readAdminPages(page);
   expect(findOnPages(pages, (p) => p.labels.filter((l) => l === 'Hỗ trợ viên')), 'the Manager term "Hỗ trợ viên" is shown nowhere').not.toEqual([]);
   expect(findOnPages(pages, (p) => p.labels.filter((l) => l === 'Quản lý')), 'pages that still label Manager "Quản lý"').toEqual([]);
@@ -26,6 +27,7 @@ test('TC-3214-CONS-04 1. Scan the whole Admin website after the release using th
   // Expected: No current screen uses "Kỹ thuật tại hồ", "KTV" and "Kỹ thuật viên" together for Technician.
   // Account: Admin (ADMIN). Written 2026-12-02, not run yet. The role term on the web is "Kỹ thuật tại hồ".
   await webLogin(page, 'Admin');
+  test.setTimeout(240_000); // opens about 12 admin pages one after another
   const pages = await readAdminPages(page);
   expect(findOnPages(pages, (p) => p.text.match(/\bKTV\b|Kỹ thuật viên/g) ?? []), 'pages that use another Technician term').toEqual([]);
   await page.screenshot({ path: shot(TASK, '04-cons-04-scan-the-whole-admin-website.png'), fullPage: true });

@@ -60,7 +60,7 @@ test('TC-3188-DRAWER-06 1. Open the alert detail drawer from A1.', { tag: ['@gen
   await page.screenshot({ path: shot(TASK, '06-drawer-06-open-the-alert-detail-drawer.png'), fullPage: true });
 });
 
-test('TC-3188-DRAWER-07 1. Close each drawer with the close button/clicking outside per design.', { tag: ['@generated', '@draft', '@P1', '@writes-data'] }, async ({ page, request }) => {
+test('TC-3188-DRAWER-07 1. Close each drawer with the close button/clicking outside per design.', { tag: ['@generated', '@draft', '@P1', '@read-only'] }, async ({ page, request }) => {
   // 1. Close each drawer with the close button/clicking outside per design.
   // Expected: The drawer closes; Dashboard filters are kept.
   // Account: Admin (ADMIN)

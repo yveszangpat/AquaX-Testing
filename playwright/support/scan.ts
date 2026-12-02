@@ -30,6 +30,10 @@ export async function readPage(page: Page, name: PageName): Promise<PageText> {
   return page.evaluate((n) => {
     const labels: string[] = [];
     for (const el of Array.from(document.body.querySelectorAll('*'))) {
+      // only text a user can see: Ant Design keeps a 0-px accessibility list of raw option values (MANAGER …)
+      const box = el.getBoundingClientRect();
+      const style = getComputedStyle(el);
+      if (box.width === 0 || box.height === 0 || style.visibility === 'hidden' || style.display === 'none') continue;
       const own = Array.from(el.childNodes).filter((c) => c.nodeType === Node.TEXT_NODE).map((c) => c.textContent ?? '').join('').trim();
       if (own) labels.push(own);
     }

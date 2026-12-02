@@ -4,7 +4,8 @@
 import { test, expect } from '../fixtures';
 import { webLogin, apiLogin, api, auth, shot, saveExchange, notAutomated } from '../support/aquax';
 import { OUT_OF_SCOPE, OUT_OF_SCOPE_MARK, addOutOfScope, outOfScopeCopy } from '../support/scope-inject';
-import { openPage, card } from '../support/locators';
+import { openPage } from '../support/locators';
+import { DashboardPage } from '../pages/DashboardPage';
 
 const TASK = 'TT-3188-07';
 void expect; void api; void auth; void saveExchange;
@@ -51,9 +52,10 @@ test('TC-3188-FARM-04 1. Card F1 contains pond/device figures belonging to F3.',
   await loaded;
   const real = realFarms().data as { name: string }[];
   test.skip(!real.length, 'O1 has no farm on Dev: nothing to compare with (data Q-19)');
-  await expect(card(page, real[0].name)).toBeVisible();
+  const dashboard = new DashboardPage(page);
+  await expect(dashboard.farmCard(real[0].name)).toBeVisible();
   await page.screenshot({ path: shot(TASK, '04-farm-04-card-f1-contains-pond-device.png'), fullPage: true });
-  await expect(card(page, OUT_OF_SCOPE.farmName), 'out-of-scope farm F3 has a card').toHaveCount(0);
+  await expect(dashboard.farmCard(OUT_OF_SCOPE.farmName), 'out-of-scope farm F3 has a card').toHaveCount(0);
   await expect(page.locator('body'), 'out-of-scope farm F3 is shown').not.toContainText(OUT_OF_SCOPE_MARK);
 });
 
