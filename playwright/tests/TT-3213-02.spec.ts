@@ -36,7 +36,7 @@ test('TC-3213-ASSIGN-17 [API] 1. Select ponds in several farms, then check the r
   for (const p of after?.assignedPonds ?? []) expect(p.farmId, `farm of pond ${p.name}`).toBe(picked.find((x) => x.id === p.id)?.farmId);
 });
 
-test('TC-3213-ASSIGN-19 [API] 1. The save-assignment API returns 4xx/5xx/timeout.', { tag: ['@generated', '@draft', '@P1', '@writes-data', '@client-mock'] }, async ({ page, request }) => {
+test('TC-3213-ASSIGN-19 [API] 1. The save-assignment API returns 4xx/5xx/timeout.', { tag: ['@agent-run', '@generated', '@draft', '@P1', '@writes-data', '@client-mock'] }, async ({ page, request }) => {
   // STAYS DRAFT: not a direct API call: the case checks how the app reacts when an API is slow, fails or returns
   // wrong data. It needs the app's traffic mocked (Simulator + proxy) or the agent by hand; Q-18 does not unlock
   // it. Backend scope is covered by the [API] cases written on 2026-12-02.

@@ -246,11 +246,11 @@ def case_verdict(case, results, folder):
         if kind == "manual":
             return "MANUAL", "real-iPhone case: test by hand (manual/REAL-IPHONE-CASES.md)", []
         if kind.startswith("agent"):
-            return "AGENT RUN", "no stable selector: the AI agent runs this case (skill test-report-run)", []
+            return "AGENT RUN", "routed to the AI agent (reason in SCRIPT-INDEX.md); it runs this case with skill test-report-run", []
         return "NOT RUN", "no automated result in this run", []
     real = [r for r in mine if r["status"] in REAL]  # a hand-run result outranks "draft" / "not in this run"
     if not real and script_of.get(case["id"], "").startswith("agent"):
-        return "AGENT RUN", "no stable selector: the AI agent runs this case (skill test-report-run)", mine
+        return "AGENT RUN", "routed to the AI agent (reason in SCRIPT-INDEX.md); it runs this case with skill test-report-run", mine
     override = [r for r in real if r.get("supersedes")]
     pool = override or real or mine
     worst = min(pool, key=lambda r: ORDER.index(r["status"]))

@@ -59,17 +59,6 @@ test('TC-NFR-04 [API] 1. Open the website with http://.', { tag: ['@P0', '@read-
   }
 });
 
-test('TC-NFR-05 1. Call the assistant list and detail APIs.', { tag: ['@generated', '@draft', '@P0', '@read-only'] }, async ({ page, request }) => {
-  // STAYS DRAFT: the API check is TC-NFR-05 [API] below; this web twin adds nothing the API test does not cover.
-  // 1. Call the assistant list and detail APIs.
-  // 2. Search the bodies for password, passwordHash, token, refreshToken fields.
-  // Expected: 0 sensitive fields in responses.
-  // Account: Admin (ADMIN)
-  await webLogin(page, 'Admin', { fresh: true });
-  notAutomated('TC-NFR-05');
-  await page.screenshot({ path: shot(TASK, '04-nfr-05-search-the-bodies-for-password.png'), fullPage: true });
-});
-
 test('TC-NFR-05 [API] 1. Call the assistant list and detail APIs.', { tag: ['@P0', '@read-only', '@api'] }, async ({ request }) => {
   // 1. Call the assistant list and detail APIs.
   // 2. Search the bodies for password, passwordHash, token, refreshToken fields.

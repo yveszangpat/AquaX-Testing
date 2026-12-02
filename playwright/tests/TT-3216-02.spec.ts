@@ -81,7 +81,7 @@ test('TC-3216-ALT-13 [API] 1. Tap Submit on the fault report several times, or r
   expect(items(list.body).filter((t: Json) => t.title === body.title).length, 'tickets with this title').toBe(1);
 });
 
-test('TC-3216-ALT-14 [API] 1. Open the Alerts tab while the API is processing or the network is slow.', { tag: ['@generated', '@draft', '@P2', '@read-only', '@client-mock'] }, async ({ page, request }) => {
+test('TC-3216-ALT-14 [API] 1. Open the Alerts tab while the API is processing or the network is slow.', { tag: ['@agent-run', '@generated', '@draft', '@P2', '@read-only', '@client-mock'] }, async ({ page, request }) => {
   // STAYS DRAFT: not a direct API call: the case checks how the app reacts when an API is slow, fails or returns
   // wrong data. It needs the app's traffic mocked (Simulator + proxy) or the agent by hand; Q-18 does not unlock
   // it. Backend scope is covered by the [API] cases written on 2026-12-02.

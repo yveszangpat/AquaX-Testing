@@ -57,7 +57,7 @@ test('TC-3213-DEACT-06 [API] 1. Use S1\'s session/token after deactivation to ca
   expect(relogin.ok(), 'deactivated S1 can still log in').toBeFalsy();
 });
 
-test('TC-3213-DEACT-08 [API] 1. The deactivate API returns an error or timeout.', { tag: ['@generated', '@draft', '@P1', '@read-only', '@client-mock'] }, async ({ page, request }) => {
+test('TC-3213-DEACT-08 [API] 1. The deactivate API returns an error or timeout.', { tag: ['@agent-run', '@generated', '@draft', '@P1', '@read-only', '@client-mock'] }, async ({ page, request }) => {
   // STAYS DRAFT: not a direct API call: the case checks how the app reacts when an API is slow, fails or returns
   // wrong data. It needs the app's traffic mocked (Simulator + proxy) or the agent by hand; Q-18 does not unlock
   // it. Backend scope is covered by the [API] cases written on 2026-12-02.
@@ -73,7 +73,7 @@ test('TC-3213-DEACT-08 [API] 1. The deactivate API returns an error or timeout.'
   // await saveExchange(TASK, '08-deact-08-the-deactivate-api-returns-an.json', req, res);
 });
 
-test('TC-3213-DEACT-11 [API] 1. The API sets Deactivated but revoking pond access partly fails.', { tag: ['@generated', '@draft', '@P1', '@read-only', '@client-mock'] }, async ({ page, request }) => {
+test('TC-3213-DEACT-11 [API] 1. The API sets Deactivated but revoking pond access partly fails.', { tag: ['@agent-run', '@generated', '@draft', '@P1', '@read-only', '@client-mock'] }, async ({ page, request }) => {
   // STAYS DRAFT: not a direct API call: the case checks how the app reacts when an API is slow, fails or returns
   // wrong data. It needs the app's traffic mocked (Simulator + proxy) or the agent by hand; Q-18 does not unlock
   // it. Backend scope is covered by the [API] cases written on 2026-12-02.

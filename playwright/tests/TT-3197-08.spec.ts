@@ -6,7 +6,7 @@ import { webLogin, apiLogin, api, auth, shot, saveExchange, notAutomated } from 
 const TASK = 'TT-3197-08';
 void expect; void api; void auth; void saveExchange;
 
-test('TC-3197-COMMON-02 [API] 1. The device API returns timeout/5xx.', { tag: ['@generated', '@draft', '@P1', '@read-only', '@client-mock'] }, async ({ page, request }) => {
+test('TC-3197-COMMON-02 [API] 1. The device API returns timeout/5xx.', { tag: ['@agent-run', '@generated', '@draft', '@P1', '@read-only', '@client-mock'] }, async ({ page, request }) => {
   // STAYS DRAFT: not a direct API call: the case checks how the app reacts when an API is slow, fails or returns
   // wrong data. It needs the app's traffic mocked (Simulator + proxy) or the agent by hand; Q-18 does not unlock
   // it. Backend scope is covered by the [API] cases written on 2026-12-02.
@@ -22,7 +22,7 @@ test('TC-3197-COMMON-02 [API] 1. The device API returns timeout/5xx.', { tag: ['
   // await saveExchange(TASK, '02-common-02-the-device-api-returns-timeout.json', req, res);
 });
 
-test('TC-3197-COMMON-03 [API] 1. The sensor/calibration API returns timeout/5xx.', { tag: ['@generated', '@draft', '@P1', '@read-only', '@client-mock'] }, async ({ page, request }) => {
+test('TC-3197-COMMON-03 [API] 1. The sensor/calibration API returns timeout/5xx.', { tag: ['@agent-run', '@generated', '@draft', '@P1', '@read-only', '@client-mock'] }, async ({ page, request }) => {
   // STAYS DRAFT: not a direct API call: the case checks how the app reacts when an API is slow, fails or returns
   // wrong data. It needs the app's traffic mocked (Simulator + proxy) or the agent by hand; Q-18 does not unlock
   // it. Backend scope is covered by the [API] cases written on 2026-12-02.

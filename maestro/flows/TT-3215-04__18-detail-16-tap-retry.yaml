@@ -10,6 +10,7 @@
 appId: ${APP_ID}
 name: "TC-3215-DETAIL-16 1. The API returns farm detail successfully but the pond list fails."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

@@ -33,7 +33,7 @@ test('TC-3198-MODAL-04 [API] 1. Edit the displayed device name or the deviceId i
   expectRejected(c, 'ticket for P1 with the device of another pond', [400, 403, 404, 422]);
 });
 
-test('TC-3198-MODAL-07 [API] 1. Open the modal for a valid device while the context API responds slowly.', { tag: ['@generated', '@draft', '@P2', '@read-only', '@client-mock'] }, async ({ page, request }) => {
+test('TC-3198-MODAL-07 [API] 1. Open the modal for a valid device while the context API responds slowly.', { tag: ['@agent-run', '@generated', '@draft', '@P2', '@read-only', '@client-mock'] }, async ({ page, request }) => {
   // STAYS DRAFT: not a direct API call: the case checks how the app reacts when an API is slow, fails or returns
   // wrong data. It needs the app's traffic mocked (Simulator + proxy) or the agent by hand; Q-18 does not unlock
   // it. Backend scope is covered by the [API] cases written on 2026-12-02.

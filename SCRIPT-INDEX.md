@@ -19,8 +19,8 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3187-01 | TC-3187-ACCESS-05 | P0 | maestro |
 | TT-3187-01 | TC-3187-ACCESS-06 | P1 | maestro |
 | TT-3187-01 | TC-3187-ACCESS-07 | P0 | maestro |
-| TT-3187-01 | TC-3187-ACCESS-08 | P2 | playwright api |
-| TT-3187-01 | TC-3187-ACCESS-09 | P0 | playwright api |
+| TT-3187-01 | TC-3187-ACCESS-08 | P2 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
+| TT-3187-01 | TC-3187-ACCESS-09 | P0 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3187-01 | TC-3187-ACCESS-10 | P2 | maestro |
 | TT-3187-02 | TC-3187-GLOBAL-01 | P1 | manual |
 | TT-3187-02 | TC-3187-GLOBAL-02 | P0 | manual |
@@ -61,8 +61,8 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3187-05 | TC-3187-SAVE-01 | P1 | maestro |
 | TT-3187-05 | TC-3187-SAVE-02 | P1 | maestro |
 | TT-3187-05 | TC-3187-SAVE-03 | P1 | maestro |
-| TT-3187-05 | TC-3187-SAVE-04 | P1 | playwright api |
-| TT-3187-05 | TC-3187-SAVE-05 | P1 | playwright api |
+| TT-3187-05 | TC-3187-SAVE-04 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
+| TT-3187-05 | TC-3187-SAVE-05 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3187-05 | TC-3187-SAVE-06 | P1 | maestro |
 | TT-3187-05 | TC-3187-SAVE-07 | P0 | maestro |
 | TT-3187-05 | TC-3187-SAVE-08 | P2 | maestro |
@@ -95,8 +95,8 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3187-07 | TC-3187-LIST-09 | P1 | maestro |
 | TT-3187-07 | TC-3187-LIST-10 | P2 | manual |
 | TT-3187-07 | TC-3187-LIST-11 | P0 | maestro + playwright api |
-| TT-3187-08 | TC-3187-COMMON-01 | P2 | playwright api |
-| TT-3187-08 | TC-3187-COMMON-02 | P1 | playwright api |
+| TT-3187-08 | TC-3187-COMMON-01 | P2 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
+| TT-3187-08 | TC-3187-COMMON-02 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3187-08 | TC-3187-COMMON-03 | P1 | maestro |
 | TT-3187-08 | TC-3187-COMMON-04 | P0 | maestro |
 | TT-3187-08 | TC-3187-COMMON-05 | P2 | maestro |
@@ -258,8 +258,8 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3195-05 | TC-3195-WATER-11 | P1 | maestro |
 | TT-3195-05 | TC-3195-WATER-12 | P1 | maestro |
 | TT-3195-05 | TC-3195-WATER-13 | P0 | maestro |
-| TT-3195-05 | TC-3195-WATER-14 | P2 | playwright api |
-| TT-3195-05 | TC-3195-WATER-15 | P2 | playwright api |
+| TT-3195-05 | TC-3195-WATER-14 | P2 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
+| TT-3195-05 | TC-3195-WATER-15 | P2 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3195-05 | TC-3195-WATER-16 | P2 | maestro |
 | TT-3195-06 | TC-3195-DEVICE-01 | P1 | maestro |
 | TT-3195-06 | TC-3195-DEVICE-02 | P1 | manual |
@@ -271,13 +271,13 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3195-06 | TC-3195-DEVICE-08 | P2 | maestro |
 | TT-3195-07 | TC-3195-RENAME-01 | P1 | maestro |
 | TT-3195-07 | TC-3195-RENAME-02 | P0 | maestro |
-| TT-3195-07 | TC-3195-RENAME-03 | P0 | playwright api |
+| TT-3195-07 | TC-3195-RENAME-03 | P0 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3195-07 | TC-3195-RENAME-04 | P1 | maestro |
 | TT-3195-07 | TC-3195-RENAME-05 | P1 | maestro |
 | TT-3195-07 | TC-3195-RENAME-06 | P1 | maestro |
 | TT-3195-07 | TC-3195-RENAME-07 | P1 | maestro |
 | TT-3195-07 | TC-3195-RENAME-08 | P1 | maestro |
-| TT-3195-07 | TC-3195-RENAME-09 | P1 | playwright api |
+| TT-3195-07 | TC-3195-RENAME-09 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3195-07 | TC-3195-RENAME-10 | P0 | maestro |
 | TT-3195-08 | TC-3195-ADD-01 | P1 | maestro |
 | TT-3195-08 | TC-3195-ADD-02 | P1 | maestro |
@@ -289,14 +289,14 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3195-08 | TC-3195-ADD-08 | P0 | maestro |
 | TT-3195-08 | TC-3195-ADD-09 | P0 | maestro |
 | TT-3195-08 | TC-3195-ADD-10 | P1 | maestro |
-| TT-3195-08 | TC-3195-ADD-11 | P1 | playwright api |
+| TT-3195-08 | TC-3195-ADD-11 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3195-08 | TC-3195-ADD-12 | P0 | maestro |
 | TT-3195-09 | TC-3195-DELETE-01 | P1 | maestro |
 | TT-3195-09 | TC-3195-DELETE-02 | P1 | manual |
 | TT-3195-09 | TC-3195-DELETE-03 | P1 | maestro |
 | TT-3195-09 | TC-3195-DELETE-04 | P1 | manual |
 | TT-3195-09 | TC-3195-DELETE-05 | P0 | maestro |
-| TT-3195-09 | TC-3195-DELETE-06 | P1 | playwright api |
+| TT-3195-09 | TC-3195-DELETE-06 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3195-09 | TC-3195-DELETE-07 | P1 | maestro |
 | TT-3195-09 | TC-3195-DELETE-08 | P1 | maestro |
 | TT-3195-09 | TC-3195-DELETE-09 | P0 | maestro |
@@ -315,7 +315,7 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3195-11 | TC-3195-ALERT-05 | P1 | maestro |
 | TT-3195-11 | TC-3195-ALERT-06 | P2 | maestro |
 | TT-3195-11 | TC-3195-ALERT-07 | P1 | maestro |
-| TT-3195-11 | TC-3195-ALERT-08 | P1 | playwright api |
+| TT-3195-11 | TC-3195-ALERT-08 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3195-12 | TC-3195-INCIDENT-01 | P1 | maestro |
 | TT-3195-12 | TC-3195-INCIDENT-02 | P1 | maestro |
 | TT-3195-12 | TC-3195-INCIDENT-03 | P1 | maestro |
@@ -326,10 +326,10 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3195-13 | TC-3195-COMMON-01 | P2 | maestro |
 | TT-3195-13 | TC-3195-COMMON-02 | P2 | maestro |
 | TT-3195-13 | TC-3195-COMMON-03 | P0 | maestro |
-| TT-3195-13 | TC-3195-COMMON-04 | P1 | playwright api |
+| TT-3195-13 | TC-3195-COMMON-04 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3195-13 | TC-3195-COMMON-05 | P0 | maestro |
 | TT-3195-13 | TC-3195-COMMON-06 | P1 | maestro |
-| TT-3195-13 | TC-3195-COMMON-07 | P1 | playwright api |
+| TT-3195-13 | TC-3195-COMMON-07 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3195-13 | TC-3195-COMMON-08 | P2 | maestro |
 | TT-3196-01 | TC-3196-ACCESS-01 | P0 | maestro |
 | TT-3196-01 | TC-3196-ACCESS-02 | P0 | maestro |
@@ -378,8 +378,8 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3196-05 | TC-3196-WATER-11 | P1 | maestro |
 | TT-3196-05 | TC-3196-WATER-12 | P1 | maestro |
 | TT-3196-05 | TC-3196-WATER-13 | P0 | playwright api |
-| TT-3196-05 | TC-3196-WATER-14 | P2 | playwright api |
-| TT-3196-05 | TC-3196-WATER-15 | P2 | playwright api |
+| TT-3196-05 | TC-3196-WATER-14 | P2 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
+| TT-3196-05 | TC-3196-WATER-15 | P2 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3196-05 | TC-3196-WATER-16 | P2 | maestro |
 | TT-3196-06 | TC-3196-DEVICE-01 | P1 | maestro |
 | TT-3196-06 | TC-3196-DEVICE-02 | P1 | manual |
@@ -389,7 +389,7 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3196-06 | TC-3196-DEVICE-06 | P1 | maestro |
 | TT-3196-06 | TC-3196-DEVICE-07 | P0 | playwright api |
 | TT-3196-06 | TC-3196-DEVICE-08 | P2 | maestro |
-| TT-3196-06 | TC-3196-DEVICE-09 | P2 | playwright api |
+| TT-3196-06 | TC-3196-DEVICE-09 | P2 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3196-06 | TC-3196-DEVICE-10 | P2 | maestro |
 | TT-3196-07 | TC-3196-ALERT-01 | P1 | maestro |
 | TT-3196-07 | TC-3196-ALERT-02 | P1 | maestro |
@@ -400,7 +400,7 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3196-07 | TC-3196-ALERT-07 | P2 | maestro |
 | TT-3196-07 | TC-3196-ALERT-08 | P1 | maestro |
 | TT-3196-07 | TC-3196-ALERT-09 | P2 | maestro |
-| TT-3196-07 | TC-3196-ALERT-10 | P1 | playwright api |
+| TT-3196-07 | TC-3196-ALERT-10 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3196-08 | TC-3196-INCIDENT-01 | P1 | maestro |
 | TT-3196-08 | TC-3196-INCIDENT-02 | P1 | maestro |
 | TT-3196-08 | TC-3196-INCIDENT-03 | P1 | maestro |
@@ -408,15 +408,15 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3196-08 | TC-3196-INCIDENT-05 | P1 | maestro |
 | TT-3196-08 | TC-3196-INCIDENT-06 | P0 | maestro |
 | TT-3196-08 | TC-3196-INCIDENT-07 | P2 | maestro |
-| TT-3196-08 | TC-3196-INCIDENT-08 | P1 | playwright api |
+| TT-3196-08 | TC-3196-INCIDENT-08 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3196-08 | TC-3196-INCIDENT-09 | P1 | maestro |
 | TT-3196-09 | TC-3196-COMMON-01 | P2 | maestro |
 | TT-3196-09 | TC-3196-COMMON-02 | P2 | maestro |
 | TT-3196-09 | TC-3196-COMMON-03 | P0 | maestro |
-| TT-3196-09 | TC-3196-COMMON-04 | P1 | playwright api |
+| TT-3196-09 | TC-3196-COMMON-04 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3196-09 | TC-3196-COMMON-05 | P1 | maestro |
 | TT-3196-09 | TC-3196-COMMON-06 | P0 | maestro |
-| TT-3196-09 | TC-3196-COMMON-07 | P1 | playwright api |
+| TT-3196-09 | TC-3196-COMMON-07 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3196-09 | TC-3196-COMMON-08 | P2 | maestro |
 | TT-3196-09 | TC-3196-COMMON-09 | P1 | maestro |
 | TT-3196-09 | TC-3196-COMMON-10 | P1 | maestro |
@@ -441,7 +441,7 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3197-02 | TC-3197-DEVICE-11 | P0 | playwright api |
 | TT-3197-02 | TC-3197-DEVICE-12 | P2 | maestro |
 | TT-3197-02 | TC-3197-DEVICE-13 | P2 | maestro |
-| TT-3197-02 | TC-3197-DEVICE-14 | P1 | playwright api |
+| TT-3197-02 | TC-3197-DEVICE-14 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3197-02 | TC-3197-DEVICE-15 | P2 | maestro |
 | TT-3197-02 | TC-3197-DEVICE-16 | P0 | playwright api |
 | TT-3197-03 | TC-3197-CMD-01 | P1 | maestro |
@@ -493,11 +493,11 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3197-07 | TC-3197-CAL-08 | P0 | maestro |
 | TT-3197-07 | TC-3197-CAL-09 | P1 | maestro |
 | TT-3197-07 | TC-3197-CAL-10 | P0 | maestro |
-| TT-3197-07 | TC-3197-CAL-11 | P1 | playwright api |
+| TT-3197-07 | TC-3197-CAL-11 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3197-07 | TC-3197-CAL-12 | P2 | maestro |
 | TT-3197-08 | TC-3197-COMMON-01 | P2 | maestro |
-| TT-3197-08 | TC-3197-COMMON-02 | P1 | playwright api |
-| TT-3197-08 | TC-3197-COMMON-03 | P1 | playwright api |
+| TT-3197-08 | TC-3197-COMMON-02 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
+| TT-3197-08 | TC-3197-COMMON-03 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3197-08 | TC-3197-COMMON-04 | P0 | maestro |
 | TT-3197-08 | TC-3197-COMMON-05 | P0 | maestro |
 | TT-3197-08 | TC-3197-COMMON-06 | P0 | maestro |
@@ -517,12 +517,12 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3198-02 | TC-3198-SECTION-04 | P1 | maestro |
 | TT-3198-02 | TC-3198-SECTION-05 | P0 | maestro |
 | TT-3198-02 | TC-3198-SECTION-06 | P0 | manual |
-| TT-3198-02 | TC-3198-SECTION-07 | P1 | playwright api |
+| TT-3198-02 | TC-3198-SECTION-07 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3198-02 | TC-3198-SECTION-08 | P1 | manual |
 | TT-3198-02 | TC-3198-SECTION-09 | P1 | manual |
 | TT-3198-02 | TC-3198-SECTION-10 | P0 | maestro |
 | TT-3198-02 | TC-3198-SECTION-11 | P1 | manual |
-| TT-3198-02 | TC-3198-SECTION-12 | P1 | playwright api |
+| TT-3198-02 | TC-3198-SECTION-12 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3198-02 | TC-3198-SECTION-13 | P2 | maestro |
 | TT-3198-02 | TC-3198-SECTION-14 | P2 | maestro |
 | TT-3198-03 | TC-3198-MODAL-01 | P1 | maestro |
@@ -531,7 +531,7 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3198-03 | TC-3198-MODAL-04 | P0 | playwright api |
 | TT-3198-03 | TC-3198-MODAL-05 | P1 | maestro |
 | TT-3198-03 | TC-3198-MODAL-06 | P1 | maestro |
-| TT-3198-03 | TC-3198-MODAL-07 | P2 | playwright api |
+| TT-3198-03 | TC-3198-MODAL-07 | P2 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3198-03 | TC-3198-MODAL-08 | P0 | maestro |
 | TT-3198-03 | TC-3198-MODAL-09 | P1 | maestro |
 | TT-3198-03 | TC-3198-MODAL-10 | P2 | maestro |
@@ -540,7 +540,7 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3198-04 | TC-3198-FORM-01 | P1 | maestro |
 | TT-3198-04 | TC-3198-FORM-02 | P1 | maestro |
 | TT-3198-04 | TC-3198-FORM-03 | P1 | maestro |
-| TT-3198-04 | TC-3198-FORM-04 | P1 | playwright api |
+| TT-3198-04 | TC-3198-FORM-04 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3198-04 | TC-3198-FORM-05 | P1 | maestro |
 | TT-3198-04 | TC-3198-FORM-06 | P1 | maestro |
 | TT-3198-04 | TC-3198-FORM-07 | P1 | maestro |
@@ -566,9 +566,9 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3198-06 | TC-3198-CREATE-01 | P0 | maestro |
 | TT-3198-06 | TC-3198-CREATE-02 | P0 | maestro |
 | TT-3198-06 | TC-3198-CREATE-03 | P0 | maestro + playwright api |
-| TT-3198-06 | TC-3198-CREATE-04 | P1 | playwright api |
+| TT-3198-06 | TC-3198-CREATE-04 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3198-06 | TC-3198-CREATE-05 | P0 | playwright api |
-| TT-3198-06 | TC-3198-CREATE-06 | P1 | playwright api |
+| TT-3198-06 | TC-3198-CREATE-06 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3198-06 | TC-3198-CREATE-07 | P0 | maestro |
 | TT-3198-06 | TC-3198-CREATE-08 | P1 | maestro |
 | TT-3198-06 | TC-3198-CREATE-09 | P1 | maestro |
@@ -615,8 +615,8 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3211-03 | TC-3211-SEARCH-08 | P0 | maestro |
 | TT-3211-03 | TC-3211-SEARCH-09 | P1 | maestro |
 | TT-3211-03 | TC-3211-SEARCH-10 | P1 | maestro |
-| TT-3211-03 | TC-3211-SEARCH-11 | P2 | playwright api |
-| TT-3211-03 | TC-3211-SEARCH-12 | P1 | playwright api |
+| TT-3211-03 | TC-3211-SEARCH-11 | P2 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
+| TT-3211-03 | TC-3211-SEARCH-12 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3211-04 | TC-3211-CARD-01 | P1 | maestro |
 | TT-3211-04 | TC-3211-CARD-02 | P1 | maestro |
 | TT-3211-04 | TC-3211-CARD-03 | P1 | maestro |
@@ -644,13 +644,13 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3211-05 | TC-3211-ACTION-07 | P1 | maestro |
 | TT-3211-05 | TC-3211-ACTION-08 | P0 | maestro |
 | TT-3211-05 | TC-3211-ACTION-09 | P1 | maestro |
-| TT-3211-05 | TC-3211-ACTION-10 | P2 | playwright api |
-| TT-3211-06 | TC-3211-COMMON-01 | P2 | playwright api |
+| TT-3211-05 | TC-3211-ACTION-10 | P2 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
+| TT-3211-06 | TC-3211-COMMON-01 | P2 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3211-06 | TC-3211-COMMON-02 | P2 | maestro |
 | TT-3211-06 | TC-3211-COMMON-03 | P2 | maestro |
 | TT-3211-06 | TC-3211-COMMON-04 | P2 | maestro |
-| TT-3211-06 | TC-3211-COMMON-05 | P1 | playwright api |
-| TT-3211-06 | TC-3211-COMMON-06 | P1 | playwright api |
+| TT-3211-06 | TC-3211-COMMON-05 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
+| TT-3211-06 | TC-3211-COMMON-06 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3211-06 | TC-3211-COMMON-07 | P1 | maestro |
 | TT-3211-06 | TC-3211-COMMON-08 | P0 | maestro |
 | TT-3211-06 | TC-3211-COMMON-09 | P1 | maestro |
@@ -669,7 +669,7 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3212-02 | TC-3212-FORM-04 | P1 | maestro |
 | TT-3212-02 | TC-3212-FORM-05 | P1 | maestro |
 | TT-3212-02 | TC-3212-FORM-06 | P1 | maestro |
-| TT-3212-02 | TC-3212-FORM-07 | P0 | playwright api |
+| TT-3212-02 | TC-3212-FORM-07 | P0 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3212-03 | TC-3212-PERSON-01 | P1 | maestro |
 | TT-3212-03 | TC-3212-PERSON-02 | P1 | maestro |
 | TT-3212-03 | TC-3212-PERSON-03 | P1 | maestro |
@@ -703,15 +703,15 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3212-05 | TC-3212-ASSIGN-09 | P0 | playwright api |
 | TT-3212-05 | TC-3212-ASSIGN-10 | P1 | maestro |
 | TT-3212-05 | TC-3212-ASSIGN-11 | P1 | maestro |
-| TT-3212-05 | TC-3212-ASSIGN-12 | P1 | playwright api |
+| TT-3212-05 | TC-3212-ASSIGN-12 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3212-06 | TC-3212-CREATE-01 | P0 | maestro |
 | TT-3212-06 | TC-3212-CREATE-02 | P0 | maestro |
 | TT-3212-06 | TC-3212-CREATE-03 | P0 | maestro |
 | TT-3212-06 | TC-3212-CREATE-04 | P0 | playwright api |
-| TT-3212-06 | TC-3212-CREATE-05 | P1 | playwright api |
+| TT-3212-06 | TC-3212-CREATE-05 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3212-06 | TC-3212-CREATE-06 | P0 | playwright api |
 | TT-3212-06 | TC-3212-CREATE-07 | P0 | maestro |
-| TT-3212-06 | TC-3212-CREATE-08 | P1 | playwright api |
+| TT-3212-06 | TC-3212-CREATE-08 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3212-06 | TC-3212-CREATE-09 | P1 | maestro |
 | TT-3212-06 | TC-3212-CREATE-10 | P1 | maestro |
 | TT-3212-06 | TC-3212-CREATE-11 | P1 | maestro |
@@ -734,7 +734,7 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3212-08 | TC-3212-EDIT-06 | P1 | maestro |
 | TT-3212-08 | TC-3212-EDIT-07 | P1 | maestro |
 | TT-3212-08 | TC-3212-EDIT-08 | P1 | maestro |
-| TT-3212-08 | TC-3212-EDIT-09 | P0 | playwright api |
+| TT-3212-08 | TC-3212-EDIT-09 | P0 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3212-08 | TC-3212-EDIT-10 | P0 | maestro |
 | TT-3212-09 | TC-3212-RESEND-01 | P1 | maestro |
 | TT-3212-09 | TC-3212-RESEND-02 | P1 | maestro |
@@ -748,9 +748,9 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3212-09 | TC-3212-RESEND-10 | P0 | maestro + playwright api |
 | TT-3212-09 | TC-3212-RESEND-11 | P0 | maestro |
 | TT-3212-09 | TC-3212-RESEND-12 | P1 | maestro |
-| TT-3212-10 | TC-3212-COMMON-01 | P2 | playwright api |
+| TT-3212-10 | TC-3212-COMMON-01 | P2 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3212-10 | TC-3212-COMMON-02 | P2 | maestro |
-| TT-3212-10 | TC-3212-COMMON-03 | P1 | playwright api |
+| TT-3212-10 | TC-3212-COMMON-03 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3212-10 | TC-3212-COMMON-04 | P0 | maestro |
 | TT-3212-10 | TC-3212-COMMON-05 | P0 | maestro |
 | TT-3212-10 | TC-3212-COMMON-06 | P1 | maestro |
@@ -782,7 +782,7 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3213-02 | TC-3213-ASSIGN-16 | P1 | maestro |
 | TT-3213-02 | TC-3213-ASSIGN-17 | P0 | playwright api |
 | TT-3213-02 | TC-3213-ASSIGN-18 | P0 | maestro |
-| TT-3213-02 | TC-3213-ASSIGN-19 | P1 | playwright api |
+| TT-3213-02 | TC-3213-ASSIGN-19 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3213-02 | TC-3213-ASSIGN-20 | P0 | maestro |
 | TT-3213-03 | TC-3213-DEACT-01 | P1 | maestro |
 | TT-3213-03 | TC-3213-DEACT-02 | P1 | maestro |
@@ -791,10 +791,10 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3213-03 | TC-3213-DEACT-05 | P1 | maestro |
 | TT-3213-03 | TC-3213-DEACT-06 | P0 | playwright api |
 | TT-3213-03 | TC-3213-DEACT-07 | P0 | maestro |
-| TT-3213-03 | TC-3213-DEACT-08 | P1 | playwright api |
+| TT-3213-03 | TC-3213-DEACT-08 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3213-03 | TC-3213-DEACT-09 | P0 | maestro |
 | TT-3213-03 | TC-3213-DEACT-10 | P0 | maestro |
-| TT-3213-03 | TC-3213-DEACT-11 | P1 | playwright api |
+| TT-3213-03 | TC-3213-DEACT-11 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3213-03 | TC-3213-DEACT-12 | P1 | maestro |
 | TT-3213-04 | TC-3213-REACT-01 | P1 | maestro |
 | TT-3213-04 | TC-3213-REACT-02 | P1 | maestro |
@@ -803,7 +803,7 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3213-04 | TC-3213-REACT-05 | P1 | maestro |
 | TT-3213-04 | TC-3213-REACT-06 | P1 | maestro |
 | TT-3213-04 | TC-3213-REACT-07 | P0 | maestro |
-| TT-3213-04 | TC-3213-REACT-08 | P1 | playwright api |
+| TT-3213-04 | TC-3213-REACT-08 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3213-04 | TC-3213-REACT-09 | P0 | maestro |
 | TT-3213-04 | TC-3213-REACT-10 | P1 | maestro |
 | TT-3213-05 | TC-3213-DELETE-01 | P0 | maestro |
@@ -814,7 +814,7 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3213-05 | TC-3213-DELETE-06 | P1 | maestro |
 | TT-3213-05 | TC-3213-DELETE-07 | P0 | maestro |
 | TT-3213-05 | TC-3213-DELETE-08 | P0 | maestro |
-| TT-3213-05 | TC-3213-DELETE-09 | P1 | playwright api |
+| TT-3213-05 | TC-3213-DELETE-09 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3213-05 | TC-3213-DELETE-10 | P0 | maestro |
 | TT-3213-05 | TC-3213-DELETE-11 | P1 | maestro |
 | TT-3213-05 | TC-3213-DELETE-12 | P0 | maestro |
@@ -830,12 +830,12 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3213-06 | TC-3213-SYNC-10 | P0 | maestro |
 | TT-3213-07 | TC-3213-COM-01 | P2 | maestro |
 | TT-3213-07 | TC-3213-COM-02 | P2 | maestro |
-| TT-3213-07 | TC-3213-COM-03 | P1 | playwright api |
-| TT-3213-07 | TC-3213-COM-04 | P2 | playwright api |
+| TT-3213-07 | TC-3213-COM-03 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
+| TT-3213-07 | TC-3213-COM-04 | P2 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3213-07 | TC-3213-COM-05 | P1 | maestro |
 | TT-3213-07 | TC-3213-COM-06 | P1 | maestro |
 | TT-3213-07 | TC-3213-COM-07 | P1 | maestro |
-| TT-3213-07 | TC-3213-COM-08 | P0 | playwright api |
+| TT-3213-07 | TC-3213-COM-08 | P0 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3213-07 | TC-3213-COM-09 | P2 | maestro |
 | TT-3214-01 | TC-3214-MAP-01 | P0 | maestro |
 | TT-3214-01 | TC-3214-MAP-02 | P0 | maestro |
@@ -870,8 +870,8 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3214-03 | TC-3214-FLOW-01 | P1 | maestro |
 | TT-3214-03 | TC-3214-FLOW-02 | P1 | maestro |
 | TT-3214-03 | TC-3214-FLOW-03 | P1 | maestro |
-| TT-3214-03 | TC-3214-FLOW-04 | P1 | playwright api |
-| TT-3214-03 | TC-3214-FLOW-05 | P1 | playwright api |
+| TT-3214-03 | TC-3214-FLOW-04 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
+| TT-3214-03 | TC-3214-FLOW-05 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3214-03 | TC-3214-FLOW-06 | P1 | maestro |
 | TT-3214-03 | TC-3214-FLOW-07 | P1 | maestro |
 | TT-3214-03 | TC-3214-FLOW-08 | P1 | maestro |
@@ -942,7 +942,7 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3215-02 | TC-3215-HOME-01 | P1 | maestro |
 | TT-3215-02 | TC-3215-HOME-02 | P0 | maestro |
 | TT-3215-02 | TC-3215-HOME-03 | P0 | maestro |
-| TT-3215-02 | TC-3215-HOME-04 | P0 | playwright api |
+| TT-3215-02 | TC-3215-HOME-04 | P0 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3215-02 | TC-3215-HOME-05 | P1 | maestro |
 | TT-3215-02 | TC-3215-HOME-06 | P1 | maestro |
 | TT-3215-02 | TC-3215-HOME-07 | P2 | maestro |
@@ -950,10 +950,10 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3215-02 | TC-3215-HOME-09 | P0 | maestro |
 | TT-3215-02 | TC-3215-HOME-10 | P0 | maestro |
 | TT-3215-02 | TC-3215-HOME-11 | P2 | maestro |
-| TT-3215-02 | TC-3215-HOME-12 | P1 | playwright api |
-| TT-3215-02 | TC-3215-HOME-13 | P2 | playwright api |
+| TT-3215-02 | TC-3215-HOME-12 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
+| TT-3215-02 | TC-3215-HOME-13 | P2 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3215-02 | TC-3215-HOME-14 | P0 | maestro |
-| TT-3215-02 | TC-3215-HOME-15 | P2 | playwright api |
+| TT-3215-02 | TC-3215-HOME-15 | P2 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3215-03 | TC-3215-FARM-01 | P1 | maestro |
 | TT-3215-03 | TC-3215-FARM-02 | P0 | maestro |
 | TT-3215-03 | TC-3215-FARM-03 | P1 | maestro |
@@ -966,8 +966,8 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3215-03 | TC-3215-FARM-10 | P1 | maestro |
 | TT-3215-03 | TC-3215-FARM-11 | P2 | maestro |
 | TT-3215-03 | TC-3215-FARM-12 | P2 | maestro |
-| TT-3215-03 | TC-3215-FARM-13 | P2 | playwright api |
-| TT-3215-03 | TC-3215-FARM-14 | P1 | playwright api |
+| TT-3215-03 | TC-3215-FARM-13 | P2 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
+| TT-3215-03 | TC-3215-FARM-14 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3215-03 | TC-3215-FARM-15 | P2 | maestro |
 | TT-3215-04 | TC-3215-DETAIL-01 | P1 | maestro |
 | TT-3215-04 | TC-3215-DETAIL-02 | P0 | maestro |
@@ -984,8 +984,8 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3215-04 | TC-3215-DETAIL-13 | P0 | maestro |
 | TT-3215-04 | TC-3215-DETAIL-14 | P2 | maestro |
 | TT-3215-04 | TC-3215-DETAIL-15 | P2 | maestro |
-| TT-3215-04 | TC-3215-DETAIL-16 | P1 | maestro + playwright api |
-| TT-3215-04 | TC-3215-DETAIL-17 | P1 | playwright api |
+| TT-3215-04 | TC-3215-DETAIL-16 | P1 | agent (was: maestro + playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
+| TT-3215-04 | TC-3215-DETAIL-17 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3215-04 | TC-3215-DETAIL-18 | P2 | maestro |
 | TT-3215-04 | TC-3215-DETAIL-19 | P0 | maestro |
 | TT-3215-05 | TC-3215-NAV-01 | P1 | maestro |
@@ -997,16 +997,16 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3215-05 | TC-3215-NAV-07 | P0 | maestro |
 | TT-3215-05 | TC-3215-NAV-08 | P2 | maestro |
 | TT-3215-05 | TC-3215-NAV-09 | P0 | maestro |
-| TT-3215-05 | TC-3215-NAV-10 | P2 | playwright api |
+| TT-3215-05 | TC-3215-NAV-10 | P2 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3215-06 | TC-3215-COM-01 | P2 | maestro |
 | TT-3215-06 | TC-3215-COM-02 | P2 | maestro |
 | TT-3215-06 | TC-3215-COM-03 | P2 | maestro |
-| TT-3215-06 | TC-3215-COM-04 | P1 | playwright api |
+| TT-3215-06 | TC-3215-COM-04 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3215-06 | TC-3215-COM-05 | P1 | maestro |
-| TT-3215-06 | TC-3215-COM-06 | P1 | playwright api |
+| TT-3215-06 | TC-3215-COM-06 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3215-06 | TC-3215-COM-07 | P0 | playwright api |
-| TT-3215-06 | TC-3215-COM-08 | P0 | playwright api |
-| TT-3215-06 | TC-3215-COM-09 | P0 | playwright api |
+| TT-3215-06 | TC-3215-COM-08 | P0 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
+| TT-3215-06 | TC-3215-COM-09 | P0 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3216-01 | TC-3216-AUTH-01 | P0 | maestro |
 | TT-3216-01 | TC-3216-AUTH-02 | P0 | maestro |
 | TT-3216-01 | TC-3216-AUTH-03 | P0 | maestro |
@@ -1030,7 +1030,7 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3216-02 | TC-3216-ALT-11 | P0 | maestro + playwright api |
 | TT-3216-02 | TC-3216-ALT-12 | P1 | maestro |
 | TT-3216-02 | TC-3216-ALT-13 | P0 | playwright api |
-| TT-3216-02 | TC-3216-ALT-14 | P2 | playwright api |
+| TT-3216-02 | TC-3216-ALT-14 | P2 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3216-02 | TC-3216-ALT-15 | P2 | maestro |
 | TT-3216-02 | TC-3216-ALT-16 | P1 | maestro |
 | TT-3216-02 | TC-3216-ALT-17 | P0 | playwright api |
@@ -1047,7 +1047,7 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3216-03 | TC-3216-FEED-11 | P2 | maestro |
 | TT-3216-03 | TC-3216-FEED-12 | P1 | maestro |
 | TT-3216-03 | TC-3216-FEED-13 | P0 | playwright api |
-| TT-3216-03 | TC-3216-FEED-14 | P1 | playwright api |
+| TT-3216-03 | TC-3216-FEED-14 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3216-03 | TC-3216-FEED-15 | P0 | maestro |
 | TT-3216-03 | TC-3216-FEED-16 | P0 | playwright api |
 | TT-3216-04 | TC-3216-INC-01 | P0 | maestro |
@@ -1077,11 +1077,11 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3216-06 | TC-3216-COM-01 | P2 | maestro |
 | TT-3216-06 | TC-3216-COM-02 | P2 | maestro |
 | TT-3216-06 | TC-3216-COM-03 | P1 | maestro |
-| TT-3216-06 | TC-3216-COM-04 | P1 | playwright api |
-| TT-3216-06 | TC-3216-COM-05 | P1 | playwright api |
+| TT-3216-06 | TC-3216-COM-04 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
+| TT-3216-06 | TC-3216-COM-05 | P1 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3216-06 | TC-3216-COM-06 | P1 | maestro |
 | TT-3216-06 | TC-3216-COM-07 | P0 | maestro |
-| TT-3216-06 | TC-3216-COM-08 | P2 | playwright api |
+| TT-3216-06 | TC-3216-COM-08 | P2 | agent (was: playwright api; app screen reaction to a slow / failing / wrong API answer: Playwright cannot drive the native app and a direct API call does not test it, the agent runs it in the Simulator (or a proxy mock later)) |
 | TT-3216-06 | TC-3216-COM-09 | P0 | manual |
 | TT-FARMLOG | TC-LOG-01 | P0 | maestro |
 | TT-FARMLOG | TC-LOG-02 | P0 | maestro + playwright api |
@@ -1097,12 +1097,12 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-INT-09 | TC-INT-09 | P0 | playwright api |
 | TT-NFR-OPS | TC-NFR-08 | P1 | manual |
 | TT-NFR-OPS | TC-NFR-09 | P1 | maestro |
-| TT-NFR-PERF | TC-NFR-01 | P1 | playwright web + playwright api |
+| TT-NFR-PERF | TC-NFR-01 | P1 | playwright api (web twin removed: the [API] test covers the case) |
 | TT-NFR-PERF | TC-NFR-02 | P1 | maestro + playwright api |
 | TT-NFR-PERF | TC-NFR-03 | P1 | maestro |
 | TT-NFR-PERF | TC-NFR-07 | P1 | manual |
 | TT-NFR-SEC | TC-NFR-04 | P0 | playwright web + playwright api |
-| TT-NFR-SEC | TC-NFR-05 | P0 | playwright web + playwright api |
+| TT-NFR-SEC | TC-NFR-05 | P0 | playwright api (web twin removed: the [API] test covers the case) |
 | TT-NFR-SEC | TC-NFR-06 | P0 | playwright web |
 | TT-NFR-SEC | TC-NFR-10 | P0 | playwright web + playwright api |
 | TT-SESSION | TC-SEC-01 | P0 | maestro + playwright api |

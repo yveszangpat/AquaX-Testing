@@ -31,7 +31,7 @@ test('TC-3196-DEVICE-07 [API] 1. The API returns a device outside P1 or an unass
   expectOwnContextOnly(await o1.get(`/api/ponds/${p1.id}/devices-tab`), own, foreign, 'devices tab of P1');
 });
 
-test('TC-3196-DEVICE-09 [API] 1. The device list API fails but water/alerts/crop succeed.', { tag: ['@generated', '@draft', '@P2', '@read-only', '@client-mock'] }, async ({ page, request }) => {
+test('TC-3196-DEVICE-09 [API] 1. The device list API fails but water/alerts/crop succeed.', { tag: ['@agent-run', '@generated', '@draft', '@P2', '@read-only', '@client-mock'] }, async ({ page, request }) => {
   // STAYS DRAFT: not a direct API call: the case checks how the app reacts when an API is slow, fails or returns
   // wrong data. It needs the app's traffic mocked (Simulator + proxy) or the agent by hand; Q-18 does not unlock
   // it. Backend scope is covered by the [API] cases written on 2026-12-02.

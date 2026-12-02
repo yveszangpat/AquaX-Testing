@@ -21,7 +21,7 @@ test('TC-3197-CAL-03 [API] 1. Double-tap "Xác nhận" or retry while the reques
   // await saveExchange(TASK, '03-cal-03-double-tap-xac-nhan-or.json', req, res);
 });
 
-test('TC-3197-CAL-11 [API] 1. The network drops after the backend received the request but before the respo', { tag: ['@generated', '@draft', '@P1', '@read-only', '@client-mock'] }, async ({ page, request }) => {
+test('TC-3197-CAL-11 [API] 1. The network drops after the backend received the request but before the respo', { tag: ['@agent-run', '@generated', '@draft', '@P1', '@read-only', '@client-mock'] }, async ({ page, request }) => {
   // STAYS DRAFT: not a direct API call: the case checks how the app reacts when an API is slow, fails or returns
   // wrong data. It needs the app's traffic mocked (Simulator + proxy) or the agent by hand; Q-18 does not unlock
   // it. Backend scope is covered by the [API] cases written on 2026-12-02.
