@@ -175,7 +175,7 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3188-09 | TC-3188-ALERT-04 | P1 | playwright web |
 | TT-3188-09 | TC-3188-ALERT-05 | P1 | playwright web |
 | TT-3188-09 | TC-3188-ALERT-06 | P2 | playwright web |
-| TT-3188-09 | TC-3188-ALERT-07 | P1 | playwright web |
+| TT-3188-09 | TC-3188-ALERT-07 | P1 | agent (was: playwright web; an alert must change status while the Dashboard is open (second session changes Dev data)) |
 | TT-3188-09 | TC-3188-ALERT-08 | P1 | playwright web |
 | TT-3188-10 | TC-3188-DEVICE-01 | P1 | playwright web |
 | TT-3188-10 | TC-3188-DEVICE-02 | P1 | playwright web |

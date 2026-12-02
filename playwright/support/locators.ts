@@ -67,6 +67,14 @@ export async function chooseOption(page: Page, name: string, option: string | Re
 }
 
 /**
+ * An Ant Design select of a list filter that has no label or id, found by the text it shows (its placeholder or
+ * chosen value), e.g. selectShowing(page, 'Tất cả vai trò') on /users. Click it to open the option list.
+ */
+export function selectShowing(scope: Page | Locator, text: string): Locator {
+  return scope.locator('.ant-select').filter({ has: scope.getByText(text, { exact: true }) });
+}
+
+/**
  * The open modal or drawer. Create forms for users and farms are full pages (/users/create, /farms/create), not
  * dialogs: use field(page, …) there.
  */

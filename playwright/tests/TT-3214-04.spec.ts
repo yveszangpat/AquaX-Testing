@@ -1,6 +1,6 @@
 // GENERATED DRAFT from test-tasks/TT-3214-04-logic-permission-and-backward-compatibility-preserved.md - #3214 §4.4 Logic, permission and backward compatibility preserved
 // Every test fails with NOT AUTOMATED YET until its steps are written. Then remove notAutomated() and @draft.
-// LOGIC-18 calibrated 2026-12-02 with support/scan.ts (read-only page scan; not run yet).
+// LOGIC-18 calibrated 2026-12-02 with support/scan.ts (read-only page scan); LOGIC-16 on /users as Admin.
 import { test, expect } from '../fixtures';
 import { webLogin, apiLogin, api, auth, shot, saveExchange, notAutomated } from '../support/aquax';
 import { account, attachment, uniqueName } from '../support/aquax';
@@ -11,6 +11,9 @@ import { Pond, World, activeCrop, createFeeding, createSupportMember, createTick
   deleteTicketIfCreated, feedingBody, mergeNamed, named, removeIfCreated, removeSupportMember, supportMember,
   supportMemberBody, testEmail, testPhone, ticket, ticketBody } from '../support/api-world';
 import { readAdminPages, findOnPages } from '../support/scan';
+import { snap } from '../support/aquax';
+import { openPage, row, rows, selectShowing } from '../support/locators';
+import { ROLE_LABEL, openUsers, openUsersWith, roleCell, roleOf } from '../support/users-page';
 
 const TASK = 'TT-3214-04';
 void expect; void api; void auth; void saveExchange;
@@ -45,28 +48,57 @@ test('TC-3214-LOGIC-06 [API] 1. Choose "Kỹ thuật tại hồ" in the role sel
   expectValidation(c, /role/, 'create a user with role "Kỹ thuật tại hồ"');
 });
 
-test('TC-3214-LOGIC-16 1. Render other roles such as Admin or "Chủ hộ tôm" (farm owner).', { tag: ['@generated', '@draft', '@P1', '@read-only'] }, async ({ page, request }) => {
+test('TC-3214-LOGIC-16 1. Render other roles such as Admin or "Chủ hộ tôm" (farm owner).', { tag: ['@P1', '@read-only'] }, async ({ page }) => {
   // 1. Render other roles such as Admin or "Chủ hộ tôm" (farm owner).
   // Expected: Labels and behaviour of other roles are not changed by mistake.
-  // Account: Admin (ADMIN)
+  // Account: Admin (ADMIN). Calibrated 2026-12-02. Names of the other roles per the test plan §3.2: ADMIN
+  // "Quản trị hệ thống", OWNER "Chủ hộ tôm". Where the web shows them (seen on Dev): the role badge in the "VAI TRÒ"
+  // column of /users (owners), the role filter of /users, and the Admin's own role in the account menu.
   await webLogin(page, 'Admin');
-  notAutomated('TC-3214-LOGIC-16');
-  await page.screenshot({ path: shot(TASK, '18-logic-16-render-other-roles-such-as.png'), fullPage: true });
+  const isUsers = (r: { url(): string; request(): { method(): string } }) => /\/api\/users(\?|$)/.test(r.url()) && r.request().method() === 'GET';
+  const first = page.waitForResponse(isUsers);
+  await openPage(page, 'users');
+  const users: Json[] = items(await (await first).json());
+  const owners = users.filter((u) => (u.roles ?? [u.role]).includes('OWNER'));
+  need(owners.length, 'no OWNER user in the Admin users list on Dev');
+  for (const [i, u] of owners.entries()) {
+    await expect(row(page, u.id).getByText(/^Chủ hộ/), `role badge of owner #${i + 1}`).toHaveText('Chủ hộ tôm');
+  }
+  await expect(page.getByRole('button', { name: 'Mở menu tài khoản' }), "Admin's own role label").toContainText(/quản trị hệ thống/i);
+  await snap(page, TASK, '18-logic-16-render-other-roles-such-as.png');
+  // behaviour: filtering by the owner role still lists exactly the owners
+  await selectShowing(page.getByRole('main'), 'Tất cả vai trò').click();
+  const filtered = page.waitForResponse(isUsers);
+  await page.getByRole('option', { name: /^Chủ hộ/ }).or(page.getByTitle(/^Chủ hộ/)).last().click();
+  const shown: Json[] = items(await (await filtered).json());
+  expect(shown.filter((u) => !(u.roles ?? [u.role]).includes('OWNER')).length, 'the owner role filter lists other roles').toBe(0);
+  expect(shown.length, 'the owner role filter misses owners').toBe(owners.length);
+  await expect(rows(page), 'rows shown for the owner role filter').toHaveCount(owners.length);
 });
 
-test('TC-3214-LOGIC-17 [API] 1. The API returns Manager, Technician and other valid roles in one response.', { tag: ['@generated', '@draft', '@P1', '@read-only', '@client-mock'] }, async ({ page, request }) => {
-  // STAYS DRAFT: not a direct API call: the case checks how the page maps a role value the API returns. Web part:
-  // page.route on the admin pages (no Q-18 needed); app part: a mocked response for the agent.
+test('TC-3214-LOGIC-17 [API] 1. The API returns Manager, Technician and other valid roles in one response.', { tag: ['@P1', '@read-only', '@client-mock'] }, async ({ page }) => {
   // 1. The API returns Manager, Technician and other valid roles in one response.
   // Expected: The UI maps each role correctly; it does not crash or carry the previous row's label to the next row.
-  // Account: O1 (OWNER)
-  const token = await apiLogin(request, 'O1');
-  // TODO: send the request the steps describe, for example:
-  // const req = { method: 'GET', url: api('/api/...'), headers: auth(token) };
-  // const res = await request.fetch(req.url, { method: req.method, headers: req.headers });
-  // expect(res.status()).toBe(403);
-  notAutomated('TC-3214-LOGIC-17', token);
-  // await saveExchange(TASK, '19-logic-17-the-api-returns-manager-technician.json', req, res);
+  // Account: Admin (ADMIN; the draft said O1, but the role labels of other users are on the Admin users page /users).
+  // Calibrated 2026-12-02: the role is the badge in the VAI TRÒ column; GET /api/users gives roles: [<internal key>].
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await webLogin(page, 'Admin');
+  // one response with Manager, Technician and other roles, then the same rows in the reverse order: every row keeps
+  // its own label (no label carried to the next row)
+  let users = await openUsers(page);
+  need(new Set(users.map(roleOf)).size >= 3, 'Dev users list has fewer than 3 different roles');
+  for (const [i, u] of users.entries()) {
+    const want = ROLE_LABEL[String(roleOf(u)).toUpperCase()];
+    if (want) await expect(await roleCell(page, u.id), `role of user #${i + 1} (${roleOf(u)})`).toHaveText(want);
+  }
+  await snap(page, TASK, '19-logic-17-the-api-returns-manager-technician.png');
+  users = await openUsersWith(page, (list) => list.reverse());
+  for (const [i, u] of users.entries()) {
+    const want = ROLE_LABEL[String(roleOf(u)).toUpperCase()];
+    if (want) await expect(await roleCell(page, u.id), `role of user #${i + 1} (${roleOf(u)})`).toHaveText(want);
+  }
+  expect(errors, 'JavaScript errors').toEqual([]);
 });
 
 test('TC-3214-LOGIC-18 1. Check the browser console/network/UI tests after the mapping change.', { tag: ['@P0', '@read-only'] }, async ({ page }) => {

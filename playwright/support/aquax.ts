@@ -161,6 +161,14 @@ function noteEvidence(file: string): string {
   return file;
 }
 
+/**
+ * Screenshot with every e-mail address on the screen masked (the account menu shows the login e-mail; reports must
+ * not). Use instead of page.screenshot({ path: shot(...) }) on logged-in pages.
+ */
+export async function snap(page: Page, task: string, name: string, opts: { fullPage?: boolean } = {}): Promise<void> {
+  await page.screenshot({ path: shot(task, name), fullPage: opts.fullPage ?? true, mask: [page.getByText(/[\w.+-]+@[\w-]+\.[\w.]+/)] });
+}
+
 /** Full path for an attachment (API request/response JSON) named exactly as in the task file. */
 export function attachment(task: string, name: string): string {
   return noteEvidence(path.join(evidenceDir(task, 'attachments'), name));

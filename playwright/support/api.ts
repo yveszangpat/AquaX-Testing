@@ -98,11 +98,18 @@ const sessionKey = (code: string, mobile: boolean) => `${account(code).role}${mo
 
 async function login(request: APIRequestContext, code: string, mobile: boolean): Promise<{ session: Session }> {
   const { email, password, role } = account(code);
-  const res = await request.post(api('/api/auth/login'), {
+  const send = () => request.post(api('/api/auth/login'), {
     data: { email, password },
     headers: mobile ? { 'x-client-type': 'mobile' } : {},
     failOnStatusCode: false,
   });
+  let res = await send();
+  // Dev limits logins per minute: wait as the server asks, like the other calls (ApiClient.call)
+  for (let attempt = 1; res.status() === 429 && attempt <= 3; attempt++) {
+    test.setTimeout(test.info().timeout + 60_000);
+    await sleep(Math.min(Number(res.headers()['retry-after'] ?? 20) * 1000, 60_000));
+    res = await send();
+  }
   expect(res.ok(), `API login as ${code} (${role}) failed with HTTP ${res.status()}`).toBeTruthy();
   const d = dataOf(await res.json());
   const session = { token: d?.accessToken, userId: d?.user?.id, role: d?.user?.role ?? role, refreshToken: d?.refreshToken };

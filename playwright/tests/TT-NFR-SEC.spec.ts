@@ -91,7 +91,9 @@ test('TC-NFR-05 [API] 1. Call the assistant list and detail APIs.', { tag: ['@P0
 });
 
 test('TC-NFR-06 1. Open the photo URL without a token (private browser window).', { tag: ['@generated', '@draft', '@P0', '@read-only'] }, async ({ page, request }) => {
-  // STAYS DRAFT: needs an incident photo URL from a test account (accounts / data Q-19).
+  // STAYS DRAFT: needs an incident / ticket photo URL. Checked 2026-12-02: none of the 3 tickets on Dev has a photo,
+  // and there is no incident list for Admin (/api/incidents 404). Unblock: a ticket with a photo from a test account
+  // (Q-19), then the three opens are plain requests (no token, out-of-scope token, in-scope token).
   // 1. Open the photo URL without a token (private browser window).
   // 2. Open the photo URL with the token of a user outside P1's scope.
   // 3. Open the photo URL with an in-scope user's token.
