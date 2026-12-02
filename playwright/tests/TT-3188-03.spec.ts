@@ -1,10 +1,11 @@
 // GENERATED DRAFT from test-tasks/TT-3188-03-overview-metrics.md - #3188 §4.3 Overview metrics
 // Every test fails with NOT AUTOMATED YET until its steps are written. Then remove notAutomated() and @draft.
-// METRIC-07 calibrated 2026-12-02 (not run yet); account O1, not Admin (owner Dashboard).
+// METRIC-07 rewritten 2026-12-02 after review: checks the real data the backend sends O1 (page traffic), not
+// injected data; data scope is the backend's job. Account O1 (owner Dashboard).
 import { test, expect } from '../fixtures';
 import { webLogin, apiLogin, api, auth, shot, saveExchange, notAutomated } from '../support/aquax';
-import { OUT_OF_SCOPE, OUT_OF_SCOPE_MARK, addOutOfScope, outOfScopeCopy } from '../support/scope-inject';
-import { openPage, row, rows } from '../support/locators';
+import { openDashboardWithData, ownerScope } from '../support/dashboard-data';
+import { DashboardPage } from '../pages/DashboardPage';
 
 const TASK = 'TT-3188-03';
 void expect; void api; void auth; void saveExchange;
@@ -66,22 +67,24 @@ test('TC-3188-METRIC-06 1. One or more metrics have the value 0.', { tag: ['@gen
 test('TC-3188-METRIC-07 1. The backend returns F3/P4 metrics in the response.', { tag: ['@P0', '@read-only'] }, async ({ page }) => {
   // 1. The backend returns F3/P4 metrics in the response.
   // Expected: The UI does not render or count out-of-scope data.
-  // Account: O1 (OWNER; the draft said Admin, but this is the owner Dashboard). Calibrated 2026-12-02: the real
-  // /ponds and /ponds-to-handle responses get one extra pond P4 of farm F3 in the browser (support/scope-inject.ts);
-  // nothing is sent to the server. The pond table must keep only the real rows and never show P4.
+  // Account: O1 (OWNER). Checks the backend's real responses: every pond belongs to O1's farms, the summary counts
+  // only those farms and ponds, and the page shows the summary values.
   await webLogin(page, 'O1');
-  const p4 = { id: OUT_OF_SCOPE.pondId, name: OUT_OF_SCOPE.pondName, farmId: OUT_OF_SCOPE.farmId, farmName: OUT_OF_SCOPE.farmName };
-  const realPonds = await addOutOfScope(page, 'ponds', (b) => b.data.push(outOfScopeCopy(b.data[0], p4)));
-  await addOutOfScope(page, 'ponds-to-handle', (b) => b.data.push(outOfScopeCopy(b.data[0], p4)));
-  const loaded = page.waitForResponse(/\/api\/dashboard\/owner\/ponds(\?|$)/);
-  await openPage(page, 'dashboard');
-  await loaded;
-  const real = realPonds().data as { name: string }[];
-  test.skip(!real.length, 'O1 has no pond on Dev: nothing to compare with (data Q-19)');
-  await expect(row(page, real[0].name)).toBeVisible();
+  const data = await openDashboardWithData(page);
+  const scope = ownerScope(data);
+  test.info().annotations.push({ type: 'scope', description: `O1's farms from ${scope.source}: ${scope.ids.size}` });
+  expect(scope.ids.size, 'O1 has no farm in scope: nothing to check').toBeGreaterThan(0);
+  const outside = data.ponds.filter((p) => !scope.ids.has(p.farmId)).map((p) => `${p.name} (farm ${p.farmName})`);
+  expect(outside, 'ponds outside O1\'s farms in /ponds').toEqual([]);
+  const s = data.summary.summary;
+  expect(s.totalFarms, 'summary counts farms outside O1').toBe(scope.ids.size);
+  expect(s.totalPonds, 'summary pond count differs from the farms\' pond counts').toBe(data.farmHealth.reduce((n, f) => n + f.pondCount, 0));
+  expect(s.offlineDevices, 'summary offline devices differ from the device section').toBe(data.devices.offline);
+  const dashboard = new DashboardPage(page);
+  for (const f of ['totalFarms', 'totalPonds', 'activeAlerts', 'offlineDevices'] as const) {
+    await expect(dashboard.main, `metric ${f} on the page`).toContainText(dashboard.metricText(f, s[f]));
+  }
   await page.screenshot({ path: shot(TASK, '07-metric-07-the-backend-returns-f3-p4.png'), fullPage: true });
-  await expect(rows(page), 'pond table counts the out-of-scope pond P4').toHaveCount(real.length);
-  await expect(page.locator('body'), 'out-of-scope pond P4 / farm F3 is shown').not.toContainText(OUT_OF_SCOPE_MARK);
 });
 
 test('TC-3188-METRIC-08 1. Change the farm/time/status filter.', { tag: ['@generated', '@draft', '@P1', '@read-only'] }, async ({ page, request }) => {

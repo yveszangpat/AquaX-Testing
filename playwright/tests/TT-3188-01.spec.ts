@@ -52,6 +52,8 @@ test('TC-3188-AUTH-04 1. O1 opens the Dashboard with F1/F2.', { tag: ['@P0', '@r
   for (const other of ['users', 'farms', 'ponds', 'devices'] as const) await expect(navLink(page, other)).toHaveCount(0);
   // Every pond row of the Dashboard table belongs to O1's farm (the farm name is under the pond name).
   const all = rows(page);
+  // an empty table would let the loop below check nothing and pass
+  await expect(all, 'Dashboard table has no pond row to check').not.toHaveCount(0);
   const n = await all.count();
   for (let i = 0; i < n; i++) {
     await expect(await cell(all.nth(i), 'Ao nuôi'), `row ${i + 1} is outside O1's farm`).toContainText(farm);

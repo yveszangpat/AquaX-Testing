@@ -94,10 +94,15 @@ Before a commit: `cd playwright && npm run check && npm run typecheck`. Full Tha
 | `tools/TESTID-REQUEST.md` | — | — | List of `testID` / `data-testid` names to ask Dev for, with every element the smoke flows use |
 | `playwright/pages/DashboardPage.ts` | TypeScript | — | Owner Dashboard Page Object (sections, metrics, cards, drawer) |
 | `playwright/support/scan.ts` | TypeScript | — | Read-only scan of the visible text of every admin page (wording and UI-quality cases) |
-| `playwright/support/scope-inject.ts` | TypeScript | — | Adds one fake out-of-scope record to a real Dashboard response in the browser only, to check the UI does not show it |
+| `playwright/support/dashboard-data.ts` | TypeScript | — | Reads the owner Dashboard's own API responses while the page loads, to check data scope and the numbers on the page |
+| `.github/workflows/pr-check.yml` | GitHub Actions | — | On every PR: `npm run check`, `typecheck`, `--list`, Python compile. No secret, never calls Dev |
 | `manual/TEST-DATA-RESET.md` | — | — | What every data-changing case changes and how to put it back; open questions for Dev |
 | `NEXT-STEPS.md` | — | — | Ordered next steps and progress, for the next session or agent |
-| `ci/aquax-tests.yml` | GitHub Actions | — | CI template, not active until set up (คู่มือ ส่วนที่ 2 ข้อ 9) |
+| `ci/aquax-tests.yml` | GitHub Actions | — | CI template for full runs, not active until set up (คู่มือ ส่วนที่ 2 ข้อ 9) |
+
+Playwright options: `WORKERS=3` runs read-only tests in parallel (checked on Dev 2026-12-02; data-changing runs
+stay one at a time), `TRACE=1` keeps a trace of failed tests for debugging (holds live tokens: delete it after),
+`pageAs(browser, code)` opens a second account in its own browser context.
 
 Step-by-step for the parts a person must do (requests to Dev/BA, calibrating, finishing drafts, CI): see
 `คู่มือการเทส.md`, part 2.

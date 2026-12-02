@@ -12,7 +12,7 @@ Exit code 0 when no ERROR, 1 otherwise. Reads only; never changes a report. Secr
 """
 from __future__ import annotations
 
-import argparse, glob, json, os, re, sys
+import argparse, glob, json, os, re, sys, zipfile
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.abspath(os.environ.get("AQX_ROOT") or (
@@ -335,6 +335,26 @@ def discover():
     return out
 
 
+def scan_traces():
+    """Playwright trace.zip files keep every action, including fill(password). Find any that hold a secret value or
+    a token, anywhere under test-reports/ (task folders and _playwright-output). Returns (path, what) pairs."""
+    hits = []
+    for z in glob.glob(os.path.join(REPORTS, "**", "*.zip"), recursive=True):
+        try:
+            with zipfile.ZipFile(z) as zf:
+                for member in zf.namelist():
+                    data = zf.read(member)
+                    found = [k for k, v in SECRETS.items() if v.encode() in data]
+                    if JWT_RE.search(data.decode("utf-8", "replace")):
+                        found.append("a token (JWT)")
+                    if found:
+                        hits.append((os.path.relpath(z, ROOT), ", ".join(sorted(set(found)))))
+                        break
+        except (zipfile.BadZipFile, OSError):
+            continue
+    return hits
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("tasks", nargs="*")
@@ -382,7 +402,10 @@ def main():
                 print(f"  {l:5}  {m}")
         if note:
             print(f"note: {note}")
-    return 1 if any(l == "ERROR" for R in reports for l, _ in R.issues) else 0
+    traces = scan_traces()
+    for z, what in traces:
+        print(f"ERROR  {z} holds {what}: delete it (rm), never attach a trace to a bug or report", file=sys.stderr)
+    return 1 if traces or any(l == "ERROR" for R in reports for l, _ in R.issues) else 0
 
 
 if __name__ == "__main__":

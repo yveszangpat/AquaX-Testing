@@ -22,7 +22,12 @@ Plan: `TestPlan_AquaX.md` (AQX-TP-001 v2.1, RTM in §17). Work packages: `test-t
 - **One session edits this folder at a time, on its own branch.** Never commit to `main`: create a branch
   (`qa/<topic>`), push it and merge with a pull request. Before editing, run `git status` and check that no other
   session changed files in the last minutes; if one did, stop and ask the user. (On 2026-12-02 two sessions edited
-  the same specs and one overwrote the other. GitHub branch protection is not available on this free private repo.)
+  the same specs and one overwrote the other. GitHub branch protection is not available on this free private repo;
+  `.github/workflows/pr-check.yml` checks every PR instead.)
+- **Playwright traces hold live tokens and typed passwords.** Trace is off unless `TRACE=1`; never attach a trace to
+  a bug, report or chat, and delete it after debugging. `tools/report-lint.py` fails on any trace with a secret.
+- **Data scope is checked on the backend's real data**, never on data injected into a response: the page is not the
+  place that filters scope. Use `playwright/support/dashboard-data.ts` (the page's own API calls) or `[API]` tests.
 
 ## Which skill
 

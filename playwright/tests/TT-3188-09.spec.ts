@@ -25,7 +25,7 @@ test('TC-3188-ALERT-02 1. Check an alert item.', { tag: ['@generated', '@draft',
 });
 
 test('TC-3188-ALERT-03 1. Alerts of P4/F3 are returned in the response.', { tag: ['@generated', '@draft', '@P0', '@read-only'] }, async ({ page, request }) => {
-  // STAYS DRAFT: the alert list of O1 is empty on Dev (today and last 7 days, 2026-12-02), so the shape of an alert item is unknown and no fake out-of-scope alert can be built. Needs one alert in range (BA/Dev) or the API contract; then same method as METRIC-07 (support/scope-inject.ts). Account: O1, not Admin.
+  // STAYS DRAFT: the alert list of O1 is empty on Dev (today and last 7 days, 2026-12-02), so the shape of an alert item is unknown and its scope cannot be checked. Needs one alert in range (BA/Dev); then the same method as METRIC-07 (support/dashboard-data.ts: real response, every item inside O1's farms). Account: O1, not Admin.
   // 1. Alerts of P4/F3 are returned in the response.
   // Expected: Not rendered/counted and the drawer does not open.
   // Account: Admin (ADMIN)

@@ -25,7 +25,9 @@ export default defineConfig({
   grepInvert: skip.length ? new RegExp(skip.join('|')) : undefined,
   // One worker, in order: tests share one set of test accounts and data, and evidence is numbered in run order.
   fullyParallel: false,
-  workers: 1,
+  // One at a time by default: data-changing tests must never overlap. WORKERS=3 runs read-only tests in parallel
+  // (ignored when ALLOW_WRITE is set).
+  workers: process.env.ALLOW_WRITE ? 1 : Number(process.env.WORKERS ?? 1),
   // A left-over test.only fails the CI run instead of silently skipping everything else.
   forbidOnly: !!process.env.CI,
   // One retry on CI only, to tell a flaky test from a real failure (reported as "flaky"). Locally 0, so a
@@ -47,13 +49,15 @@ export default defineConfig({
     headless: !process.env.HEADED,
     video: 'on', // every task needs a video as evidence (test-reports/README.md §3)
     screenshot: 'only-on-failure',
-    trace: 'retain-on-failure',
+    // A trace keeps every action and network header: typed passwords and live tokens. Off by default; TRACE=1 for
+    // local debugging only, then delete it (report-lint flags any trace that holds a secret). Never attach one.
+    trace: process.env.TRACE ? 'retain-on-failure' : 'off',
     locale: 'vi-VN',
     timezoneId: 'Asia/Ho_Chi_Minh',
   },
   projects: [
     // Logs in once per role and saves the session (tests/auth.setup.ts); the browser projects reuse it.
-    { name: 'setup', testMatch: /auth\.setup\.ts/ },
+    { name: 'setup', testMatch: /auth\.setup\.ts/, use: { trace: 'off', video: 'off' } }, // types passwords: never recorded
     { name: 'chromium', use: { ...devices['Desktop Chrome'], ...desktop }, dependencies: ['setup'] },
     ...extraBrowsers,
   ],
