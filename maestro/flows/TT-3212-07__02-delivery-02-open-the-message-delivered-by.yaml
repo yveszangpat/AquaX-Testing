@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3212-DELIVERY-02 1. Open the message delivered by email."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

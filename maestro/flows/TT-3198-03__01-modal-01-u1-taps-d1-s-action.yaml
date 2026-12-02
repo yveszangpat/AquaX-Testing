@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3198-MODAL-01 1. U1 taps D1's action icon."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

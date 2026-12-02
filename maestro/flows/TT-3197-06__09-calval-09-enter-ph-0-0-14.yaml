@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3197-CALVAL-09 1. Enter pH 0.0, 14.0 and a valid value."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

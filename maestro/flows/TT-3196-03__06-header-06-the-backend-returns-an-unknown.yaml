@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3196-HEADER-06 1. The backend returns an unknown or stale status."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

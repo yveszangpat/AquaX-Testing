@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3197-COMMON-07 1. The app goes to background/resumes while a command/calibration is Pending."
 tags:
+  - agent-run
   - generated
   - draft
   - P2

@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3198-MODAL-03 1. Check the \"Thiết bị liên quan\" (related device) field."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

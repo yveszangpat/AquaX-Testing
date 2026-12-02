@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3214-CONS-05 1. Check the phrases \"Thêm Hỗ trợ viên\", \"Danh sách Hỗ trợ viên\", \"Người phụ trá"
 tags:
+  - agent-run
   - generated
   - draft
   - P1

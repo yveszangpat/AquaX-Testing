@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3215-NAV-01 1. From F1's detail, tap Back."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

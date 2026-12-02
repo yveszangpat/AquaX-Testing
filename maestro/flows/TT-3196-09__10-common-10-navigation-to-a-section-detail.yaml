@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3196-COMMON-10 1. Navigation to a section detail fails or the backend returns not found."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3187-COMMON-03 1. Settings load succeeds but the notification list fails, or the reverse."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

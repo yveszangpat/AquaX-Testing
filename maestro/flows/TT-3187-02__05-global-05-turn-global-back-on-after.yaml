@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3187-GLOBAL-05 1. Turn global back on after it was off."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

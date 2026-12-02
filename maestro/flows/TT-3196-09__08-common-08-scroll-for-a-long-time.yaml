@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3196-COMMON-08 1. Scroll for a long time, go back, then reopen the same P1."
 tags:
+  - agent-run
   - generated
   - draft
   - P2

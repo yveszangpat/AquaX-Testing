@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3196-DEVICE-05 1. The UI has a device switch but this task has no control permission."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

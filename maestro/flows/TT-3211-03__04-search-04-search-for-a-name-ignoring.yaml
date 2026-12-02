@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3211-SEARCH-04 1. Search for a name ignoring case."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

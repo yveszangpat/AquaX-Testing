@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3215-DETAIL-18 1. Mock P1's alert count or status changing after the detail opens, then refresh"
 tags:
+  - agent-run
   - generated
   - draft
   - P2

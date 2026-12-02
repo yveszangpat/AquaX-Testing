@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3197-CAL-07 1. The backend returns a permission/mapping/version-conflict error."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

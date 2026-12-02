@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3211-LAYOUT-09 1. Use a dataset with Active and \"Không HĐ\" (inactive) members."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

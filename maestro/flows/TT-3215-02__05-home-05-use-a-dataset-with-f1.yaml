@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3215-HOME-05 1. Use a dataset with F1 metrics for P1/P2 plus out-of-scope P3 data."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

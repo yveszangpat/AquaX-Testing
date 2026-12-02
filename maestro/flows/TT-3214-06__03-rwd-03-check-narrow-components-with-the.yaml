@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3214-RWD-03 1. Check narrow components with the label \"Kỹ thuật tại hồ\"."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

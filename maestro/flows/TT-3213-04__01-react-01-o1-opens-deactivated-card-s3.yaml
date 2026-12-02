@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3213-REACT-01 1. O1 opens Deactivated card S3 and taps the \"Kích hoạt\" switch/action."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

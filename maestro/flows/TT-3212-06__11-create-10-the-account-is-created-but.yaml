@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3212-CREATE-10 1. The account is created but Zalo/email delivery fails."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3213-COM-02 1. Open the modal with a farm that has no valid pond in scope."
 tags:
+  - agent-run
   - generated
   - draft
   - P2

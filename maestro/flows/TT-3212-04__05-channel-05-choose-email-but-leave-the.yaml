@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3212-CHANNEL-05 1. Choose Email but leave the email empty."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

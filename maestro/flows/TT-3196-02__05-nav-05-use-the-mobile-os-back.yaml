@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3196-NAV-05 1. Use the mobile OS back button."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

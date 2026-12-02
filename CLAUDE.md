@@ -18,6 +18,13 @@ Plan: `TestPlan_AquaX.md` (AQX-TP-001 v2.1, RTM in §17). Work packages: `test-t
   recommended); still Dev/UAT only, test accounts only. Rules and safe probes in `playwright/API-TESTS.md`.
 - **No stable selector → no script.** A case is scripted only when every element has a testID or a stable hook
   (`playwright/WEB-SELECTORS.md`); otherwise `tools/route-to-agent.py` hands it to the AI agent (`test-report-run`).
+- **Script only what runs again and again; the agent runs the rest.** A script costs more tokens once and nothing
+  per later run; an agent run costs tokens every time, so a script pays off after about 2–4 runs. Scripts: P0 cases,
+  TT-SMOKE, regression cases, `[API]` cases. Agent (`agent-run`, reason in `SCRIPT-INDEX.md`): app P1 / P2 cases
+  (570 routed on 2026-12-02), app-screen reactions to a slow / failing / wrong API answer, and cases where data must
+  change during the case. Do not calibrate a script for an `agent-run` case. A P1 / P2 case that joins the regression
+  set goes back with `route-to-agent.py <case> --back`; when the agent runs it, record the selectors / labels it
+  used in `agent-results.json` notes so the script can be written later without reading the screen again.
 - Bugs get report IDs `BUG-<TASK>-NN` / `OBS-<TASK>-NN` (reuse + "(repeat)"). The team Bugs List is a shared
   sheet: add rows only when the user asks in the session, then record the row ID as `bugs_list_id`.
 - **One session edits this folder at a time, on its own branch.** Never commit to `main`: create a branch

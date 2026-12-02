@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3211-ACTION-05 1. Tap \"Sửa\" on card A1/T1."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

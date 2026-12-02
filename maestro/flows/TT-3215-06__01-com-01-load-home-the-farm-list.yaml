@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3215-COM-01 1. Load Home, the farm list and the farm detail in turn."
 tags:
+  - agent-run
   - generated
   - draft
   - P2

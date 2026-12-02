@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3195-DEVICE-06 1. The user has permission and Device Control is integrated."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

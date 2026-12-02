@@ -10,6 +10,7 @@
 appId: ${APP_ID}
 name: "TC-NFR-03 1. Choose a report for 1 pond, 12-month range, click Export Excel; time it."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

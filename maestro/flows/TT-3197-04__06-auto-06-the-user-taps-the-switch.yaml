@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3197-AUTO-06 1. The user taps the switch to change Manual/Auto."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

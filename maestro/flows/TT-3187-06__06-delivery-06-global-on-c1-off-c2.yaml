@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3187-DELIVERY-06 1. Global on, C1 off, C2 on, outside DND."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

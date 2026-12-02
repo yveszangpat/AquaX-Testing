@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3213-ASSIGN-02 1. Open the modal with F1 having 4 ponds and assignment A1."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

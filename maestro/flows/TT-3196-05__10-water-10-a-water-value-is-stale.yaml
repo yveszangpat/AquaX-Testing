@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3196-WATER-10 1. A water value is stale beyond the monitoring rule."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

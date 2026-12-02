@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3216-PROF-05 1. Check the role label from other profile entry points in the task scope, if an"
 tags:
+  - agent-run
   - generated
   - draft
   - P2

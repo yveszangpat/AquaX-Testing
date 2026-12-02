@@ -11,6 +11,7 @@
 appId: ${APP_ID}
 name: "TC-NFR-02 1. Call the sensor history API for P1, 24-hour range; repeat 10 times."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

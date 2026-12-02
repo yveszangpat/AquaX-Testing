@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3187-DELIVERY-12 1. Alert/device/incident/feeding/report/AI events occur for each category."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

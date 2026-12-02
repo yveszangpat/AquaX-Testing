@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3214-FLOW-09 1. Open a report with a filter, column or summary by Technician."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

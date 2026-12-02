@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3215-COM-05 1. Mock a data-loading error, then tap Retry several times."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

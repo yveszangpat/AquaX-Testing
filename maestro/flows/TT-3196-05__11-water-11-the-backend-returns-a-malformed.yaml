@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3196-WATER-11 1. The backend returns a malformed value, NaN, Infinity or a technically out-of-"
 tags:
+  - agent-run
   - generated
   - draft
   - P1

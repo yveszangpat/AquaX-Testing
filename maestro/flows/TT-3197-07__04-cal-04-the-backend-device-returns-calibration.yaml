@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3197-CAL-04 1. The backend/device returns calibration Success."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

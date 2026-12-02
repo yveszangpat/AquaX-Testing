@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3211-LAYOUT-06 1. Open the screen for the first time with the product default."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

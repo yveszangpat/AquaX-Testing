@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3187-SAVE-03 1. Close/reopen the modal after success."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

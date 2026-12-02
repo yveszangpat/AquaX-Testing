@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3198-CREATE-12 1. Check a ticket without photos and a ticket with photos."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

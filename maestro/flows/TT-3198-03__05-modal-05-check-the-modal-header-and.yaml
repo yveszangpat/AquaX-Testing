@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3198-MODAL-05 1. Check the modal header and close button."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3197-DEVICE-06 1. A device has an old/stale timestamp."
 tags:
+  - agent-run
   - generated
   - draft
   - P2

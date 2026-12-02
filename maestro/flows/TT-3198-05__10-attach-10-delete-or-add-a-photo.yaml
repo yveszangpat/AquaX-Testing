@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3198-ATTACH-10 1. Delete or add a photo while an upload is pending."
 tags:
+  - agent-run
   - generated
   - draft
   - P2

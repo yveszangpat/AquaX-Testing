@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3197-CALVAL-01 1. Enter DO 0.0, 30.0 and a valid mid-range value."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3215-DETAIL-14 1. Open a farm with many ponds and scroll the list."
 tags:
+  - agent-run
   - generated
   - draft
   - P2

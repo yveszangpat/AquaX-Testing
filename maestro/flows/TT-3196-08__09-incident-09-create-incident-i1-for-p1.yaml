@@ -11,6 +11,7 @@
 appId: ${APP_ID}
 name: "TC-3196-INCIDENT-09 1. Create incident I1 for P1; at SLA deadline − 1 minute, open P1's detail."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

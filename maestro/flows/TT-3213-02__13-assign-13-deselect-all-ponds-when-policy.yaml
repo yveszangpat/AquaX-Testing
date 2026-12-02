@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3213-ASSIGN-13 1. Deselect all ponds when policy does not allow 0 ponds or the member has a man"
 tags:
+  - agent-run
   - generated
   - draft
   - P1

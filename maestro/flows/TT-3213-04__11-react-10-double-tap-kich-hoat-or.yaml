@@ -11,6 +11,7 @@
 appId: ${APP_ID}
 name: "TC-3213-REACT-10 1. Double-tap \"Kích hoạt\" or retry after a timeout."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

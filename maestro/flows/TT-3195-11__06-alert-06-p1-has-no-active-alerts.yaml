@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3195-ALERT-06 1. P1 has no active alerts."
 tags:
+  - agent-run
   - generated
   - draft
   - P2

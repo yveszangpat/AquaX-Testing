@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3211-ACTION-03 1. \"Thêm mới\" opens a role selector modal if the product requires it."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3211-CARD-15 1. Open card A2 with no ponds assigned."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

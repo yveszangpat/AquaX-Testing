@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3196-WATER-16 1. Refresh repeatedly while sensors update."
 tags:
+  - agent-run
   - generated
   - draft
   - P2

@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3198-MODAL-09 1. Close the modal, then choose another device's icon."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

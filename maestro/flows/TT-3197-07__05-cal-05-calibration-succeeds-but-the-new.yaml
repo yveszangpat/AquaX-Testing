@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3197-CAL-05 1. Calibration succeeds but the new sensor value is not yet available."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

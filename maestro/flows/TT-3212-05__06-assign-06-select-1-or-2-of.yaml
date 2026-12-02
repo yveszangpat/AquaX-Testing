@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3212-ASSIGN-06 1. Select 1 or 2 of F1's 4 ponds."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3197-CALVAL-02 1. Enter DO below 0 or above 30.0."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

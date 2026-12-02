@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3196-NAV-08 1. Navigation from the detail to calibration/alert/incident detail fails."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

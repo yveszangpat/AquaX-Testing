@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3211-SEARCH-07 1. Search a phone with a different format, country code or partial number."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

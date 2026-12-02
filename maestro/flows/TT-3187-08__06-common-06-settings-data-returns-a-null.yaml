@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3187-COMMON-06 1. Settings data returns a null/unknown category/time."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

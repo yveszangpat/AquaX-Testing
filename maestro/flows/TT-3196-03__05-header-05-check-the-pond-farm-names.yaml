@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3196-HEADER-05 1. Check the pond/farm names in the header and info section."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

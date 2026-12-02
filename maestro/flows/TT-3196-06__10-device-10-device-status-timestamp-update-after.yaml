@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3196-DEVICE-10 1. Device status/timestamp update after refresh."
 tags:
+  - agent-run
   - generated
   - draft
   - P2

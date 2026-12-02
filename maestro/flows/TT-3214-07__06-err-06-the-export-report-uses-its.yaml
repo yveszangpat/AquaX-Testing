@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3214-ERR-06 1. The export/report uses its own template instead of a UI component."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

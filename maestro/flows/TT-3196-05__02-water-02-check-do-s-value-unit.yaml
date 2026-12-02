@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3196-WATER-02 1. Check DO's value/unit/threshold/status."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

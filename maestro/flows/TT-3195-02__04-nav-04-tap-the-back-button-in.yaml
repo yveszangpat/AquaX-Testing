@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3195-NAV-04 1. Tap the back button in the header."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

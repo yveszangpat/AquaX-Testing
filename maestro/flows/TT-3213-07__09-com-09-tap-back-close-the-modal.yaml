@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3213-COM-09 1. Tap back/close the modal, switch tabs or resume the app while a mutation is p"
 tags:
+  - agent-run
   - generated
   - draft
   - P2

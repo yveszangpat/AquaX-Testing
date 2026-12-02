@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3211-LAYOUT-10 1. Switch from the \"Hỗ trợ viên\" tab to \"Kỹ thuật viên\"."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

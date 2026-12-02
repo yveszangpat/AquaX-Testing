@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3214-LOGIC-12 1. Create user P2 or change a role to Technician from the existing form."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

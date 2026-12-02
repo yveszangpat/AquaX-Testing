@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3196-CROP-07 1. Some crop fields are null."
 tags:
+  - agent-run
   - generated
   - draft
   - P2

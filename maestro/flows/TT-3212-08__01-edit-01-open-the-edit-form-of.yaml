@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3212-EDIT-01 1. Open the Edit form of S1."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

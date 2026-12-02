@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3216-INC-07 1. Create an incident with a valid pond, a valid linked device/issue if any, and"
 tags:
+  - agent-run
   - generated
   - draft
   - P1

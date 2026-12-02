@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3196-INCIDENT-04 1. There are more incidents than items displayed."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

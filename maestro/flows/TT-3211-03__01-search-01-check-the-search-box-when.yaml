@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3211-SEARCH-01 1. Check the search box when the screen opens."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

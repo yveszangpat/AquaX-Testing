@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3214-LOGIC-08 1. Use the filter showing \"Kỹ thuật tại hồ\" and apply it."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

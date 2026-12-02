@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3187-LIST-08 1. Tap \"Đọc tất cả\" (read all)."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

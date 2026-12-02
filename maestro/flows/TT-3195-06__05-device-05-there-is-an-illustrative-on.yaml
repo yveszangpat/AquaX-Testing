@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3195-DEVICE-05 1. There is an illustrative ON/OFF switch but Device Control is not integrated."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

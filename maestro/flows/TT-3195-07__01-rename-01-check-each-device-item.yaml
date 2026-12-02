@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3195-RENAME-01 1. Check each device item."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

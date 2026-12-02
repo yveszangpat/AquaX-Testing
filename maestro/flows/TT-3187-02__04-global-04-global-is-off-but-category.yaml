@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3187-GLOBAL-04 1. Global is off but category toggles have different states."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

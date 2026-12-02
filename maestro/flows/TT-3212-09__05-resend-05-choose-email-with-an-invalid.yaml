@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3212-RESEND-05 1. Choose Email with an invalid email."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

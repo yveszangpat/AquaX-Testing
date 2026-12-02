@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3196-NAV-06 1. Search/filter the list before opening P1, then go back."
 tags:
+  - agent-run
   - generated
   - draft
   - P2

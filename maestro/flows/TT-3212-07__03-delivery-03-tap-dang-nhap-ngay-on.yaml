@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3212-DELIVERY-03 1. Tap \"Đăng nhập ngay\" on an Android device with AquaX installed."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

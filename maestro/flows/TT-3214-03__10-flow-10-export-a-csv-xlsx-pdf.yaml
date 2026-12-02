@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3214-FLOW-10 1. Export a CSV/XLSX/PDF report/file containing Manager/Technician role labels."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

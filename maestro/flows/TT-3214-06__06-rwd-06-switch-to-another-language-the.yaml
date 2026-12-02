@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3214-RWD-06 1. Switch to another language the website supports and open the updated screens."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

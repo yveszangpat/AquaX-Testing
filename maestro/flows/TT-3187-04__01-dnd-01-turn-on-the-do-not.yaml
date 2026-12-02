@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3187-DND-01 1. Turn on the do-not-disturb switch."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

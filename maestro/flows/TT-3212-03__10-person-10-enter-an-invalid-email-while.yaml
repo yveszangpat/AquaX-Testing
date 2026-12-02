@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3212-PERSON-10 1. Enter an invalid email while the channel is still phone."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

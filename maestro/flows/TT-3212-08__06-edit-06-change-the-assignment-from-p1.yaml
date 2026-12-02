@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3212-EDIT-06 1. Change the assignment from P1 to P2 and save."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

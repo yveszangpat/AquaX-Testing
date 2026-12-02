@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3198-FORM-08 1. Choose \"Nguy cấp\" (critical), \"Ưu tiên cao\" (high), \"Bình thường\" (normal), \""
 tags:
+  - agent-run
   - generated
   - draft
   - P1
