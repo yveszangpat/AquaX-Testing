@@ -7,6 +7,7 @@
 | Verifies | US-IOT-006, US-NFR-006 · AC-05, AC-11 · FR-05-006, NFR-11 |
 | Trace fit | Direct |
 | Surface | iOS app – Maestro on iOS Simulator |
+| URL | iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) |
 | Phase | Phase 2 (cases also in Phase 3) |
 | Priority | P0 (cases: P0 3 · P1 2 · P2 3) |
 | Depends on | TT-SMOKE |

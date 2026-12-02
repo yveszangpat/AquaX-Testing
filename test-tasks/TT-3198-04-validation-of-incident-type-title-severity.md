@@ -7,6 +7,7 @@
 | Verifies | US-TK-001 · AC-08 · FR-09-001 |
 | Trace fit | Direct |
 | Surface | iOS app – Maestro on iOS Simulator |
+| URL | iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) |
 | Phase | Phase 2 |
 | Priority | P0 (cases: P0 1 · P1 13 · P2 0) |
 | Depends on | TT-SMOKE |

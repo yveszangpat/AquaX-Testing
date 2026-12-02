@@ -7,6 +7,7 @@
 | Verifies | US-AL-003, US-WM-001 · AC-03, AC-04 · FR-03-001, FR-04-003 |
 | Trace fit | Direct |
 | Surface | Web – Playwright |
+| URL | Web (Dev): **https://dev-admin-portal.aquax.vn/dashboard** · on UAT: the value of `$AQX_WEB_URL` |
 | Phase | Phase 2 (cases also in Phase 3) |
 | Priority | P1 (cases: P0 0 · P1 5 · P2 1) |
 | Depends on | TT-SMOKE |
@@ -41,10 +42,10 @@ Story and AC text:
 
 | | |
 |---|---|
-| Web | `$AQX_WEB_URL` (Admin portal / Dashboard), Chrome via Playwright, viewport 1366×768 and 1920×1080 |
+| Web | `$AQX_WEB_URL` = https://dev-admin-portal.aquax.vn on Dev (Admin portal / Dashboard), Chrome via Playwright, viewport 1366×768 and 1920×1080 |
 | Accounts | from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below |
 | Build record | build number and environment (Dev / UAT) written at the top of `test-report.md` |
-| Recording | web: Playwright `recordVideo` plus a headed-browser screen recording so the URL bar is visible |
+| Recording | web: Playwright `recordVideo` plus a headed-browser screen recording so the URL bar (the URL above) is visible |
 
 ## Test data
 

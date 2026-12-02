@@ -67,6 +67,13 @@ def task_file(task):
     return hits[0] if hits else None
 
 
+def task_url(task):
+    """The task file's URL row (web page / API base / app), as the report's URL line."""
+    f = task_file(task)
+    m = re.search(r"^\| URL \| (.*) \|$", open(f, encoding="utf-8").read(), re.M) if f else None
+    return m.group(1).replace("**", "") if m else "not given in the task file"
+
+
 def parse_task(task):
     f = task_file(task)
     if not f:
@@ -310,6 +317,7 @@ def write_report(task, store, run=None, device=None):
          f"- **Tester / agent:** {' + '.join(who) or 'none'} · **Date:** {datetime.datetime.now():%Y-%m-%d %H:%M} · **Run:** {run}",
          f"- **Build:** {env.get('AQX_BUILD') or 'not recorded'} · **Environment:** {env.get('AQX_ENV') or '?'}"
          + (f" · **Device:** {device}" if device else ""),
+         f"- **URL tested:** {task_url(task)}",
          "- **Accounts used:** data codes only (see the task file) — no credentials",
          f"- **Verdict:** {verdict}  (" + " · ".join(f"{k} {count[k]}" for k in
                                                    ["PASS", "FAIL", "BLOCKED", "N/A", "AGENT RUN", "NOT AUTOMATED", "MANUAL", "NOT RUN"] if count.get(k)) + ")",

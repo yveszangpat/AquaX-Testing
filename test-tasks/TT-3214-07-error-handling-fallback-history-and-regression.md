@@ -7,6 +7,7 @@
 | Verifies | US-AU-008 · AC-12 · FR-01-008, NFR-13 |
 | Trace fit | Direct |
 | Surface | Web – Playwright; iOS app – Maestro on iOS Simulator |
+| URL | Web (Dev): **https://dev-admin-portal.aquax.vn/users** · iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · on UAT: the value of `$AQX_WEB_URL` |
 | Phase | Phase 2 |
 | Priority | P0 (cases: P0 4 · P1 6 · P2 0) |
 | Depends on | TT-SMOKE |
@@ -43,7 +44,7 @@ Story and AC text:
 
 | | |
 |---|---|
-| Web | `$AQX_WEB_URL` (Admin portal / Dashboard), Chrome via Playwright, viewport 1366×768 and 1920×1080 |
+| Web | `$AQX_WEB_URL` = https://dev-admin-portal.aquax.vn on Dev (Admin portal / Dashboard), Chrome via Playwright, viewport 1366×768 and 1920×1080 |
 | iOS app | bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI |
 | Accounts | from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below |
 | Build record | build number and environment (Dev / UAT) written at the top of `test-report.md` |
