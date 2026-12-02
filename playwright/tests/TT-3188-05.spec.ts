@@ -82,7 +82,7 @@ test('TC-3188-TIME-08 1. Check activity/alerts exactly at the 00:00 and 23:59:59
   await page.screenshot({ path: shot(TASK, '08-time-08-check-activity-alerts-exactly-at.png'), fullPage: true });
 });
 
-test('TC-3188-TIME-09 1. Change timezone or check DST if the system supports it.', { tag: ['@generated', '@draft', '@P1', '@writes-data'] }, async ({ page, request }) => {
+test('TC-3188-TIME-09 1. Change timezone or check DST if the system supports it.', { tag: ['@generated', '@draft', '@P1', '@read-only'] }, async ({ page, request }) => {
   // 1. Change timezone or check DST if the system supports it.
   // Expected: Filters and timestamps are consistent with the system/user timezone.
   // Account: Admin (ADMIN)
@@ -91,7 +91,7 @@ test('TC-3188-TIME-09 1. Change timezone or check DST if the system supports it.
   await page.screenshot({ path: shot(TASK, '09-time-09-change-timezone-or-check-dst.png'), fullPage: true });
 });
 
-test('TC-3188-TIME-10 1. Change the time filter while farm/status filters are selected.', { tag: ['@generated', '@draft', '@P1', '@writes-data'] }, async ({ page, request }) => {
+test('TC-3188-TIME-10 1. Change the time filter while farm/status filters are selected.', { tag: ['@generated', '@draft', '@P1', '@read-only'] }, async ({ page, request }) => {
   // 1. Change the time filter while farm/status filters are selected.
   // Expected: Time-dependent alerts/activity/metrics update with AND logic with the current filters.
   // Account: Admin (ADMIN)

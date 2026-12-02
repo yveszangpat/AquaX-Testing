@@ -1,5 +1,5 @@
 import { Locator, Page, Response } from '@playwright/test';
-import { card, openPage, row } from '../support/locators';
+import { openPage, row } from '../support/locators';
 
 /**
  * Owner Dashboard (/dashboard, O1). Hooks seen on dev-admin-portal on 2026-12-02 (read-only snapshots as O1):
@@ -73,9 +73,12 @@ export class DashboardPage {
     return row(this.page, name);
   }
 
-  /** Farm card of "Sức khỏe trang trại". */
+  /**
+   * Farm card of "Sức khỏe trang trại": a button whose name starts with the farm name (no heading inside; seen in
+   * the first run on Dev, 2026-12-02).
+   */
   farmCard(name: string): Locator {
-    return card(this.page, name);
+    return this.page.getByRole('button', { name: new RegExp(`^${esc(name)}(\\s|$)`) });
   }
 
   /** Card of "Hồ cần xử lý": a button whose name starts with the pond name followed by more text. */

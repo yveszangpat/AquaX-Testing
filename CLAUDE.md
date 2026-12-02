@@ -19,6 +19,10 @@ Plan: `TestPlan_AquaX.md` (AQX-TP-001 v2.1, RTM in §17). Work packages: `test-t
   (`playwright/WEB-SELECTORS.md`); otherwise `tools/route-to-agent.py` hands it to the AI agent (`test-report-run`).
 - Bugs get report IDs `BUG-<TASK>-NN` / `OBS-<TASK>-NN` (reuse + "(repeat)"). The team Bugs List is a shared
   sheet: add rows only when the user asks in the session, then record the row ID as `bugs_list_id`.
+- **One session edits this folder at a time, on its own branch.** Never commit to `main`: create a branch
+  (`qa/<topic>`), push it and merge with a pull request. Before editing, run `git status` and check that no other
+  session changed files in the last minutes; if one did, stop and ask the user. (On 2026-12-02 two sessions edited
+  the same specs and one overwrote the other. GitHub branch protection is not available on this free private repo.)
 
 ## Which skill
 

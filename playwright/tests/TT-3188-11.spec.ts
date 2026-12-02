@@ -33,7 +33,7 @@ test('TC-3188-ACTIVITY-03 1. Check an activity item.', { tag: ['@generated', '@d
   await page.screenshot({ path: shot(TASK, '03-activity-03-check-an-activity-item.png'), fullPage: true });
 });
 
-test('TC-3188-ACTIVITY-04 1. The dataset has alert, device, feeding, user action and pond update events.', { tag: ['@generated', '@draft', '@P1', '@writes-data'] }, async ({ page, request }) => {
+test('TC-3188-ACTIVITY-04 1. The dataset has alert, device, feeding, user action and pond update events.', { tag: ['@generated', '@draft', '@P1', '@read-only'] }, async ({ page, request }) => {
   // 1. The dataset has alert, device, feeding, user action and pond update events.
   // Expected: Not only alerts; all valid operational events appear.
   // Account: Admin (ADMIN)

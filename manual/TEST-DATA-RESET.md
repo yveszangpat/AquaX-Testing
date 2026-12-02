@@ -27,7 +27,7 @@ Cases: **293** (223 app flows, 70 web/API tests). Most are still drafts.
 | [Access and assignment changes made to test a case (#3195-01, #3196-09, #3213-01, #3215-05, INT-09)](#scope) | 8 | Ponds revoked from a user while a screen is open, role or assignment changed while the app is in the background, incident assigned to T3. | Give the user back the pond / role / assignment from the baseline in Admin web /users right after the case. | Tester, Admin web | — |
 | [Environment configuration (#3214-06 RWD-07)](#config) | 1 | A translation key removed or mocked in the test environment. | Only Dev can change and restore it. | Dev | D14 |
 | [Attempts that must be rejected (permission, scope, tampered requests)](#neg) | 33 | Nothing if the app works. If the attempt is wrongly accepted, the data the request names (another farm's pond, a device master, another user's ticket) is changed. | If the case FAILs, note exactly what was changed in the bug report and ask Dev to restore it. Do not retry until it is restored. | Dev (only after a FAIL) | — |
-| [Probably read-only: tag to be reviewed](#review) | 34 | The steps only open, filter, close or look at screens; no save is described. | Nothing to restore if the steps are followed. Proposal: change the tag to read-only after the first run confirms no data changes (user decides). | Tester | — |
+| [Probably read-only: tag reviewed](#review) | 34 | The steps only open, filter, close or look at screens; no save is described. | 32 moved to read-only on 2026-12-02; UI-16 and ALT-06 stay writes-data. | Tester | — |
 
 ## Open questions for Dev
 
@@ -383,6 +383,10 @@ Step = the first step of the case. Draft = the script is not finished yet. The g
 
 <a id="review"></a>
 ### Probably read-only: tag to be reviewed (34)
+
+**Done 2026-12-02:** all steps read again; 32 cases changed to `read-only` in their Maestro flow / Playwright test.
+Kept as `writes-data`: TC-3214-UI-16 (checks what is sent after choosing a role, so a save happens) and
+TC-3216-ALT-06 (tries to edit fields that must be locked; if the app wrongly allows it, data changes).
 
 | Case | Task | Surface | Draft | Step |
 |---|---|---|---|---|

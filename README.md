@@ -1,7 +1,8 @@
-# AquaX testing v2.1 (combined)
+# AquaX testing v2.1
 
-One folder for the test plan, the test tasks, the scripts and the evidence. It combines the former
+One repository for the test plan, the test tasks and the scripts (evidence stays local). It combines the former
 `AquaX-Testing-v2.1/` (plan, tasks, reports) and `AquaX-Testing-v2.1_runner-backup/` (scripts) on 2026-12-02.
+What to do next, in order, and where the work stands: `NEXT-STEPS.md`.
 
 Scripts for every case in `test-tasks/` (116 tasks, 1,109 cases, 1,207 evidence files).
 They read the accounts from `aquax-accounts.local.env` and write the evidence to
@@ -69,7 +70,7 @@ Before a commit: `cd playwright && npm run check && npm run typecheck`. Full Tha
 |---|---|---|---|
 | `maestro/flows/TT-SMOKE__*.yaml` | Maestro, iOS Simulator | 8 | Hand-written; SM-01 and SM-07 ready for the pilot run, the rest `draft` (labels to calibrate) |
 | `maestro/flows/TT-*__*.yaml` (other tasks) | Maestro, iOS Simulator | 800 app cases | Generated drafts |
-| `playwright/tests/<Task-ID>.spec.ts` | Playwright browser | 107 web cases | Generated drafts |
+| `playwright/tests/<Task-ID>.spec.ts` | Playwright browser | 107 web cases | 11 P0 cases written and run on Dev 2026-12-02 (TT-3188-01/03/07/10/13, TT-3214-04/05, TT-NFR-SEC); the rest generated drafts |
 | `playwright/tests/<Task-ID>.spec.ts` (`[API]` tests) | Playwright request | 171 cases with JSON evidence | Generated drafts |
 | `manual/REAL-IPHONE-CASES.md` | Tester on a real iPhone | 42 cases | Checklist (push, camera, offline, background) |
 | `SCRIPT-INDEX.md` | — | 1,109 rows | Every case and where its script is |
@@ -90,7 +91,12 @@ Before a commit: `cd playwright && npm run check && npm run typecheck`. Full Tha
 | `.claude/skills/test-report-run` | Claude Code skill | — | Agent runs one task by hand (browser / Simulator / emulator / curl), saves evidence, writes `agent-results.json` and the report |
 | `.claude/skills/test-report-check` | Claude Code skill | — | Agent reviews reports: `report-lint.py` plus a read of the screenshots against Actual |
 | `.claude/skills/test-report-summary` | Claude Code skill | — | Agent writes the Test Summary Report (IEEE 829 §7): pass rates, coverage, bug register, exit criteria §7.4, Go / No-go |
-| `tools/TESTID-REQUEST.md` | — | — | List of `testID` / `data-testid` names to ask Dev for |
+| `tools/TESTID-REQUEST.md` | — | — | List of `testID` / `data-testid` names to ask Dev for, with every element the smoke flows use |
+| `playwright/pages/DashboardPage.ts` | TypeScript | — | Owner Dashboard Page Object (sections, metrics, cards, drawer) |
+| `playwright/support/scan.ts` | TypeScript | — | Read-only scan of the visible text of every admin page (wording and UI-quality cases) |
+| `playwright/support/scope-inject.ts` | TypeScript | — | Adds one fake out-of-scope record to a real Dashboard response in the browser only, to check the UI does not show it |
+| `manual/TEST-DATA-RESET.md` | — | — | What every data-changing case changes and how to put it back; open questions for Dev |
+| `NEXT-STEPS.md` | — | — | Ordered next steps and progress, for the next session or agent |
 | `ci/aquax-tests.yml` | GitHub Actions | — | CI template, not active until set up (คู่มือ ส่วนที่ 2 ข้อ 9) |
 
 Step-by-step for the parts a person must do (requests to Dev/BA, calibrating, finishing drafts, CI): see
@@ -117,7 +123,8 @@ To finish a script: write the real steps, remove the failing line (`assertTrue $
 
 Tags: `draft` (not finished), `writes-data` (changes data: dedicated test accounts only, never App Store demo
 accounts), `read-only`, `P0`/`P1`/`P2`. Drafts and data-changing scripts are skipped unless `INCLUDE_DRAFT=1` /
-`ALLOW_WRITE=1`. Tags `writes-data` / `read-only` were guessed from verbs in the steps; check them.
+`ALLOW_WRITE=1`. Tags `writes-data` / `read-only` were guessed from verbs in the steps; 32 cases that only open,
+close or look at screens were moved to `read-only` on 2026-12-02 (`manual/TEST-DATA-RESET.md`). Check the rest.
 
 ## Run
 

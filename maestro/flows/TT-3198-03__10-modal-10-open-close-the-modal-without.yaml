@@ -12,7 +12,7 @@ tags:
   - generated
   - draft
   - P2
-  - writes-data
+  - read-only
 ---
 - runFlow: ../subflows/launch.yaml
 - runFlow:
