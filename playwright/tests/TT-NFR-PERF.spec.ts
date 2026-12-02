@@ -15,18 +15,6 @@ import { openDashboardWithData } from '../support/dashboard-data';
 const TASK = 'TT-NFR-PERF';
 void expect; void api; void auth; void saveExchange;
 
-test('TC-NFR-01 1. Open DevTools > Network, enable Disable cache, log in and open the Dashboard.', { tag: ['@generated', '@draft', '@P1', '@read-only'] }, async ({ page, request }) => {
-  // STAYS DRAFT: the timing runs in the browser as TC-NFR-01 [API] below (O1's Dashboard, cache disabled, median of
-  // 5 loads); this twin adds nothing. The report takes the case result from that test.
-  // 1. Open DevTools > Network, enable Disable cache, log in and open the Dashboard.
-  // 2. Record the time from navigation until the last data request completes (Load/LCP); repeat 5 times.
-  // Expected: Dashboard ≤ 3 s (median of 5 runs).
-  // Account: Admin (ADMIN)
-  await webLogin(page, 'Admin');
-  notAutomated('TC-NFR-01');
-  await page.screenshot({ path: shot(TASK, '01-nfr-01-open-devtools-network-enable-disable.png'), fullPage: true });
-});
-
 test('TC-NFR-01 [API] 1. Open DevTools > Network, enable Disable cache, log in and open the Dashboard.', { tag: ['@P1', '@read-only', '@api'] }, async ({ page }) => {
   // 1. Open DevTools > Network, enable Disable cache, log in and open the Dashboard.
   // 2. Record the time from navigation until the last data request completes (Load/LCP); repeat 5 times.

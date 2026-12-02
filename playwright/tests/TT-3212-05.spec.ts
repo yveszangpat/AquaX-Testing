@@ -47,7 +47,7 @@ test('TC-3212-ASSIGN-09 [API] 1. The API returns, or the client tries to select,
   expect((await supportMember(o1, m.id)).pondIds ?? [], 'P3 was assigned').not.toContain(p3.id);
 });
 
-test('TC-3212-ASSIGN-12 [API] 1. The assignment API returns an error/timeout on submit.', { tag: ['@generated', '@draft', '@P1', '@writes-data', '@client-mock'] }, async ({ page, request }) => {
+test('TC-3212-ASSIGN-12 [API] 1. The assignment API returns an error/timeout on submit.', { tag: ['@agent-run', '@generated', '@draft', '@P1', '@writes-data', '@client-mock'] }, async ({ page, request }) => {
   // STAYS DRAFT: not a direct API call: the case checks how the app reacts when an API is slow, fails or returns
   // wrong data. It needs the app's traffic mocked (Simulator + proxy) or the agent by hand; Q-18 does not unlock
   // it. Backend scope is covered by the [API] cases written on 2026-12-02.

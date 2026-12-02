@@ -33,7 +33,7 @@ test('TC-3212-CREATE-04 [API] 1. Check the request/database after creation.', { 
   test.info().annotations.push({ type: 'not checked', description: 'plaintext password in the database / server logs: needs Dev (no API shows it)' });
 });
 
-test('TC-3212-CREATE-05 [API] 1. Check the button state while the create API is pending.', { tag: ['@generated', '@draft', '@P1', '@writes-data', '@client-mock'] }, async ({ page, request }) => {
+test('TC-3212-CREATE-05 [API] 1. Check the button state while the create API is pending.', { tag: ['@agent-run', '@generated', '@draft', '@P1', '@writes-data', '@client-mock'] }, async ({ page, request }) => {
   // STAYS DRAFT: not a direct API call: the case checks how the app reacts when an API is slow, fails or returns
   // wrong data. It needs the app's traffic mocked (Simulator + proxy) or the agent by hand; Q-18 does not unlock
   // it. Backend scope is covered by the [API] cases written on 2026-12-02.
@@ -66,7 +66,7 @@ test('TC-3212-CREATE-06 [API] 1. Double-tap Create, or retry after a timeout whe
   expect(items(list.body).filter((x: Json) => x.email === body.email || x.phone === body.phone).length, 'members with this phone / email').toBe(1);
 });
 
-test('TC-3212-CREATE-08 [API] 1. The create API returns a validation/permission/server error.', { tag: ['@generated', '@draft', '@P1', '@writes-data', '@client-mock'] }, async ({ page, request }) => {
+test('TC-3212-CREATE-08 [API] 1. The create API returns a validation/permission/server error.', { tag: ['@agent-run', '@generated', '@draft', '@P1', '@writes-data', '@client-mock'] }, async ({ page, request }) => {
   // STAYS DRAFT: not a direct API call: the case checks how the app reacts when an API is slow, fails or returns
   // wrong data. It needs the app's traffic mocked (Simulator + proxy) or the agent by hand; Q-18 does not unlock
   // it. Backend scope is covered by the [API] cases written on 2026-12-02.

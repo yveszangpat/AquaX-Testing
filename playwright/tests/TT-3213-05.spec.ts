@@ -28,7 +28,7 @@ test('TC-3213-DELETE-02 [API] 1. Send a delete request directly for Active S1.',
   expect(after.isActive, 'the member is no longer Active').toBe(true);
 });
 
-test('TC-3213-DELETE-09 [API] 1. The delete API returns an error/timeout.', { tag: ['@generated', '@draft', '@P1', '@writes-data', '@client-mock'] }, async ({ page, request }) => {
+test('TC-3213-DELETE-09 [API] 1. The delete API returns an error/timeout.', { tag: ['@agent-run', '@generated', '@draft', '@P1', '@writes-data', '@client-mock'] }, async ({ page, request }) => {
   // STAYS DRAFT: not a direct API call: the case checks how the app reacts when an API is slow, fails or returns
   // wrong data. It needs the app's traffic mocked (Simulator + proxy) or the agent by hand; Q-18 does not unlock
   // it. Backend scope is covered by the [API] cases written on 2026-12-02.

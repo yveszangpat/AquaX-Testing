@@ -6,7 +6,7 @@ import { webLogin, apiLogin, api, auth, shot, saveExchange, notAutomated } from 
 const TASK = 'TT-3187-05';
 void expect; void api; void auth; void saveExchange;
 
-test('TC-3187-SAVE-04 [API] 1. The save API returns a validation error.', { tag: ['@generated', '@draft', '@P1', '@writes-data', '@client-mock'] }, async ({ page, request }) => {
+test('TC-3187-SAVE-04 [API] 1. The save API returns a validation error.', { tag: ['@agent-run', '@generated', '@draft', '@P1', '@writes-data', '@client-mock'] }, async ({ page, request }) => {
   // STAYS DRAFT: not a direct API call: the case checks how the app reacts when an API is slow, fails or returns
   // wrong data. It needs the app's traffic mocked (Simulator + proxy) or the agent by hand; Q-18 does not unlock
   // it. Backend scope is covered by the [API] cases written on 2026-12-02.
@@ -22,7 +22,7 @@ test('TC-3187-SAVE-04 [API] 1. The save API returns a validation error.', { tag:
   // await saveExchange(TASK, '04-save-04-the-save-api-returns-a.json', req, res);
 });
 
-test('TC-3187-SAVE-05 [API] 1. The save API times out/returns 5xx.', { tag: ['@generated', '@draft', '@P1', '@writes-data', '@client-mock'] }, async ({ page, request }) => {
+test('TC-3187-SAVE-05 [API] 1. The save API times out/returns 5xx.', { tag: ['@agent-run', '@generated', '@draft', '@P1', '@writes-data', '@client-mock'] }, async ({ page, request }) => {
   // STAYS DRAFT: not a direct API call: the case checks how the app reacts when an API is slow, fails or returns
   // wrong data. It needs the app's traffic mocked (Simulator + proxy) or the agent by hand; Q-18 does not unlock
   // it. Backend scope is covered by the [API] cases written on 2026-12-02.

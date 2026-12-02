@@ -6,7 +6,7 @@ import { webLogin, apiLogin, api, auth, shot, saveExchange, notAutomated } from 
 const TASK = 'TT-3187-08';
 void expect; void api; void auth; void saveExchange;
 
-test('TC-3187-COMMON-01 [API] 1. Open the list while the notification API is pending.', { tag: ['@generated', '@draft', '@P2', '@read-only', '@client-mock'] }, async ({ page, request }) => {
+test('TC-3187-COMMON-01 [API] 1. Open the list while the notification API is pending.', { tag: ['@agent-run', '@generated', '@draft', '@P2', '@read-only', '@client-mock'] }, async ({ page, request }) => {
   // STAYS DRAFT: not a direct API call: the case checks how the app reacts when an API is slow, fails or returns
   // wrong data. It needs the app's traffic mocked (Simulator + proxy) or the agent by hand; Q-18 does not unlock
   // it. Backend scope is covered by the [API] cases written on 2026-12-02.
@@ -22,7 +22,7 @@ test('TC-3187-COMMON-01 [API] 1. Open the list while the notification API is pen
   // await saveExchange(TASK, '01-common-01-open-the-list-while-the.json', req, res);
 });
 
-test('TC-3187-COMMON-02 [API] 1. The notification list API fails.', { tag: ['@generated', '@draft', '@P1', '@read-only', '@client-mock'] }, async ({ page, request }) => {
+test('TC-3187-COMMON-02 [API] 1. The notification list API fails.', { tag: ['@agent-run', '@generated', '@draft', '@P1', '@read-only', '@client-mock'] }, async ({ page, request }) => {
   // STAYS DRAFT: not a direct API call: the case checks how the app reacts when an API is slow, fails or returns
   // wrong data. It needs the app's traffic mocked (Simulator + proxy) or the agent by hand; Q-18 does not unlock
   // it. Backend scope is covered by the [API] cases written on 2026-12-02.

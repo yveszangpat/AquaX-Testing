@@ -49,7 +49,7 @@ test('TC-3216-FEED-13 [API] 1. Tap Submit twice quickly, or retry after a timeou
   expect(ids.length, 'the same submit created more than one record').toBe(1);
 });
 
-test('TC-3216-FEED-14 [API] 1. Mock the create-feeding API returning 4xx/5xx after the user submits.', { tag: ['@generated', '@draft', '@P1', '@writes-data', '@client-mock'] }, async ({ page, request }) => {
+test('TC-3216-FEED-14 [API] 1. Mock the create-feeding API returning 4xx/5xx after the user submits.', { tag: ['@agent-run', '@generated', '@draft', '@P1', '@writes-data', '@client-mock'] }, async ({ page, request }) => {
   // STAYS DRAFT: not a direct API call: the case checks how the app reacts when an API is slow, fails or returns
   // wrong data. It needs the app's traffic mocked (Simulator + proxy) or the agent by hand; Q-18 does not unlock
   // it. Backend scope is covered by the [API] cases written on 2026-12-02.

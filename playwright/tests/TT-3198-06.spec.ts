@@ -31,7 +31,7 @@ test('TC-3198-CREATE-03 [API] 1. Check the ticket after creation.', { tag: ['@P0
   expect(Math.abs(Date.parse(d.createdAt) - started), 'createdAt is not the time of creation').toBeLessThan(5 * 60_000);
 });
 
-test('TC-3198-CREATE-04 [API] 1. Check the button while the create request is pending.', { tag: ['@generated', '@draft', '@P1', '@writes-data', '@client-mock'] }, async ({ page, request }) => {
+test('TC-3198-CREATE-04 [API] 1. Check the button while the create request is pending.', { tag: ['@agent-run', '@generated', '@draft', '@P1', '@writes-data', '@client-mock'] }, async ({ page, request }) => {
   // STAYS DRAFT: not a direct API call: the case checks how the app reacts when an API is slow, fails or returns
   // wrong data. It needs the app's traffic mocked (Simulator + proxy) or the agent by hand; Q-18 does not unlock
   // it. Backend scope is covered by the [API] cases written on 2026-12-02.
@@ -68,7 +68,7 @@ test('TC-3198-CREATE-05 [API] 1. Double-tap "Gửi phiếu" or retry after a tim
   expect(items(list.body).filter((t: Json) => t.title === body.title).length, 'tickets with this title').toBe(1);
 });
 
-test('TC-3198-CREATE-06 [API] 1. The create API returns validation/permission/5xx.', { tag: ['@generated', '@draft', '@P1', '@writes-data', '@client-mock'] }, async ({ page, request }) => {
+test('TC-3198-CREATE-06 [API] 1. The create API returns validation/permission/5xx.', { tag: ['@agent-run', '@generated', '@draft', '@P1', '@writes-data', '@client-mock'] }, async ({ page, request }) => {
   // STAYS DRAFT: not a direct API call: the case checks how the app reacts when an API is slow, fails or returns
   // wrong data. It needs the app's traffic mocked (Simulator + proxy) or the agent by hand; Q-18 does not unlock
   // it. Backend scope is covered by the [API] cases written on 2026-12-02.

@@ -33,7 +33,7 @@ test('TC-3196-WATER-13 [API] 1. The API returns P2\'s water data in P1\'s respon
   expectOwnContextOnly(await o1.get(`/api/sensors/pond/${p1.id}`), own, foreign, 'sensors of P1');
 });
 
-test('TC-3196-WATER-14 [API] 1. One water API fails but crop/device/alert load successfully.', { tag: ['@generated', '@draft', '@P2', '@read-only', '@client-mock'] }, async ({ page, request }) => {
+test('TC-3196-WATER-14 [API] 1. One water API fails but crop/device/alert load successfully.', { tag: ['@agent-run', '@generated', '@draft', '@P2', '@read-only', '@client-mock'] }, async ({ page, request }) => {
   // STAYS DRAFT: not a direct API call: the case checks how the app reacts when an API is slow, fails or returns
   // wrong data. It needs the app's traffic mocked (Simulator + proxy) or the agent by hand; Q-18 does not unlock
   // it. Backend scope is covered by the [API] cases written on 2026-12-02.
@@ -49,7 +49,7 @@ test('TC-3196-WATER-14 [API] 1. One water API fails but crop/device/alert load s
   // await saveExchange(TASK, '14-water-14-one-water-api-fails-but.json', req, res);
 });
 
-test('TC-3196-WATER-15 [API] 1. Retry the water API after an error.', { tag: ['@generated', '@draft', '@P2', '@read-only', '@client-mock'] }, async ({ page, request }) => {
+test('TC-3196-WATER-15 [API] 1. Retry the water API after an error.', { tag: ['@agent-run', '@generated', '@draft', '@P2', '@read-only', '@client-mock'] }, async ({ page, request }) => {
   // STAYS DRAFT: not a direct API call: the case checks how the app reacts when an API is slow, fails or returns
   // wrong data. It needs the app's traffic mocked (Simulator + proxy) or the agent by hand; Q-18 does not unlock
   // it. Backend scope is covered by the [API] cases written on 2026-12-02.

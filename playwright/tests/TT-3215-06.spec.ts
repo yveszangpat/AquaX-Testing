@@ -13,7 +13,7 @@ import { Pond, World, activeCrop, createFeeding, createSupportMember, createTick
 const TASK = 'TT-3215-06';
 void expect; void api; void auth; void saveExchange;
 
-test('TC-3215-COM-04 [API] 1. Mock 401, 403, 404, timeout and 5xx for each API.', { tag: ['@generated', '@draft', '@P1', '@read-only', '@client-mock'] }, async ({ page, request }) => {
+test('TC-3215-COM-04 [API] 1. Mock 401, 403, 404, timeout and 5xx for each API.', { tag: ['@agent-run', '@generated', '@draft', '@P1', '@read-only', '@client-mock'] }, async ({ page, request }) => {
   // STAYS DRAFT: not a direct API call: the case checks how the app reacts when an API is slow, fails or returns
   // wrong data. It needs the app's traffic mocked (Simulator + proxy) or the agent by hand; Q-18 does not unlock
   // it. Backend scope is covered by the [API] cases written on 2026-12-02.
@@ -29,7 +29,7 @@ test('TC-3215-COM-04 [API] 1. Mock 401, 403, 404, timeout and 5xx for each API.'
   // await saveExchange(TASK, '04-com-04-mock-401-403-404-timeout.json', req, res);
 });
 
-test('TC-3215-COM-06 [API] 1. The API returns data successfully but with a stale timestamp or stale flag.', { tag: ['@generated', '@draft', '@P1', '@read-only', '@client-mock'] }, async ({ page, request }) => {
+test('TC-3215-COM-06 [API] 1. The API returns data successfully but with a stale timestamp or stale flag.', { tag: ['@agent-run', '@generated', '@draft', '@P1', '@read-only', '@client-mock'] }, async ({ page, request }) => {
   // STAYS DRAFT: not a direct API call: the case checks how the app reacts when an API is slow, fails or returns
   // wrong data. It needs the app's traffic mocked (Simulator + proxy) or the agent by hand; Q-18 does not unlock
   // it. Backend scope is covered by the [API] cases written on 2026-12-02.
@@ -66,7 +66,7 @@ test('TC-3215-COM-07 [API] 1. The API returns an out-of-scope object in a list, 
   expect(dataOf(home.body)?.summary?.totalPonds, 'Home pond count includes ponds outside the scope').toBe(scope.ponds.length);
 });
 
-test('TC-3215-COM-08 [API] 1. The assignment is revoked while a request is pending; the old response arrive', { tag: ['@generated', '@draft', '@P0', '@read-only', '@client-mock'] }, async ({ page, request }) => {
+test('TC-3215-COM-08 [API] 1. The assignment is revoked while a request is pending; the old response arrive', { tag: ['@agent-run', '@generated', '@draft', '@P0', '@read-only', '@client-mock'] }, async ({ page, request }) => {
   // STAYS DRAFT: not a direct API call: the case checks how the app reacts when an API is slow, fails or returns
   // wrong data. It needs the app's traffic mocked (Simulator + proxy) or the agent by hand; Q-18 does not unlock
   // it. Backend scope is covered by the [API] cases written on 2026-12-02.
@@ -82,7 +82,7 @@ test('TC-3215-COM-08 [API] 1. The assignment is revoked while a request is pendi
   // await saveExchange(TASK, '08-com-08-the-assignment-is-revoked-while.json', req, res);
 });
 
-test('TC-3215-COM-09 [API] 1. Try to navigate or request detail after the backend returned a permission fai', { tag: ['@generated', '@draft', '@P0', '@read-only', '@client-mock'] }, async ({ page, request }) => {
+test('TC-3215-COM-09 [API] 1. Try to navigate or request detail after the backend returned a permission fai', { tag: ['@agent-run', '@generated', '@draft', '@P0', '@read-only', '@client-mock'] }, async ({ page, request }) => {
   // STAYS DRAFT: not a direct API call: the case checks how the app reacts when an API is slow, fails or returns
   // wrong data. It needs the app's traffic mocked (Simulator + proxy) or the agent by hand; Q-18 does not unlock
   // it. Backend scope is covered by the [API] cases written on 2026-12-02.

@@ -29,7 +29,7 @@ test('TC-3215-DETAIL-06 [API] 1. Send a create-pond request directly with U1\'s 
   expectDenied(c, 'U1 creates a pond through the API');
 });
 
-test('TC-3215-DETAIL-16 [API] 1. The API returns farm detail successfully but the pond list fails.', { tag: ['@generated', '@draft', '@P1', '@read-only', '@client-mock'] }, async ({ page, request }) => {
+test('TC-3215-DETAIL-16 [API] 1. The API returns farm detail successfully but the pond list fails.', { tag: ['@agent-run', '@generated', '@draft', '@P1', '@read-only', '@client-mock'] }, async ({ page, request }) => {
   // STAYS DRAFT: not a direct API call: the case checks how the app reacts when an API is slow, fails or returns
   // wrong data. It needs the app's traffic mocked (Simulator + proxy) or the agent by hand; Q-18 does not unlock
   // it. Backend scope is covered by the [API] cases written on 2026-12-02.
@@ -46,7 +46,7 @@ test('TC-3215-DETAIL-16 [API] 1. The API returns farm detail successfully but th
   // await saveExchange(TASK, '17-detail-16-the-api-returns-farm-detail.json', req, res);
 });
 
-test('TC-3215-DETAIL-17 [API] 1. The API returns farm detail with null fields/no size/address/status.', { tag: ['@generated', '@draft', '@P1', '@read-only', '@client-mock'] }, async ({ page, request }) => {
+test('TC-3215-DETAIL-17 [API] 1. The API returns farm detail with null fields/no size/address/status.', { tag: ['@agent-run', '@generated', '@draft', '@P1', '@read-only', '@client-mock'] }, async ({ page, request }) => {
   // STAYS DRAFT: not a direct API call: the case checks how the app reacts when an API is slow, fails or returns
   // wrong data. It needs the app's traffic mocked (Simulator + proxy) or the agent by hand; Q-18 does not unlock
   // it. Backend scope is covered by the [API] cases written on 2026-12-02.

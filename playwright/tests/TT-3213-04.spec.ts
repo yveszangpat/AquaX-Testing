@@ -20,7 +20,7 @@ test('TC-3213-REACT-04 [API] 1. Tap "Kích hoạt" for S3 with assignment A1 and
   // await saveExchange(TASK, '04-react-04-tap-kich-hoat-for-s3.json', req, res);
 });
 
-test('TC-3213-REACT-08 [API] 1. The activate API returns an error/timeout.', { tag: ['@generated', '@draft', '@P1', '@writes-data', '@client-mock'] }, async ({ page, request }) => {
+test('TC-3213-REACT-08 [API] 1. The activate API returns an error/timeout.', { tag: ['@agent-run', '@generated', '@draft', '@P1', '@writes-data', '@client-mock'] }, async ({ page, request }) => {
   // STAYS DRAFT: not a direct API call: the case checks how the app reacts when an API is slow, fails or returns
   // wrong data. It needs the app's traffic mocked (Simulator + proxy) or the agent by hand; Q-18 does not unlock
   // it. Backend scope is covered by the [API] cases written on 2026-12-02.
