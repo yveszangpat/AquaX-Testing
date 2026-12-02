@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3212-FORM-06 1. Leave the form after unsaved changes."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

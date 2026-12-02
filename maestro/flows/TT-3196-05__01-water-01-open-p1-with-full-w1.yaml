@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3196-WATER-01 1. Open P1 with full W1."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

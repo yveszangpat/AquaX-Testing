@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3196-CROP-02 1. Check C1's density, expected biomass and expected harvest date."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

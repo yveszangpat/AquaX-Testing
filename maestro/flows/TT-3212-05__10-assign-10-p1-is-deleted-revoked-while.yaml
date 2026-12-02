@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3212-ASSIGN-10 1. P1 is deleted/revoked while the form is open, then submit."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

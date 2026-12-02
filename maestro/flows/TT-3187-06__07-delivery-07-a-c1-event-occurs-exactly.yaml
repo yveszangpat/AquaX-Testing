@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3187-DELIVERY-07 1. A C1 event occurs exactly when a global/category toggle was just saved."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

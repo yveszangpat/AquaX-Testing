@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3214-UI-08 1. Open a table with a role or person-in-charge column that is Technician."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3187-DND-13 1. Enter a time in the wrong format, outside 00:00–23:59, or letters."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

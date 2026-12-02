@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3213-REACT-03 1. Tap \"Hủy\" in the pop-up."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

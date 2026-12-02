@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3211-COMMON-07 1. Pull to refresh after a successful add/assign/edit/delete."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

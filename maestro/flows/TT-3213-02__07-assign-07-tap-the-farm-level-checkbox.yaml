@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3213-ASSIGN-07 1. Tap the farm-level checkbox when all ponds are selected."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3212-RESEND-07 1. After a successful resend, check the button."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

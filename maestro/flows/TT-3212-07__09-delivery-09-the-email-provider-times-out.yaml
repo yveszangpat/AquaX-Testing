@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3212-DELIVERY-09 1. The email provider times out after the account was created."
 tags:
+  - agent-run
   - generated
   - draft
   - P2

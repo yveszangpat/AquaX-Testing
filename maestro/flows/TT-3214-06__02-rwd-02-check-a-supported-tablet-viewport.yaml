@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3214-RWD-02 1. Check a supported tablet viewport."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

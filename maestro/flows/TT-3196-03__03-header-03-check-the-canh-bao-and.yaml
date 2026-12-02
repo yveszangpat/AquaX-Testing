@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3196-HEADER-03 1. Check the \"Cảnh báo\" and \"Nguy hiểm\" statuses."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

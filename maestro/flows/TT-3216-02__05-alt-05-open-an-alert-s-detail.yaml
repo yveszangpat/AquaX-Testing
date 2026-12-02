@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3216-ALT-05 1. Open an alert's detail."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

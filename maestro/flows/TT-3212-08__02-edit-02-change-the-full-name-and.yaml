@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3212-EDIT-02 1. Change the full name and save."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

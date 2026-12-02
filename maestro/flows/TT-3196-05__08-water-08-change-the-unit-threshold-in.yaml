@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3196-WATER-08 1. Change the unit/threshold in the backend configuration."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

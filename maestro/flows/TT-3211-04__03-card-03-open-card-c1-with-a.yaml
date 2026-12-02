@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3211-CARD-03 1. Open card C1 with a short name."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

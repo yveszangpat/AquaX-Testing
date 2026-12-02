@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3195-CAL-01 1. Check the \"Hiệu chỉnh cảm biến\" (sensor calibration) section."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

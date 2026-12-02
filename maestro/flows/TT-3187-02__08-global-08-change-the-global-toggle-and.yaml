@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3187-GLOBAL-08 1. Change the global toggle and a category toggle in the same submit."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3197-CMD-03 1. Tap \"Hủy\" in the off/on modal."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

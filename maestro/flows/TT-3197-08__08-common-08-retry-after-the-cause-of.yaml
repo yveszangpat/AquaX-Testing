@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3197-COMMON-08 1. Retry after the cause of the error was fixed."
 tags:
+  - agent-run
   - generated
   - draft
   - P2

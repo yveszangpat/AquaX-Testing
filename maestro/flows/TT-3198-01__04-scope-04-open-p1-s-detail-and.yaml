@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3198-SCOPE-04 1. Open P1's detail and check the sections other than devices & sensors."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

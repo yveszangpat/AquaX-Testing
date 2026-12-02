@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3187-SAVE-08 1. Open the account on another device after saving."
 tags:
+  - agent-run
   - generated
   - draft
   - P2

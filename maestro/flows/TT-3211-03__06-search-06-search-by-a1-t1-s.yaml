@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3211-SEARCH-06 1. Search by A1/T1's full phone number."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

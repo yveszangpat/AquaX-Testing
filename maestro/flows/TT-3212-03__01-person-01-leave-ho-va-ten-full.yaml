@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3212-PERSON-01 1. Leave \"Họ và tên\" (full name) empty and submit."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

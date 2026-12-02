@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3196-DEVICE-04 1. A device does not respond past the timeout and the backend creates a device a"
 tags:
+  - agent-run
   - generated
   - draft
   - P1

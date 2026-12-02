@@ -10,6 +10,7 @@
 appId: ${APP_ID}
 name: "TC-3215-AUTH-04 1. Log in as U2, assigned to some of F1's ponds."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

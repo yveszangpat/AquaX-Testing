@@ -10,6 +10,7 @@
 appId: ${APP_ID}
 name: "TC-3213-DEACT-12 1. After a successful deactivate, check audit and credentials."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

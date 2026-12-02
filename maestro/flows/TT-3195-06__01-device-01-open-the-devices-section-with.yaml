@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3195-DEVICE-01 1. Open the devices section with D1/D2/D3."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

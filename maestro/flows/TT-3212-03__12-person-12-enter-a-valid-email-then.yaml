@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3212-PERSON-12 1. Enter a valid email, then clear it on the Edit form without choosing Email fo"
 tags:
+  - agent-run
   - generated
   - draft
   - P1

@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3197-AUTO-01 1. Open D4 in Auto mode."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

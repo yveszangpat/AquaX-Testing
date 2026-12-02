@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3211-CARD-06 1. Open an inactive (\"Không HĐ\") member's card."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

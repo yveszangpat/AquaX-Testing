@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3214-UI-04 1. Open a page title that mentions Technician or a Technician list."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

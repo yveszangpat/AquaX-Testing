@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3216-COM-03 1. Mock 401/403, 404, timeout and 5xx for each module."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

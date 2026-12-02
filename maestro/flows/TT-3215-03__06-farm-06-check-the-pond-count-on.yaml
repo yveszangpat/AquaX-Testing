@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3215-FARM-06 1. Check the pond count on the farm card when U2 is assigned only some ponds."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

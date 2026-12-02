@@ -10,6 +10,7 @@
 appId: ${APP_ID}
 name: "TC-3213-SYNC-07 1. Assign ponds to a Deactivated member where policy allows."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

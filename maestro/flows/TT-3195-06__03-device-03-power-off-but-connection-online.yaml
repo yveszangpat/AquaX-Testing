@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3195-DEVICE-03 1. Power OFF but connection Online, or the reverse."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

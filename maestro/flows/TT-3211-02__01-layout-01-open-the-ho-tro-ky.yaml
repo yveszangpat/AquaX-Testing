@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3211-LAYOUT-01 1. Open the \"Hỗ trợ & Kỹ thuật\" screen."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

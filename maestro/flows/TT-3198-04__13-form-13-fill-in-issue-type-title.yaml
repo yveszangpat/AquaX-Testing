@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3198-FORM-13 1. Fill in issue type, title, severity and description."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

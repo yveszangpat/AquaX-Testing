@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3187-DND-05 1. Turn DND off after saving T2."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

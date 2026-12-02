@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3211-SEARCH-05 1. Enter leading/trailing spaces around a name."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

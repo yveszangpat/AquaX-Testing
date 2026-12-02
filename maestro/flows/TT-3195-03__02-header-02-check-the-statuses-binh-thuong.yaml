@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3195-HEADER-02 1. Check the statuses \"Bình thường\" (normal)/\"Cảnh báo\" (warning)/\"Nguy hiểm\" (d"
 tags:
+  - agent-run
   - generated
   - draft
   - P1

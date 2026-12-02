@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3198-CREATE-09 1. The screen has an incident section/list; check it after create."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

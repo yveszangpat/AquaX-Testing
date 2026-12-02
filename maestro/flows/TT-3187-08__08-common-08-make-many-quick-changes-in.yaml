@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3187-COMMON-08 1. Make many quick changes in the modal, then open/close it repeatedly."
 tags:
+  - agent-run
   - generated
   - draft
   - P2

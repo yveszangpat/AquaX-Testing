@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3197-DEVICE-05 1. A device's switch is off."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

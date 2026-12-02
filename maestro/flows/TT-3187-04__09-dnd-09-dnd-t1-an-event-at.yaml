@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3187-DND-09 1. DND T1; an event at the 06:00 boundary."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

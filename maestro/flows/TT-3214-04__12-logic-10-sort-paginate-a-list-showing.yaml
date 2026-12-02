@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3214-LOGIC-10 1. Sort/paginate a list showing the new role labels."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

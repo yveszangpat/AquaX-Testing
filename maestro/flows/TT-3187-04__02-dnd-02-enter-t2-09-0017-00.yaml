@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3187-DND-02 1. Enter T2 09:00–17:00 and save."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

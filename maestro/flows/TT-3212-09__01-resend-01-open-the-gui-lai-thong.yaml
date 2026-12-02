@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3212-RESEND-01 1. Open the \"Gửi lại thông tin đăng nhập\" (resend login details) section on the "
 tags:
+  - agent-run
   - generated
   - draft
   - P1

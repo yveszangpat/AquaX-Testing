@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3212-COMMON-02 1. Open the form when O1 has no pond in scope."
 tags:
+  - agent-run
   - generated
   - draft
   - P2

@@ -10,6 +10,7 @@
 appId: ${APP_ID}
 name: "TC-3216-INC-05 1. From the incident list, tap create new."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

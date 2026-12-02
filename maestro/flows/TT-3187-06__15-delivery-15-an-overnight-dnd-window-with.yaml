@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3187-DELIVERY-15 1. An overnight DND window with events on both days."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

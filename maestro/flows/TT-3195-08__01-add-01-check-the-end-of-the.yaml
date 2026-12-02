@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3195-ADD-01 1. Check the end of the device list."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

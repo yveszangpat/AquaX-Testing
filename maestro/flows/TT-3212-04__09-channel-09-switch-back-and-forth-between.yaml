@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3212-CHANNEL-09 1. Switch back and forth between the two channels several times before submittin"
 tags:
+  - agent-run
   - generated
   - draft
   - P1

@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3215-DETAIL-07 1. Check the pond list in F1 as U1."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

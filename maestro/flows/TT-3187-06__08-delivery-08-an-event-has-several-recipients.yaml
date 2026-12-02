@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3187-DELIVERY-08 1. An event has several recipients with different settings."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

@@ -176,7 +176,7 @@ fi
 TASKS=("$@"); [[ ${#TASKS[@]} -gt 0 ]] || TASKS=(TT-SMOKE)
 [[ "${TASKS[0]}" == "all" ]] && TASKS=($(task_ids))
 EXCLUDE=()
-EXCLUDE+=(agent-run)            # no stable selector: the AI agent runs these cases (tools/route-to-agent.py)
+EXCLUDE+=(agent-run)            # the AI agent runs these cases; reason in SCRIPT-INDEX.md (tools/route-to-agent.py)
 [[ -n "${ALLOW_WRITE:-}" ]]   || EXCLUDE+=(writes-data)
 [[ -n "${INCLUDE_DRAFT:-}" ]] || EXCLUDE+=(draft)
 [[ "$PLATFORM" == ios ]] && EXCLUDE+=(android-only) || EXCLUDE+=(ios-only)

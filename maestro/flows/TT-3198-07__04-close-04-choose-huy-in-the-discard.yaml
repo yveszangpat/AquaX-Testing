@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3198-CLOSE-04 1. Choose \"Hủy\" in the discard confirmation."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

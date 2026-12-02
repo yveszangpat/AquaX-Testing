@@ -10,6 +10,7 @@
 appId: ${APP_ID}
 name: "TC-NFR-09 1. Perform in turn: grant a permission, send a device command, close a crop, cha"
 tags:
+  - agent-run
   - generated
   - draft
   - P1

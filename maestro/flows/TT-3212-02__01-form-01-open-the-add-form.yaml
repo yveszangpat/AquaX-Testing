@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3212-FORM-01 1. Open the Add form."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

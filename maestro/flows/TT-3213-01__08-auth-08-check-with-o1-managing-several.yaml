@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3213-AUTH-08 1. Check with O1 managing several farms and ponds."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3214-UI-18 1. Open a modal/confirmation popup that mentions Technician."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

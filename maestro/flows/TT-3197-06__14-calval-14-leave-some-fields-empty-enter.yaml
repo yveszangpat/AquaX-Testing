@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3197-CALVAL-14 1. Leave some fields empty, enter at least one valid field and submit."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

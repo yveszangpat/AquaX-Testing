@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3211-COMMON-04 1. O1 has no members on either tab."
 tags:
+  - agent-run
   - generated
   - draft
   - P2

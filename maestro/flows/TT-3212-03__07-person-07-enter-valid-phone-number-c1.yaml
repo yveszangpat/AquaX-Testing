@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3212-PERSON-07 1. Enter valid phone number C1."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

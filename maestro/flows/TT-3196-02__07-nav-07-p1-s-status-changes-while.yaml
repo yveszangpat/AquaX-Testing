@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3196-NAV-07 1. P1's status changes while viewing the detail, then go back to the list."
 tags:
+  - agent-run
   - generated
   - draft
   - P2

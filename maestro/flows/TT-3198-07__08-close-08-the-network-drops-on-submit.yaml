@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3198-CLOSE-08 1. The network drops on submit; retry after the network recovers."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

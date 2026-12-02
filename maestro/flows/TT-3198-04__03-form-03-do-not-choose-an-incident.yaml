@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3198-FORM-03 1. Do not choose an incident type and tap \"Gửi phiếu\"."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3195-COMMON-06 1. The app resumes after an assignment/session change."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

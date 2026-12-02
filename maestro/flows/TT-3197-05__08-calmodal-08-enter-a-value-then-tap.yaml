@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3197-CALMODAL-08 1. Enter a value, then tap \"Hủy\"/close."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

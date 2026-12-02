@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3214-FLOW-14 1. Open a notification/email/in-app notification that mentions a role."
 tags:
+  - agent-run
   - generated
   - draft
   - P2

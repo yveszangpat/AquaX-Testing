@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3214-LOGIC-14 1. Assign/revoke assignments of P1/P2."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

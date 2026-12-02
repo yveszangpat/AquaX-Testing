@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3196-COMMON-02 1. One group of APIs succeeds before the others."
 tags:
+  - agent-run
   - generated
   - draft
   - P2

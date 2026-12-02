@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3197-AUTO-02 1. D4 is in Auto mode and policy allows manual commands."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3212-FORM-05 1. Enter leading/trailing spaces, Unicode characters and long strings in the per"
 tags:
+  - agent-run
   - generated
   - draft
   - P1

@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3212-CHANNEL-07 1. Switch the channel from Email to phone while the email is empty/invalid."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

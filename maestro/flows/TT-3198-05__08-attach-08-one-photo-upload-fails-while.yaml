@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3198-ATTACH-08 1. One photo upload fails while the others succeed."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

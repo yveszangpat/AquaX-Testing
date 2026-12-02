@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3197-DEVICE-12 1. Refresh P1's detail after the device state changed in the backend."
 tags:
+  - agent-run
   - generated
   - draft
   - P2

@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3214-MAP-08 1. Check the label mapping in the i18n/role-label configuration and the screens "
 tags:
+  - agent-run
   - generated
   - draft
   - P1

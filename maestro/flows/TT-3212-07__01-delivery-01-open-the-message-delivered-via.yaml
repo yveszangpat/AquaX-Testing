@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3212-DELIVERY-01 1. Open the message delivered via Zalo."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

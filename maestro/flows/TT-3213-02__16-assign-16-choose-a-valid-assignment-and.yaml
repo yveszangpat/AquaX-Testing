@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3213-ASSIGN-16 1. Choose a valid assignment and tap \"Lưu phân công\" (save assignment) once."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

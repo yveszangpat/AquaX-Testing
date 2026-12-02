@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3198-ATTACH-05 1. Try to add A5 when there are already 4 photos."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

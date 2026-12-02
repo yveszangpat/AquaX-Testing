@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3215-DETAIL-15 1. Open a farm that exists but has no pond in scope, as U3 or after all assignme"
 tags:
+  - agent-run
   - generated
   - draft
   - P2

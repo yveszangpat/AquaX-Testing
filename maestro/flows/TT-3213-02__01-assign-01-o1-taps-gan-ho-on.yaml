@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3213-ASSIGN-01 1. O1 taps \"Gán hồ\" on card S1."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3195-WATER-05 1. Use a value within the threshold."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

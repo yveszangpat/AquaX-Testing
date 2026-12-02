@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3196-COMMON-05 1. Refresh the detail when data has different timestamps."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3215-DETAIL-09 1. Check ponds in the states \"Tốt\" (good), \"Cảnh báo\" (warning) and \"Nguy hiểm\" "
 tags:
+  - agent-run
   - generated
   - draft
   - P1

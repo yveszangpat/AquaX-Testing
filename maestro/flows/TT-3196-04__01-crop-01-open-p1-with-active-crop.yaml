@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3196-CROP-01 1. Open P1 with active crop C1."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

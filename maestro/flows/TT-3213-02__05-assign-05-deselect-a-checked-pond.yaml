@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3213-ASSIGN-05 1. Deselect a checked pond."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3196-HEADER-02 1. Check the pond status \"Bình thường\"/\"Ổn định\" (normal/stable)."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

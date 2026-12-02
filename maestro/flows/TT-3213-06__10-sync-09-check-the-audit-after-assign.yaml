@@ -10,6 +10,7 @@
 appId: ${APP_ID}
 name: "TC-3213-SYNC-09 1. Check the audit after assign, deactivate, reactivate and delete."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

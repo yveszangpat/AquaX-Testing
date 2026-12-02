@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3187-LIST-09 1. Delete a notification."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

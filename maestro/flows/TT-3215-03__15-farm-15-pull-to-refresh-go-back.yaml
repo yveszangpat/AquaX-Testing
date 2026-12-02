@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3215-FARM-15 1. Pull to refresh, go back from farm detail and return to the list after data c"
 tags:
+  - agent-run
   - generated
   - draft
   - P2

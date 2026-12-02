@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3187-ACCESS-02 1. Check the notification list header."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

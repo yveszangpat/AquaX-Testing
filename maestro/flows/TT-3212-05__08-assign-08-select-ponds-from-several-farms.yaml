@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3212-ASSIGN-08 1. Select ponds from several farms in O1's scope."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

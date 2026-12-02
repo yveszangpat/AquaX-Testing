@@ -10,6 +10,7 @@
 appId: ${APP_ID}
 name: "TC-3213-DELETE-11 1. After a successful delete, check account, assignments, credentials and audit/"
 tags:
+  - agent-run
   - generated
   - draft
   - P1

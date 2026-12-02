@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3212-EDIT-07 1. Deselect all ponds on the Edit form and save."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

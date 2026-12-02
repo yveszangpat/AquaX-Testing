@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3197-CALVAL-13 1. Enter a decimal separator per the locale/app configuration."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

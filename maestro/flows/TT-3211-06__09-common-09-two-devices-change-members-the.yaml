@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3211-COMMON-09 1. Two devices change members/the list while O1 is viewing."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3197-CALMODAL-02 1. Check the modal content."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

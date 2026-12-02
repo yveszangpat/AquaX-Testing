@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3212-RESEND-12 1. Switch the channel from Email to phone (or the reverse) before resend."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

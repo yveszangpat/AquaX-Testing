@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3214-FLOW-07 1. Create or update an assignment/ticket/alert after the release."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3214-UI-05 1. Check breadcrumbs related to Manager and Technician."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

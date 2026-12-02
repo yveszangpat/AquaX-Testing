@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3197-CALVAL-08 1. Enter negative alkalinity or above 500.0."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

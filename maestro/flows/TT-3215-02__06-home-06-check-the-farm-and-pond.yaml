@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3215-HOME-06 1. Check the farm and pond cards/summary on Home."
 tags:
+  - agent-run
   - generated
   - draft
   - P1

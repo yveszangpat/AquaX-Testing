@@ -9,6 +9,7 @@
 appId: ${APP_ID}
 name: "TC-3211-ACTION-02 1. Tap \"Thêm mới\" on the \"Kỹ thuật viên\" tab."
 tags:
+  - agent-run
   - generated
   - draft
   - P1
