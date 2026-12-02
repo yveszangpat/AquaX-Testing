@@ -1,0 +1,28 @@
+# TC-3216-FEED-07 · TT-3216-03 · P1 · Happy/E2E · GENERATED DRAFT
+# Task: #3216 §4.3 Pond detail – Feeding tab
+# Steps:
+#   1. Enter a valid actual amount that differs from the recommendation and submit.
+# Expected: The user's actual amount is saved. The system does not replace it with the recommendation, which is shown for reference only.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-3216-03-pond-detail-feeding-tab.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3216-FEED-07 1. Enter a valid actual amount that differs from the recommendation and submit."
+tags:
+  - generated
+  - draft
+  - P1
+  - writes-data
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3216-FEED-07 - write the steps in this flow"
+# TODO step 1: 1. Enter a valid actual amount that differs from the recommendation and submit.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/08-feed-07-enter-a-valid-actual-amount

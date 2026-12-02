@@ -1,0 +1,28 @@
+# TC-3197-ACCESS-07 · TT-3197-01 · P0 · Negative · GENERATED DRAFT
+# Task: #3197 §4.1 Permission and scope of actions
+# Steps:
+#   1. The device is not assigned to P1 or the sensor is not mapped to P1, but the client tries to submit.
+# Expected: The backend rejects it; the UI shows the context/mapping is invalid.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-3197-01-permission-and-scope-of-actions.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3197-ACCESS-07 1. The device is not assigned to P1 or the sensor is not mapped to P1, but the c"
+tags:
+  - generated
+  - draft
+  - P0
+  - writes-data
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3197-ACCESS-07 - write the steps in this flow"
+# TODO step 1: 1. The device is not assigned to P1 or the sensor is not mapped to P1, but the client tries to submit.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/07-access-07-the-device-is-not-assigned

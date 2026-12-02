@@ -1,0 +1,28 @@
+# TC-3195-DEVICE-05 · TT-3195-06 · P1 · Happy · GENERATED DRAFT
+# Task: #3195 §4.6 Devices and displayed status
+# Steps:
+#   1. There is an illustrative ON/OFF switch but Device Control is not integrated.
+# Expected: The switch is read-only/disabled and is not treated as a control action.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-3195-06-devices-and-displayed-status.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3195-DEVICE-05 1. There is an illustrative ON/OFF switch but Device Control is not integrated."
+tags:
+  - generated
+  - draft
+  - P1
+  - read-only
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3195-DEVICE-05 - write the steps in this flow"
+# TODO step 1: 1. There is an illustrative ON/OFF switch but Device Control is not integrated.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/05-device-05-there-is-an-illustrative-on

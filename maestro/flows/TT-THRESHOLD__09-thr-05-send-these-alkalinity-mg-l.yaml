@@ -1,0 +1,31 @@
+# TC-THR-05 · TT-THRESHOLD · P0 · Boundary · GENERATED DRAFT
+# Task: Water-quality alert thresholds (boundary values)
+# Steps:
+#   1. Send these Alkalinity (mg/L) values for P1 one reading at a time: 79 / 80 / 81 / 179 / 180 / 181.
+#   2. After each value, check the status colour and the Alerts tab.
+# Expected: 79 and 181 create an alert; the others do not
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-THRESHOLD-water-quality-alert-thresholds-boundary-values.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-THR-05 1. Send these Alkalinity (mg/L) values for P1 one reading at a time: 79 / 80 / 8"
+tags:
+  - generated
+  - draft
+  - P0
+  - writes-data
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-THR-05 - write the steps in this flow"
+# TODO step 1: 1. Send these Alkalinity (mg/L) values for P1 one reading at a time: 79 / 80 / 81 / 179 / 180 / 181.
+# TODO step 2: 2. After each value, check the status colour and the Alerts tab.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/09-thr-05-send-these-alkalinity-mg-l
+- takeScreenshot: ${SHOT_DIR}/10-thr-05-after-each-value-check-the

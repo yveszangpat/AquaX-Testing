@@ -1,0 +1,36 @@
+# TC-3212-AUTH-08 · TT-3212-01 · P0 · Boundary · GENERATED DRAFT
+# Task: #3212 §4.1 Permission, opening the form, fixed role
+# Steps:
+#   1. O1 opens the add-assistant form and enters valid data (does not save yet).
+#   2. On the web, the Admin revokes O1's permission to manage assistants.
+#   3. O1 taps Save.
+#   4. Check the assistant list and the list API.
+# Expected: Permission is checked at submit time, not only when the form opens.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-3212-01-permission-opening-the-form-fixed-role.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3212-AUTH-08 1. O1 opens the add-assistant form and enters valid data (does not save yet)."
+tags:
+  - generated
+  - draft
+  - P0
+  - writes-data
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3212-AUTH-08 - write the steps in this flow"
+# TODO step 1: 1. O1 opens the add-assistant form and enters valid data (does not save yet).
+# TODO step 2: 2. On the web, the Admin revokes O1's permission to manage assistants.
+# TODO step 3: 3. O1 taps Save.
+# TODO step 4: 4. Check the assistant list and the list API.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/09-auth-08-o1-opens-the-add-assistant
+- takeScreenshot: ${SHOT_DIR}/10-auth-08-on-the-web-the-admin
+- takeScreenshot: ${SHOT_DIR}/11-auth-08-o1-taps-save

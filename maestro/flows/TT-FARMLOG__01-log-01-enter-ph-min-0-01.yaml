@@ -1,0 +1,31 @@
+# TC-LOG-01 · TT-FARMLOG · P0 · Boundary · GENERATED DRAFT
+# Task: Manual farming log: limits and closed-crop protection
+# Steps:
+#   1. Enter pH = min − 0.01, min, max, max + 0.01 (one record each).
+#   2. Enter a note exactly at the character limit and at limit + 1.
+# Expected: Field boundaries are enforced correctly.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-FARMLOG-manual-farming-log-limits-and-closed.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-LOG-01 1. Enter pH = min − 0.01, min, max, max + 0.01 (one record each)."
+tags:
+  - generated
+  - draft
+  - P0
+  - read-only
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-LOG-01 - write the steps in this flow"
+# TODO step 1: 1. Enter pH = min − 0.01, min, max, max + 0.01 (one record each).
+# TODO step 2: 2. Enter a note exactly at the character limit and at limit + 1.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/01-log-01-enter-ph-min-0-01
+- takeScreenshot: ${SHOT_DIR}/02-log-01-enter-a-note-exactly-at

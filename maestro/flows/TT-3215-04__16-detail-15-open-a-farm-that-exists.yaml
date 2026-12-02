@@ -1,0 +1,28 @@
+# TC-3215-DETAIL-15 · TT-3215-04 · P2 · Happy · GENERATED DRAFT
+# Task: #3215 §4.4 Farm detail screen
+# Steps:
+#   1. Open a farm that exists but has no pond in scope, as U3 or after all assignments were removed.
+# Expected: A clear empty state is shown. No "Tạo Hồ nuôi" button.
+# Account: U3 -> ${U3_EMAIL} / ${U3_PASSWORD}
+# Test data codes: see test-tasks/TT-3215-04-farm-detail-screen.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3215-DETAIL-15 1. Open a farm that exists but has no pond in scope, as U3 or after all assignme"
+tags:
+  - generated
+  - draft
+  - P2
+  - read-only
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${U3_EMAIL}
+      PASSWORD: ${U3_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3215-DETAIL-15 - write the steps in this flow"
+# TODO step 1: 1. Open a farm that exists but has no pond in scope, as U3 or after all assignments were removed.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/16-detail-15-open-a-farm-that-exists

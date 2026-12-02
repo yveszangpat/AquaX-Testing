@@ -1,0 +1,28 @@
+# TC-3197-CAL-10 · TT-3197-07 · P0 · Negative · GENERATED DRAFT
+# Task: #3197 §4.7 Running calibration and refreshing data
+# Steps:
+#   1. The client sends a parameter outside the fields/data contract or changes sensorId to S2.
+# Expected: The backend rejects it; calibration is not applied to the wrong sensor/field.
+# Account: S2 -> ${S2_EMAIL} / ${S2_PASSWORD}
+# Test data codes: see test-tasks/TT-3197-07-running-calibration-and-refreshing-data.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3197-CAL-10 1. The client sends a parameter outside the fields/data contract or changes sens"
+tags:
+  - generated
+  - draft
+  - P0
+  - read-only
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${S2_EMAIL}
+      PASSWORD: ${S2_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3197-CAL-10 - write the steps in this flow"
+# TODO step 1: 1. The client sends a parameter outside the fields/data contract or changes sensorId to S2.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/10-cal-10-the-client-sends-a-parameter

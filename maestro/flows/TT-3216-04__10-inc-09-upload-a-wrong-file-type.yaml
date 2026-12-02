@@ -1,0 +1,28 @@
+# TC-3216-INC-09 · TT-3216-04 · P1 · Edge/UI · GENERATED DRAFT
+# Task: #3216 §4.4 Incident list and lifecycle
+# Steps:
+#   1. Upload a wrong file type, an oversized file, an upload with a network error; remove the failed file and retry with a valid one.
+# Expected: The bad file is detected. The user can remove/retry per design. The ticket is not submitted with a broken attachment if attachments are required.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-3216-04-incident-list-and-lifecycle.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3216-INC-09 1. Upload a wrong file type, an oversized file, an upload with a network error; "
+tags:
+  - generated
+  - draft
+  - P1
+  - writes-data
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3216-INC-09 - write the steps in this flow"
+# TODO step 1: 1. Upload a wrong file type, an oversized file, an upload with a network error; remove the failed file and retry with a valid one.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/10-inc-09-upload-a-wrong-file-type

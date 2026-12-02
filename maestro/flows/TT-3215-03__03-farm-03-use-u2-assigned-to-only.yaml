@@ -1,0 +1,28 @@
+# TC-3215-FARM-03 · TT-3215-03 · P1 · Edge · GENERATED DRAFT
+# Task: #3215 §4.3 Farm list screen
+# Steps:
+#   1. Use U2, assigned to only some ponds of F1.
+# Expected: F1 is shown or hidden according to the confirmed policy; seeing the farm name does not imply access to all its ponds.
+# Account: U2 -> ${U2_EMAIL} / ${U2_PASSWORD}
+# Test data codes: see test-tasks/TT-3215-03-farm-list-screen.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3215-FARM-03 1. Use U2, assigned to only some ponds of F1."
+tags:
+  - generated
+  - draft
+  - P1
+  - read-only
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${U2_EMAIL}
+      PASSWORD: ${U2_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3215-FARM-03 - write the steps in this flow"
+# TODO step 1: 1. Use U2, assigned to only some ponds of F1.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/03-farm-03-use-u2-assigned-to-only

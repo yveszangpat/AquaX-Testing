@@ -1,0 +1,28 @@
+# TC-3187-COMMON-05 · TT-3187-08 · P2 · Edge · GENERATED DRAFT
+# Task: #3187 §4.8 Loading, errors and sync
+# Steps:
+#   1. The app goes to background/resumes after settings were changed on another device.
+# Expected: Settings reload per user and are not overwritten by stale local values.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-3187-08-loading-errors-and-sync.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3187-COMMON-05 1. The app goes to background/resumes after settings were changed on another dev"
+tags:
+  - generated
+  - draft
+  - P2
+  - read-only
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3187-COMMON-05 - write the steps in this flow"
+# TODO step 1: 1. The app goes to background/resumes after settings were changed on another device.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/05-common-05-the-app-goes-to-background

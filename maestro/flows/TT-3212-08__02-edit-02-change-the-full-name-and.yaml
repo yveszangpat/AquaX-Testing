@@ -1,0 +1,28 @@
+# TC-3212-EDIT-02 · TT-3212-08 · P1 · Happy · GENERATED DRAFT
+# Task: #3212 §4.8 Editing a pond assistant
+# Steps:
+#   1. Change the full name and save.
+# Expected: Profile/card update correctly; the password is not reset and no credentials are sent.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-3212-08-editing-a-pond-assistant.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3212-EDIT-02 1. Change the full name and save."
+tags:
+  - generated
+  - draft
+  - P1
+  - writes-data
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3212-EDIT-02 - write the steps in this flow"
+# TODO step 1: 1. Change the full name and save.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/02-edit-02-change-the-full-name-and

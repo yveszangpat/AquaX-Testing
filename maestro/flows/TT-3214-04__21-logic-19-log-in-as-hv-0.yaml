@@ -1,0 +1,36 @@
+# TC-3214-LOGIC-19 · TT-3214-04 · P0 · Boundary · GENERATED DRAFT
+# Task: #3214 §4.4 Logic, permission and backward compatibility preserved
+# Steps:
+#   1. Log in as HV-0 and open the pond list.
+#   2. Log in as HV-1, open the pond list, then open P1's detail.
+#   3. As HV-1, edit the deep link/request to P2's pondId.
+#   4. Log in as HV-N and open the pond list.
+# Expected: Data scope at all three boundary values (0, 1, all) is the same as before the release; only the role label changes.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-3214-04-logic-permission-and-backward-compatibility-preserved.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3214-LOGIC-19 1. Log in as HV-0 and open the pond list."
+tags:
+  - generated
+  - draft
+  - P0
+  - writes-data
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3214-LOGIC-19 - write the steps in this flow"
+# TODO step 1: 1. Log in as HV-0 and open the pond list.
+# TODO step 2: 2. Log in as HV-1, open the pond list, then open P1's detail.
+# TODO step 3: 3. As HV-1, edit the deep link/request to P2's pondId.
+# TODO step 4: 4. Log in as HV-N and open the pond list.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/21-logic-19-log-in-as-hv-0
+- takeScreenshot: ${SHOT_DIR}/22-logic-19-log-in-as-hv-1
+- takeScreenshot: ${SHOT_DIR}/24-logic-19-log-in-as-hv-n

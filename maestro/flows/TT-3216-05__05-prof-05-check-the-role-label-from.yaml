@@ -1,0 +1,28 @@
+# TC-3216-PROF-05 · TT-3216-05 · P2 · Happy/UI · GENERATED DRAFT
+# Task: #3216 §4.5 Profile screen
+# Steps:
+#   1. Check the role label from other profile entry points in the task scope, if any.
+# Expected: The "Hỗ trợ viên" label is consistent; nowhere shows "Chủ trang trại" or the old label.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-3216-05-profile-screen.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3216-PROF-05 1. Check the role label from other profile entry points in the task scope, if an"
+tags:
+  - generated
+  - draft
+  - P2
+  - read-only
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3216-PROF-05 - write the steps in this flow"
+# TODO step 1: 1. Check the role label from other profile entry points in the task scope, if any.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/05-prof-05-check-the-role-label-from

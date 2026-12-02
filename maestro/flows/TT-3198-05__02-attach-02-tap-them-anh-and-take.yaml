@@ -1,0 +1,29 @@
+# TC-3198-ATTACH-02 · TT-3198-05 · P2 · Happy · GENERATED DRAFT
+# Task: #3198 §4.5 Attached photos
+# Steps:
+#   1. Tap "Thêm ảnh" and take a photo with the camera when permission is granted.
+# Expected: The photo is added with the correct thumbnail and linked to the current form.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-3198-05-attached-photos.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3198-ATTACH-02 1. Tap \"Thêm ảnh\" and take a photo with the camera when permission is granted."
+tags:
+  - generated
+  - draft
+  - P2
+  - writes-data
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3198-ATTACH-02 - write the steps in this flow"
+# TODO step 1: 1. Tap "Thêm ảnh" and take a photo with the camera when permission is granted.
+# - tapOn: "(?i)Thêm ảnh"
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/02-attach-02-tap-them-anh-and-take

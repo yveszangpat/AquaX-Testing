@@ -1,0 +1,28 @@
+# TC-3197-CMD-10 · TT-3197-03 · P0 · Edge · GENERATED DRAFT
+# Task: #3197 §4.3 Confirmation modal and manual command
+# Steps:
+#   1. The device does not respond until the timeout.
+# Expected: The command becomes Timeout/Failed per the contract, the UI shows no success, a device alert links to the command log, and retry follows the rule.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-3197-03-confirmation-modal-and-manual-command.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3197-CMD-10 1. The device does not respond until the timeout."
+tags:
+  - generated
+  - draft
+  - P0
+  - read-only
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3197-CMD-10 - write the steps in this flow"
+# TODO step 1: 1. The device does not respond until the timeout.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/10-cmd-10-the-device-does-not-respond

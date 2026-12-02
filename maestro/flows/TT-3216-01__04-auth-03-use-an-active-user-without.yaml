@@ -1,0 +1,28 @@
+# TC-3216-AUTH-03 · TT-3216-01 · P0 · Negative/UI · GENERATED DRAFT
+# Task: #3216 §4.1 Access, authorization and data scope
+# Steps:
+#   1. Use an Active user without the assistant role to open the screens.
+# Expected: The app blocks access or applies the actual role's permissions. Owner permissions are not inherited by default.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-3216-01-access-authorization-and-data-scope.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3216-AUTH-03 1. Use an Active user without the assistant role to open the screens."
+tags:
+  - generated
+  - draft
+  - P0
+  - read-only
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3216-AUTH-03 - write the steps in this flow"
+# TODO step 1: 1. Use an Active user without the assistant role to open the screens.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/04-auth-03-use-an-active-user-without

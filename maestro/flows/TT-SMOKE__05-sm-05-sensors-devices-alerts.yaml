@@ -1,0 +1,30 @@
+# TC-SM-05 · TT-SMOKE · P0 · read-only
+# 1. Open a pond detail with sensor data.  2. Open the devices section and the Alerts tab.
+# Expected: the flow completes without errors.
+# Data: AQX_DATA_FARM_NAME, AQX_DATA_POND_NAME (pond with sensor data and at least one device).
+# Labels "Thiết bị & Cảm biến" (TT-3198-02) and "Cảnh báo" (TT-3216-02) come from the task files.
+appId: ${APP_ID}
+name: TC-SM-05 Water metrics, devices and alerts
+tags:
+  - smoke
+  - read-only
+  - draft
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- runFlow: ../subflows/open-pond.yaml
+- assertVisible: "(?i).*pH.*"                    # one of the six water metrics (US-WM-002)
+- takeScreenshot: ${SHOT_DIR}/09-sm-05-open-a-pond-detail-with
+- scrollUntilVisible:
+    element: "(?i)thiết bị & cảm biến"
+    direction: DOWN
+    timeout: 15000
+- assertVisible: "(?i).*\\d+/\\d+ online.*"      # device online counter, e.g. "5/6 online"
+- tapOn: "(?i)cảnh báo"
+- waitForAnimationToEnd
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/10-sm-05-open-the-devices-section-and

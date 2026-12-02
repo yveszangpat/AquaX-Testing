@@ -1,0 +1,28 @@
+# TC-3213-COM-05 · TT-3213-07 · P1 · Negative · GENERATED DRAFT
+# Task: #3213 §4.7 Loading, empty state, retry and error handling
+# Steps:
+#   1. The network drops while saving an assignment, deactivating, reactivating or deleting.
+# Expected: An error is shown. The mutation is not retried repeatedly without checking request status/idempotency.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-3213-07-loading-empty-state-retry-and-error.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3213-COM-05 1. The network drops while saving an assignment, deactivating, reactivating or d"
+tags:
+  - generated
+  - draft
+  - P1
+  - read-only
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3213-COM-05 - write the steps in this flow"
+# TODO step 1: 1. The network drops while saving an assignment, deactivating, reactivating or deleting.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/05-com-05-the-network-drops-while-saving

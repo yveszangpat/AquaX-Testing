@@ -1,0 +1,28 @@
+# TC-3196-DEVICE-05 · TT-3196-06 · P1 · Happy · GENERATED DRAFT
+# Task: #3196 §4.6 Devices
+# Steps:
+#   1. The UI has a device switch but this task has no control permission.
+# Expected: The switch is read-only/disabled and not treated as a control action.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-3196-06-devices.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3196-DEVICE-05 1. The UI has a device switch but this task has no control permission."
+tags:
+  - generated
+  - draft
+  - P1
+  - read-only
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3196-DEVICE-05 - write the steps in this flow"
+# TODO step 1: 1. The UI has a device switch but this task has no control permission.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/05-device-05-the-ui-has-a-device

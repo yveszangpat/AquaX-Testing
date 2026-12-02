@@ -1,0 +1,12 @@
+*.local.env
+.env
+test-reports/*/
+!test-reports/README.md
+
+# macOS / editor clutter
+.DS_Store
+.vscode/
+.idea/
+
+# Claude Code: personal settings stay local; .claude/skills is shared
+.claude/settings.local.json

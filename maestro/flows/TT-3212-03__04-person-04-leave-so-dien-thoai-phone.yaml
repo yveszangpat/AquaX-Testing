@@ -1,0 +1,28 @@
+# TC-3212-PERSON-04 · TT-3212-03 · P0 · Negative · GENERATED DRAFT
+# Task: #3212 §4.3 Personal information validation
+# Steps:
+#   1. Leave "Số điện thoại" (phone) empty on the Add form.
+# Expected: Submit is blocked; an error shows at the phone field.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-3212-03-personal-information-validation.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3212-PERSON-04 1. Leave \"Số điện thoại\" (phone) empty on the Add form."
+tags:
+  - generated
+  - draft
+  - P0
+  - writes-data
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3212-PERSON-04 - write the steps in this flow"
+# TODO step 1: 1. Leave "Số điện thoại" (phone) empty on the Add form.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/04-person-04-leave-so-dien-thoai-phone

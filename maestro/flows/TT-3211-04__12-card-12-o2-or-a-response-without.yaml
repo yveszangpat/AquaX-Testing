@@ -1,0 +1,28 @@
+# TC-3211-CARD-12 · TT-3211-04 · P0 · Negative · GENERATED DRAFT
+# Task: #3211 §4.4 Member card and displayed data
+# Steps:
+#   1. O2, or a response without contact permission, tries to view the card.
+# Expected: Sensitive phone/email is hidden or not returned by the backend; not relying only on CSS hiding.
+# Account: O2 -> ${O2_EMAIL} / ${O2_PASSWORD}
+# Test data codes: see test-tasks/TT-3211-04-member-card-and-displayed-data.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3211-CARD-12 1. O2, or a response without contact permission, tries to view the card."
+tags:
+  - generated
+  - draft
+  - P0
+  - read-only
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${O2_EMAIL}
+      PASSWORD: ${O2_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3211-CARD-12 - write the steps in this flow"
+# TODO step 1: 1. O2, or a response without contact permission, tries to view the card.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/12-card-12-o2-or-a-response-without

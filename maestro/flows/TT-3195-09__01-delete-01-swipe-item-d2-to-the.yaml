@@ -1,0 +1,28 @@
+# TC-3195-DELETE-01 · TT-3195-09 · P1 · Happy · GENERATED DRAFT
+# Task: #3195 §4.9 Deleting a device by swiping left
+# Steps:
+#   1. Swipe item D2 to the left.
+# Expected: The delete action shows for D2 only, not other items.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-3195-09-deleting-a-device-by-swiping-left.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3195-DELETE-01 1. Swipe item D2 to the left."
+tags:
+  - generated
+  - draft
+  - P1
+  - read-only
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3195-DELETE-01 - write the steps in this flow"
+# TODO step 1: 1. Swipe item D2 to the left.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/01-delete-01-swipe-item-d2-to-the

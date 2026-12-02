@@ -1,0 +1,28 @@
+# TC-3212-PERSON-12 · TT-3212-03 · P1 · Edge · GENERATED DRAFT
+# Task: #3212 §4.3 Personal information validation
+# Steps:
+#   1. Enter a valid email, then clear it on the Edit form without choosing Email for resend.
+# Expected: Saving is allowed if policy permits; the password is not reset and no credentials are sent automatically.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-3212-03-personal-information-validation.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3212-PERSON-12 1. Enter a valid email, then clear it on the Edit form without choosing Email fo"
+tags:
+  - generated
+  - draft
+  - P1
+  - writes-data
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3212-PERSON-12 - write the steps in this flow"
+# TODO step 1: 1. Enter a valid email, then clear it on the Edit form without choosing Email for resend.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/12-person-12-enter-a-valid-email-then

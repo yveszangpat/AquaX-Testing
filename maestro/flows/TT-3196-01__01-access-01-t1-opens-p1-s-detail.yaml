@@ -1,0 +1,28 @@
+# TC-3196-ACCESS-01 · TT-3196-01 · P0 · Happy · GENERATED DRAFT
+# Task: #3196 §4.1 Permission and data scope
+# Steps:
+#   1. T1 opens P1's detail from "Ao nuôi của tôi" (my ponds).
+# Expected: Loads the correct P1 data within T1's scope.
+# Account: T1 -> ${TECHNICIAN_EMAIL} / ${TECHNICIAN_PASSWORD}
+# Test data codes: see test-tasks/TT-3196-01-permission-and-data-scope.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3196-ACCESS-01 1. T1 opens P1's detail from \"Ao nuôi của tôi\" (my ponds)."
+tags:
+  - generated
+  - draft
+  - P0
+  - read-only
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${TECHNICIAN_EMAIL}
+      PASSWORD: ${TECHNICIAN_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3196-ACCESS-01 - write the steps in this flow"
+# TODO step 1: 1. T1 opens P1's detail from "Ao nuôi của tôi" (my ponds).
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/01-access-01-t1-opens-p1-s-detail

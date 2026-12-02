@@ -1,0 +1,29 @@
+# TC-3213-DELETE-06 · TT-3213-05 · P1 · Happy · GENERATED DRAFT
+# Task: #3213 §4.5 Deleting a pond assistant
+# Steps:
+#   1. Tap "Hủy" in the delete pop-up.
+# Expected: The pop-up closes. The member still exists as Deactivated; assignments/history unchanged.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-3213-05-deleting-a-pond-assistant.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3213-DELETE-06 1. Tap \"Hủy\" in the delete pop-up."
+tags:
+  - generated
+  - draft
+  - P1
+  - writes-data
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3213-DELETE-06 - write the steps in this flow"
+# TODO step 1: 1. Tap "Hủy" in the delete pop-up.
+# - tapOn: "(?i)Hủy"
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/07-delete-06-tap-huy-in-the-delete

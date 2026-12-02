@@ -1,0 +1,51 @@
+# AquaX testing — instructions for the AI agent
+
+Test set for AquaX (shrimp-farm app): iOS app, Android app (scope open, Q-14), admin web, API.
+Plan: `TestPlan_AquaX.md` (AQX-TP-001 v2.1, RTM in §17). Work packages: `test-tasks/TT-*.md` (116 tasks,
+1,109 cases). Evidence and report rules: `test-reports/README.md`. Human guide (Thai): `คู่มือการเทส.md`.
+
+## Rules (always)
+
+- **Runs go to the Dev/UAT environment only** (`AQX_WEB_URL`, `AQX_API_BASE`, the build in `AQX_IOS_APP` /
+  `AQX_ANDROID_APK`), never production. Run the tests when asked; no extra approval step.
+- **Accounts only from `aquax-accounts.local.env`, only on Dev/UAT, never production.** Log in with
+  `tools/agent-login.sh` (app: password never shown; web: saved Playwright session) or type the test account in the
+  browser. Never print, copy or commit the env file or `playwright/.auth/` (live tokens). No password, token, OTP or
+  login email in a report, log, chat or screenshot; reports name data codes (O1, U1, T1). Log in before recording.
+- **Never change application code or data to make a case pass. Never invent a result**: not run = BLOCKED / NOT RUN.
+- Data-changing cases only with dedicated test accounts, never the App Store demo accounts (RSK-010).
+  API calls need written permission (Q-18).
+- **No stable selector → no script.** A case is scripted only when every element has a testID or a stable hook
+  (`playwright/WEB-SELECTORS.md`); otherwise `tools/route-to-agent.py` hands it to the AI agent (`test-report-run`).
+- Bugs get report IDs `BUG-<TASK>-NN` / `OBS-<TASK>-NN` (reuse + "(repeat)"). The team Bugs List is a shared
+  sheet: add rows only when the user asks in the session, then record the row ID as `bugs_list_id`.
+
+## Which skill
+
+| The user wants | Skill |
+|---|---|
+| Finish draft scripts: read the real screen, write steps and selectors, run until stable, fill `AQX_DATA_*` | `selector-calibrate` |
+| Run the automated scripts (Maestro app flows, Playwright web / API) and read the result | `test-script-run` |
+| Run cases by hand (no script yet, draft, script FAIL to confirm) in browser / Simulator / emulator | `test-report-run` |
+| Check a report folder before calling a task done | `test-report-check` |
+| Round summary, pass rates, bug register, Go / No-go | `test-report-summary` |
+
+Usual order for a task: `selector-calibrate` (while the scripts are drafts) → `test-script-run` → `test-report-run` for the cases still NOT AUTOMATED / MANUAL / NOT RUN
+and to confirm script FAILs → `test-report-check` → at the end of the round `test-report-summary`.
+
+## Where things are
+
+| Path | What |
+|---|---|
+| `maestro/run.sh`, `maestro/run-android.sh`, `maestro/flows/` | App runner and flows (most are `draft`) |
+| `playwright/` (`tests/`, `pages/`, `fixtures/`, `support/`) | Web and API specs, Page Objects; run from `playwright/` |
+| `playwright/support/locators.ts`, `playwright/WEB-SELECTORS.md`, `npm run selectors` | Web hooks without testIDs, and a health check of them |
+| `tools/route-to-agent.py` | Hand cases with no stable selector to the agent (and `--back`) |
+| `tools/agent-login.sh`, `playwright/scripts/ui-snapshot.mjs` | Log in as a data code; print a web page's roles / labels / testIDs |
+| `playwright/playwright-automation-guide.md` | Team rules for writing Playwright tests |
+| `tools/write-reports.py` | Writes `test-report.md` from Maestro, Playwright and `agent-results.json` |
+| `tools/report-lint.py` | Checks report folders; `--all --catalog --json` for summaries |
+| `tools/preflight.sh`, `tools/stability.sh`, `tools/results-to-csv.py` | Pre-run check, flakiness check, CSV for the sheet |
+| `SCRIPT-INDEX.md` | Every case → its script (or `manual`) |
+| `manual/REAL-IPHONE-CASES.md` | Cases that need a real iPhone (push, camera, offline) |
+| `test-reports/<Task-ID>/`, `test-reports/android/<Task-ID>/` | Evidence per task (git-ignored) |

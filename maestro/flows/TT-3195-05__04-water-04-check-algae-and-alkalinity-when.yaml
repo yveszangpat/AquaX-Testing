@@ -1,0 +1,28 @@
+# TC-3195-WATER-04 · TT-3195-05 · P1 · Happy · GENERATED DRAFT
+# Task: #3195 §4.5 Water quality indicators
+# Steps:
+#   1. Check algae and alkalinity when the source supports them.
+# Expected: Shown correctly, or a placeholder if the source does not support them.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-3195-05-water-quality-indicators.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3195-WATER-04 1. Check algae and alkalinity when the source supports them."
+tags:
+  - generated
+  - draft
+  - P1
+  - read-only
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3195-WATER-04 - write the steps in this flow"
+# TODO step 1: 1. Check algae and alkalinity when the source supports them.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/04-water-04-check-algae-and-alkalinity-when

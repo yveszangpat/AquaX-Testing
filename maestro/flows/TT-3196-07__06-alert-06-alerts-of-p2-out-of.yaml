@@ -1,0 +1,28 @@
+# TC-3196-ALERT-06 · TT-3196-07 · P0 · Negative · GENERATED DRAFT
+# Task: #3196 §4.7 Active alerts
+# Steps:
+#   1. Alerts of P2/out-of-scope devices are returned in the response.
+# Expected: Not rendered and not included in counts/links/detail.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-3196-07-active-alerts.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3196-ALERT-06 1. Alerts of P2/out-of-scope devices are returned in the response."
+tags:
+  - generated
+  - draft
+  - P0
+  - read-only
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3196-ALERT-06 - write the steps in this flow"
+# TODO step 1: 1. Alerts of P2/out-of-scope devices are returned in the response.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/06-alert-06-alerts-of-p2-out-of

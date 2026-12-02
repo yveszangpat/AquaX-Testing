@@ -1,0 +1,28 @@
+# TC-3195-CROP-04 · TT-3195-04 · P0 · Negative · GENERATED DRAFT
+# Task: #3195 §4.4 Current farming cycle
+# Steps:
+#   1. The backend returns two active crops for P1.
+# Expected: Two crops are not shown at once; the inconsistency is handled per policy.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-3195-04-current-farming-cycle.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3195-CROP-04 1. The backend returns two active crops for P1."
+tags:
+  - generated
+  - draft
+  - P0
+  - read-only
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3195-CROP-04 - write the steps in this flow"
+# TODO step 1: 1. The backend returns two active crops for P1.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/04-crop-04-the-backend-returns-two-active

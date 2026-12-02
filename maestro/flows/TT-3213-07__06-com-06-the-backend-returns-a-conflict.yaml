@@ -1,0 +1,28 @@
+# TC-3213-COM-06 · TT-3213-07 · P1 · Edge · GENERATED DRAFT
+# Task: #3213 §4.7 Loading, empty state, retry and error handling
+# Steps:
+#   1. The backend returns a conflict because the member/assignment changed on another device.
+# Expected: The conflict is shown clearly, the latest data is refreshed, and the other device's change is not overwritten.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-3213-07-loading-empty-state-retry-and-error.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3213-COM-06 1. The backend returns a conflict because the member/assignment changed on anoth"
+tags:
+  - generated
+  - draft
+  - P1
+  - read-only
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3213-COM-06 - write the steps in this flow"
+# TODO step 1: 1. The backend returns a conflict because the member/assignment changed on another device.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/06-com-06-the-backend-returns-a-conflict

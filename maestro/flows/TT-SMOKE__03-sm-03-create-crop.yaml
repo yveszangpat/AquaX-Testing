@@ -1,0 +1,39 @@
+# TC-SM-03 · TT-SMOKE · P0 · writes-data
+# 1. In a pond detail with no active crop, choose create crop and enter valid data.  2. Save.
+# Expected: the flow completes without errors; the pond then shows the new crop.
+# Data: AQX_DATA_FARM_NAME, AQX_DATA_POND_NO_CROP (a pond with no active crop - it gets one after this run,
+#       so reset or change the pond before the next run).
+# DRAFT: the create-crop button and form field labels are not in the docs. US-FP-004 names the admin as the
+#        actor; if owners cannot create crops on mobile, switch the login to ${ADMIN_EMAIL} / ${ADMIN_PASSWORD}.
+appId: ${APP_ID}
+name: TC-SM-03 Create a crop in a pond with no active crop
+tags:
+  - smoke
+  - writes-data
+  - draft
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- runFlow:
+    file: ../subflows/open-pond.yaml
+    env:
+      POND_NAME: ${POND_NO_CROP}
+- assertVisible: "(?i)chưa có vụ nuôi hiện tại"  # precondition: no active crop (TT-3195-04)
+- tapOn: "(?i).*(tạo vụ nuôi|thêm vụ nuôi|vụ nuôi mới|create crop).*"   # TODO calibrate
+- waitForAnimationToEnd
+- evalScript: ${output.cropName = 'SMOKE-' + new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '')}
+- tapOn: "(?i).*(tên vụ|crop name).*"           # TODO calibrate: crop name field
+- inputText: ${output.cropName}
+- tapOn: "(?i).*(số lượng|mật độ|con giống|stocking).*"   # TODO calibrate: stocking quantity field
+- inputText: "100000"
+- hideKeyboard
+- takeScreenshot: ${SHOT_DIR}/05-sm-03-in-a-pond-detail-with
+- tapOn: "(?i)(lưu|tạo|xác nhận|save)"
+- waitForAnimationToEnd
+- runFlow: ../subflows/assert-no-error.yaml
+- assertNotVisible: "(?i)chưa có vụ nuôi hiện tại"
+- takeScreenshot: ${SHOT_DIR}/06-sm-03-save

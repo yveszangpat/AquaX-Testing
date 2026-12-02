@@ -1,0 +1,28 @@
+# TC-3198-SECTION-14 · TT-3198-02 · P2 · Edge · GENERATED DRAFT
+# Task: #3198 §4.2 Devices & Sensors section and online overview
+# Steps:
+#   1. Device data updates between loads, with different timestamps.
+# Expected: The UI shows the latest source timestamp from the response, not the page-load time.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-3198-02-devices-and-sensors-section-and-online.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3198-SECTION-14 1. Device data updates between loads, with different timestamps."
+tags:
+  - generated
+  - draft
+  - P2
+  - read-only
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3198-SECTION-14 - write the steps in this flow"
+# TODO step 1: 1. Device data updates between loads, with different timestamps.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/14-section-14-device-data-updates-between-loads

@@ -1,0 +1,28 @@
+# TC-3212-CHANNEL-05 · TT-3212-04 · P1 · Negative · GENERATED DRAFT
+# Task: #3212 §4.4 Choosing the channel to send login details
+# Steps:
+#   1. Choose Email but leave the email empty.
+# Expected: Submit is blocked; an error shows at Email with a suitable message, e.g. "Email không hợp lệ" (invalid email).
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-3212-04-choosing-the-channel-to-send-login.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3212-CHANNEL-05 1. Choose Email but leave the email empty."
+tags:
+  - generated
+  - draft
+  - P1
+  - read-only
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3212-CHANNEL-05 - write the steps in this flow"
+# TODO step 1: 1. Choose Email but leave the email empty.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/05-channel-05-choose-email-but-leave-the

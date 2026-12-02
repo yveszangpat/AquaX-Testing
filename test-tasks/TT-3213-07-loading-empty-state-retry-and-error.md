@@ -1,0 +1,114 @@
+# TT-3213-07 — #3213 §4.7 Loading, empty state, retry and error handling
+
+| | |
+|---|---|
+| Ticket | #3213 – Assign ponds, suspend, activate, delete pond assistant |
+| Section | §4.7 Loading, empty state, retry and error handling |
+| Verifies | US-AU-004, US-NFR-006 · AC-02, AC-11 · FR-01-004, NFR-11 |
+| Trace fit | Partial – closest user story; BA to confirm (Q-19) |
+| Surface | iOS app – Maestro on iOS Simulator |
+| Phase | Phase 2 (cases also in Phase 3) |
+| Priority | P0 (cases: P0 1 · P1 4 · P2 4) |
+| Depends on | TT-SMOKE |
+| Cases | 9 |
+| Video | required (contains P0 / smoke / integration cases) |
+| Evidence folder | `test-reports/TT-3213-07/` |
+| Status | pending |
+
+## Goal
+
+Prove that **loading, empty state, retry and error handling** in ticket #3213 behaves as the ticket, the user stories and the requirements below require, for every role and data-scope condition listed in the cases.
+
+## Traceability (why each case exists)
+
+| Case | Created to verify (user story) | Acceptance criterion | Requirement | Fit |
+|---|---|---|---|---|
+| TC-3213-COM-01 | US-AU-004, US-NFR-006 | AC-02, AC-11 | FR-01-004, NFR-11 | Partial |
+| TC-3213-COM-02 | US-AU-004, US-NFR-006 | AC-02, AC-11 | FR-01-004, NFR-11 | Partial |
+| TC-3213-COM-03 | US-AU-004, US-NFR-006 | AC-02, AC-11 | FR-01-004, NFR-11 | Partial |
+| TC-3213-COM-04 | US-AU-004, US-NFR-006 | AC-02, AC-11 | FR-01-004, NFR-11 | Partial |
+| TC-3213-COM-05 | US-AU-004, US-NFR-006 | AC-02, AC-11 | FR-01-004, NFR-11 | Partial |
+| TC-3213-COM-06 | US-AU-004, US-NFR-006 | AC-02, AC-11 | FR-01-004, NFR-11 | Partial |
+| TC-3213-COM-07 | US-AU-004, US-NFR-006 | AC-02, AC-11 | FR-01-004, NFR-11 | Partial |
+| TC-3213-COM-08 | US-AU-004, US-NFR-006 | AC-02, AC-11 | FR-01-004, NFR-11 | Partial |
+| TC-3213-COM-09 | US-AU-004, US-NFR-006 | AC-02, AC-11 | FR-01-004, NFR-11 | Partial |
+
+Story and AC text:
+
+- **US-AU-004** — As an admin, I want to create and edit users with roles, so that the organization can onboard operators safely.
+- **US-NFR-006** — As a mobile user, I want basic offline/low-connectivity behavior, so that field entry is still usable.
+- **AC-02** — Admin farm, pond, crop, user, KTV, sensor/device and threshold workflows
+- **AC-11** — Mobile notifications, quick field entry, device control and offline cache/sync
+
+## Test environment
+
+| | |
+|---|---|
+| iOS app | bundle `com.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI |
+| Accounts | from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below |
+| Build record | build number and environment (Dev / UAT) written at the top of `test-report.md` |
+| Recording | iOS: `xcrun simctl io booted recordVideo` |
+
+## Test data
+
+- Data as described in the steps; no data-set code.
+- No real personal data; synthetic names, phones and emails only.
+
+## Cases
+
+| # | Case | Type | Priority | Steps | Expected result | Evidence |
+|---|---|---|---|---|---|---|
+| 1 | TC-3213-COM-01 | Happy | P2 | 1. Open the assign-pond modal while farm/pond data is loading. | Shows a loading state; saving is blocked until the list and scope are ready. | `screenshots/01-com-01-open-the-assign-pond-modal.png` |
+| 2 | TC-3213-COM-02 | Happy | P2 | 1. Open the modal with a farm that has no valid pond in scope. | Shows a suitable empty state; out-of-scope ponds are not shown to fill it. | `screenshots/02-com-02-open-the-modal-with-a.png` |
+| 3 | TC-3213-COM-03 | Negative | P1 | 1. The farm/pond API returns timeout/5xx. | Shows an error state with Retry; no old data of unknown freshness is rendered. | `attachments/03-com-03-the-farm-pond-api-returns.json` |
+| 4 | TC-3213-COM-04 | Edge | P2 | 1. The API returns duplicate ponds or ponds with a mismatched farmId. | The client removes/logs abnormal data per policy; no duplicate checkboxes or assignments to the wrong farm. | `attachments/04-com-04-the-api-returns-duplicate-ponds.json` |
+| 5 | TC-3213-COM-05 | Negative | P1 | 1. The network drops while saving an assignment, deactivating, reactivating or deleting. | An error is shown. The mutation is not retried repeatedly without checking request status/idempotency. | `screenshots/05-com-05-the-network-drops-while-saving.png` |
+| 6 | TC-3213-COM-06 | Edge | P1 | 1. The backend returns a conflict because the member/assignment changed on another device. | The conflict is shown clearly, the latest data is refreshed, and the other device's change is not overwritten. | `screenshots/06-com-06-the-backend-returns-a-conflict.png` |
+| 7 | TC-3213-COM-07 | Edge | P1 | 1. The member's status changes while a pop-up is open. | On submit, the app/backend checks the latest state and blocks transitions that are no longer valid. | `screenshots/07-com-07-the-member-s-status-changes.png` |
+| 8 | TC-3213-COM-08 | Negative | P0 | 1. The API returns partial success for deactivate or reactivate, e.g. status changed but access not synced. | The UI shows a needs-action/partial-failure state; it does not report full success while authorization is wrong. | `attachments/08-com-08-the-api-returns-partial-success.json` |
+| 9 | TC-3213-COM-09 | Edge | P2 | 1. Tap back/close the modal, switch tabs or resume the app while a mutation is pending. | The action is handled safely; error/result is not lost, the mutation is not resent, and the UI ends in sync with the backend. | `screenshots/09-com-09-tap-back-close-the-modal.png` |
+
+## How to test
+
+1. Read `test-reports/README.md`. Create `test-reports/TT-3213-07/` with `screenshots/`, `video/`, `attachments/`.
+2. Confirm the build number and environment; load the accounts named in **Test data** from `aquax-accounts.local.env` (do not print them).
+3. Start the recording: `video/TT-3213-07.mp4` (iOS: `xcrun simctl io booted recordVideo test-reports/TT-3213-07/video/TT-3213-07.mp4`; web: Playwright `recordVideo` + screen recording with the URL bar visible).
+4. For each row in **Cases**, in order: log in / switch to the account the case names, perform the numbered steps, then save the evidence file named in the row at the moment the expected result is (or is not) visible.
+   - Screenshots show the whole screen (web: URL bar visible).
+   - API steps: save request and response (status + body, token masked) as the `.json` in `attachments/`.
+   - A step that cannot run (missing data, open BA question, blocking bug) → mark the case **BLOCKED** with the reason; continue with the next case.
+5. Stop the recording after the last case; the video ends on the summary of results.
+6. Write `test-report.md` from the template in `test-reports/README.md`: one row per case, embedded screenshots, video link, bug table.
+7. For each FAIL: log the bug in the team Bugs List and write its ID in the report row; update the case result in the RTM (test plan §17) via the report. **Never change application code or data to make a case pass.**
+
+## Expected results
+
+| # | Case | Pass when | If it fails |
+|---|---|---|---|
+| 1 | TC-3213-COM-01 | Shows a loading state; saving is blocked until the list and scope are ready. | P2 – UI, recovery or minor behaviour |
+| 2 | TC-3213-COM-02 | Shows a suitable empty state; out-of-scope ponds are not shown to fill it. | P2 – UI, recovery or minor behaviour |
+| 3 | TC-3213-COM-03 | Shows an error state with Retry; no old data of unknown freshness is rendered. | P1 – main flow / key acceptance criterion |
+| 4 | TC-3213-COM-04 | The client removes/logs abnormal data per policy; no duplicate checkboxes or assignments to the wrong farm. | P2 – UI, recovery or minor behaviour |
+| 5 | TC-3213-COM-05 | An error is shown. The mutation is not retried repeatedly without checking request status/idempotency. | P1 – main flow / key acceptance criterion |
+| 6 | TC-3213-COM-06 | The conflict is shown clearly, the latest data is refreshed, and the other device's change is not overwritten. | P1 – main flow / key acceptance criterion |
+| 7 | TC-3213-COM-07 | On submit, the app/backend checks the latest state and blocks transitions that are no longer valid. | P1 – main flow / key acceptance criterion |
+| 8 | TC-3213-COM-08 | The UI shows a needs-action/partial-failure state; it does not report full success while authorization is wrong. | P0 – blocks access or exposes out-of-scope data |
+| 9 | TC-3213-COM-09 | The action is handled safely; error/result is not lost, the mutation is not resent, and the UI ends in sync with the backend. | P2 – UI, recovery or minor behaviour |
+
+## Test artifacts
+
+Folder `test-reports/TT-3213-07/` (layout and naming in `test-reports/README.md`).
+
+| Path | Must show |
+|---|---|
+| `test-report.md` | verdict, build, environment, 9 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
+| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (9 files in total) |
+| `attachments/NN-<case>-<step>.json` | request + response of every API step, token masked |
+| `video/TT-3213-07.mp4` | the whole run, every case, ending on the result summary |
+
+## Done when
+
+- Every case has PASS, FAIL (with bug ID) or BLOCKED (with reason) in `test-reports/TT-3213-07/test-report.md`.
+- Every screenshot listed above exists and is embedded in the report; the video exists.
+- P0 cases: 100 % PASS, or each FAIL accepted in writing by the PM (test plan §7.2).
+- The case results are copied into the RTM (test plan §17.4).

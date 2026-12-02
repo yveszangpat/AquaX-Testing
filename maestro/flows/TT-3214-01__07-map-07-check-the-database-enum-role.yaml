@@ -1,0 +1,28 @@
+# TC-3214-MAP-07 · TT-3214-01 · P0 · Happy/DB · GENERATED DRAFT
+# Task: #3214 §4.1 Role mapping and internal data
+# Steps:
+#   1. Check the database enum, role records, permission keys and assignments of P1/P2.
+# Expected: No migration changes a key or enum just because the display label changed. Stored data is not rewritten outside scope.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-3214-01-role-mapping-and-internal-data.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3214-MAP-07 1. Check the database enum, role records, permission keys and assignments of P1/"
+tags:
+  - generated
+  - draft
+  - P0
+  - read-only
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3214-MAP-07 - write the steps in this flow"
+# TODO step 1: 1. Check the database enum, role records, permission keys and assignments of P1/P2.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/07-map-07-check-the-database-enum-role

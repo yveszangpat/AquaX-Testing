@@ -1,0 +1,34 @@
+# TC-THR-06 · TT-THRESHOLD · P0 · Negative · GENERATED DRAFT
+# Task: Water-quality alert thresholds (boundary values)
+# Steps:
+#   1. Send for P1: a reading with pH missing (null) and a reading with pH = 'abc'.
+#   2. Send for P1: pH 2, DO 30 and an all-zero row.
+#   3. Send pH 9.0 for P3 (outside U1's scope) and open the app as U1.
+# Expected: Bad data creates no false alerts and no out-of-scope alerts leak.
+# Account: U1 -> ${MANAGER_EMAIL} / ${MANAGER_PASSWORD}
+# Test data codes: see test-tasks/TT-THRESHOLD-water-quality-alert-thresholds-boundary-values.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-THR-06 1. Send for P1: a reading with pH missing (null) and a reading with pH = 'abc'."
+tags:
+  - generated
+  - draft
+  - P0
+  - writes-data
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${MANAGER_EMAIL}
+      PASSWORD: ${MANAGER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-THR-06 - write the steps in this flow"
+# TODO step 1: 1. Send for P1: a reading with pH missing (null) and a reading with pH = 'abc'.
+# TODO step 2: 2. Send for P1: pH 2, DO 30 and an all-zero row.
+# TODO step 3: 3. Send pH 9.0 for P3 (outside U1's scope) and open the app as U1.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/11-thr-06-send-for-p1-a-reading
+- takeScreenshot: ${SHOT_DIR}/12-thr-06-send-for-p1-ph-2
+- takeScreenshot: ${SHOT_DIR}/13-thr-06-send-ph-9-0-for

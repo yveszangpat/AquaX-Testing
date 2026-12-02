@@ -1,0 +1,28 @@
+# TC-3187-GLOBAL-06 · TT-3187-02 · P0 · Negative · GENERATED DRAFT
+# Task: #3187 §4.2 Global notifications switch
+# Steps:
+#   1. Global off, then reload/reopen the modal.
+# Expected: Global is still off; category states are not lost.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-3187-02-global-notifications-switch.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3187-GLOBAL-06 1. Global off, then reload/reopen the modal."
+tags:
+  - generated
+  - draft
+  - P0
+  - read-only
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3187-GLOBAL-06 - write the steps in this flow"
+# TODO step 1: 1. Global off, then reload/reopen the modal.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/06-global-06-global-off-then-reload-reopen

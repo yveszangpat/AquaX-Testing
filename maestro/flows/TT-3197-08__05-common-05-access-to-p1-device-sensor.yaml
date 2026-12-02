@@ -1,0 +1,28 @@
+# TC-3197-COMMON-05 · TT-3197-08 · P0 · Edge · GENERATED DRAFT
+# Task: #3197 §4.8 Loading, error, session and recovery
+# Steps:
+#   1. Access to P1/device/sensor is revoked while the modal is open.
+# Expected: The backend rejects the request and the app shows that permission/context changed.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-3197-08-loading-error-session-and-recovery.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3197-COMMON-05 1. Access to P1/device/sensor is revoked while the modal is open."
+tags:
+  - generated
+  - draft
+  - P0
+  - read-only
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3197-COMMON-05 - write the steps in this flow"
+# TODO step 1: 1. Access to P1/device/sensor is revoked while the modal is open.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/05-common-05-access-to-p1-device-sensor

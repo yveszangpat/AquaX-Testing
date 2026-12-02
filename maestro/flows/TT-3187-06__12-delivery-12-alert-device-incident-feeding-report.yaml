@@ -1,0 +1,28 @@
+# TC-3187-DELIVERY-12 · TT-3187-06 · P1 · Happy · GENERATED DRAFT
+# Task: #3187 §4.6 Push delivery and recipient evaluation
+# Steps:
+#   1. Alert/device/incident/feeding/report/AI events occur for each category.
+# Expected: Category mapping is correct and delivery evaluates the matching toggle.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-3187-06-push-delivery-and-recipient-evaluation.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3187-DELIVERY-12 1. Alert/device/incident/feeding/report/AI events occur for each category."
+tags:
+  - generated
+  - draft
+  - P1
+  - read-only
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3187-DELIVERY-12 - write the steps in this flow"
+# TODO step 1: 1. Alert/device/incident/feeding/report/AI events occur for each category.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/12-delivery-12-alert-device-incident-feeding-report

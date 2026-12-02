@@ -1,0 +1,28 @@
+# TC-3187-DND-07 · TT-3187-04 · P0 · Happy · GENERATED DRAFT
+# Task: #3187 §4.4 Do-not-disturb time window
+# Steps:
+#   1. DND T1; an event at 23:00 the same day.
+# Expected: Push is blocked; the notification is still saved in-app.
+# Account: T1 -> ${TECHNICIAN_EMAIL} / ${TECHNICIAN_PASSWORD}
+# Test data codes: see test-tasks/TT-3187-04-do-not-disturb-time-window.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3187-DND-07 1. DND T1; an event at 23:00 the same day."
+tags:
+  - generated
+  - draft
+  - P0
+  - read-only
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${TECHNICIAN_EMAIL}
+      PASSWORD: ${TECHNICIAN_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3187-DND-07 - write the steps in this flow"
+# TODO step 1: 1. DND T1; an event at 23:00 the same day.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/07-dnd-07-dnd-t1-an-event-at

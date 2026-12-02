@@ -1,0 +1,28 @@
+# TC-3187-DND-15 · TT-3187-04 · P1 · Edge · GENERATED DRAFT
+# Task: #3187 §4.4 Do-not-disturb time window
+# Steps:
+#   1. Turn DND off but keep T1 in the fields, then trigger an event within T1.
+# Expected: Push is not blocked just because the old time is still displayed.
+# Account: T1 -> ${TECHNICIAN_EMAIL} / ${TECHNICIAN_PASSWORD}
+# Test data codes: see test-tasks/TT-3187-04-do-not-disturb-time-window.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3187-DND-15 1. Turn DND off but keep T1 in the fields, then trigger an event within T1."
+tags:
+  - generated
+  - draft
+  - P1
+  - read-only
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${TECHNICIAN_EMAIL}
+      PASSWORD: ${TECHNICIAN_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3187-DND-15 - write the steps in this flow"
+# TODO step 1: 1. Turn DND off but keep T1 in the fields, then trigger an event within T1.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/15-dnd-15-turn-dnd-off-but-keep

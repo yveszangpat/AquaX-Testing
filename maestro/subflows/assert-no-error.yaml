@@ -1,0 +1,5 @@
+# Fail the flow if an error message is on screen ("the flow completes without errors").
+# Calibrate the wording on the pilot run if the app uses other error texts.
+appId: ${APP_ID}
+---
+- assertNotVisible: "(?i).*(đã xảy ra lỗi|có lỗi|lỗi kết nối|thất bại|something went wrong|error|failed).*"

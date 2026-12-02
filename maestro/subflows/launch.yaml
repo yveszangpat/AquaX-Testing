@@ -1,0 +1,10 @@
+# Fresh start: clear app data so no old session is kept, then wait for the first screen.
+appId: ${APP_ID}
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true   # the refresh token lives in Expo SecureStore (keychain)
+    permissions:
+      notifications: allow
+- waitForAnimationToEnd:
+    timeout: 15000

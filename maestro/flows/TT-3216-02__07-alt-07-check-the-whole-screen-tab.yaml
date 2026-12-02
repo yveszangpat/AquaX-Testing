@@ -1,0 +1,28 @@
+# TC-3216-ALT-07 · TT-3216-02 · P0 · Negative/UI+Accessibility · GENERATED DRAFT
+# Task: #3216 §4.2 Pond detail – Alerts tab
+# Steps:
+#   1. Check the whole screen, tab order/accessibility tree and old deep links/actions.
+# Expected: No hidden shortcuts, no hidden buttons that can still be focused, and no create/edit-crop flow reachable via tab order/deep link.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-3216-02-pond-detail-alerts-tab.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3216-ALT-07 1. Check the whole screen, tab order/accessibility tree and old deep links/actio"
+tags:
+  - generated
+  - draft
+  - P0
+  - read-only
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3216-ALT-07 - write the steps in this flow"
+# TODO step 1: 1. Check the whole screen, tab order/accessibility tree and old deep links/actions.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/07-alt-07-check-the-whole-screen-tab

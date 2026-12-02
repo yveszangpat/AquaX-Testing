@@ -1,0 +1,28 @@
+# TC-3215-DETAIL-03 · TT-3215-04 · P0 · Negative · GENERATED DRAFT
+# Task: #3215 §4.4 Farm detail screen
+# Steps:
+#   1. Check the UI, accessibility tree, tab order and deep link to the "Nhân sự" (staff) tab.
+# Expected: The staff tab does not appear, cannot be focused and its deep link is blocked.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-3215-04-farm-detail-screen.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3215-DETAIL-03 1. Check the UI, accessibility tree, tab order and deep link to the \"Nhân sự\" (s"
+tags:
+  - generated
+  - draft
+  - P0
+  - read-only
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3215-DETAIL-03 - write the steps in this flow"
+# TODO step 1: 1. Check the UI, accessibility tree, tab order and deep link to the "Nhân sự" (staff) tab.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/03-detail-03-check-the-ui-accessibility-tree

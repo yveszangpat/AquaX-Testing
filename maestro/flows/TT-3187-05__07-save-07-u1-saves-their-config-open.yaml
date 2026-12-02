@@ -1,0 +1,28 @@
+# TC-3187-SAVE-07 · TT-3187-05 · P0 · Happy · GENERATED DRAFT
+# Task: #3187 §4.5 Saving, sync and when settings take effect
+# Steps:
+#   1. U1 saves their config; open as U2/another user.
+# Expected: Settings are per user; U1's config does not change U2/U3.
+# Account: U1 -> ${MANAGER_EMAIL} / ${MANAGER_PASSWORD}
+# Test data codes: see test-tasks/TT-3187-05-saving-sync-and-when-settings-take.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3187-SAVE-07 1. U1 saves their config; open as U2/another user."
+tags:
+  - generated
+  - draft
+  - P0
+  - read-only
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${MANAGER_EMAIL}
+      PASSWORD: ${MANAGER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3187-SAVE-07 - write the steps in this flow"
+# TODO step 1: 1. U1 saves their config; open as U2/another user.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/07-save-07-u1-saves-their-config-open

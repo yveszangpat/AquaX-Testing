@@ -1,0 +1,34 @@
+# TC-INT-01 · TT-INT-01 · P0 · Integration · GENERATED DRAFT
+# Task: Metric out of range → alert → notification to the right roles → escalation after T1
+# Steps:
+#   1. Send pH 9.0 for P1 (via the sensor data channel/mock, Q-18).
+#   2. Check each role's notifications against the recipient table (User Flow §7).
+#   3. Do not handle the alert within T1 minutes (Q-12).
+# Expected: The cross-module flow completes with consistent data at every step.
+# Account: T1 -> ${TECHNICIAN_EMAIL} / ${TECHNICIAN_PASSWORD}
+# Test data codes: see test-tasks/TT-INT-01-metric-out-of-range-alert-notification.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-INT-01 1. Send pH 9.0 for P1 (via the sensor data channel/mock, Q-18)."
+tags:
+  - generated
+  - draft
+  - P0
+  - writes-data
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${TECHNICIAN_EMAIL}
+      PASSWORD: ${TECHNICIAN_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-INT-01 - write the steps in this flow"
+# TODO step 1: 1. Send pH 9.0 for P1 (via the sensor data channel/mock, Q-18).
+# TODO step 2: 2. Check each role's notifications against the recipient table (User Flow §7).
+# TODO step 3: 3. Do not handle the alert within T1 minutes (Q-12).
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/01-int-01-send-ph-9-0-for
+- takeScreenshot: ${SHOT_DIR}/02-int-01-check-each-role-s-notifications
+- takeScreenshot: ${SHOT_DIR}/03-int-01-do-not-handle-the-alert

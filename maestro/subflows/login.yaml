@@ -1,0 +1,41 @@
+# Log in with EMAIL / PASSWORD passed by the caller (role values come from the env file).
+# testID first: when Dev adds testID="login-email" / "login-password" / "login-submit" (tools/TESTID-REQUEST.md),
+# Maestro uses them; until then it falls back to the label text. Calibrate the text branch on the pilot run.
+appId: ${APP_ID}
+---
+- extendedWaitUntil:
+    visible: "(?i).*(email|e-mail).*"
+    timeout: 30000
+- runFlow:
+    when:
+      visible:
+        id: "login-email"
+    commands:
+      - tapOn:
+          id: "login-email"
+      - inputText: ${EMAIL}
+      - tapOn:
+          id: "login-password"
+      - inputText: ${PASSWORD}
+      - hideKeyboard
+      - tapOn:
+          id: "login-submit"
+# Text fallback: runs only while still on the login screen and the app has no testIDs.
+- runFlow:
+    when:
+      visible: "(?i).*(email|e-mail).*"
+      notVisible:
+        id: "login-email"
+    commands:
+      - tapOn: "(?i).*(email|e-mail).*"
+      - inputText: ${EMAIL}
+      - tapOn: "(?i).*(mật khẩu|password).*"
+      - inputText: ${PASSWORD}
+      - runFlow:
+          when:
+            visible: "(?i)(done|xong)"
+          commands:
+            - tapOn: "(?i)(done|xong)"
+      - tapOn: "(?i)(đăng nhập|login|log in|sign in)"
+- waitForAnimationToEnd:
+    timeout: 15000

@@ -1,0 +1,28 @@
+# TC-3213-AUTH-01 · TT-3213-01 · P0 · Happy · GENERATED DRAFT
+# Task: #3213 §4.1 Permission and data scope
+# Steps:
+#   1. Log in as O1, open the assistant list and perform the permitted actions.
+# Expected: "Gán hồ", "Tạm dừng" (suspend), "Kích hoạt" (activate) and "Xóa" open the correct flow for the member's status.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-3213-01-permission-and-data-scope.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3213-AUTH-01 1. Log in as O1, open the assistant list and perform the permitted actions."
+tags:
+  - generated
+  - draft
+  - P0
+  - read-only
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3213-AUTH-01 - write the steps in this flow"
+# TODO step 1: 1. Log in as O1, open the assistant list and perform the permitted actions.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/01-auth-01-log-in-as-o1-open

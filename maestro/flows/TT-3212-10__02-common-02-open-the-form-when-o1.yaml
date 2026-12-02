@@ -1,0 +1,28 @@
+# TC-3212-COMMON-02 · TT-3212-10 · P2 · Happy · GENERATED DRAFT
+# Task: #3212 §4.10 Loading, conflict, session and recovery
+# Steps:
+#   1. Open the form when O1 has no pond in scope.
+# Expected: The section shows an empty state/"Chưa chọn hồ"; the account can still be created if required fields are valid.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-3212-10-loading-conflict-session-and-recovery.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3212-COMMON-02 1. Open the form when O1 has no pond in scope."
+tags:
+  - generated
+  - draft
+  - P2
+  - read-only
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3212-COMMON-02 - write the steps in this flow"
+# TODO step 1: 1. Open the form when O1 has no pond in scope.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/02-common-02-open-the-form-when-o1

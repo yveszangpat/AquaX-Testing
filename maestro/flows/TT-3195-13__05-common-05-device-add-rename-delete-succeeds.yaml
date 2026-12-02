@@ -1,0 +1,28 @@
+# TC-3195-COMMON-05 · TT-3195-13 · P0 · Edge · GENERATED DRAFT
+# Task: #3195 §4.13 Loading, refresh, error and sync
+# Steps:
+#   1. Device add/rename/delete succeeds, then refresh.
+# Expected: List, count, name and mapping match the latest backend.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-3195-13-loading-refresh-error-and-sync.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3195-COMMON-05 1. Device add/rename/delete succeeds, then refresh."
+tags:
+  - generated
+  - draft
+  - P0
+  - writes-data
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3195-COMMON-05 - write the steps in this flow"
+# TODO step 1: 1. Device add/rename/delete succeeds, then refresh.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/05-common-05-device-add-rename-delete-succeeds

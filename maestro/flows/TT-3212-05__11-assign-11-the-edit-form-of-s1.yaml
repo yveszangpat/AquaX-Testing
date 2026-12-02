@@ -1,0 +1,28 @@
+# TC-3212-ASSIGN-11 · TT-3212-05 · P1 · Edge · GENERATED DRAFT
+# Task: #3212 §4.5 Pond assignment in the form
+# Steps:
+#   1. The Edit form of S1 preloads current assignments; then deselect some/all ponds.
+# Expected: The selection reflects the change; saving removes the corresponding access but keeps activity history.
+# Account: S1 -> ${MANAGER_EMAIL} / ${MANAGER_PASSWORD}
+# Test data codes: see test-tasks/TT-3212-05-pond-assignment-in-the-form.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3212-ASSIGN-11 1. The Edit form of S1 preloads current assignments; then deselect some/all pond"
+tags:
+  - generated
+  - draft
+  - P1
+  - writes-data
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${MANAGER_EMAIL}
+      PASSWORD: ${MANAGER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3212-ASSIGN-11 - write the steps in this flow"
+# TODO step 1: 1. The Edit form of S1 preloads current assignments; then deselect some/all ponds.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/11-assign-11-the-edit-form-of-s1

@@ -1,0 +1,31 @@
+# TC-INT-07 · TT-INT-07 · P0 · Boundary · GENERATED DRAFT
+# Task: Device offline-time threshold at the boundary
+# Steps:
+#   1. Stop data from device D1 (P1); check at X − 1 minute.
+#   2. Check at X + 1 minute.
+# Expected: The offline alert appears exactly at the time threshold.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-INT-07-device-offline-time-threshold-at-the.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-INT-07 1. Stop data from device D1 (P1); check at X − 1 minute."
+tags:
+  - generated
+  - draft
+  - P0
+  - read-only
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-INT-07 - write the steps in this flow"
+# TODO step 1: 1. Stop data from device D1 (P1); check at X − 1 minute.
+# TODO step 2: 2. Check at X + 1 minute.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/01-int-07-stop-data-from-device-d1
+- takeScreenshot: ${SHOT_DIR}/02-int-07-check-at-x-1-minute

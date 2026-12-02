@@ -1,0 +1,28 @@
+# TC-3214-FLOW-01 · TT-3214-03 · P1 · Happy · GENERATED DRAFT
+# Task: #3214 §4.3 Assignment, ticket, alert, report and output
+# Steps:
+#   1. Open the farm/pond assignment flow for P1.
+# Expected: The assignee context shows "Hỗ trợ viên"; the assignment payload still uses Manager.
+# Account: O1 -> ${OWNER_EMAIL} / ${OWNER_PASSWORD}
+# Test data codes: see test-tasks/TT-3214-03-assignment-ticket-alert-report-and-output.md (Test data) and test plan Q-19
+# To finish: write the steps below the TODO line, delete the assertTrue block, remove the draft tag.
+appId: ${APP_ID}
+name: "TC-3214-FLOW-01 1. Open the farm/pond assignment flow for P1."
+tags:
+  - generated
+  - draft
+  - P1
+  - read-only
+---
+- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: ${OWNER_EMAIL}
+      PASSWORD: ${OWNER_PASSWORD}
+- assertTrue:
+    condition: ${false}
+    label: "NOT AUTOMATED YET: TC-3214-FLOW-01 - write the steps in this flow"
+# TODO step 1: 1. Open the farm/pond assignment flow for P1.
+- runFlow: ../subflows/assert-no-error.yaml
+- takeScreenshot: ${SHOT_DIR}/01-flow-01-open-the-farm-pond-assignment
