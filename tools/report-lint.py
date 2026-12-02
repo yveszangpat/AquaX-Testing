@@ -7,6 +7,8 @@ usage:
   python3 -I tools/report-lint.py --all                   # every folder in test-reports/ (and test-reports/android/)
   python3 -I tools/report-lint.py --all --catalog --json  # JSON for the summary; tasks with no folder get verdict MISSING
   python3 -I tools/report-lint.py --android TT-SMOKE      # the Android emulator folder test-reports/android/TT-SMOKE
+  python3 -I tools/report-lint.py --all --text-only        # after git pull: only the text results are in git, the
+                                                           # screenshots / videos are in an evidence pack (README §8)
 
 Exit code 0 when no ERROR, 1 otherwise. Reads only; never changes a report. Secret values found are never printed.
 """
@@ -27,6 +29,8 @@ TEXT_EXT = (".md", ".json", ".xml", ".log", ".txt", ".csv", ".yaml", ".yml", ".h
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)\)")
 JWT_RE = re.compile(r"eyJ[\w-]{8,}\.[\w-]{8,}\.[\w-]{8,}")
 BEARER_RE = re.compile(r"Bearer\s+(?!\*\*\*)[\w.-]{12,}")
+TEXT_ONLY = False  # --text-only: media are in an evidence pack, not in this checkout
+MEDIA_DIRS = ("screenshots/", "video/", "attachments/", "maestro/", "test-data/")
 VAGUE = {"ok", "works", "as expected", "normal", "đúng", "pass", "passed", "fine", "same as expected"}
 
 
@@ -213,7 +217,7 @@ def check(task, platform="ios"):
         c = case_of.get(r["id"], {})
         if not res:
             R.err(f"{r['id']}: result '{r['result'][:30]}' is not one of {', '.join(CASE_RESULTS)}")
-        if res == "PASS":
+        if res == "PASS" and not TEXT_ONLY:
             miss = [e for e in c.get("evidence", []) if not os.path.exists(os.path.join(folder, e))]
             if miss:
                 R.err(f"{r['id']}: PASS but evidence missing: {', '.join(miss)}")
@@ -247,6 +251,8 @@ def check(task, platform="ios"):
     for target in LINK_RE.findall(text):
         if re.match(r"[a-z]+:", target) or target.startswith("#"):
             continue
+        if TEXT_ONLY and target.startswith(MEDIA_DIRS):
+            continue
         if not os.path.exists(os.path.join(folder, target.split("#")[0])):
             R.err(f"broken link in test-report.md: {target}")
     shots = sorted(glob.glob(os.path.join(folder, "screenshots", "*.png")))
@@ -261,7 +267,7 @@ def check(task, platform="ios"):
     # ---- video
     ran = any(v in ("PASS", "FAIL", "BLOCKED") for v in vs)
     vids = [v for v in glob.glob(os.path.join(folder, "video", "*")) if os.path.getsize(v) > 0]
-    if ran and not vids:
+    if ran and not vids and not TEXT_ONLY:
         (R.err if info["video_required"] else R.warn)(
             "no video in video/" + (" (required: task has P0 / smoke / integration cases)" if info["video_required"] else ""))
 
@@ -362,7 +368,11 @@ def main():
     ap.add_argument("--android", action="store_true", help="check test-reports/android/<Task-ID>")
     ap.add_argument("--catalog", action="store_true", help="with --all: add tasks that have no folder yet (verdict MISSING)")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--text-only", action="store_true",
+                    help="skip the checks of screenshots / video / attachments (they are in an evidence pack, README §8)")
     a = ap.parse_args()
+    global TEXT_ONLY
+    TEXT_ONLY = a.text_only
     if not a.tasks and not a.all:
         ap.error("name one or more Task IDs, or --all")
     jobs = discover() if a.all else [(t, "android" if a.android else "ios") for t in a.tasks]

@@ -23,12 +23,12 @@ bad()  { printf '  [MISS] %s\n' "$*"; BLOCK=$((BLOCK + 1)); }
 echo "AquaX automation preflight · test folder: $ROOT"
 
 echo; echo "1. Tools"
-command -v maestro >/dev/null && ok "maestro" || bad "maestro: curl -fsSL \"https://get.maestro.mobile.dev\" | bash"
+command -v maestro >/dev/null && ok "maestro" || bad "maestro: ./tools/setup.sh android (or curl -fsSL \"https://get.maestro.mobile.dev\" | bash)"
 command -v java    >/dev/null && ok "java"    || bad "java 17+: brew install openjdk@17"
 xcrun simctl help >/dev/null 2>&1 && ok "xcrun simctl" || bad "Xcode + iOS Simulator runtime"
 command -v node    >/dev/null && ok "node $(node -v)" || bad "node 18+ (for Playwright)"
 if [[ -d "$HERE/playwright/node_modules/@playwright/test" ]]; then ok "playwright packages installed"
-else bad "playwright packages: cd playwright && npm install && npx playwright install chromium"; fi
+else bad "playwright packages: ./tools/setup.sh web"; fi
 
 echo; echo "2. Env file (values are not shown)"
 if [[ ! -f "$ENV_FILE" ]]; then
@@ -55,10 +55,10 @@ echo; echo "2b. Android emulator (only for ./maestro/run-android.sh; warnings do
 SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"
 ADB="$(command -v adb || echo "$SDK/platform-tools/adb")"
 EMU="$(command -v emulator || echo "$SDK/emulator/emulator")"
-[[ -x "$ADB" ]] && ok "adb" || warn "adb missing: install Android Studio > SDK Manager > Android SDK Platform-Tools (or set ANDROID_HOME)"
+[[ -x "$ADB" ]] && ok "adb" || warn "adb missing: ./tools/setup.sh android (or Android Studio > SDK Manager > Platform-Tools)"
 if [[ -x "$EMU" ]]; then
   avds="$("$EMU" -list-avds 2>/dev/null | tr '\n' ' ')"
-  [[ -n "${avds// /}" ]] && ok "emulator · AVDs: $avds" || warn "no AVD: Android Studio > Device Manager > create one (e.g. Pixel 7, API 34)"
+  [[ -n "${avds// /}" ]] && ok "emulator · AVDs: $avds" || warn "no AVD: ./tools/setup.sh android creates one (or Android Studio > Device Manager)"
 else
   warn "Android Emulator missing: Android Studio > SDK Manager > SDK Tools > Android Emulator"
 fi

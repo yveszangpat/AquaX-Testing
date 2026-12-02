@@ -1,6 +1,7 @@
 # AquaX: next steps while waiting for the iOS build
 
-Instructions for an AI agent (Claude Code or another) to continue the work in order. Written 2026-12-02.
+Backlog of the people who build this test set (scripts, selectors, helpers). A tester who only runs the tests
+starts with `START-HERE.md`, not here. Written 2026-12-02.
 Answer the user in Thai. Read `CLAUDE.md` first: its rules apply to every step here.
 
 ## Latest (2026-12-02 evening, Q-18 approved) — read this first
@@ -67,7 +68,8 @@ at a time.
 - Work folder: `~/Downloads/AquaX-Testing` (own git repo, private GitHub `yveszangpat/AquaX-Testing`, branch `main`).
 - Env file (secret, never print, copy into chat or commit): `~/Downloads/AquaX-Testing-v2.1/aquax-accounts.local.env`.
   Until step 8 is done, pass it to every command: `export ENV_FILE=~/Downloads/AquaX-Testing-v2.1/aquax-accounts.local.env`
-- **Do not run test scripts until the user says so.** No `npx playwright test` (except `--list`), no `npm run selectors`,
+- **Do not run test scripts until the person you work for says so** (a tester following `START-HERE.md` who asks
+  for a round has said so). No `npx playwright test` (except `--list`), no `npm run selectors`,
   no `maestro/run.sh`. Allowed: reading files, `node scripts/ui-snapshot.mjs` (read-only page view),
   `npm run check`, `npm run typecheck`, `npx playwright test --list`, `python3 -I tools/report-lint.py`.
 - Saving a login session (`./tools/agent-login.sh web <code>`) goes through `npx playwright test --project=setup`.

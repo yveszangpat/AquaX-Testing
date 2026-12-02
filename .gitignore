@@ -1,7 +1,21 @@
 *.local.env
 .env
-test-reports/*/
+# Test results: the text goes into git (one PR per run), screenshots / video / attachments do not (the repo is
+# public; they go into an evidence pack, tools/pack-evidence.sh). test-reports/README.md §8.
+test-reports/_*/
+test-reports/*/*
+test-reports/android/*/*
+!test-reports/android/
+!test-reports/android/*/
+!test-reports/*/test-report.md
+!test-reports/*/results.json
+!test-reports/*/agent-results.json
+!test-reports/android/*/test-report.md
+!test-reports/android/*/results.json
+!test-reports/android/*/agent-results.json
 !test-reports/README.md
+!test-reports/EVIDENCE-PACKS.md
+evidence-packs/
 
 # macOS / editor clutter
 .DS_Store
