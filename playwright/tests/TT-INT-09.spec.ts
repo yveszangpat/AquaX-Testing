@@ -7,6 +7,7 @@ const TASK = 'TT-INT-09';
 void expect; void api; void auth; void saveExchange;
 
 test('TC-INT-09 [API] 1. An authorised user assigns I1 to T3 (via API if the UI does not show T3).', { tag: ['@generated', '@draft', '@P0', '@writes-data'] }, async ({ page, request }) => {
+  // STAYS DRAFT: needs accounts T3 and U4 and incident I1 (Q-19).
   // 1. An authorised user assigns I1 to T3 (via API if the UI does not show T3).
   // 2. With U4's token, call the API to assign I1 to T1.
   // Expected: Only authorised users can assign, and only to valid in-scope people.

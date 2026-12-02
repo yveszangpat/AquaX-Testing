@@ -121,3 +121,29 @@ Results of both tools are kept in `results.json`, so a task with app and web cas
 - [ ] Video exists and covers the whole run
 - [ ] No credentials, tokens or real personal data anywhere in the folder
 - [ ] Results copied into the RTM (test plan §17.4)
+
+## 8. Handing results back to the team
+
+The repository is public, so only the **text results** go into git; screenshots, videos and attachments go into an
+**evidence pack** in the team's private storage.
+
+| File | Where |
+|---|---|
+| `test-report.md`, `results.json`, `agent-results.json` (per task, also `android/<Task-ID>/`) | git, one pull request per run |
+| `screenshots/`, `video/`, `attachments/`, `maestro/`, `junit.xml`, `test-data/` | evidence pack (zip), never git |
+| `_playwright-html/`, `_results/`, traces, `playwright/.auth/`, env file | nowhere: local only |
+
+After a run:
+
+```bash
+python3 -I tools/report-lint.py <Task-ID> ...            # full check, with the media, before packing
+./tools/pack-evidence.sh round1-tester-a <Task-ID> ...   # evidence-packs/<date>-<label>.zip + row in EVIDENCE-PACKS.md
+# upload the zip to the team's private folder, paste its link into test-reports/EVIDENCE-PACKS.md
+git switch -c qa/results-round1-tester-a
+git add test-reports && git commit -m "Results round 1: <tasks>" && git push -u origin HEAD   # then open a pull request
+```
+
+The label names the round and a tester code, never a person's name. A reviewer who only pulled git checks the text
+with `python3 -I tools/report-lint.py --all --catalog --text-only` (no media checks) and opens the evidence pack for
+the screenshots. Reports name data codes only (O1, U1), never farm owners' real names or login e-mails: the text is
+public.

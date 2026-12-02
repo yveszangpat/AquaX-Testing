@@ -6,7 +6,10 @@ import { webLogin, apiLogin, api, auth, shot, saveExchange, notAutomated } from 
 const TASK = 'TT-3198-04';
 void expect; void api; void auth; void saveExchange;
 
-test('TC-3198-FORM-04 [API] 1. The issue category API returns empty/invalid.', { tag: ['@generated', '@draft', '@P1', '@read-only'] }, async ({ page, request }) => {
+test('TC-3198-FORM-04 [API] 1. The issue category API returns empty/invalid.', { tag: ['@generated', '@draft', '@P1', '@read-only', '@client-mock'] }, async ({ page, request }) => {
+  // STAYS DRAFT: not a direct API call: the case checks how the app reacts when an API is slow, fails or returns
+  // wrong data. It needs the app's traffic mocked (Simulator + proxy) or the agent by hand; Q-18 does not unlock
+  // it. Backend scope is covered by the [API] cases written on 2026-12-02.
   // 1. The issue category API returns empty/invalid.
   // Expected: The UI shows a suitable configuration error; tickets with an invalid issue key cannot be created.
   // Account: O1 (OWNER)
