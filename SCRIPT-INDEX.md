@@ -133,7 +133,7 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3188-04 | TC-3188-FARMFILTER-02 | P0 | playwright api |
 | TT-3188-04 | TC-3188-FARMFILTER-03 | P1 | playwright web |
 | TT-3188-04 | TC-3188-FARMFILTER-04 | P1 | playwright web |
-| TT-3188-04 | TC-3188-FARMFILTER-05 | P0 | playwright web |
+| TT-3188-04 | TC-3188-FARMFILTER-05 | P0 | agent (was: playwright web; data changes during the case (farm / object revoked or deleted mid-step): needs a person or the agent to change access at the right moment) |
 | TT-3188-04 | TC-3188-FARMFILTER-06 | P1 | playwright web |
 | TT-3188-04 | TC-3188-FARMFILTER-07 | P2 | playwright web |
 | TT-3188-04 | TC-3188-FARMFILTER-08 | P1 | playwright api |
@@ -200,7 +200,7 @@ Generated from `test-tasks/`. TT-SMOKE flows are hand-written; all others are dr
 | TT-3188-12 | TC-3188-DRAWER-05 | P1 | playwright web |
 | TT-3188-12 | TC-3188-DRAWER-06 | P1 | playwright web |
 | TT-3188-12 | TC-3188-DRAWER-07 | P1 | playwright web |
-| TT-3188-12 | TC-3188-DRAWER-08 | P0 | playwright web |
+| TT-3188-12 | TC-3188-DRAWER-08 | P0 | agent (was: playwright web; data changes during the case (farm / object revoked or deleted mid-step): needs a person or the agent to change access at the right moment) |
 | TT-3188-12 | TC-3188-DRAWER-09 | P0 | playwright web |
 | TT-3188-12 | TC-3188-DRAWER-10 | P2 | playwright api |
 | TT-3188-13 | TC-3188-COMMON-01 | P2 | playwright web |

@@ -69,7 +69,7 @@ test('TC-3188-DRAWER-07 1. Close each drawer with the close button/clicking outs
   await page.screenshot({ path: shot(TASK, '07-drawer-07-close-each-drawer-with-the.png'), fullPage: true });
 });
 
-test('TC-3188-DRAWER-08 1. The object is deleted/revoked while the drawer is loading.', { tag: ['@generated', '@draft', '@P0', '@read-only'] }, async ({ page, request }) => {
+test('TC-3188-DRAWER-08 1. The object is deleted/revoked while the drawer is loading.', { tag: ['@agent-run', '@generated', '@draft', '@P0', '@read-only'] }, async ({ page, request }) => {
   // 1. The object is deleted/revoked while the drawer is loading.
   // Expected: Shows not found/no permission, not old data.
   // Account: Admin (ADMIN)
@@ -79,6 +79,7 @@ test('TC-3188-DRAWER-08 1. The object is deleted/revoked while the drawer is loa
 });
 
 test('TC-3188-DRAWER-09 1. A link from the P1 drawer to an out-of-scope P2 object.', { tag: ['@generated', '@draft', '@P0', '@read-only'] }, async ({ page, request }) => {
+  // STAYS DRAFT: needs an out-of-scope pond P2 of a second owner (account / data Q-19).
   // 1. A link from the P1 drawer to an out-of-scope P2 object.
   // Expected: Backend/UI block it; navigation does not grant new permissions.
   // Account: Admin (ADMIN)
