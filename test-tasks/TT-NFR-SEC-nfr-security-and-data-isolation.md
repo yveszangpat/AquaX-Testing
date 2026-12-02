@@ -6,6 +6,7 @@
 | Verifies | US-AU-004, US-AU-006, US-NFR-001, US-NFR-002, US-RP-006, US-TK-002 · AC-01, AC-08 · FR-09-002, NFR-04, NFR-05, NFR-06, NFR-10 |
 | Trace fit | Direct |
 | Surface | Web – Playwright; API – Playwright `request` / curl |
+| URL | Web (Dev): **https://dev-admin-portal.aquax.vn** (page per case, see Steps) · API (Dev): **https://dev-api.aquax.vn** · on UAT: the value of `$AQX_WEB_URL` / `$AQX_API_BASE` |
 | Phase | Phase 5 |
 | Priority | P0 (cases: P0 4 · P1 0 · P2 0) |
 | Depends on | screens stable (Phase 2 done) |
@@ -42,11 +43,11 @@ Story and AC text:
 
 | | |
 |---|---|
-| Web | `$AQX_WEB_URL` (Admin portal / Dashboard), Chrome via Playwright, viewport 1366×768 and 1920×1080 |
-| API | `$AQX_API_BASE` with the bearer token of the account named in the case; tokens are masked in every saved file |
+| Web | `$AQX_WEB_URL` = https://dev-admin-portal.aquax.vn on Dev (Admin portal / Dashboard), Chrome via Playwright, viewport 1366×768 and 1920×1080 |
+| API | `$AQX_API_BASE` = https://dev-api.aquax.vn on Dev, with the bearer token of the account named in the case; tokens are masked in every saved file |
 | Accounts | from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below |
 | Build record | build number and environment (Dev / UAT) written at the top of `test-report.md` |
-| Recording | web: Playwright `recordVideo` plus a headed-browser screen recording so the URL bar is visible |
+| Recording | web: Playwright `recordVideo` plus a headed-browser screen recording so the URL bar (the URL above) is visible |
 
 ## Test data
 

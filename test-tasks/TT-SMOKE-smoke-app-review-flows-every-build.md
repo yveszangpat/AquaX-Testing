@@ -6,6 +6,7 @@
 | Verifies | US-AL-003, US-AU-001, US-FD-001, US-FP-003, US-FP-004, US-FP-007, US-IOT-001, US-LOG-001, US-TK-001, US-TK-005, US-WM-002 · AC-01, AC-02, AC-03, AC-04, AC-06, AC-08 · FR-01-001, FR-02-003, FR-02-006, FR-03-002, FR-04-003, FR-05-001, FR-06-001, FR-07-001, FR-09-001, FR-09-005 |
 | Trace fit | Direct |
 | Surface | iOS app – Maestro on iOS Simulator |
+| URL | iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) |
 | Phase | Phase 0 |
 | Priority | P0 (cases: P0 8 · P1 0 · P2 0) |
 | Depends on | build available (entry criteria §7.3) |

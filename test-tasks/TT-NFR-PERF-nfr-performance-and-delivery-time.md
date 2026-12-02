@@ -6,6 +6,7 @@
 | Verifies | US-NFR-003, US-NFR-004, US-NFR-005, US-NO-001, US-NO-002, US-RP-006, US-WM-001, US-WM-003 · AC-03, AC-04, AC-07, AC-11 · FR-08-008, NFR-01, NFR-02, NFR-03, NFR-09 |
 | Trace fit | Direct |
 | Surface | Web – Playwright; iOS app – Maestro on iOS Simulator (+ real iPhone for push/offline/camera); API – Playwright `request` / curl |
+| URL | Web (Dev): **https://dev-admin-portal.aquax.vn/dashboard** · API (Dev): **https://dev-api.aquax.vn** · iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · on UAT: the value of `$AQX_WEB_URL` / `$AQX_API_BASE` |
 | Phase | Phase 5 |
 | Priority | P1 (cases: P0 0 · P1 4 · P2 0) |
 | Depends on | screens stable (Phase 2 done) |
@@ -46,9 +47,9 @@ Story and AC text:
 
 | | |
 |---|---|
-| Web | `$AQX_WEB_URL` (Admin portal / Dashboard), Chrome via Playwright, viewport 1366×768 and 1920×1080 |
+| Web | `$AQX_WEB_URL` = https://dev-admin-portal.aquax.vn on Dev (Admin portal / Dashboard), Chrome via Playwright, viewport 1366×768 and 1920×1080 |
 | iOS app | bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI |
-| API | `$AQX_API_BASE` with the bearer token of the account named in the case; tokens are masked in every saved file |
+| API | `$AQX_API_BASE` = https://dev-api.aquax.vn on Dev, with the bearer token of the account named in the case; tokens are masked in every saved file |
 | Accounts | from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below |
 | Build record | build number and environment (Dev / UAT) written at the top of `test-report.md` |
 | Recording | web: Playwright `recordVideo` plus a headed-browser screen recording so the URL bar is visible; iOS: `xcrun simctl io booted recordVideo` |

@@ -7,6 +7,7 @@
 | Verifies | US-NO-002 · AC-11 · FR-12-005 |
 | Trace fit | Partial – closest user story; BA to confirm (Q-19) |
 | Surface | iOS app – Maestro on iOS Simulator (+ real iPhone for push/offline/camera) |
+| URL | iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) |
 | Phase | Phase 2 |
 | Priority | P0 (cases: P0 3 · P1 5 · P2 0) |
 | Depends on | TT-SMOKE |

@@ -6,6 +6,7 @@
 | Verifies | US-AU-009, US-NFR-002 · AC-01 · FR-01-007, NFR-06 |
 | Trace fit | Direct |
 | Surface | API – Playwright `request` / curl |
+| URL | API (Dev): **https://dev-api.aquax.vn** · on UAT: the value of `$AQX_API_BASE` |
 | Phase | Phase 1 |
 | Priority | P0 (cases: P0 1 · P1 0 · P2 0) |
 | Depends on | TT-SMOKE |
@@ -34,7 +35,7 @@ Story and AC text:
 
 | | |
 |---|---|
-| API | `$AQX_API_BASE` with the bearer token of the account named in the case; tokens are masked in every saved file |
+| API | `$AQX_API_BASE` = https://dev-api.aquax.vn on Dev, with the bearer token of the account named in the case; tokens are masked in every saved file |
 | Accounts | from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below |
 | Build record | build number and environment (Dev / UAT) written at the top of `test-report.md` |
 | Recording | screen recording of the terminal / API client |

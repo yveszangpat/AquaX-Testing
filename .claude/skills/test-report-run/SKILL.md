@@ -62,6 +62,8 @@ tools/preflight.sh                       # read-only: tools, env values, account
 - iOS: a Simulator is booted (`xcrun simctl list devices booted`) and the build under test is installed.
 - Android: `adb devices` lists the emulator and the APK named by `AQX_ANDROID_APK` is installed.
 - Record for the report: build (`AQX_BUILD`), environment (`AQX_ENV`), device / browser and version, viewport.
+- Test at the URL in the task file's `URL` row (web pages / API base; the app has none). In a web recording the
+  address bar shows that URL; open a page by typing that URL, so the video proves which environment was tested.
 - Test plan §8 suspension (login fails, 2+ smoke flows fail, data leak across roles or farms, environment down):
   stop, tell the user, mark the remaining cases BLOCKED.
 

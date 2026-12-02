@@ -6,6 +6,7 @@
 | Verifies | US-TK-004 · AC-01, AC-08 · FR-09-004 |
 | Trace fit | Direct |
 | Surface | iOS app – Maestro on iOS Simulator; API – Playwright `request` / curl |
+| URL | API (Dev): **https://dev-api.aquax.vn** · iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · on UAT: the value of `$AQX_API_BASE` |
 | Phase | Phase 2 |
 | Priority | P0 (cases: P0 1 · P1 0 · P2 0) |
 | Depends on | TT-3216-04 (related screens passed) |
@@ -35,7 +36,7 @@ Story and AC text:
 | | |
 |---|---|
 | iOS app | bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI |
-| API | `$AQX_API_BASE` with the bearer token of the account named in the case; tokens are masked in every saved file |
+| API | `$AQX_API_BASE` = https://dev-api.aquax.vn on Dev, with the bearer token of the account named in the case; tokens are masked in every saved file |
 | Accounts | from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below |
 | Build record | build number and environment (Dev / UAT) written at the top of `test-report.md` |
 | Recording | iOS: `xcrun simctl io booted recordVideo` |
