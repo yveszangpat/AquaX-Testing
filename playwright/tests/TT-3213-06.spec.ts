@@ -7,6 +7,8 @@ const TASK = 'TT-3213-06';
 void expect; void api; void auth; void saveExchange;
 
 test('TC-3213-SYNC-07 [API] 1. Assign ponds to a Deactivated member where policy allows.', { tag: ['@generated', '@draft', '@P1', '@writes-data'] }, async ({ page, request }) => {
+  // STAYS DRAFT: needs a login of the deactivated member; temporary passwords go by e-mail to a mailbox QA cannot
+  // read (ask Dev for a test mailbox).
   // 1. Assign ponds to a Deactivated member where policy allows.
   // 2. Then call the data API.
   // Expected: The assignment is saved but the member still cannot access ponds while Deactivated; only activation restores access.

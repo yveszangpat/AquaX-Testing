@@ -14,7 +14,8 @@ Plan: `TestPlan_AquaX.md` (AQX-TP-001 v2.1, RTM in §17). Work packages: `test-t
   login email in a report, log, chat or screenshot; reports name data codes (O1, U1, T1). Log in before recording.
 - **Never change application code or data to make a case pass. Never invent a result**: not run = BLOCKED / NOT RUN.
 - Data-changing cases only with dedicated test accounts, never the App Store demo accounts (RSK-010).
-  API calls on Dev: allowed (Q-18 approved by the QA user in chat on 2026-12-02); still Dev/UAT only, test accounts only.
+  API calls on Dev: allowed (Q-18 approved by the QA user in chat on 2026-12-02; written Dev / PM confirmation still
+  recommended); still Dev/UAT only, test accounts only. Rules and safe probes in `playwright/API-TESTS.md`.
 - **No stable selector → no script.** A case is scripted only when every element has a testID or a stable hook
   (`playwright/WEB-SELECTORS.md`); otherwise `tools/route-to-agent.py` hands it to the AI agent (`test-report-run`).
 - Bugs get report IDs `BUG-<TASK>-NN` / `OBS-<TASK>-NN` (reuse + "(repeat)"). The team Bugs List is a shared
@@ -29,6 +30,14 @@ Plan: `TestPlan_AquaX.md` (AQX-TP-001 v2.1, RTM in §17). Work packages: `test-t
 - **Data scope is checked on the backend's real data**, never on data injected into a response: the page is not the
   place that filters scope. Use `playwright/support/dashboard-data.ts` (the page's own API calls) or `[API]` tests.
 
+## New machine (after git clone)
+
+A tester who cloned the repository starts with `START-HERE.md`. When the user asks to set up the machine, run
+`./tools/setup.sh web` (Playwright + Chromium) and, for the Android app, `./tools/setup.sh android` (SDK, emulator,
+AVD, Maestro; ~6 GB disk). Do not install on your own. When the user gives the APK from Dev: `./tools/setup.sh apk
+<file>` (fills `AQX_ANDROID_APK` / `AQX_ANDROID_PACKAGE` in the env file when empty). Then `./tools/preflight.sh`. A
+person still adds the passwords to `aquax-accounts.local.env` and the iOS build / Xcode.
+
 ## Which skill
 
 | The user wants | Skill |
@@ -38,6 +47,7 @@ Plan: `TestPlan_AquaX.md` (AQX-TP-001 v2.1, RTM in §17). Work packages: `test-t
 | Run cases by hand (no script yet, draft, script FAIL to confirm) in browser / Simulator / emulator | `test-report-run` |
 | Check a report folder before calling a task done | `test-report-check` |
 | Round summary, pass rates, bug register, Go / No-go | `test-report-summary` |
+| Run everything until every case has a result (resumable across sessions), then hand the results back | `test-round-run` |
 
 Usual order for a task: `selector-calibrate` (while the scripts are drafts) → `test-script-run` → `test-report-run` for the cases still NOT AUTOMATED / MANUAL / NOT RUN
 and to confirm script FAILs → `test-report-check` → at the end of the round `test-report-summary`.
@@ -54,7 +64,11 @@ and to confirm script FAILs → `test-report-check` → at the end of the round 
 | `playwright/playwright-automation-guide.md` | Team rules for writing Playwright tests |
 | `tools/write-reports.py` | Writes `test-report.md` from Maestro, Playwright and `agent-results.json` |
 | `tools/report-lint.py` | Checks report folders; `--all --catalog --json` for summaries |
+| `TODO-READY.md` | Checklist (Thai) to make the repo clone-and-run ready, with who does what |
+| `START-HERE.md`, `AGENTS.md` | Entry for a tester who cloned the repo; pointer for non-Claude agents |
+| `tools/setup.sh` | Install tools on a new Mac: `web`, `android`, `apk <file>`, `all` |
+| `tools/pack-evidence.sh`, `test-reports/EVIDENCE-PACKS.md` | Zip screenshots / videos / attachments for the team's private folder (not git) |
 | `tools/preflight.sh`, `tools/stability.sh`, `tools/results-to-csv.py` | Pre-run check, flakiness check, CSV for the sheet |
 | `SCRIPT-INDEX.md` | Every case → its script (or `manual`) |
 | `manual/REAL-IPHONE-CASES.md` | Cases that need a real iPhone (push, camera, offline) |
-| `test-reports/<Task-ID>/`, `test-reports/android/<Task-ID>/` | Evidence per task (git-ignored) |
+| `test-reports/<Task-ID>/`, `test-reports/android/<Task-ID>/` | Results per task: text in git, media in evidence packs (`test-reports/README.md` §8) |

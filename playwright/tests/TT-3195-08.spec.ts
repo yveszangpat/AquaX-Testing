@@ -6,7 +6,10 @@ import { webLogin, apiLogin, api, auth, shot, saveExchange, notAutomated } from 
 const TASK = 'TT-3195-08';
 void expect; void api; void auth; void saveExchange;
 
-test('TC-3195-ADD-11 [API] 1. The add-device API fails/times out.', { tag: ['@generated', '@draft', '@P1', '@writes-data'] }, async ({ page, request }) => {
+test('TC-3195-ADD-11 [API] 1. The add-device API fails/times out.', { tag: ['@generated', '@draft', '@P1', '@writes-data', '@client-mock'] }, async ({ page, request }) => {
+  // STAYS DRAFT: not a direct API call: the case checks how the app reacts when an API is slow, fails or returns
+  // wrong data. It needs the app's traffic mocked (Simulator + proxy) or the agent by hand; Q-18 does not unlock
+  // it. Backend scope is covered by the [API] cases written on 2026-12-02.
   // 1. The add-device API fails/times out.
   // Expected: The modal keeps the input and shows error/retry; the list has no fake item.
   // Account: O1 (OWNER)
