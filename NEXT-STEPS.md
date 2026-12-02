@@ -3,6 +3,24 @@
 Instructions for an AI agent (Claude Code or another) to continue the work in order. Written 2026-12-02.
 Answer the user in Thai. Read `CLAUDE.md` first: its rules apply to every step here.
 
+## Latest (2026-12-02, after the code review) — read this first
+
+- Review fixes: METRIC-07 / FARM-04 / DEVICE-03 now check the backend's **real** responses
+  (`support/dashboard-data.ts`); the injection helper is gone and BUG-318803-01 / BUG-318807-01 are withdrawn. METRIC-07
+  also checks the summary numbers on the page. All three PASS on Dev. AUTH-04 fails on an empty table; NFR-04 accepts
+  a refused http connection.
+- New observation OBS-318810-01 (Low): device section lists 4 of 5 devices (BA question 8). BUG-318813-01 (COMMON-03)
+  stays.
+- Trace is off unless `TRACE=1` (traces held live tokens; 3 were deleted); setup logins never recorded;
+  `report-lint.py` fails on a trace with a secret.
+- `webLogin` refuses a second account in the same context; use `pageAs(browser, code)`.
+- Evidence files are attached to the HTML report; `WORKERS=3` for read-only runs (4.6 min vs 7.4, no session clash).
+- `.github/workflows/pr-check.yml` runs check / typecheck / --list on every PR; CI secrets go through `env:`;
+  `__pycache__` untracked.
+- **Not done, decide first:** test pyramid (move scope / validation cases to API once Q-18 is granted), replace
+  `notAutomated()` drafts with `test.fixme()` or a backlog, short test names + annotations, eslint-plugin-playwright,
+  API fixtures that create and delete test data (needs Q-18).
+
 ## Latest (2026-12-02 afternoon) — read this first
 
 - **First real run on Dev** (user allowed it): the 11 written P0 web cases ran twice with the same result.

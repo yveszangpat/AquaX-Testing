@@ -10,3 +10,7 @@ test-reports/*/
 
 # Claude Code: personal settings stay local; .claude/skills is shared
 .claude/settings.local.json
+
+# Python bytecode
+__pycache__/
+*.pyc

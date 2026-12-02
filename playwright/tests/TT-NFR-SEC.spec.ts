@@ -18,13 +18,16 @@ test('TC-NFR-04 1. Open the website with http://.', { tag: ['@P0', '@read-only']
   expect(plain.host, 'AQX_WEB_URL is empty in the env file').not.toBe('');
   plain.protocol = 'http:';
   // the server must redirect to https or refuse plain http, never answer with the page
+  // Two correct answers: a redirect to https, or plain http refused (no response at all). Anything else fails.
   const res = await request.get(plain.href, { maxRedirects: 0, failOnStatusCode: false }).catch(() => null);
+  test.info().annotations.push({ type: 'http', description: res ? `HTTP ${res.status()}` : 'connection refused (correct)' });
   if (res) {
     expect([301, 302, 307, 308], `${plain.href} answered ${res.status()} instead of a redirect`).toContain(res.status());
     expect(new URL(res.headers()['location'] ?? '', plain.href).protocol, 'redirect target is not https').toBe('https:');
+    // the browser follows the redirect: the evidence shows the https page
+    await page.goto(plain.href);
+    await expect(page).toHaveURL(/^https:\/\//);
   }
-  await page.goto(plain.href).catch(() => {});
-  if (page.url() !== 'about:blank') expect(new URL(page.url()).protocol, 'browser stayed on http').toBe('https:');
   await page.screenshot({ path: shot(TASK, '01-nfr-04-open-the-website-with-http.png'), fullPage: true });
 });
 

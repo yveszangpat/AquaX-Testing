@@ -52,7 +52,7 @@ test('TC-3188-ACTIVITY-05 1. Activity outside the time boundary.', { tag: ['@gen
 });
 
 test('TC-3188-ACTIVITY-06 1. Activity of P4/F3 is returned.', { tag: ['@generated', '@draft', '@P0', '@read-only'] }, async ({ page, request }) => {
-  // STAYS DRAFT: the activity list of O1 is empty on Dev (today and last 7 days, 2026-12-02), so the shape of an activity item is unknown. Needs one activity in range (BA/Dev) or the API contract; then same method as METRIC-07 (support/scope-inject.ts). Account: O1, not Admin.
+  // STAYS DRAFT: the activity list of O1 is empty on Dev (today and last 7 days, 2026-12-02), so the shape of an activity item is unknown. Needs one activity in range (BA/Dev); then the same method as METRIC-07 (support/dashboard-data.ts). Account: O1, not Admin.
   // 1. Activity of P4/F3 is returned.
   // Expected: Not rendered or counted.
   // Account: Admin (ADMIN)

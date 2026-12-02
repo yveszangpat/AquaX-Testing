@@ -35,7 +35,10 @@ jobs:
         with:
           node-version: 20
       - name: Write env file from secret
-        run: printf '%s\n' "${{ secrets.AQX_ENV_FILE }}" > "$QA_DIR/aquax-accounts.local.env"
+        # secrets go in through env:, never pasted into the script text (no shell injection, no echo in logs)
+        env:
+          AQX_ENV_FILE: ${{ secrets.AQX_ENV_FILE }}
+        run: printf '%s\n' "$AQX_ENV_FILE" > "$QA_DIR/aquax-accounts.local.env"
       - name: Install
         working-directory: ${{ env.RUNNER_DIR }}/playwright
         run: npm ci && npx playwright install --with-deps chromium
@@ -73,9 +76,12 @@ jobs:
           curl -fsSL "https://get.maestro.mobile.dev" | bash
           echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
       - name: Get the Simulator build and write the env file
+        env:
+          AQX_ENV_FILE: ${{ secrets.AQX_ENV_FILE }}
+          AQX_IOS_APP_URL: ${{ secrets.AQX_IOS_APP_URL }}
         run: |
-          curl -fsSL "${{ secrets.AQX_IOS_APP_URL }}" -o "$RUNNER_TEMP/aquax-app.zip"
-          printf '%s\n' "${{ secrets.AQX_ENV_FILE }}" > "$QA_DIR/aquax-accounts.local.env"
+          curl -fsSL "$AQX_IOS_APP_URL" -o "$RUNNER_TEMP/aquax-app.zip"
+          printf '%s\n' "$AQX_ENV_FILE" > "$QA_DIR/aquax-accounts.local.env"
           echo "AQX_IOS_APP=$RUNNER_TEMP/aquax-app.zip" >> "$QA_DIR/aquax-accounts.local.env"
       - name: Run
         run: AQX_ROOT="$GITHUB_WORKSPACE/$QA_DIR" "./$RUNNER_DIR/maestro/run.sh" ${{ github.event.inputs.tasks || 'TT-SMOKE' }}
@@ -111,9 +117,12 @@ jobs:
           curl -fsSL "https://get.maestro.mobile.dev" | bash
           echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
       - name: Get the APK and write the env file
+        env:
+          AQX_ENV_FILE: ${{ secrets.AQX_ENV_FILE }}
+          AQX_ANDROID_APK_URL: ${{ secrets.AQX_ANDROID_APK_URL }}
         run: |
-          curl -fsSL "${{ secrets.AQX_ANDROID_APK_URL }}" -o "$RUNNER_TEMP/aquax-app.apk"
-          printf '%s\n' "${{ secrets.AQX_ENV_FILE }}" > "$QA_DIR/aquax-accounts.local.env"
+          curl -fsSL "$AQX_ANDROID_APK_URL" -o "$RUNNER_TEMP/aquax-app.apk"
+          printf '%s\n' "$AQX_ENV_FILE" > "$QA_DIR/aquax-accounts.local.env"
           echo "AQX_ANDROID_APK=$RUNNER_TEMP/aquax-app.apk" >> "$QA_DIR/aquax-accounts.local.env"
       - name: Boot emulator and run
         uses: reactivecircus/android-emulator-runner@v2

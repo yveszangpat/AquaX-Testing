@@ -1,6 +1,6 @@
 import * as fs from 'fs';
 import * as path from 'path';
-import { APIRequestContext, APIResponse, Page, expect } from '@playwright/test';
+import { APIRequestContext, APIResponse, Browser, BrowserContext, Page, expect, test } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
 import { ROOT } from './env';
 
@@ -41,10 +41,19 @@ type StorageState = {
  * logged in). Falls back to logging in through the login screen when there is no saved session, it has expired,
  * or the test asks for { fresh: true } (login and session test cases must use fresh).
  */
+/** Which account each browser context was logged in as (an init script cannot be removed once added). */
+const loggedInAs = new WeakMap<BrowserContext, string>();
+
 export async function webLogin(page: Page, code: string, opts: { fresh?: boolean } = {}): Promise<void> {
   const { email, password, role } = account(code);
   const context = page.context();
-  await context.clearCookies(); // switching accounts inside a test must not mix two sessions
+  const before = loggedInAs.get(context);
+  if (before && before !== role) {
+    // the first account's session is re-injected on every page load of this context and would overwrite the second
+    throw new Error(`webLogin(${code}): this page is already logged in as ${before}. Use a second page: const p2 = await pageAs(browser, '${code}')`);
+  }
+  loggedInAs.set(context, role);
+  await context.clearCookies();
 
   const file = authFile(role);
   if (!opts.fresh && !process.env.FRESH_LOGIN && fs.existsSync(file)) {
@@ -66,6 +75,21 @@ export async function webLogin(page: Page, code: string, opts: { fresh?: boolean
   await loginPage.login(email, password);
   await expect(page, `login as ${code} (${role}) did not leave the login page`)
     .not.toHaveURL(/\/login/i, { timeout: 15_000 });
+}
+
+/**
+ * A new page in its own browser context, logged in as another account (second user in one test: AUTH-06, INT cases).
+ * Uses the saved session playwright/.auth/<ROLE>.json from the setup project; close it with p.context().close().
+ */
+export async function pageAs(browser: Browser, code: string): Promise<Page> {
+  const { role } = account(code);
+  const file = authFile(role);
+  // a context made by hand does not inherit playwright.config.ts "use": repeat what the tests rely on
+  const options = { baseURL: process.env.AQX_WEB_URL, locale: 'vi-VN', timezoneId: 'Asia/Ho_Chi_Minh', viewport: { width: 1366, height: 768 } };
+  const context = await browser.newContext(fs.existsSync(file) ? { ...options, storageState: file } : options);
+  const page = await context.newPage();
+  await webLogin(page, code);
+  return page;
 }
 
 /**
@@ -118,7 +142,23 @@ function evidenceDir(task: string, kind: 'screenshots' | 'attachments'): string 
 
 /** Full path for a screenshot named exactly as in the task file. */
 export function shot(task: string, name: string): string {
-  return path.join(evidenceDir(task, 'screenshots'), name);
+  return noteEvidence(path.join(evidenceDir(task, 'screenshots'), name));
+}
+
+/**
+ * Evidence files written during the current test. fixtures/index.ts attaches them to the test after it ends, so
+ * they show in the HTML report too (the file stays where the task asks for it).
+ */
+export const evidenceOfTest = new Map<string, string[]>();
+
+function noteEvidence(file: string): string {
+  try {
+    const id = test.info().testId;
+    evidenceOfTest.set(id, [...(evidenceOfTest.get(id) ?? []), file]);
+  } catch {
+    // called outside a test (scripts): nothing to attach
+  }
+  return file;
 }
 
 type Req = { method: string; url: string; headers?: Record<string, string>; body?: unknown };
@@ -131,7 +171,7 @@ export async function saveExchange(task: string, name: string, req: Req, res: AP
   if (headers.Authorization) headers.Authorization = 'Bearer ***';
   const data = { request: { ...req, headers }, response: { status: res.status(), body } };
   const text = JSON.stringify(data, null, 2).replace(/eyJ[\w-]+\.[\w-]+\.[\w-]+/g, '***');
-  fs.writeFileSync(path.join(evidenceDir(task, 'attachments'), name), text);
+  fs.writeFileSync(noteEvidence(path.join(evidenceDir(task, 'attachments'), name)), text);
 }
 
 /** Marks a generated draft: fails on purpose so an unwritten test can never pass. */

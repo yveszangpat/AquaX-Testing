@@ -1,4 +1,7 @@
+import * as fs from 'fs';
+import * as path from 'path';
 import { test as base } from '@playwright/test';
+import { evidenceOfTest } from '../support/aquax';
 import { LoginPage } from '../pages/LoginPage';
 
 /**
@@ -8,12 +11,21 @@ import { LoginPage } from '../pages/LoginPage';
  */
 type Pages = {
   loginPage: LoginPage;
+  /** runs for every test: attaches the evidence files of shot() / saveExchange() to the HTML report */
+  evidence: void;
 };
 
 export const test = base.extend<Pages>({
   loginPage: async ({ page }, use) => {
     await use(new LoginPage(page));
   },
+  evidence: [async ({}, use, testInfo) => {
+    await use();
+    for (const file of evidenceOfTest.get(testInfo.testId) ?? []) {
+      if (fs.existsSync(file)) await testInfo.attach(path.basename(file), { path: file });
+    }
+    evidenceOfTest.delete(testInfo.testId);
+  }, { auto: true }],
 });
 
 export { expect } from '@playwright/test';
