@@ -2,6 +2,13 @@
 // Every test fails with NOT AUTOMATED YET until its steps are written. Then remove notAutomated() and @draft.
 import { test, expect } from '../fixtures';
 import { webLogin, apiLogin, api, auth, shot, saveExchange, notAutomated } from '../support/aquax';
+import { account, attachment, uniqueName } from '../support/aquax';
+import { ApiClient, Call, Json, anonymous, apiAs, dataOf, expectDenied, expectDeniedOrFiltered, expectNoLeak, expectOk,
+  expectOwnContextOnly, expectRejected, expectValidation, idOf, items, keysMatching, mentions, message, need, needAccount,
+  record, sleep, today, tokenExpiry, withToken } from '../support/api';
+import { Pond, World, activeCrop, createFeeding, createSupportMember, createTicket, creatorOf, deleteIfCreated,
+  deleteTicketIfCreated, feedingBody, mergeNamed, named, removeIfCreated, removeSupportMember, supportMember,
+  supportMemberBody, testEmail, testPhone, ticket, ticketBody } from '../support/api-world';
 
 const TASK = 'TT-3188-04';
 void expect; void api; void auth; void saveExchange;
@@ -15,17 +22,23 @@ test('TC-3188-FARMFILTER-01 1. Open the Farm dropdown.', { tag: ['@generated', '
   await page.screenshot({ path: shot(TASK, '01-farmfilter-01-open-the-farm-dropdown.png'), fullPage: true });
 });
 
-test('TC-3188-FARMFILTER-02 [API] 1. Try to select F3 via the query or by editing the DOM/request.', { tag: ['@generated', '@draft', '@P0', '@read-only'] }, async ({ page, request }) => {
+test('TC-3188-FARMFILTER-02 [API] 1. Try to select F3 via the query or by editing the DOM/request.', { tag: ['@P0', '@read-only', '@api'] }, async ({ request, cleanup }) => {
   // 1. Try to select F3 via the query or by editing the DOM/request.
   // Expected: Cannot be selected/the backend rejects it; the Dashboard does not expose F3.
   // Account: O1 (OWNER)
-  const token = await apiLogin(request, 'O1');
-  // TODO: send the request the steps describe, for example:
-  // const req = { method: 'GET', url: api('/api/...'), headers: auth(token) };
-  // const res = await request.fetch(req.url, { method: req.method, headers: req.headers });
-  // expect(res.status()).toBe(403);
-  notAutomated('TC-3188-FARMFILTER-02', token);
-  // await saveExchange(TASK, '02-farmfilter-02-try-to-select-f3-via.json', req, res);
+  // Reference: Admin's farms (Farm.ownerId), ponds and user assignments (support/api-world.ts), never O1's own answers.
+  const world = await World.load(request);
+  const o1 = await apiAs(request, 'O1');
+  record(TASK, '02-farmfilter-02-try-to-select-f3-via.json', o1);
+  const scope = await world.scopeOf(o1);
+  const f3 = need(scope.outFarms[0], "a farm outside O1's scope (F3) on Dev");
+  const foreign = mergeNamed(named(scope.outFarms, 'farm'), named(scope.outPonds, 'pond'));
+  const filters = await o1.get('/api/dashboard/owner/filters', { timePreset: 'TODAY', status: 'ALL' });
+  expectOk(filters, 'Dashboard filters');
+  expectNoLeak(filters, foreign, 'farm options of the Dashboard filter');
+  for (const section of ['summary', 'ponds', 'farm-health']) {
+    expectDeniedOrFiltered(await o1.get(`/api/dashboard/owner/${section}`, { farmId: f3.id, timePreset: 'TODAY', status: 'ALL' }), foreign, `Dashboard ${section} filtered by F3`);
+  }
 });
 
 test('TC-3188-FARMFILTER-03 1. Select F1.', { tag: ['@generated', '@draft', '@P1', '@read-only'] }, async ({ page, request }) => {
@@ -74,7 +87,10 @@ test('TC-3188-FARMFILTER-07 1. Open/close a drawer while F1 is selected.', { tag
   await page.screenshot({ path: shot(TASK, '07-farmfilter-07-open-close-a-drawer-while.png'), fullPage: true });
 });
 
-test('TC-3188-FARMFILTER-08 [API] 1. The farm list API fails.', { tag: ['@generated', '@draft', '@P1', '@read-only'] }, async ({ page, request }) => {
+test('TC-3188-FARMFILTER-08 [API] 1. The farm list API fails.', { tag: ['@generated', '@draft', '@P1', '@read-only', '@client-mock'] }, async ({ page, request }) => {
+  // STAYS DRAFT: not a direct API call: the case checks how the web Dashboard reacts when an API is slow, fails or
+  // answers out of order. It can be scripted with page.route like TC-3188-COMMON-03 (no Q-18 needed): next step of
+  // the web P1 work.
   // 1. The farm list API fails.
   // Expected: The filter shows error/retry; it does not fall back to all farms in the system.
   // Account: O1 (OWNER)

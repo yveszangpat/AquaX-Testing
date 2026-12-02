@@ -88,7 +88,10 @@ test('TC-3188-DRAWER-09 1. A link from the P1 drawer to an out-of-scope P2 objec
   await page.screenshot({ path: shot(TASK, '09-drawer-09-a-link-from-the-p1.png'), fullPage: true });
 });
 
-test('TC-3188-DRAWER-10 [API] 1. The drawer API fails.', { tag: ['@generated', '@draft', '@P2', '@read-only'] }, async ({ page, request }) => {
+test('TC-3188-DRAWER-10 [API] 1. The drawer API fails.', { tag: ['@generated', '@draft', '@P2', '@read-only', '@client-mock'] }, async ({ page, request }) => {
+  // STAYS DRAFT: not a direct API call: the case checks how the web Dashboard reacts when an API is slow, fails or
+  // answers out of order. It can be scripted with page.route like TC-3188-COMMON-03 (no Q-18 needed): next step of
+  // the web P1 work.
   // 1. The drawer API fails.
   // Expected: An error state with Retry in the drawer; the Dashboard behind keeps its filters/data.
   // Account: O1 (OWNER)

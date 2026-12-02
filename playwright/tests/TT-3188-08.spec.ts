@@ -2,6 +2,13 @@
 // Every test fails with NOT AUTOMATED YET until its steps are written. Then remove notAutomated() and @draft.
 import { test, expect } from '../fixtures';
 import { webLogin, apiLogin, api, auth, shot, saveExchange, notAutomated } from '../support/aquax';
+import { account, attachment, uniqueName } from '../support/aquax';
+import { ApiClient, Call, Json, anonymous, apiAs, dataOf, expectDenied, expectDeniedOrFiltered, expectNoLeak, expectOk,
+  expectOwnContextOnly, expectRejected, expectValidation, idOf, items, keysMatching, mentions, message, need, needAccount,
+  record, sleep, today, tokenExpiry, withToken } from '../support/api';
+import { Pond, World, activeCrop, createFeeding, createSupportMember, createTicket, creatorOf, deleteIfCreated,
+  deleteTicketIfCreated, feedingBody, mergeNamed, named, removeIfCreated, removeSupportMember, supportMember,
+  supportMemberBody, testEmail, testPhone, ticket, ticketBody } from '../support/api-world';
 
 const TASK = 'TT-3188-08';
 void expect; void api; void auth; void saveExchange;
@@ -43,17 +50,24 @@ test('TC-3188-POND-04 1. Critical and attention ponds exist.', { tag: ['@generat
   await page.screenshot({ path: shot(TASK, '04-pond-04-critical-and-attention-ponds-exist.png'), fullPage: true });
 });
 
-test('TC-3188-POND-05 [API] 1. The API returns pond P4 outside scope.', { tag: ['@generated', '@draft', '@P0', '@read-only'] }, async ({ page, request }) => {
+test('TC-3188-POND-05 [API] 1. The API returns pond P4 outside scope.', { tag: ['@P0', '@read-only', '@api'] }, async ({ request, cleanup }) => {
   // 1. The API returns pond P4 outside scope.
   // Expected: Not shown in the list, count, search or drawer.
   // Account: O1 (OWNER)
-  const token = await apiLogin(request, 'O1');
-  // TODO: send the request the steps describe, for example:
-  // const req = { method: 'GET', url: api('/api/...'), headers: auth(token) };
-  // const res = await request.fetch(req.url, { method: req.method, headers: req.headers });
-  // expect(res.status()).toBe(403);
-  notAutomated('TC-3188-POND-05', token);
-  // await saveExchange(TASK, '05-pond-05-the-api-returns-pond-p4.json', req, res);
+  // Backend half of the case (CLAUDE.md: scope is checked on the backend's real data). The client half (a mocked
+  // response with wrong data) is an app case for the agent.
+  const world = await World.load(request);
+  const o1 = await apiAs(request, 'O1');
+  record(TASK, '05-pond-05-the-api-returns-pond-p4.json', o1);
+  const scope = await world.scopeOf(o1);
+  const p4 = need(scope.outPonds[0], "a pond outside O1's scope (P4) on Dev");
+  const foreign = named(scope.outPonds, 'pond');
+  for (const section of ['ponds', 'ponds-to-handle', 'summary']) {
+    const c = await o1.get(`/api/dashboard/owner/${section}`, { timePreset: 'TODAY', status: 'ALL' });
+    expectOk(c, `Dashboard ${section}`);
+    expectNoLeak(c, foreign, `Dashboard ${section} (list, count, search source)`);
+  }
+  expectDenied(await o1.get(`/api/dashboard/owner/ponds/${p4.id}`), 'pond drawer of P4');
 });
 
 test('TC-3188-POND-06 1. Click card P3.', { tag: ['@generated', '@draft', '@P1', '@read-only'] }, async ({ page, request }) => {

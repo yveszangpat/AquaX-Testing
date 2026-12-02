@@ -86,7 +86,10 @@ test('TC-3188-DEVICE-07 1. No devices in scope.', { tag: ['@generated', '@draft'
   await page.screenshot({ path: shot(TASK, '07-device-07-no-devices-in-scope.png'), fullPage: true });
 });
 
-test('TC-3188-DEVICE-08 [API] 1. The device API fails but other sections succeed.', { tag: ['@generated', '@draft', '@P1', '@read-only'] }, async ({ page, request }) => {
+test('TC-3188-DEVICE-08 [API] 1. The device API fails but other sections succeed.', { tag: ['@generated', '@draft', '@P1', '@read-only', '@client-mock'] }, async ({ page, request }) => {
+  // STAYS DRAFT: not a direct API call: the case checks how the web Dashboard reacts when an API is slow, fails or
+  // answers out of order. It can be scripted with page.route like TC-3188-COMMON-03 (no Q-18 needed): next step of
+  // the web P1 work.
   // 1. The device API fails but other sections succeed.
   // Expected: The device section shows error/retry; not fake zeros when real data is unknown.
   // Account: O1 (OWNER)

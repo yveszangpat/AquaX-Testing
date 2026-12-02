@@ -75,7 +75,10 @@ test('TC-3188-FARM-06 1. F1 has no ponds matching the status/time filter.', { ta
   await page.screenshot({ path: shot(TASK, '06-farm-06-f1-has-no-ponds-matching.png'), fullPage: true });
 });
 
-test('TC-3188-FARM-07 [API] 1. The farm card API fails for one farm.', { tag: ['@generated', '@draft', '@P2', '@read-only'] }, async ({ page, request }) => {
+test('TC-3188-FARM-07 [API] 1. The farm card API fails for one farm.', { tag: ['@generated', '@draft', '@P2', '@read-only', '@client-mock'] }, async ({ page, request }) => {
+  // STAYS DRAFT: not a direct API call: the case checks how the web Dashboard reacts when an API is slow, fails or
+  // answers out of order. It can be scripted with page.route like TC-3188-COMMON-03 (no Q-18 needed): next step of
+  // the web P1 work.
   // 1. The farm card API fails for one farm.
   // Expected: That card shows error/retry; other farm cards are not affected.
   // Account: O1 (OWNER)

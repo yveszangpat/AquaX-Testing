@@ -14,7 +14,8 @@ Plan: `TestPlan_AquaX.md` (AQX-TP-001 v2.1, RTM in §17). Work packages: `test-t
   login email in a report, log, chat or screenshot; reports name data codes (O1, U1, T1). Log in before recording.
 - **Never change application code or data to make a case pass. Never invent a result**: not run = BLOCKED / NOT RUN.
 - Data-changing cases only with dedicated test accounts, never the App Store demo accounts (RSK-010).
-  API calls need written permission (Q-18).
+  API calls: Q-18 approved by the user on 2026-12-02 (written Dev / PM confirmation still recommended); rules and
+  safe probes in `playwright/API-TESTS.md`.
 - **No stable selector → no script.** A case is scripted only when every element has a testID or a stable hook
   (`playwright/WEB-SELECTORS.md`); otherwise `tools/route-to-agent.py` hands it to the AI agent (`test-report-run`).
 - Bugs get report IDs `BUG-<TASK>-NN` / `OBS-<TASK>-NN` (reuse + "(repeat)"). The team Bugs List is a shared

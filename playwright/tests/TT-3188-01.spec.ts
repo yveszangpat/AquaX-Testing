@@ -3,6 +3,13 @@
 // AUTH-06 is run by the AI agent (SCRIPT-INDEX.md: revoking access changes data).
 import { test, expect } from '../fixtures';
 import { webLogin, apiLogin, api, auth, shot, saveExchange, notAutomated } from '../support/aquax';
+import { account, attachment, uniqueName } from '../support/aquax';
+import { ApiClient, Call, Json, anonymous, apiAs, dataOf, expectDenied, expectDeniedOrFiltered, expectNoLeak, expectOk,
+  expectOwnContextOnly, expectRejected, expectValidation, idOf, items, keysMatching, mentions, message, need, needAccount,
+  record, sleep, today, tokenExpiry, withToken } from '../support/api';
+import { Pond, World, activeCrop, createFeeding, createSupportMember, createTicket, creatorOf, deleteIfCreated,
+  deleteTicketIfCreated, feedingBody, mergeNamed, named, removeIfCreated, removeSupportMember, supportMember,
+  supportMemberBody, testEmail, testPhone, ticket, ticketBody } from '../support/api-world';
 import { PAGES, openPage, expectOnPage, navLink, rows, cell } from '../support/locators';
 import { LoginPage } from '../pages/LoginPage';
 
@@ -61,18 +68,24 @@ test('TC-3188-AUTH-04 1. O1 opens the Dashboard with F1/F2.', { tag: ['@P0', '@r
   await page.screenshot({ path: shot(TASK, '04-auth-04-o1-opens-the-dashboard-with.png'), fullPage: true });
 });
 
-test('TC-3188-AUTH-05 [API] 1. Modify the filter/query/API request to fetch F3/P4.', { tag: ['@generated', '@draft', '@P0', '@read-only'] }, async ({ page, request }) => {
-  // STAYS DRAFT: API call needs Q-18 permission, AQX_API_BASE and the F3/P4 IDs (AQX_DATA_*).
+test('TC-3188-AUTH-05 [API] 1. Modify the filter/query/API request to fetch F3/P4.', { tag: ['@P0', '@read-only', '@api'] }, async ({ request, cleanup }) => {
   // 1. Modify the filter/query/API request to fetch F3/P4.
   // Expected: The backend rejects/filters; no data leaks in metrics, lists, search, cache or drawers.
   // Account: O1 (OWNER)
-  const token = await apiLogin(request, 'O1');
-  // TODO: send the request the steps describe, for example:
-  // const req = { method: 'GET', url: api('/api/...'), headers: auth(token) };
-  // const res = await request.fetch(req.url, { method: req.method, headers: req.headers });
-  // expect(res.status()).toBe(403);
-  notAutomated('TC-3188-AUTH-05', token);
-  // await saveExchange(TASK, '05-auth-05-modify-the-filter-query-api.json', req, res);
+  // Reference: Admin's farms (Farm.ownerId), ponds and user assignments (support/api-world.ts), never O1's own answers.
+  const world = await World.load(request);
+  const o1 = await apiAs(request, 'O1');
+  record(TASK, '05-auth-05-modify-the-filter-query-api.json', o1);
+  const scope = await world.scopeOf(o1);
+  const f3 = need(scope.outFarms[0], "a farm outside O1's scope (F3) on Dev");
+  const foreign = mergeNamed(named(scope.outFarms, 'farm'), named(scope.outPonds, 'pond'));
+  for (const section of ['summary', 'filters', 'ponds', 'ponds-to-handle', 'farm-health', 'alerts', 'devices', 'activities']) {
+    const c = await o1.get(`/api/dashboard/owner/${section}`, { farmId: f3.id, timePreset: 'TODAY', status: 'ALL' });
+    expectDeniedOrFiltered(c, foreign, `Dashboard ${section} asked for F3`);
+  }
+  expectDenied(await o1.get(`/api/dashboard/owner/farms/${f3.id}`), 'farm drawer of F3');
+  const p4 = need(scope.outPonds[0], "a pond outside O1's scope (P4) on Dev");
+  expectDenied(await o1.get(`/api/dashboard/owner/ponds/${p4.id}`), 'pond drawer of P4');
 });
 
 test('TC-3188-AUTH-06 1. Revoke access to F1 or P1, then reload the Dashboard.', { tag: ['@agent-run', '@generated', '@draft', '@P0', '@read-only'] }, async ({ page, request }) => {

@@ -70,7 +70,10 @@ test('TC-3188-ACTIVITY-07 1. No activity in the filter.', { tag: ['@generated', 
   await page.screenshot({ path: shot(TASK, '07-activity-07-no-activity-in-the-filter.png'), fullPage: true });
 });
 
-test('TC-3188-ACTIVITY-08 [API] 1. The activity API fails.', { tag: ['@generated', '@draft', '@P1', '@read-only'] }, async ({ page, request }) => {
+test('TC-3188-ACTIVITY-08 [API] 1. The activity API fails.', { tag: ['@generated', '@draft', '@P1', '@read-only', '@client-mock'] }, async ({ page, request }) => {
+  // STAYS DRAFT: not a direct API call: the case checks how the web Dashboard reacts when an API is slow, fails or
+  // answers out of order. It can be scripted with page.route like TC-3188-COMMON-03 (no Q-18 needed): next step of
+  // the web P1 work.
   // 1. The activity API fails.
   // Expected: The activity section shows error/retry; old data without a clear timestamp is not used.
   // Account: O1 (OWNER)

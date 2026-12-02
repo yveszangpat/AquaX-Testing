@@ -48,7 +48,7 @@ for (const f of files) {
     if (/'@draft'/.test(block)) return;
     if (/notAutomated\(/.test(block)) report('ERROR', f, line, 'not a draft but still calls notAutomated()');
     const body = block.split('\n').map((l) => stripComment(l)).join('\n');
-    if (!/\bexpect\(/.test(body)) report('ERROR', f, line, 'finished test has no expect(): it checks nothing');
+    if (!/\bexpect\w*\(/.test(body)) report('ERROR', f, line, 'finished test has no expect() / expect* helper: it checks nothing');
   });
 }
 

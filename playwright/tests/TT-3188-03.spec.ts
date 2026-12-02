@@ -96,7 +96,10 @@ test('TC-3188-METRIC-08 1. Change the farm/time/status filter.', { tag: ['@gener
   await page.screenshot({ path: shot(TASK, '08-metric-08-change-the-farm-time-status.png'), fullPage: true });
 });
 
-test('TC-3188-METRIC-09 [API] 1. The metrics API is loading or returns a stale timestamp.', { tag: ['@generated', '@draft', '@P1', '@read-only'] }, async ({ page, request }) => {
+test('TC-3188-METRIC-09 [API] 1. The metrics API is loading or returns a stale timestamp.', { tag: ['@generated', '@draft', '@P1', '@read-only', '@client-mock'] }, async ({ page, request }) => {
+  // STAYS DRAFT: not a direct API call: the case checks how the web Dashboard reacts when an API is slow, fails or
+  // answers out of order. It can be scripted with page.route like TC-3188-COMMON-03 (no Q-18 needed): next step of
+  // the web P1 work.
   // 1. The metrics API is loading or returns a stale timestamp.
   // Expected: The loading/stale indicator is correct; old numbers are not shown as new without an indicator.
   // Account: O1 (OWNER)
@@ -109,7 +112,10 @@ test('TC-3188-METRIC-09 [API] 1. The metrics API is loading or returns a stale t
   // await saveExchange(TASK, '09-metric-09-the-metrics-api-is-loading.json', req, res);
 });
 
-test('TC-3188-METRIC-10 [API] 1. The metrics API fails, then Retry.', { tag: ['@generated', '@draft', '@P1', '@read-only'] }, async ({ page, request }) => {
+test('TC-3188-METRIC-10 [API] 1. The metrics API fails, then Retry.', { tag: ['@generated', '@draft', '@P1', '@read-only', '@client-mock'] }, async ({ page, request }) => {
+  // STAYS DRAFT: not a direct API call: the case checks how the web Dashboard reacts when an API is slow, fails or
+  // answers out of order. It can be scripted with page.route like TC-3188-COMMON-03 (no Q-18 needed): next step of
+  // the web P1 work.
   // 1. The metrics API fails, then Retry.
   // Expected: An error state in the metrics area; Retry reloads the correct scope, not mock/fake zeros.
   // Account: O1 (OWNER)

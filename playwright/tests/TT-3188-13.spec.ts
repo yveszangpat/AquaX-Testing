@@ -45,7 +45,10 @@ test('TC-3188-COMMON-03 1. All APIs fail.', { tag: ['@P0', '@read-only'] }, asyn
   await expect(rows(page), 'data rows shown although every API failed').toHaveCount(0);
 });
 
-test('TC-3188-COMMON-04 [API] 1. The water/activity/alert API fails on its own.', { tag: ['@generated', '@draft', '@P1', '@read-only'] }, async ({ page, request }) => {
+test('TC-3188-COMMON-04 [API] 1. The water/activity/alert API fails on its own.', { tag: ['@generated', '@draft', '@P1', '@read-only', '@client-mock'] }, async ({ page, request }) => {
+  // STAYS DRAFT: not a direct API call: the case checks how the web Dashboard reacts when an API is slow, fails or
+  // answers out of order. It can be scripted with page.route like TC-3188-COMMON-03 (no Q-18 needed): next step of
+  // the web P1 work.
   // 1. The water/activity/alert API fails on its own.
   // Expected: Only the failing section shows an error; successful metrics/sections remain usable.
   // Account: O1 (OWNER)
@@ -76,7 +79,10 @@ test('TC-3188-COMMON-06 1. Refresh after the backend updated data.', { tag: ['@g
   await page.screenshot({ path: shot(TASK, '06-common-06-refresh-after-the-backend-updated.png'), fullPage: true });
 });
 
-test('TC-3188-COMMON-07 [API] 1. API responses arrive out of order or stale.', { tag: ['@generated', '@draft', '@P0', '@read-only'] }, async ({ page, request }) => {
+test('TC-3188-COMMON-07 [API] 1. API responses arrive out of order or stale.', { tag: ['@generated', '@draft', '@P0', '@read-only', '@client-mock'] }, async ({ page, request }) => {
+  // STAYS DRAFT: not a direct API call: the case checks how the web Dashboard reacts when an API is slow, fails or
+  // answers out of order. It can be scripted with page.route like TC-3188-COMMON-03 (no Q-18 needed): next step of
+  // the web P1 work.
   // 1. API responses arrive out of order or stale.
   // Expected: The Dashboard uses the latest version/timestamp; old responses do not overwrite new data.
   // Account: O1 (OWNER)

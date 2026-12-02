@@ -161,6 +161,11 @@ function noteEvidence(file: string): string {
   return file;
 }
 
+/** Full path for an attachment (API request/response JSON) named exactly as in the task file. */
+export function attachment(task: string, name: string): string {
+  return noteEvidence(path.join(evidenceDir(task, 'attachments'), name));
+}
+
 type Req = { method: string; url: string; headers?: Record<string, string>; body?: unknown };
 
 /** Save request + response as the attachment JSON the task names, with the token masked. */

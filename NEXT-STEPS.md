@@ -3,6 +3,16 @@
 Instructions for an AI agent (Claude Code or another) to continue the work in order. Written 2026-12-02.
 Answer the user in Thai. Read `CLAUDE.md` first: its rules apply to every step here.
 
+## Latest (2026-12-02 evening, Q-18 approved) — read this first
+
+- The user approved Q-18 in the session ("Q-18 ทำไปเลย"; written confirmation from Dev / PM still recommended).
+  69 of the 171 `[API]` cases are written (`@api`; 30 read-only, 39 change test data), **not run yet**. 13 stay draft
+  with the reason in the test, 89 are `@client-mock` (the app's reaction to a mocked answer, not an API call).
+  How they work and how to run them: `playwright/API-TESTS.md`.
+- Next: run `npx playwright test --grep @api` on Dev when the user says so, fix response-shape readers on the first
+  run, then `ALLOW_WRITE=1` for the writing cases. Then the web `@client-mock` cases of TT-3188 / TT-3214 with
+  `page.route`.
+
 ## Latest (2026-12-02, after the code review) — read this first
 
 - Review fixes: METRIC-07 / FARM-04 / DEVICE-03 now check the backend's **real** responses
@@ -64,7 +74,7 @@ at a time.
   Ask the user before running it. The saved sessions in `playwright/.auth/` had expired on 2026-12-02 (API returned 401).
   `ui-snapshot.mjs` uses those sessions, so **step 1 needs the user's OK for agent-login first**. Without it, only
   the cases that need no new look at the page can be written (step 1a: CONS-03, CONS-04, LOGIC-18, NFR-04 web).
-- Dev/UAT only. Never production. Never App Store demo accounts. API calls need permission Q-18 from the lead.
+- Dev/UAT only. Never production. Never App Store demo accounts. API calls: Q-18 approved 2026-12-02 (`playwright/API-TESTS.md`).
 - Never change app code or data to make a test pass. Never invent results.
 
 Check the state first:
@@ -119,7 +129,7 @@ Follow skill `.claude/skills/selector-calibrate/SKILL.md`. Rule: **no stable hoo
 | TC-3214-CONS-04 | Same scan. Fail if "KTV" or "Kỹ thuật viên" appears (the role term is "Kỹ thuật tại hồ") |
 | TC-3214-LOGIC-18 | Same pages: collect console errors and API responses ≥ 500; fail on visible "undefined", raw enums (`OWNER`, `MANAGER`, `TECHNICIAN`, `ADMIN`) or translation keys like `a.b.c`. The test is read-only: change its tag `@writes-data` → `@read-only` |
 | TC-NFR-04 (web) | `request.get('http://' + host, { maxRedirects: 0 })`: pass if a 301/302/307/308 to `https://` or the connection is refused; fail if 200 with content. No login needed |
-| TC-NFR-04 [API], NFR-05, 06, 10 | Stay draft: need Q-18 permission (and accounts for 06, 10) |
+| TC-NFR-04 [API], NFR-05, 06, 10 | NFR-04 / 05 / 10 [API] written 2026-12-02 (`API-TESTS.md`); NFR-06 and the web twins stay draft |
 | METRIC-07, FARM-04, ALERT-03, DEVICE-03, ACTIVITY-06 | "Backend returns out-of-scope F3/P4 data → UI must not show it". Option: `page.route('**/api/dashboard/owner/<x>*')` and add a fake out-of-scope item to the real response, then expect it not rendered. Needs a valid O1 session to see the response shape first (ask the user to allow agent-login). Account in the draft says Admin, but these are the owner Dashboard: use O1 |
 | COMMON-03 | `page.route('**/dev-api.aquax.vn/api/**', r => r.abort())` on `/dashboard` as O1; expect one error state with a retry button and no data rows. Look at the error state once with a snapshot to get the real button text |
 | FARMFILTER-05, DRAWER-08 | Data changes during the case → `route-to-agent.py` |
