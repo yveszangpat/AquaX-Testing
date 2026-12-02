@@ -25,6 +25,10 @@ Not in git, on purpose: `aquax-accounts.local.env` (passwords), `playwright/.aut
 
 **1. Tools (once / ติดตั้งครั้งเดียว)**
 
+Shortcut: `./tools/setup.sh all` installs steps 1–2 for web, API and the Android emulator (no Android Studio
+needed); `./tools/setup.sh apk <file>` checks the APK from Dev and fills its path in the env file. An AI agent runs
+these when you ask ("ติดตั้งเครื่องมือให้หน่อย").
+
 | To test | Needs |
 |---|---|
 | Web + API | Node 18+, Python 3 |

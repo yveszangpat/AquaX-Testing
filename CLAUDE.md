@@ -30,6 +30,14 @@ Plan: `TestPlan_AquaX.md` (AQX-TP-001 v2.1, RTM in §17). Work packages: `test-t
 - **Data scope is checked on the backend's real data**, never on data injected into a response: the page is not the
   place that filters scope. Use `playwright/support/dashboard-data.ts` (the page's own API calls) or `[API]` tests.
 
+## New machine (after git clone)
+
+When the user asks to set up the machine, run `./tools/setup.sh web` (Playwright + Chromium) and, for the Android
+app, `./tools/setup.sh android` (SDK, emulator, AVD, Maestro; ~6 GB disk). Do not install on your own. When the user
+gives the APK from Dev:
+`./tools/setup.sh apk <file>` (fills `AQX_ANDROID_APK` / `AQX_ANDROID_PACKAGE` in the env file when empty). Then
+`./tools/preflight.sh`. A person still adds the passwords to `aquax-accounts.local.env` and the iOS build / Xcode.
+
 ## Which skill
 
 | The user wants | Skill |
@@ -55,6 +63,7 @@ and to confirm script FAILs → `test-report-check` → at the end of the round 
 | `playwright/playwright-automation-guide.md` | Team rules for writing Playwright tests |
 | `tools/write-reports.py` | Writes `test-report.md` from Maestro, Playwright and `agent-results.json` |
 | `tools/report-lint.py` | Checks report folders; `--all --catalog --json` for summaries |
+| `tools/setup.sh` | Install tools on a new Mac: `web`, `android`, `apk <file>`, `all` |
 | `tools/preflight.sh`, `tools/stability.sh`, `tools/results-to-csv.py` | Pre-run check, flakiness check, CSV for the sheet |
 | `SCRIPT-INDEX.md` | Every case → its script (or `manual`) |
 | `manual/REAL-IPHONE-CASES.md` | Cases that need a real iPhone (push, camera, offline) |
