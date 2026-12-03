@@ -43,6 +43,12 @@ Every `TT-*` file has the same layout (modelled on the team's example task EV-02
 
 Tools find sections by keyword (`Cases`, `Test data`, `Traceability`), so keep those words in the headings.
 
+What is the same in every task is written once in [COMMON.md](COMMON.md): the standard preconditions (iOS app,
+Android app, accounts, login, no script per case), the standard items of section 6 (one file per V-code step, API
+steps, report, FAIL / BLOCKED) and section 7. Each task keeps every section and its numbering, with a short line and a
+link to COMMON.md for each standard part; task-specific items (smoke gate, URLs, video, report folder, file table)
+stay in full. Change a standard rule in COMMON.md only.
+
 ## Running tasks
 
 There is **no script per case**: the AI agent runs every case by hand, step by step, from section 4 (*Steps per case*)

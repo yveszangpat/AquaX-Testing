@@ -43,7 +43,17 @@ Paths below are relative to the repository root (the folder with `test-tasks/` a
 
 ### 1. Read the task file
 
-Open `test-tasks/<Task-ID>-*.md` and note:
+**First, once per session: [references/token-saving.md](references/token-saving.md)** (how to read the task, look
+at the screen and run steps with fewer tokens) **and [test-tasks/COMMON.md](../../../test-tasks/COMMON.md)** (the
+parts that are the same in every task: standard preconditions, evidence rules, pass / fail). Then read the task
+through the brief, not the whole file:
+
+```bash
+python3 -I tools/task-brief.py <Task-ID> --open --criteria      # add --android for the Android folder
+```
+
+It prints what the list below needs from the task file (which stays as it is). Open
+`test-tasks/<Task-ID>-*.md` itself only when the brief misses something. What to note:
 - header: Surface, Priority, Video (required or not), Depends on;
 - **2. Preconditions** (build, how to prepare the device, accounts, log in before recording) and **3. Test data**
   (data codes with meaning and env keys; AQX_DATA_* the cases need);
@@ -93,6 +103,9 @@ For each case (only the selected ones), follow its **Steps per case** table:
 1. Switch to the account (data code) the case names (`tools/agent-login.sh`, see rule 4). Do the numbered steps exactly.
 2. Take the V-code file of each step **when that step's expected result is (or is not) visible**, with the name from the task. A short-lived
    state (loading, toast) is captured before it goes. Extra shots: add a letter (`03b-…png`).
+   Check the screen as text (`tools/screen-text.py`, web `ui-snapshot.mjs --brief`) and do not open the saved
+   picture unless the case needs the eye (token-saving rules 2–4). Several app actions and their screenshots go in
+   one call: `TASK=<Task-ID> ./maestro/step.sh do <<'EOF' … EOF`.
    - iOS: `xcrun simctl io booted screenshot test-reports/<Task-ID>/screenshots/<name>.png`
    - Android: `adb exec-out screencap -p > test-reports/android/<Task-ID>/screenshots/<name>.png`
 3. API steps: save `{request: {method, url, headers (Bearer ***), body}, response: {status, body}}` as the named
@@ -121,8 +134,8 @@ For each case (only the selected ones), follow its **Steps per case** table:
    ```
    Fix every ERROR (in `agent-results.json` or the evidence, then re-run step 2). Do not edit `test-report.md`
    by hand: the next run of `write-reports.py` would overwrite it.
-4. Open the screenshots of every FAIL and BLOCKED case and at least two PASS cases; confirm each one shows what
-   the Actual column says.
+4. Look at the screenshots of every FAIL and BLOCKED case and at least two PASS cases (`./tools/peek.sh <png>
+   <region>` and open the small copy); confirm each one shows what the Actual column says.
 
 ### 6. Hand over
 

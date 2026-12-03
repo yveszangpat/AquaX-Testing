@@ -50,7 +50,8 @@ There are no per-case scripts: the agent runs each case itself and uses the reus
 Step 0's list (TT-SMOKE first, then P0 tasks, then P1, then P2). Run its cases with `test-report-run`, build the
 report with `python3 -I tools/write-reports.py agent <Task-ID>`, check with `python3 -I tools/report-lint.py <Task-ID>`.
 A reusable step that fails is done by hand at once (CLAUDE.md), never a reason to stop the round.
-Then the next task. Data-changing cases only if allowed, with dedicated test accounts. Suspend and tell the user when
+Then the next task: `/clear` first, or start it in a new session or a subagent that returns the verdict line only
+(references/token-saving.md of `test-report-run`, rule 8). Data-changing cases only if allowed, with dedicated test accounts. Suspend and tell the user when
 login fails or 2+ smoke cases fail on a build (test plan §8). Stop when the session runs low and say where the next
 session continues (it re-reads Step 0).
 

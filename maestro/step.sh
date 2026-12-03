@@ -7,6 +7,11 @@
 #   ./maestro/step.sh open-pond             open farm AQX_DATA_FARM_NAME, then pond AQX_DATA_POND_NAME
 #   ./maestro/step.sh open-pond POND_NAME="QA-Ao 02"    override a variable for this call
 #   ./maestro/step.sh assert-no-error       fail if an error message is on screen
+#   ./maestro/step.sh do <<'EOF'            several Maestro commands in ONE call (saves agent turns and tokens), e.g.
+#     - tapOn: "Thông báo"
+#     - assertVisible: "Cài đặt thông báo"
+#     - takeScreenshot: 01-access-01-u1-opens-the-thong-bao   # name only: saved as <name>.png in the report folder
+#     EOF                                   TASK=<Task-ID> → test-reports/[android/]<Task-ID>/screenshots; SHOTS=<folder> overrides
 #   ./maestro/step.sh --list                list the steps (maestro/subflows/*.yaml)
 #   Log in as a data code: ./tools/agent-login.sh app O1 [android]   (password never shown)
 #
@@ -34,7 +39,16 @@ if [[ -z "$STEP" || "$STEP" == --list || "$STEP" == -h || "$STEP" == --help ]]; 
   [[ -n "$STEP" ]] && exit 0 || exit 1
 fi
 shift
-if [[ "$STEP" != prepare ]]; then
+DO_FLOW=""
+if [[ "$STEP" == do ]]; then
+  # commands from stdin become a temporary flow next to the subflows, so "- runFlow: open-pond.yaml" works too
+  [[ -t 0 ]] && die "usage: ./maestro/step.sh do <<'EOF' … Maestro commands … EOF"
+  DO_FLOW="$STEPS/.do-$$.yaml"
+  trap 'rm -f "$DO_FLOW"' EXIT
+  { printf 'appId: ${APP_ID}\n---\n'; cat; } > "$DO_FLOW"
+  grep -qE '^[[:space:]]*-' "$DO_FLOW" || die "No commands on stdin (lines starting with '- ')."
+  grep -qiE '(inputText|input).*(PASSWORD|EMAIL)' "$DO_FLOW" && die "Log in with ./tools/agent-login.sh app <code>, not inside 'do'."
+elif [[ "$STEP" != prepare ]]; then
   [[ -f "$STEPS/$STEP.yaml" ]] || die "No step '$STEP' (see ./maestro/step.sh --list)."
   [[ "$STEP" == agent-login || "$STEP" == login ]] && die "Log in with ./tools/agent-login.sh app <code> (it passes the account safely)."
 fi
@@ -73,6 +87,14 @@ fi
 
 # Every AQX_<ROLE>_EMAIL / AQX_<ROLE>_PASSWORD becomes a Maestro variable <ROLE>_EMAIL / <ROLE>_PASSWORD.
 MAESTRO_ENV=(-e "APP_ID=$APP_ID" -e "PLATFORM=$PLATFORM")
+OUT_ARGS=()
+if [[ -n "$DO_FLOW" ]]; then   # Maestro saves takeScreenshot only inside its output folder: a temp one, moved after
+  SUB="$([[ "$PLATFORM" == android ]] && echo "android/" || true)"
+  SHOTS="${SHOTS:-${TASK:+$ROOT/test-reports/$SUB$TASK/screenshots}}"
+  SHOTS="${SHOTS:-$ROOT/test-reports/_shots}"
+  OUTDIR="$(mktemp -d)"; OUT_ARGS=(--test-output-dir "$OUTDIR")
+  trap 'rm -f "$DO_FLOW"; rm -rf "$OUTDIR"' EXIT
+fi
 SECRETS=()
 EMAILS=()   # "email=<ROLE_EMAIL>": Maestro debug files (commands.json, logs) hold the typed email
 for v in $(compgen -A variable | grep -E '^AQX_[A-Z0-9]+_(EMAIL|PASSWORD)$' || true); do
@@ -170,11 +192,19 @@ fi
 [[ "$STEP" == prepare ]] && { info "ready: $DEVICE_NAME, build installed. Next: ./tools/agent-login.sh app <code>"; exit 0; }
 command -v perl >/dev/null || die "perl is needed to mask passwords in the output."
 set +e
-maestro --device "$UDID" test "${MAESTRO_ENV[@]}" ${EXTRA[@]+"${EXTRA[@]}"} "$STEPS/$STEP.yaml" 2>&1 \
+FLOW="${DO_FLOW:-$STEPS/$STEP.yaml}"
+maestro --device "$UDID" test ${OUT_ARGS[@]+"${OUT_ARGS[@]}"} "${MAESTRO_ENV[@]}" ${EXTRA[@]+"${EXTRA[@]}"} "$FLOW" 2>&1 \
   | SECRETS="$(printf '%s\n' ${SECRETS[@]+"${SECRETS[@]}"})" EMAILS="$(printf '%s\n' ${EMAILS[@]+"${EMAILS[@]}"})" perl -pe '
       BEGIN { @s = grep { length } split /\n/, $ENV{SECRETS}; @e = grep { length } split /\n/, $ENV{EMAILS}; }
       for my $x (@s) { s/\Q$x\E/****/g } for my $p (@e) { my ($v, $c) = split /=/, $p, 2; s/\Q$v\E/$c/g }'
 rc=${PIPESTATUS[0]}
 set -e
+if [[ -n "$DO_FLOW" ]]; then   # screenshots taken before a failure are kept too
+  saved=0
+  while IFS= read -r f; do
+    mkdir -p "$SHOTS"; mv -f "$f" "$SHOTS/$(basename "$f")"; saved=$((saved + 1))
+  done < <(find "$OUTDIR" -name '*.png' -type f 2>/dev/null)
+  info "$saved screenshot(s) -> ${SHOTS#$ROOT/}"
+fi
 [[ $rc -eq 0 ]] || die "Step '$STEP' failed on $DEVICE_NAME (see the lines above). Do the step by hand now and go on with the case (CLAUDE.md); note it as a deviation."
 info "step '$STEP' done on $DEVICE_NAME"

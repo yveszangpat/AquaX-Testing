@@ -40,3 +40,4 @@ __pycache__/
 builds/
 *.apk
 *.aab
+maestro/subflows/.do-*.yaml

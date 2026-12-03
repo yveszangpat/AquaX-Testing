@@ -6,7 +6,10 @@ This repository's agent instructions live in [CLAUDE.md](CLAUDE.md). Read it fir
 - **First thing in every session:** run `./tools/first-run.sh` and act on its `NEXT` line (CLAUDE.md "New machine":
   env file → ask for the 4 test accounts → ask for the build, `.app` on a Mac / `.apk` on a PC → `./tools/first-run.sh
   prepare` → the whole round, without asking in between; ask only when a step needs a person).
-- New machine or a whole test round: [START-HERE.md](START-HERE.md).
+- Before each task: `.claude/skills/test-report-run/references/token-saving.md` (fewer tokens: `tools/task-brief.py`,
+  `tools/screen-text.py`, `tools/peek.sh`, `./maestro/step.sh do`).
+- New machine or a whole test round: [START-HERE.md](START-HERE.md); details of an open start step:
+  `docs/setup/NEW-MACHINE.md`.
 - Procedures are written as skills in `.claude/skills/<name>/SKILL.md`. Your tool does not load them on its own:
   open the one that fits and follow it step by step.
 

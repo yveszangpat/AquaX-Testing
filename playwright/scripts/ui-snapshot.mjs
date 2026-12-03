@@ -3,6 +3,8 @@
 //   node scripts/ui-snapshot.mjs /dashboard --as O1          accessibility tree, data-testid list, form fields
 //   node scripts/ui-snapshot.mjs /farms --as Admin --out ../test-reports/_snapshots/farms.yaml
 //   HEADED=1 node scripts/ui-snapshot.mjs /login             watch it
+//   node scripts/ui-snapshot.mjs /dashboard --as O1 --brief  only the accessibility tree of <main> (fewer tokens)
+//        --scope "<css>" another part (default main, else body) · --grep "<regex>" matching lines · --max <lines> (150)
 //
 // Uses the saved session playwright/.auth/<ROLE>.json (make it with ../tools/agent-login.sh web <code>), so no
 // password is typed here. Reads only: opens the page, prints, closes. Settings come from ../aquax-accounts.local.env.
@@ -22,7 +24,7 @@ if (fs.existsSync(envFile)) {
 
 const args = process.argv.slice(2);
 const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
-const target = args.find((a, i) => !a.startsWith('--') && !['--as', '--out'].includes(args[i - 1]));
+const target = args.find((a, i) => !a.startsWith('--') && !['--as', '--out', '--scope', '--grep', '--max'].includes(args[i - 1]));
 if (!target) {
   console.error('usage: node scripts/ui-snapshot.mjs <path or URL> [--as <data code>] [--out <file>]');
   process.exit(2);
@@ -47,6 +49,17 @@ const page = await context.newPage();
 try {
   await page.goto(target, { waitUntil: 'domcontentloaded' });
   await page.waitForLoadState('networkidle', { timeout: 15_000 }).catch(() => {});
+  if (args.includes('--brief')) {
+    const scope = opt('--scope') ?? 'main';
+    const root = (await page.locator(scope).count()) ? page.locator(scope).first() : page.locator('body');
+    let lines = (await root.ariaSnapshot()).split('\n');
+    const grep = opt('--grep');
+    if (grep) lines = lines.filter((l) => new RegExp(grep, 'i').test(l));
+    const max = Number(opt('--max') ?? 150);
+    console.log([`# ${page.url()} · ${await page.title()} · as ${code ?? 'not logged in'} · scope ${scope}`,
+      ...lines.slice(0, max), ...(lines.length > max ? [`# … ${lines.length - max} more lines (--grep / --max / --scope)`] : [])].join('\n'));
+    process.exitCode = 0;
+  } else {
   const tree = await page.locator('body').ariaSnapshot();
   const testIds = await page.$$eval('[data-testid]', (els) => els.map((e) => `${e.getAttribute('data-testid')}  <${e.tagName.toLowerCase()}>`));
   // Stable attributes the app already has (usable without testIDs): element ids, aria-labels, hrefs.
@@ -72,6 +85,7 @@ try {
     console.log(`snapshot of ${page.url()} -> ${file}`);
   } else {
     console.log(out);
+  }
   }
 } finally {
   await browser.close();

@@ -56,38 +56,15 @@ shows the 5 steps and a `NEXT` line. **Act on `NEXT` in your first answer, whate
 greeting, "start", "เริ่ม"), unless the user asks for something else. Other agents run `./tools/first-run.sh` first.
 Answer the tester in their language; keep each question to what is needed.
 
-1. **Env file** — missing → `./tools/make-env.sh` at once (`from <file>` when the tester has one from the QA lead);
-   exists → `./tools/make-env.sh sync`. Every key with a value in `.env.example` (environment, API, `AQX_IOS_APP`,
-   `AQX_BUILD`, `AQX_DATA_*`) is **locked**: `make-env.sh` writes the team value and `set` refuses it. Do not change a
-   locked value; if it is wrong, the QA lead changes `.env.example` in git, then `sync`. `set` is only for keys empty
-   in the template (e.g. `AQX_ANDROID_APK`).
-2. **Accounts** — **Logins (decided by the QA user on 2026-12-03):** ask for the 4 test accounts (Admin O1 T1 U1;
-   extra codes O2 T2 … from the BA). Offer both ways: type them in the chat, or `./tools/make-env.sh accounts` in
-   their own terminal (more private; it ends with "accounts are in"). Chat lines go in at once with
-   ```bash
-   ./tools/make-env.sh login <<'EOF'
-   Admin <email> <password>
-   O1 <email> <password>
-   EOF
-   ```
-   (quoted `'EOF'`, values on stdin, never as arguments of another command). Then never repeat, quote, summarise or
-   mask-and-show a password or login email in the chat, a file, a report or a commit; say only "Admin: saved".
-   Dev/UAT test accounts only: what looks like a production or personal account is not written; say why. Check with
-   `./tools/make-env.sh missing` (key names only).
-3. **Build** — right after the accounts, by machine (`first-run.sh` tells which):
-   - **Mac:** the iOS Simulator build from Dev (`.app` made with `-sdk iphonesimulator`, or a `.zip` / `.tar.gz`
-     with one) → `./tools/setup.sh ios-app <file>`: checks platform, bundle ID and version and puts it at the locked
-     `AQX_IOS_APP`. An `.ipa` or a real-iPhone build is refused: the tester asks Dev for the simulator build; do not
-     convert it. A version that differs from `AQX_BUILD` is a note for the QA lead, not a stop.
-   - **PC (Windows):** the `.apk` (or a `.zip` with one; an `.aab` is refused) → `start.cmd apk <file>`. A Mac that
-     also tests Android: `./tools/setup.sh apk <file>`.
-   No build yet → do not wait: go on with step 4 and run web and API; app cases wait for the file.
-4. **Prepare the machine, no questions** — `./tools/first-run.sh prepare`: env sync, `start.sh` (Homebrew, Java,
-   Maestro, Xcode check, iOS Simulator and the build; on a PC `start.ps1`: Android SDK, emulator and the APK),
-   `setup.sh web`, preflight, web sessions for Admin O1 U1 T1. Installing these tools is part of the start: do not
-   ask. It goes on past a failed part and lists the failures at the end. Fix what you can (run the part again, the
-   step by hand — rule "a script that cannot run is never a stop"); ask the tester only for what needs a person,
-   then run `prepare` again. U1 / T1 without a web session is normal (no web access for those roles).
+Steps (details, commands and the refusal rules: **`docs/setup/NEW-MACHINE.md`**, read it only when a step is open):
+1. **Env file** — `./tools/make-env.sh` (or `sync`); values with a value in `.env.example` are locked team values.
+2. **Accounts** — ask for Admin O1 T1 U1: in the chat (`./tools/make-env.sh login <<'EOF' … EOF`) or with
+   `./tools/make-env.sh accounts` in their terminal. **Logins (decided by the QA user on 2026-12-03):** never repeat,
+   quote, summarise or mask-and-show a password or login email anywhere; say only "Admin: saved". Dev/UAT test
+   accounts only.
+3. **Build** — Mac: iOS Simulator `.app` → `./tools/setup.sh ios-app <file>`; PC: `.apk` → `start.cmd apk <file>`.
+   No build yet → go on with web and API.
+4. **Prepare, no questions** — `./tools/first-run.sh prepare`; ask only for what needs a person.
 5. **The round, no questions** — skill `test-round-run` with these defaults unless the tester or the QA lead said
    otherwise: scope = everything this machine can run; data-changing cases allowed (Dev, dedicated test accounts,
    `data-reset` first); pack label `round1-<yyyymmdd>`; real-iPhone cases closed as BLOCKED with the reason
@@ -97,6 +74,10 @@ Answer the tester in their language; keep each question to what is needed.
 **The end needs no stop:** the repository is private (since 2026-12-03), so the agent pushes the results branch
 `qa/results-<label>` with the reports, screenshots and videos and opens the pull request itself; it never merges
 (the QA lead does). New rows in the team Bugs List only when the user asks.
+
+**Tokens:** before each task read `.claude/skills/test-report-run/references/token-saving.md` (once per session):
+task brief instead of the whole task file, screen as text, pictures only when needed, several actions per call,
+short output, `/clear` between tasks.
 
 ## Which skill
 
@@ -124,6 +105,8 @@ Usual order for a task: `test-report-run` → `test-report-check` → at the end
 | `TODO-READY.md` | Checklist (Thai) to make the repo clone-and-run ready, with who does what |
 | `START-HERE.md`, `AGENTS.md` | Entry for a tester who cloned the repo; pointer for non-Claude agents |
 | `start.command`, `start.cmd` | Double-click start without the agent: Mac (env, accounts, build, prepare) / Windows (all tools incl. web, emulator, APK) |
+| `tools/task-brief.py <Task-ID> --open` | What a task's open cases need (steps, expected, V-code names), about 1/3 of the task file |
+| `tools/screen-text.py`, `tools/peek.sh`, `maestro/step.sh do` | App screen as short text; a cropped small copy of a screenshot; several app actions in one call (token saving) |
 | `tools/shrink-media.sh` | Make screenshots (≤ 1600 px, 256 colours) and videos (H.264, 15 fps) small before git; `setup.sh media` installs ffmpeg + pngquant |
 | `tools/first-run.sh` | Automatic start after clone: `status` (session-start hook, NEXT step), `prepare` (tools, device, build, preflight, web sessions) |
 | `tools/setup.sh` | Install tools on a new Mac: `web`, `android`, `apk <file>`, `ios-app <file>`, `all` |

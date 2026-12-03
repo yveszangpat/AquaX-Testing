@@ -71,6 +71,8 @@ status() {
     4) echo "NEXT (agent, no question): ./tools/first-run.sh prepare — then start the round (skill test-round-run, defaults in CLAUDE.md)." ;;
     *) echo "NEXT (agent, no question): continue the round — skill test-round-run from Step 0 (defaults in CLAUDE.md)." ;;
   esac
+  [[ "${step:-5}" -lt 5 ]] && echo "Details of the open step: docs/setup/NEW-MACHINE.md (read it now; not needed on a ready machine)."
+  echo "Before each task: .claude/skills/test-report-run/references/token-saving.md (once per session)."
   echo "Ask the tester only for: the accounts, the build file, and what a step's error says only a person can do."
   echo "Write to the tester in the language of their message (Thai → Thai)."
 }

@@ -23,14 +23,14 @@ Prove the flow or rule in the title for every case below. Added in test plan v2.
 
 1. screens stable (Phase 2 done) has passed on the same build (smoke gate).
 2. Web: `$AQX_WEB_URL` = https://dev-admin-portal.aquax.vn on Dev (Admin portal / Dashboard), Chrome via Playwright, viewport 1366×768 and 1920×1080.
-3. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
-4. Android app: the APK from `$AQX_ANDROID_APK` on a booted Android emulator, with `PLATFORM=android ./maestro/step.sh prepare` / `launch`; its report goes to `test-reports/android/TT-NFR-OPS/`.
+3. iOS app: `vn.aquax.app` from `$AQX_IOS_APP` on a booted iOS Simulator (`./maestro/step.sh prepare` / `launch`) — [COMMON.md §2.1](COMMON.md#21-ios-app).
+4. Android app: `$AQX_ANDROID_APK` on a booted Android emulator (`PLATFORM=android ./maestro/step.sh prepare` / `launch`); report in `test-reports/android/TT-NFR-OPS/` — [COMMON.md §2.2](COMMON.md#22-android-app).
 5. The web opens without error at **https://dev-admin-portal.aquax.vn/ponds**, **https://dev-admin-portal.aquax.vn/activity-logs**.
-6. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
+6. Accounts: one per data code in section 3, from the env file, never printed — [COMMON.md §2.3](COMMON.md#23-accounts).
 7. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 8. Dev / UAT only, never production; never the App Store demo accounts.
-9. Log in **before** the recording starts: `./tools/agent-login.sh app <code>` (Android: `./tools/agent-login.sh app <code> android`) / `./tools/agent-login.sh web <code>` (saved web session). The password goes from the env file straight to the app or browser and is never shown.
-10. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
+9. Log in **before** the recording starts: `./tools/agent-login.sh app <code>` and `web <code>` — [COMMON.md §2.6](COMMON.md#26-log-in-before-the-recording).
+10. No script per case: every step by hand; a helper that fails → that step by hand + `deviations` — [COMMON.md §2.7](COMMON.md#27-no-script-per-case).
 
 ## 3. Test data
 
@@ -81,9 +81,9 @@ Each case is split into numbered steps, like the example card ST-01. Every step 
 
 1. Create `test-reports/TT-NFR-OPS/` with `screenshots/`, `video/` right before starting. Every artifact of this task goes into this folder only.
 2. Record **one video of the run** (recommended): continuously from before the first case to the end, without cuts with the URL bar showing **https://dev-admin-portal.aquax.vn/ponds**, **https://dev-admin-portal.aquax.vn/activity-logs**. web: Playwright `recordVideo` plus a headed-browser screen recording so the URL bar is visible; iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-NFR-OPS.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
-4. Write `test-reports/TT-NFR-OPS/test-report.md` with `tools/write-reports.py` in the layout of section 9 (test-reports/README.md §5): header with the one-line verdict reason, deviations, results per case and per step with screenshot links, overall result, video, bug table, notes. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
-5. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
+3. **One file for every V-code step** in section 4, under exactly that name — [COMMON.md §6.3](COMMON.md#63-one-file-per-v-code-step).
+4. Report: fill `agent-results.json` while running, then `python3 -I tools/write-reports.py agent TT-NFR-OPS` writes `test-reports/TT-NFR-OPS/test-report.md` (layout: section 9) — [COMMON.md §6.5](COMMON.md#65-report).
+5. FAIL: evidence + bug ID (`BUG-<TASK>-NN`); cannot run: **BLOCKED** with the reason; **never change application code or data to make a case pass** — [COMMON.md §6.6](COMMON.md#66-fail-and-blocked).
 6. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
 ```text
@@ -107,16 +107,7 @@ Every file the task must produce (6 screenshots, 0 attachments, 1 video):
 
 ## 7. Pass / Fail criteria
 
-- **PASS** when every case is PASS (P0: 100 %), section 5 is met, and `test-reports/TT-NFR-OPS/` holds the report, every screenshot and the video.
-- **FAIL** when any case fails or an artifact is missing. On FAIL the report, evidence and bug table are still complete; each FAIL has a bug ID.
-- **BLOCKED** when a case cannot run (no data, no account, open question, blocking bug): the reason is written in the report row.
-
-The task is done when:
-
-- Every case has PASS, FAIL (with bug ID) or BLOCKED (with reason) in `test-reports/TT-NFR-OPS/test-report.md`.
-- Every screenshot listed above exists and is linked from its step in the report; the video exists.
-- P0 cases: 100 % PASS, or each FAIL accepted in writing by the PM (test plan §7.2).
-- The case results are copied into the RTM (test plan §17.4).
+Same in every task: [COMMON.md §7](COMMON.md#7-pass--fail-criteria) — PASS / FAIL / BLOCKED rules and *done when*, for `test-reports/TT-NFR-OPS/`.
 
 ## 8. Traceability
 
