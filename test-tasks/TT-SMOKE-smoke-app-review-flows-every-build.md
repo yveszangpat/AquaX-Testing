@@ -5,11 +5,11 @@
 | Test task | **TT-SMOKE** · 8 cases |
 | Source | cross-ticket group (see Group) · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
 | Group | Smoke (cross-ticket, added in test plan v2.0) |
-| Surface | iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`) |
+| Surface | iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`); Android app – Android emulator, run by the agent (helpers: `PLATFORM=android maestro/step.sh`) |
 | Phase | Phase 0 |
 | Priority | P0 (cases: P0 8 · P1 0 · P2 0) |
-| URL | iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) |
-| Evidence folder | `test-reports/TT-SMOKE/` |
+| URL | iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · Android app: no URL (package `$AQX_ANDROID_PACKAGE` on the Android emulator) |
+| Evidence folder | `test-reports/TT-SMOKE/` (Android: `test-reports/android/TT-SMOKE/`) |
 | Traceability | US-AL-003, US-AU-001, US-FD-001, US-FP-003, US-FP-004, US-FP-007, US-IOT-001, US-LOG-001, US-TK-001, US-TK-005, US-WM-002 · AC-01, AC-02, AC-03, AC-04, AC-06, AC-08 · FR-01-001, FR-02-003, FR-02-006, FR-03-002, FR-04-003, FR-05-001, FR-06-001, FR-07-001, FR-09-001, FR-09-005 · fit: Direct |
 | Depends on | build available (entry criteria §7.3) |
 | Video | required (contains P0 / smoke / integration cases) |
@@ -23,11 +23,12 @@ Prove the flow or rule in the title for every case below. Added in test plan v2.
 
 1. build available (entry criteria §7.3) has passed on the same build (smoke gate).
 2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
-3. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
-4. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
-5. Dev / UAT only, never production; never the App Store demo accounts.
-6. Log in **before** the recording starts: `./tools/agent-login.sh app <code>`. The password goes from the env file straight to the app or browser and is never shown.
-7. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
+3. Android app: the APK from `$AQX_ANDROID_APK` on a booted Android emulator, with `PLATFORM=android ./maestro/step.sh prepare` / `launch`; its report goes to `test-reports/android/TT-SMOKE/`.
+4. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
+5. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
+6. Dev / UAT only, never production; never the App Store demo accounts.
+7. Log in **before** the recording starts: `./tools/agent-login.sh app <code>` (Android: `./tools/agent-login.sh app <code> android`). The password goes from the env file straight to the app or browser and is never shown.
+8. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
@@ -217,7 +218,7 @@ Test plan: AQX-TP-001 v2.1, RTM §17 (results copied in §17.4).
 
 - **Tester / agent:** … · **Date:** … · **Run:** …
 - **Build:** … · **Environment:** Dev / UAT · **Device / browser:** …
-- **URL tested:** iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator)
+- **URL tested:** iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · Android app: no URL (package `$AQX_ANDROID_PACKAGE` on the Android emulator)
 - **Accounts used:** data codes only (see the task file) — no credentials
 - **Verdict:** PASS / FAIL / BLOCKED (PASS … · FAIL … · BLOCKED … of 8)
 - **Video:** video/TT-SMOKE.mp4

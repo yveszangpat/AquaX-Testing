@@ -34,9 +34,10 @@ runs, for doing it by hand.
 
 | Computer | Run | What it does |
 |---|---|---|
+| Mac, double-click | `start.command` (Finder) | Without the AI agent: creates the env file, asks for the test accounts (hidden) and for the build (drag the file into the window), then runs `tools/first-run.sh prepare` (everything in the next row + web tools, preflight, web logins) |
 | Mac | `./start.sh` | Installs Homebrew, Java 17 and Maestro if missing, checks Xcode (opens the App Store page if it is not installed: it needs your Apple ID), downloads an iOS runtime and creates an iPhone simulator if there is none, opens the simulator it finds, installs `AQX_IOS_APP` |
 | Mac, Android | `./start.sh android` | The same with the Android SDK, emulator and one AVD (`tools/setup.sh android`), installs `AQX_ANDROID_APK` |
-| Windows | double-click `start.cmd` | Installs Java 17 (winget), Maestro, the Android SDK, emulator and one AVD if missing, opens the emulator, installs `AQX_ANDROID_APK`. No iOS Simulator on Windows |
+| Windows | double-click `start.cmd` | Installs Java 17, Node, Python, the Playwright packages and Chromium (winget / npm), Maestro, the Android SDK, emulator and one AVD if missing, opens the emulator, installs `AQX_ANDROID_APK`. No iOS Simulator on Windows |
 
 Safe to run again: every step skips what is already there. Only the Mac password, the Windows admin prompt and the
 Apple ID for Xcode need a person.

@@ -1,6 +1,6 @@
 # AquaX testing — instructions for the AI agent
 
-Test set for AquaX (shrimp-farm app): iOS app, Android app (scope open, Q-14), admin web, API.
+Test set for AquaX (shrimp-farm app): iOS app (iOS Simulator), Android app (Android emulator, same app cases; Q-14 still open), admin web, API.
 Plan: `TestPlan_AquaX.md` (AQX-TP-001 v2.1, RTM in §17). Work packages: `test-tasks/TT-*.md` (116 tasks,
 1,109 cases). Evidence and report rules: `test-reports/README.md`. Human guide (Thai): `คู่มือการเทส.md`.
 
@@ -123,6 +123,7 @@ Usual order for a task: `test-report-run` → `test-report-check` → at the end
 | `tools/report-lint.py` | Checks report folders; `--all --catalog --json` for summaries |
 | `TODO-READY.md` | Checklist (Thai) to make the repo clone-and-run ready, with who does what |
 | `START-HERE.md`, `AGENTS.md` | Entry for a tester who cloned the repo; pointer for non-Claude agents |
+| `start.command`, `start.cmd` | Double-click start without the agent: Mac (env, accounts, build, prepare) / Windows (all tools incl. web, emulator, APK) |
 | `tools/first-run.sh` | Automatic start after clone: `status` (session-start hook, NEXT step), `prepare` (tools, device, build, preflight, web sessions) |
 | `tools/setup.sh` | Install tools on a new Mac: `web`, `android`, `apk <file>`, `ios-app <file>`, `all` |
 | `tools/pack-evidence.sh`, `test-reports/EVIDENCE-PACKS.md` | Zip screenshots / videos / attachments for the team's private folder (not git) |

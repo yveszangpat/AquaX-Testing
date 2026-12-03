@@ -47,6 +47,10 @@ and follow `CLAUDE.md`".
 - **In your own terminal (more private):** `./tools/make-env.sh accounts` (hidden input; `accounts O2 T2 U2` for
   extra accounts from the BA, Q-19), then tell the agent "accounts are in".
 
+**Without the AI agent (double-click):** Mac → `start.command` in Finder (asks for the accounts and the build in its
+window, then installs and checks everything); PC → `start.cmd apk <file>` once, then double-click `start.cmd`
+(Java, Node, Python, Playwright + Chromium, Maestro, Android emulator, installs the APK).
+
 **Defaults the agent uses without asking** (say otherwise at any time, e.g. "only web", "TT-3188 tasks only", "no
 data-changing cases"): everything this machine can run; data-changing cases on (Dev, test accounts, data reset
 first); pack label `round1-<date>`; real-iPhone cases closed as BLOCKED with the reason (run them later with an
@@ -90,4 +94,6 @@ Cursor, Gemini…) read `AGENTS.md`, which points to the same files: they run `.
    (รีโปเป็นสาธารณะ จึงถามก่อนพุช 1 ครั้ง) ส่วน Bugs List ของทีม AI ใส่ให้เมื่อสั่งเท่านั้น
 6. ค่าเริ่มต้นที่ AI ใช้: รันทุกอย่างที่เครื่องนี้รันได้, รันเคสที่เปลี่ยนข้อมูลด้วย (บน Dev ด้วยบัญชีทดสอบ), เคสที่ต้องใช้ iPhone จริง
    ปิดเป็น BLOCKED พร้อมเหตุผล ถ้าอยากเปลี่ยน สั่งได้ตลอด เช่น "เทสแค่เว็บ" หรือ "ไม่ต้องรันเคสที่เปลี่ยนข้อมูล"
-7. ห้ามส่งรหัสผ่านอื่น token หรือ OTP ในแชต ห้ามเอาภาพ/วิดีโอเข้า git รันบน Dev/UAT เท่านั้น
+7. ไม่ใช้ AI ก็ได้: Mac ดับเบิลคลิก `start.command` (ถามบัญชีและให้ลากไฟล์แอปใส่หน้าต่าง แล้วติดตั้งและเช็กเครื่องให้)
+   PC รัน `start.cmd apk <ไฟล์>` ครั้งเดียว แล้วดับเบิลคลิก `start.cmd` (ติดตั้ง Java, Node, Python, Playwright, Maestro, emulator และแอป)
+8. ห้ามส่งรหัสผ่านอื่น token หรือ OTP ในแชต ห้ามเอาภาพ/วิดีโอเข้า git รันบน Dev/UAT เท่านั้น

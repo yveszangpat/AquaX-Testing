@@ -1,5 +1,5 @@
-# AquaX start for Windows: install what is missing (Java 17, Maestro, Android SDK, emulator, one AVD) and open the
-# Android emulator. Safe to run again: every step skips what is already there. Run it with start.cmd in the repo root.
+# AquaX start for Windows: install what is missing (Java 17, Node, Python, Playwright + Chromium for the web tests,
+# Maestro, Android SDK, emulator, one AVD) and open the Android emulator. Safe to run again: every step skips what is already there. Run it with start.cmd in the repo root.
 #
 #   start.cmd            Android emulator (the iOS Simulator only runs on a Mac)
 #
@@ -128,6 +128,50 @@ if ((Get-JavaMajor) -lt 17) {
   if ((Get-JavaMajor) -lt 17) { Die "Java 17 was installed but is not on PATH yet: close this window and run start.cmd again." }
 }
 Ok "java $(Get-JavaMajor)"
+
+# ---------- 1b. Web + API tests: Node 18+, Python 3, Playwright packages and Chromium ----------
+function Get-NodeMajor {
+  if (-not (Get-Command node -ErrorAction SilentlyContinue)) { return 0 }
+  $v = "$(node -v 2>$null)"; if ($v -match '^v(\d+)') { return [int]$Matches[1] }; return 0
+}
+function Test-Python {
+  foreach ($c in @("python3", "python", "py")) {
+    $cmd = Get-Command $c -ErrorAction SilentlyContinue
+    # the Microsoft Store alias in WindowsApps only opens the Store: not a real Python
+    if ($cmd -and $cmd.Source -notlike "*\WindowsApps\*") { return $true }
+  }
+  return $false
+}
+if ((Get-NodeMajor) -lt 18 -or -not (Test-Python)) {
+  if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
+    Die "winget is missing. Install 'App Installer' from the Microsoft Store (or Node 18+ from https://nodejs.org and Python 3 from https://python.org), then run start.cmd again."
+  }
+  if ((Get-NodeMajor) -lt 18) {
+    Info "Node.js LTS (web tests)"
+    winget install --id OpenJS.NodeJS.LTS -e --accept-source-agreements --accept-package-agreements
+  }
+  if (-not (Test-Python)) {
+    Info "Python 3 (report and env tools)"
+    winget install --id Python.Python.3.12 -e --accept-source-agreements --accept-package-agreements
+  }
+  Update-SessionPath
+  if ((Get-NodeMajor) -lt 18) { Die "Node 18+ was installed but is not on PATH yet: close this window and run start.cmd again." }
+}
+Ok "node $(node -v)"
+if (Test-Python) { Ok "python" } else { Note "Python 3 is not on PATH yet: close this window and run start.cmd again." }
+$pw = Join-Path $Root "playwright"
+if (-not (Test-Path (Join-Path $pw "node_modules\@playwright\test"))) {
+  Info "Playwright packages and Chromium (web + API tests)"
+  Push-Location $pw
+  npm ci
+  $rc = $LASTEXITCODE
+  if ($rc -eq 0) { npx playwright install chromium; $rc = $LASTEXITCODE }
+  Pop-Location
+  if ($rc -ne 0) { Die "npm ci / playwright install failed (see the lines above). Check the internet connection, then run start.cmd again." }
+} else {
+  Push-Location $pw; npx playwright install chromium | Out-Null; Pop-Location
+}
+Ok "playwright packages + Chromium"
 
 # ---------- 2. Maestro ----------
 if (-not (Get-Command maestro -ErrorAction SilentlyContinue)) {

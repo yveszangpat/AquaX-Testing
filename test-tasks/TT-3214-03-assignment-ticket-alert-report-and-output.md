@@ -4,11 +4,11 @@
 |---|---|
 | Test task | **TT-3214-03** · 15 cases |
 | Source | Ticket #3214 – Rename roles Manager → "Hỗ trợ viên" (pond assistant), Technician → "Kỹ thuật tại hồ" (on-site technician) · §4.3 Assignment, ticket, alert, report and output · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
-| Surface | Web – browser, run by the agent (helpers: `playwright/`); iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`) |
+| Surface | Web – browser, run by the agent (helpers: `playwright/`); iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`); Android app – Android emulator, run by the agent (helpers: `PLATFORM=android maestro/step.sh`) |
 | Phase | Phase 2 (cases also in Phase 3) |
 | Priority | P1 (cases: P0 0 · P1 12 · P2 3) |
-| URL | Web (Dev): **https://dev-admin-portal.aquax.vn/users**, **https://dev-admin-portal.aquax.vn/tickets**, **https://dev-admin-portal.aquax.vn/alerts**, **https://dev-admin-portal.aquax.vn/reports** · iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · on UAT: the value of `$AQX_WEB_URL` |
-| Evidence folder | `test-reports/TT-3214-03/` |
+| URL | Web (Dev): **https://dev-admin-portal.aquax.vn/users**, **https://dev-admin-portal.aquax.vn/tickets**, **https://dev-admin-portal.aquax.vn/alerts**, **https://dev-admin-portal.aquax.vn/reports** · iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · Android app: no URL (package `$AQX_ANDROID_PACKAGE` on the Android emulator) · on UAT: the value of `$AQX_WEB_URL` |
+| Evidence folder | `test-reports/TT-3214-03/` (Android: `test-reports/android/TT-3214-03/`) |
 | Traceability | US-AL-005, US-AU-006, US-RP-006, US-TK-004 · AC-01, AC-07 · FR-01-005, FR-04-005, FR-08-008, FR-09-004 · fit: Direct |
 | Depends on | TT-SMOKE |
 | Video | one recording of the run (recommended) |
@@ -23,12 +23,13 @@ Prove that **assignment, ticket, alert, report and output** in ticket #3214 beha
 1. TT-SMOKE has passed on the same build (smoke gate).
 2. Web: `$AQX_WEB_URL` = https://dev-admin-portal.aquax.vn on Dev (Admin portal / Dashboard), Chrome via Playwright, viewport 1366×768 and 1920×1080.
 3. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
-4. The web opens without error at **https://dev-admin-portal.aquax.vn/users**, **https://dev-admin-portal.aquax.vn/tickets**, **https://dev-admin-portal.aquax.vn/alerts**, **https://dev-admin-portal.aquax.vn/reports**.
-5. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
-6. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
-7. Dev / UAT only, never production; never the App Store demo accounts.
-8. Log in **before** the recording starts: `./tools/agent-login.sh app <code>` / `./tools/agent-login.sh web <code>` (saved web session). The password goes from the env file straight to the app or browser and is never shown.
-9. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
+4. Android app: the APK from `$AQX_ANDROID_APK` on a booted Android emulator, with `PLATFORM=android ./maestro/step.sh prepare` / `launch`; its report goes to `test-reports/android/TT-3214-03/`.
+5. The web opens without error at **https://dev-admin-portal.aquax.vn/users**, **https://dev-admin-portal.aquax.vn/tickets**, **https://dev-admin-portal.aquax.vn/alerts**, **https://dev-admin-portal.aquax.vn/reports**.
+6. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
+7. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
+8. Dev / UAT only, never production; never the App Store demo accounts.
+9. Log in **before** the recording starts: `./tools/agent-login.sh app <code>` (Android: `./tools/agent-login.sh app <code> android`) / `./tools/agent-login.sh web <code>` (saved web session). The password goes from the env file straight to the app or browser and is never shown.
+10. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
@@ -278,7 +279,7 @@ Test plan: AQX-TP-001 v2.1, RTM §17 (results copied in §17.4).
 
 - **Tester / agent:** … · **Date:** … · **Run:** …
 - **Build:** … · **Environment:** Dev / UAT · **Device / browser:** …
-- **URL tested:** Web (Dev): https://dev-admin-portal.aquax.vn/users, https://dev-admin-portal.aquax.vn/tickets, https://dev-admin-portal.aquax.vn/alerts, https://dev-admin-portal.aquax.vn/reports · iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · on UAT: the value of `$AQX_WEB_URL`
+- **URL tested:** Web (Dev): https://dev-admin-portal.aquax.vn/users, https://dev-admin-portal.aquax.vn/tickets, https://dev-admin-portal.aquax.vn/alerts, https://dev-admin-portal.aquax.vn/reports · iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · Android app: no URL (package `$AQX_ANDROID_PACKAGE` on the Android emulator) · on UAT: the value of `$AQX_WEB_URL`
 - **Accounts used:** data codes only (see the task file) — no credentials
 - **Verdict:** PASS / FAIL / BLOCKED (PASS … · FAIL … · BLOCKED … of 15)
 - **Video:** video/TT-3214-03.mp4
