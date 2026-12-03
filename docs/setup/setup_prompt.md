@@ -188,6 +188,10 @@ the test cases until every case has a result.
 | HLP-012 | `python3 -I tools/report-lint.py` | check report folders (also fails on traces with secrets) | No |
 | HLP-013 | `python3 -I tools/results-to-csv.py` | one CSV row per case for the team sheet | No |
 | HLP-014 | `./tools/pack-evidence.sh <label> [Task-ID …]` | zip screenshots / videos into `evidence-packs/` | No |
+| HLP-015 | Mac: `./tools/net-fault.sh on "[METHOD ]PATH=500\|delay:8\|timeout\|drop"` · `rule` · `hits` · `off` | fake API error / slow / timeout on the iOS Simulator (only the `AQX_API_BASE` host; auto-off 30 min) | No (changes the Mac proxy until `off`) |
+| HLP-016 | Windows: `tools\net-fault.cmd on "…"` (`-Target android` default · `web` · `both`), `ca` once | the same for the Android emulator / browsers on Windows | No (changes the emulator / Windows proxy until `off`) |
+
+HLP-015 one-time set-up on a Mac: `brew install mitmproxy`, then `xcrun simctl keychain booted add-root-cert ~/.mitmproxy/mitmproxy-ca-cert.pem` (again for a new simulator). HLP-016 on Windows: `winget install mitmproxy`, then `tools\net-fault.cmd ca` (Android: install the copied CA in the emulator settings; the app build must allow user CAs).
 
 Android: put `PLATFORM=android` in front of any `step.sh` call. Pick a device with `DEVICE=…`.
 
@@ -238,6 +242,7 @@ Android: put `PLATFORM=android` in front of any `step.sh` call. Pick a device wi
 | RSK-005 | A `step.sh` step fails (label changed, timeout) | app text changed | do the step by hand, continue the case, note it in `deviations` |
 | RSK-006 | Many cases BLOCKED for "account missing" | PRE-006 not provided | ask BA (Q-19); preflight lists which codes |
 | RSK-007 | Two testers get odd data | same task run in parallel | one tester per task for data-changing cases |
+| RSK-008 | App shows a network / TLS error on every call while `net-fault` is on, even with no rule | the device does not trust the mitmproxy CA | Mac: add the CA to the simulator again; Android: install the CA, or ask Dev for a debug build that allows user CAs. Run `off` first |
 
 ---
 

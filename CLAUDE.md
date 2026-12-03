@@ -69,6 +69,7 @@ Usual order for a task: `test-report-run` → `test-report-check` → at the end
 | `maestro/step.sh`, `maestro/subflows/` | Reusable app steps (prepare device, launch, open pond, no-error check) |
 | `playwright/` (`support/`, `pages/`, `fixtures/`, `tests/auth.setup.ts`, `tests/data-reset.spec.ts`) | Reusable web / API helpers, login sessions, test data; run from `playwright/` |
 | `playwright/support/locators.ts`, `playwright/WEB-SELECTORS.md`, `npm run selectors` | Web hooks without testIDs, and a health check of them |
+| `tools/net-fault.sh` (Mac / iOS Simulator), `tools/net-fault.cmd` (Windows / Android emulator or browser) | Fake API error / slow / timeout for a case: `on RULE` → run the case → `off` (always). Rule `[METHOD ]PATH_REGEX=500\|delay:8\|timeout\|drop`; `hits` = evidence of what was faked |
 | `tools/agent-login.sh`, `playwright/scripts/ui-snapshot.mjs` | Log in as a data code; print a web page's roles / labels / testIDs |
 | `playwright/playwright-automation-guide.md` | Team rules for writing Playwright tests |
 | `tools/write-reports.py agent <Task-ID>` | Writes `test-report.md` from `agent-results.json` |
