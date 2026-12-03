@@ -80,8 +80,8 @@ def plain(s):
 
 def section(text, title):
     parts = re.split(r"^## ", text, flags=re.M)
-    for p in parts:
-        if p.startswith(title):
+    for p in parts:  # old headings ("Cases") and numbered ones ("4. Test steps (Cases)")
+        if p.startswith(title) or title in p.split("\n", 1)[0]:
             return p
     return ""
 

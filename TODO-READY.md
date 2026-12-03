@@ -8,7 +8,7 @@
 ```bash
 python3 -I tools/report-lint.py --all --catalog --text-only
 ```
-- ไม่มี task ที่เป็น MISSING และไม่มีเคสที่ยังเป็น NOT RUN / NOT AUTOMATED / AGENT RUN / MANUAL
+- ไม่มี task ที่เป็น MISSING และไม่มีเคสที่ยังเป็น AGENT RUN / MANUAL (หรือ NOT RUN / NOT AUTOMATED ในรีพอร์ตเก่า)
 - ไม่มี ERROR
 - ทุกแถวใน `test-reports/EVIDENCE-PACKS.md` มีลิงก์ zip หลักฐาน
 - มีรายงานสรุปรอบ (skill `test-report-summary`)
@@ -21,7 +21,7 @@ python3 -I tools/report-lint.py --all --catalog --text-only
 
 | สิ่งที่ทำ | ไฟล์ | ตรวจแล้วด้วย |
 |---|---|---|
-| เคส [API] 69 เคส (อ่านอย่างเดียว 30, แก้ข้อมูล 39) — **ยังไม่เคยรันกับ Dev** | `playwright/support/api*.ts`, `playwright/API-TESTS.md` | check, typecheck, `--list` |
+| ตัวช่วย API (`ApiClient`, หลักฐาน JSON, ล้างข้อมูล) — สเปกรายเคส [API] ถูกลบ 2026-12-03 | `playwright/support/api*.ts`, `playwright/API-TESTS.md` | check, typecheck |
 | คำสั่งติดตั้งเครื่องมือ (เว็บ, Android, APK) | `tools/setup.sh` | `web` รันผ่าน; `android` / `apk` ยังไม่เคยรันจริง |
 | ส่งผลกลับ: ข้อความเข้า git, ภาพ/วิดีโอเป็น zip | `.gitignore`, `tools/pack-evidence.sh`, `test-reports/README.md` §8 | ลองในสำเนาทิ้ง: zip ได้, เจอ token แล้วไม่ยอม zip |
 | ตรวจรีพอร์ตแบบไม่มีภาพ (คนที่ pull แค่ git) | `tools/report-lint.py --text-only` | ลองกับรีพอร์ตจำลอง |
@@ -50,22 +50,20 @@ python3 -I tools/report-lint.py --all --catalog --text-only
 - [ ] คำยืนยัน Q-18 เป็นลายลักษณ์อักษรจาก Dev / PM
 - [ ] ตัดสินใจ 42 เคสที่ต้องใช้ iPhone จริง: มีคนทำ หรือยอมให้จบเป็น BLOCKED ในรอบนี้
 
-### 3. พิสูจน์ว่าสคริปต์ใช้ได้จริง (รันกับ Dev เมื่อคุณสั่ง) — **AI**
-- [ ] `npx playwright test --grep @api` (อ่านอย่างเดียว 30 เคส) → แก้ตัวอ่าน response ที่ไม่ตรง Swagger
-- [ ] เว็บอ่านอย่างเดียวที่เหลือ 11 เทส
-- [ ] `ALLOW_WRITE=1` เคสแก้ข้อมูล 39 เคส (ดูหมายเหตุ DEACT-06 / ALT-11 ใน `API-TESTS.md`)
-- [ ] `./tools/setup.sh android` + `apk` บนเครื่องที่ตั้งใจใช้ แล้ว `./maestro/run-android.sh TT-SMOKE`
-- [ ] รันซ้ำ 3 รอบ (`tools/stability.sh`) ก่อนเชื่อผลของสคริปต์ใหม่
+### 3. พิสูจน์ว่าขั้นตอนที่ใช้ซ้ำใช้ได้จริง (รันกับ Dev เมื่อคุณสั่ง) — **AI**
+ตั้งแต่ 2026-12-03 ไม่มีสคริปต์รายเคสแล้ว AI รันทุกเคสทีละเคส สคริปต์เหลือเฉพาะขั้นตอนที่ใช้ซ้ำ (`README.md` → "Reusable steps")
+- [ ] `./tools/agent-login.sh web <code>` ครบทุก role ที่มีบัญชี
+- [ ] `./maestro/step.sh prepare` แล้ว `./tools/agent-login.sh app O1` และ `./maestro/step.sh open-pond` บน Simulator
+- [ ] `./tools/setup.sh android` + `apk` บนเครื่องที่ตั้งใจใช้ แล้ว `PLATFORM=android ./maestro/step.sh prepare`
+- [ ] `cd playwright && npm run data-reset` (สร้างข้อมูล `QA-` สำหรับเคสที่แก้ข้อมูล) เมื่ออนุญาตให้แก้ข้อมูล
 
 ### 4. นำร่อง 1 คน ก่อนแจกทุกคน — **ผู้เทส 1 คน + AI ของเขา**
 - [ ] clone ใหม่บนเครื่องอื่น ทำตาม `START-HERE.md` กับ 2–3 task (เช่น TT-SMOKE, TT-3188-01) ให้จบครบ: รัน → zip → อัปโหลด → PR
 - [ ] จดทุกจุดที่ติดหรือ AI ถามซ้ำ แล้วแก้ในรีโป ก่อนแจกให้คนอื่น
 
-### 5. เพิ่มสัดส่วนที่รันอัตโนมัติ (ทำต่อเนื่อง ไม่ต้องรอให้ครบก่อนเริ่มรอบ)
-ตอนนี้เคสส่วนใหญ่ AI ต้องรันด้วยมือ ซึ่งช้ากว่าสคริปต์มาก แต่ยังได้ผลครบตามเกณฑ์
-- [ ] ขอ testID จาก Dev (`tools/TESTID-REQUEST.md`) แล้วปรับร่าง Maestro 785 flow (skill `selector-calibrate`)
-- [ ] 89 เคส `@client-mock`: ฝั่งเว็บ (TT-3188, TT-3214) เขียนด้วย `page.route`; ฝั่งแอปให้ AI รันด้วยมือ
-- [ ] 13 เคส [API] ที่ยังเป็นร่าง: ปลดตามเหตุผลในแต่ละเทส (บัญชี Q-19, อุปกรณ์ทดสอบ, กล่องอีเมล)
+### 5. ทำให้ AI รันเร็วขึ้น (ทำต่อเนื่อง ไม่ต้องรอให้ครบก่อนเริ่มรอบ)
+- [ ] ขอ testID จาก Dev (`tools/TESTID-REQUEST.md`) ให้ขั้นตอนที่ใช้ซ้ำไม่ขึ้นกับภาษาของปุ่ม
+- [ ] ขั้นตอนไหนที่ AI ทำมือซ้ำหลายเคส เสนอให้เป็น step ใหม่ (`maestro/subflows/` หรือ `playwright/support/`) ห้ามเขียนสคริปต์รายเคส
 
 ### 6. ระหว่างรอบ
 - [ ] ผู้เทสแต่ละคนส่ง PR `qa/results-<label>` + zip หลักฐานทุกครั้งที่จบช่วง

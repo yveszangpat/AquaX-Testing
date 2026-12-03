@@ -1,7 +1,8 @@
 # Test data reset plan (data-changing cases)
 
 Written 2026-12-02 from the tags `writes-data` (Maestro) and `@writes-data` (Playwright). Nothing was run.
-Cases: **293** (223 app flows, 70 web/API tests). Most are still drafts.
+Cases: **293** (223 app, 70 web/API). Since 2026-12-03 every case is run by the agent (no per-case scripts); the
+tag lists below come from the removed scripts and still say which cases change data.
 
 ## Rules for every run
 

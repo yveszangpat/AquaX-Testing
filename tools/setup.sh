@@ -5,9 +5,10 @@
 #   ./tools/setup.sh web                 Playwright packages + Chromium (web and API tests)
 #   ./tools/setup.sh android             Android SDK (command-line tools, no Android Studio), emulator, one AVD, Maestro
 #   ./tools/setup.sh apk <file.apk|zip>  check the APK from Dev and put its path / package name into the env file
+#   ./tools/setup.sh maestro             Java 17 + Maestro only (start.sh uses it before the iOS Simulator)
 #   ./tools/setup.sh all                 web + android
 #
-# Android goes to ~/Library/Android/sdk (where maestro/run.sh looks). Needs about 6 GB of free disk.
+# Android goes to ~/Library/Android/sdk (where maestro/step.sh looks). Needs about 6 GB of free disk.
 # Not done here (needs a person): passwords in aquax-accounts.local.env, the APK / iOS build from Dev, Xcode.
 set -euo pipefail
 
@@ -113,7 +114,7 @@ setup_android() {
 
 Android ready. Optional, for a terminal: add to ~/.zshrc
   export ANDROID_HOME="$SDK"; export PATH="\$ANDROID_HOME/platform-tools:\$ANDROID_HOME/emulator:\$PATH"
-maestro/run.sh finds the SDK without it. Next: ./tools/setup.sh apk <file from Dev>, then ./tools/preflight.sh
+maestro/step.sh finds the SDK without it. Next: ./tools/setup.sh apk <file from Dev>, then ./tools/preflight.sh
 EOF
 }
 
@@ -149,14 +150,15 @@ setup_apk() {
     pkg="$("$ana" manifest application-id "$apk" 2>/dev/null | tail -1 || true)"
   fi
   if [[ -n "$pkg" ]]; then ok "package: $pkg"; set_env_if_empty AQX_ANDROID_PACKAGE "$pkg"
-  else printf '[INFO] package name not read (run "./tools/setup.sh android" first); maestro/run.sh uses AQX_ANDROID_PACKAGE or com.aquax.app\n'; fi
-  echo "Next: ./tools/preflight.sh, then ./maestro/run-android.sh TT-SMOKE (when the test run is allowed)"
+  else printf '[INFO] package name not read (run "./tools/setup.sh android" first); maestro/step.sh uses AQX_ANDROID_PACKAGE or com.aquax.app\n'; fi
+  echo "Next: ./tools/preflight.sh, then PLATFORM=android ./maestro/step.sh prepare"
 }
 
 case "${1:-}" in
   web) setup_web ;;
   android) setup_android ;;
   apk) setup_apk "${2:-}" ;;
+  maestro) setup_java; setup_maestro ;;
   all) setup_web; setup_android ;;
-  *) sed -n '2,11p' "$0"; exit 1 ;;
+  *) sed -n '2,12p' "$0"; exit 1 ;;
 esac

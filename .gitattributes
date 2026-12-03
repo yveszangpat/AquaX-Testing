@@ -1,0 +1,6 @@
+# Shell scripts must keep LF line ends, Windows scripts CRLF, on every OS (a Windows clone with autocrlf breaks bash).
+*.sh   text eol=lf
+*.py   text eol=lf
+*.yaml text eol=lf
+*.ps1  text eol=crlf
+*.cmd  text eol=crlf

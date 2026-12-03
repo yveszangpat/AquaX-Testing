@@ -4,12 +4,9 @@ import { loadEnv, ROOT } from './support/env';
 // Settings and accounts come from ../aquax-accounts.local.env (never hard-coded in a test).
 loadEnv();
 
-// Tags: @draft (not automated yet) and @writes-data (changes data) are skipped unless
-// INCLUDE_DRAFT=1 / ALLOW_WRITE=1, like the Maestro runner. Other tags to pick a set: @P0 @P1 @P2 @read-only.
-// @agent-run: no stable selector, the AI agent runs the case by hand (tools/route-to-agent.py); never a script.
-const skip: string[] = ['@agent-run'];
-if (!process.env.INCLUDE_DRAFT) skip.push('@draft');
-if (!process.env.ALLOW_WRITE) skip.push('@writes-data');
+// Only reusable steps live here (no test per case; the AI agent runs every case): tests/auth.setup.ts saves a login
+// session per role (tools/agent-login.sh web <code>), tests/data-reset.spec.ts makes the test data.
+const skip: string[] = [];
 // @data-reset: tests/data-reset.spec.ts creates the test data on Dev through the Admin web; only with DATA_RESET=1.
 if (!process.env.DATA_RESET) skip.push('@data-reset');
 
@@ -40,10 +37,6 @@ export default defineConfig({
   reporter: [
     ['list'],
     ['html', { outputFolder: `${ROOT}/test-reports/_playwright-html`, open: 'never' }],
-    // Read by tools/results-to-csv.py to fill the test-case sheet.
-    ['json', { outputFile: `${ROOT}/test-reports/_results/playwright.json` }],
-    // Must stay after json: writes test-report.md with PASS / FAIL / BLOCKED per case from that file.
-    ['./support/verdict-reporter.ts'],
   ],
   outputDir: `${ROOT}/test-reports/_playwright-output`,
   use: {

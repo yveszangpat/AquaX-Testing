@@ -32,12 +32,11 @@ Read `test-report.md` next to the task file:
 
 1. **Coverage**: every numbered step of each case was done; no case was merged or skipped silently.
 2. **Actual is observed**: quoted screen text, values, IDs, status codes — not a copy of Expected, not
-   "as expected". Script rows say "as expected (all script assertions passed)": check the script really asserts
-   the expected result (`SCRIPT-INDEX.md` → flow / spec) and is not only a smoke step.
+   "as expected". (Reports from before 2026-12-03 may still hold script rows; there are no per-case scripts now.)
 3. **Pictures match words**: open (Read) the screenshots of every FAIL and BLOCKED case and at least two PASS
    cases at random. The picture must show what Actual says, the right account / role, and the URL for web.
 4. **Verdicts follow §7.1**: a wrong precondition is FAIL or BLOCKED with the reason, never PASS. App bug and
-   test-data problem are told apart. A script FAIL marked PASS by the agent needs `supersedes` with the reason.
+   test-data problem are told apart. An old script FAIL marked PASS by the agent needs `supersedes` with the reason.
 5. **Severity is sane** ([../test-report-run/references/conventions.md](../test-report-run/references/conventions.md)):
    a data-scope leak, crash, lost data or shown secret is never Medium / Low.
 6. **Duplicates**: the same problem in several tasks uses one bug ID ("(repeat)"), and one Bugs List row. When checking many tasks,
@@ -46,7 +45,7 @@ Read `test-report.md` next to the task file:
    account — all listed under Notes and deviations.
 8. **Secrets in pictures**: no password field with visible text, token, OTP or real personal data in screenshots
    or video frames you looked at.
-9. **Done when** (end of the task file): which conditions are met and which are not.
+9. **7. Pass / Fail criteria** → *Done when* (task file): which conditions are met and which are not.
 
 ## Step 3 — report back
 

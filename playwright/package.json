@@ -1,13 +1,9 @@
 {
   "name": "aquax-playwright-tests",
   "private": true,
-  "description": "AquaX web and API test scripts (generated drafts). See README.md.",
+  "description": "AquaX reusable web / API steps for the agent (no test per case). See README.md.",
   "scripts": {
     "test": "playwright test",
-    "test:task": "playwright test --grep",
-    "test:p0": "playwright test --grep @P0",
-    "test:read-only": "playwright test --grep @read-only",
-    "test:all-browsers": "BROWSERS=all playwright test",
     "ui": "playwright test --ui",
     "debug": "playwright test --debug",
     "codegen": "sh -c 'set -a; . ../aquax-accounts.local.env; playwright codegen --lang=vi-VN \"$AQX_WEB_URL\"'",
@@ -15,7 +11,7 @@
     "check": "node scripts/check-specs.mjs",
     "list": "playwright test --list",
     "selectors": "playwright test -c selector-check/selector-check.config.ts",
-    "stability": "playwright test --repeat-each=3",
+    "data-reset": "DATA_RESET=1 playwright test data-reset --project=chromium",
     "results": "python3 -I ../tools/results-to-csv.py",
     "typecheck": "tsc --noEmit"
   },

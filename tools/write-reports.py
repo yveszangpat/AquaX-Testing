@@ -1,39 +1,32 @@
-"""Write test-reports/<Task-ID>/test-report.md with a verdict for every case, from the automated results.
+"""Write test-reports/<Task-ID>/test-report.md with a verdict for every case, from the agent's results.
 
 usage:
-  python3 -I tools/write-reports.py maestro <Task-ID> [--run N] [--device "iPhone 16 (iOS 18.2)"]
-        after maestro/run.sh: reads test-reports/<Task-ID>/junit.xml
-  python3 -I tools/write-reports.py playwright
-        after playwright test: reads test-reports/_results/playwright.json (every task in it)
-  python3 -I tools/write-reports.py agent <Task-ID>
-        after an agent (or a tester) ran cases by hand: reads test-reports/<Task-ID>/agent-results.json
+  python3 -I tools/write-reports.py agent <Task-ID> [--run N] [--device "iPhone 17 Pro (iOS 26.5)"]
+        after the agent (or a tester) ran cases by hand: reads test-reports/<Task-ID>/agent-results.json
         (format: .claude/skills/test-report-run/references/agent-results.md)
 
-Results of all three sources are kept per task in test-reports/<Task-ID>/results.json, so a task with app and web cases
-gets one report with both. The report is rebuilt from that file each time.
+There are no per-case scripts (SCRIPT-INDEX.md: every case is run by the agent, real-iPhone cases by a tester).
+Results are kept per task in test-reports/<Task-ID>/results.json and the report is rebuilt from that file each time.
+Old script results (keys "maestro" / "playwright" from runs before 2026-12-03) are still read if present.
 
 Case verdict (test-reports/README.md §6):
-  PASS     every script for the case passed and every evidence file the task names exists
-  FAIL     a script failed (app bug or wrong selector: the tester checks before logging a bug)
-  BLOCKED  could not run: missing account, missing test data or setting, or evidence the script did not save
-  N/A      (agent only) the BA confirmed the case is out of scope; reason recorded
-  AGENT RUN  no stable selector: the case is run by the AI agent, not a script (tools/route-to-agent.py)
-  NOT AUTOMATED / MANUAL / NOT RUN   no verdict yet: draft script, real-iPhone case, or not in this run
-A case with results from several sources takes the worst real verdict (FAIL > BLOCKED > PASS > N/A), unless the
-agent entry has "supersedes" (e.g. the script failed on a broken selector and the agent checked the case by hand).
+  PASS     the agent marked it PASS and every evidence file the task names exists
+  FAIL     the result differs from the expected result
+  BLOCKED  could not run: missing account, missing test data or setting, or missing evidence
+  N/A      the BA confirmed the case is out of scope; reason recorded
+  AGENT RUN  not run yet by the agent
+  MANUAL     real-iPhone case, not run yet by a tester
+A case with several results takes the worst (FAIL > BLOCKED > PASS > N/A), unless an entry has "supersedes".
 Task verdict: FAIL if any case FAIL, else BLOCKED if any BLOCKED, else PASS if all PASS or N/A, else INCOMPLETE.
 Passwords from the env file are masked. Nothing secret is written.
 """
-import shutil
 import datetime, glob, json, os, re, sys
-import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.abspath(os.environ.get("AQX_ROOT") or (
     HERE if os.path.isdir(os.path.join(HERE, "test-tasks")) else os.path.join(os.path.dirname(HERE), "AquaX-Testing-v2.1")))
-# Android runs keep their evidence apart: maestro/run.sh sets AQX_REPORTS=<root>/test-reports/android.
+# Android runs keep their evidence apart: set AQX_REPORTS=<root>/test-reports/android.
 REPORTS = os.environ.get("AQX_REPORTS") or os.path.join(ROOT, "test-reports")
-FLOWS = os.path.join(HERE, "maestro", "flows")
 
 # ---------------------------------------------------------------- settings (values never printed)
 env = {}
@@ -67,6 +60,12 @@ def task_file(task):
     return hits[0] if hits else None
 
 
+def task_section(t, key):
+    """Body of the first '## ' section whose heading contains key (old '## Cases' or new '## 4. Test steps (Cases)')."""
+    m = re.search(r"^## [^\n]*" + re.escape(key) + r"[^\n]*\n", t, re.M)
+    return t[m.end():].split("\n## ", 1)[0] if m else ""
+
+
 def task_url(task):
     """The task file's URL row (web page / API base / app), as the report's URL line."""
     f = task_file(task)
@@ -81,13 +80,13 @@ def parse_task(task):
     t = open(f, encoding="utf-8").read()
     title = t.splitlines()[0].split("—", 1)[-1].strip()
     trace = {}
-    if "## Traceability" in t:
-        for l in t.split("## Traceability", 1)[1].split("\n## ", 1)[0].splitlines():
+    if task_section(t, "Traceability"):
+        for l in task_section(t, "Traceability").splitlines():
             c = [x.strip() for x in l.strip().strip("|").split("|")]
             if len(c) >= 4 and c[0].startswith("TC-"):
                 trace[c[0]] = " · ".join(x for x in c[1:4] if x and x != "—")
     cases = []
-    for l in t.split("## Cases", 1)[1].split("\n## ", 1)[0].splitlines():
+    for l in task_section(t, "Cases").splitlines():
         if not re.match(r"\| \d+ \| TC-", l):
             continue
         c = [x.strip() for x in l.strip().strip("|").split(" | ")]
@@ -104,117 +103,6 @@ if os.path.exists(idx):
         c = [x.strip() for x in l.strip().strip("|").split("|")]
         if len(c) == 4 and c[1].startswith("TC-"):
             script_of[c[1]] = c[3]
-
-
-# ---------------------------------------------------------------- one script result -> status
-def missing_vars_of_flow(flow_name):
-    """Accounts / data a Maestro flow needs that the env file does not have."""
-    for f in glob.glob(os.path.join(FLOWS, "*.yaml")):
-        text = open(f, encoding="utf-8").read()
-        m = re.search(r"^name:\s*(.*)$", text, re.M)
-        name = m.group(1).strip() if m else ""
-        if len(name) >= 2 and name[0] in "\"'" and name[-1] == name[0]:
-            name = name[1:-1].replace('\\"', '"') if name[0] == '"' else name[1:-1].replace("''", "'")
-        if name != flow_name:
-            continue
-        code = "\n".join(l for l in text.splitlines() if not l.lstrip().startswith("#"))  # ignore comments
-        miss = []
-        for v in sorted(set(re.findall(r"\$\{([A-Z0-9_]+)\}", code))):
-            if v in ("APP_ID", "SHOT_DIR"):
-                continue
-            if re.match(r"[A-Z0-9]+_(EMAIL|PASSWORD)$", v):
-                if not env.get("AQX_" + v):
-                    miss.append(f"account {v.rsplit('_', 1)[0]}")
-            elif not env.get("AQX_DATA_" + v) and not env.get("AQX_" + v):
-                miss.append(f"test data AQX_DATA_{v}")
-        return sorted(set(miss))
-    return []
-
-
-def classify(failed, skipped, msg, flow_name=None):
-    msg = msg or ""
-    if "NOT AUTOMATED YET" in msg:
-        return "NOT AUTOMATED", "script is still a draft"
-    if skipped:
-        return "NOT RUN", "skipped (tag excluded in this run)"
-    if not failed:
-        return "PASS", ""
-    m = re.search(r"No account for data code (\w+)", msg)
-    if m:
-        return "BLOCKED", f"missing account {m.group(1)} in the env file"
-    m = re.search(r"(AQX_[A-Z0-9_]+) is empty", msg)
-    if m:
-        return "BLOCKED", f"{m.group(1)} is empty in the env file"
-    if flow_name:
-        miss = missing_vars_of_flow(flow_name)
-        if miss:
-            return "BLOCKED", "missing " + ", ".join(miss)
-    return "FAIL", clean(msg) or "script failed (see log)"
-
-
-# ---------------------------------------------------------------- read results
-def from_junit(task):
-    path = os.path.join(REPORTS, task, "junit.xml")
-    out = []
-    if not os.path.exists(path):
-        return out
-    try:
-        tree = ET.parse(path)
-    except ET.ParseError:
-        return [dict(case="", tool="maestro", status="FAIL", detail="junit.xml unreadable", title="")]
-    for tc in tree.iter("testcase"):
-        name = tc.get("name") or tc.get("id") or ""
-        bad = tc.find("failure") if tc.find("failure") is not None else tc.find("error")
-        msg = ((bad.get("message") or "") + " " + (bad.text or "")).strip() if bad is not None else ""
-        status, detail = classify(bad is not None, tc.find("skipped") is not None, msg, name)
-        m = CASE_RE.search(name) or re.search(r"\bTC-SM-\d+\b", name)
-        out.append(dict(case=m.group(0) if m else "", tool="maestro", status=status, detail=detail, title=name))
-    return out
-
-
-def from_playwright():
-    path = os.path.join(ROOT, "test-reports", "_results", "playwright.json")
-    by_task = {}
-    if not os.path.exists(path):
-        sys.exit(f"No Playwright results at {path}. Run the Playwright tests first.")
-    data = json.load(open(path, encoding="utf-8"))
-
-    def walk(suite, file=""):
-        file = suite.get("file") or file
-        for spec in suite.get("specs", []):
-            fname = os.path.basename(spec.get("file") or file)
-            if not fname.endswith(".spec.ts"):
-                continue  # auth.setup.ts and helpers
-            task = fname[:-len(".spec.ts")]
-            for t in spec.get("tests", []):
-                last = (t.get("results") or [{}])[-1]
-                msg = (last.get("error") or {}).get("message", "")
-                st = t.get("status", "")
-                if st == "flaky":
-                    status, detail = "PASS", "passed on retry (flaky: fix before trusting)"
-                else:
-                    status, detail = classify(st == "unexpected", st == "skipped", msg)
-                title = spec.get("title", "")
-                m = CASE_RE.search(title)
-                tool = "playwright api" if "[API]" in title else "playwright"
-                if t.get("projectName") not in (None, "", "chromium"):
-                    tool += f" ({t['projectName']})"
-                by_task.setdefault(task, []).append(dict(case=m.group(0) if m else "", tool=tool,
-                                                         status=status, detail=detail, title=title))
-                # the run's video (playwright.config.ts video: 'on') goes into the task's video/ folder, as the
-                # report and report-lint expect it there; [API] tests have no screen to record
-                if st != "skipped" and m and "[API]" not in title and tool == "playwright":
-                    for a in last.get("attachments", []):
-                        if a.get("name") == "video" and a.get("path") and os.path.exists(a["path"]):
-                            dest = os.path.join(REPORTS, task, "video", f"{m.group(0)}.webm")
-                            os.makedirs(os.path.dirname(dest), exist_ok=True)
-                            shutil.copyfile(a["path"], dest)
-        for s in suite.get("suites", []):
-            walk(s, file)
-
-    for s in data.get("suites", []):
-        walk(s)
-    return by_task
 
 
 AGENT_STATUSES = ("PASS", "FAIL", "BLOCKED", "N/A")
@@ -250,14 +138,14 @@ def case_verdict(case, results, folder):
     mine = [r for r in results if r["case"] == case["id"] and r["status"] != "NOTE"]
     if not mine:
         kind = script_of.get(case["id"], "")
-        if kind == "manual":
+        if kind.startswith("manual"):
             return "MANUAL", "real-iPhone case: test by hand (manual/REAL-IPHONE-CASES.md)", []
         if kind.startswith("agent"):
-            return "AGENT RUN", "routed to the AI agent (reason in SCRIPT-INDEX.md); it runs this case with skill test-report-run", []
-        return "NOT RUN", "no automated result in this run", []
+            return "AGENT RUN", "not run yet: the agent runs this case with skill test-report-run", []
+        return "AGENT RUN", "not run yet: the agent runs this case with skill test-report-run", []
     real = [r for r in mine if r["status"] in REAL]  # a hand-run result outranks "draft" / "not in this run"
     if not real and script_of.get(case["id"], "").startswith("agent"):
-        return "AGENT RUN", "routed to the AI agent (reason in SCRIPT-INDEX.md); it runs this case with skill test-report-run", mine
+        return "AGENT RUN", "not run yet: the agent runs this case with skill test-report-run", mine
     override = [r for r in real if r.get("supersedes")]
     pool = override or real or mine
     worst = min(pool, key=lambda r: ORDER.index(r["status"]))
@@ -325,7 +213,7 @@ def write_report(task, store, run=None, device=None):
          "- **Set by script** (tools/write-reports.py) from " + " + ".join(
              x for x in ("Maestro" if store.get("maestro") else "", "Playwright" if store.get("playwright") else "",
                          "agent-results.json" if store.get("agent") else "") if x)
-         + ". Tester: check every FAIL (app bug or selector?) and log real bugs; clear every BLOCKED.",
+         + ". Tester: check every FAIL and log real bugs; clear every BLOCKED.",
          "", "| # | Case | Traces to | Expected | Actual | Result | Evidence | Bug ID |", "|---|---|---|---|---|---|---|---|"]
     for c, v, actual, _ in rows:
         ev = "<br>".join(e if os.path.exists(os.path.join(folder, e)) else f"{e} (missing)" for e in c["evidence"])
@@ -337,7 +225,7 @@ def write_report(task, store, run=None, device=None):
         L += [f"![{case} — {n[:-4]}](screenshots/{n})", ""]
     if not shots:
         L += ["No screenshots in this folder.", ""]
-    L += ["## Bugs found", "", "Every FAIL: confirm it is an app bug (not a selector). Bug ID = this report's ID (BUG-/OBS-<TASK>-NN); "
+    L += ["## Bugs found", "", "Every FAIL: confirm it is an app bug (not a test-data or set-up problem). Bug ID = this report's ID (BUG-/OBS-<TASK>-NN); "
           "Bugs List = the row ID once it is in the team sheet.", "",
           "| Bug ID | Bugs List | Case | Summary | Severity | Evidence |", "|---|---|---|---|---|---|"]
     listed = set()
@@ -366,7 +254,7 @@ def write_report(task, store, run=None, device=None):
         L += [f"Test data left after the run: {clean(meta['data_left'], 400)}", ""]
     L += [
           ("Logs: " + " · ".join(f"[{p}]({p})" for p in log) + ". " if log else "")
-          + "Web/API: HTML report in test-reports/_playwright-html, traces of failed tests in test-reports/_playwright-output.", ""]
+          , ""]
     open(report, "w", encoding="utf-8").write("\n".join(L))
     return verdict, count, report
 
@@ -382,7 +270,7 @@ def save_store(task, store):
 
 
 def main(argv):
-    if not argv or argv[0] not in ("maestro", "playwright", "agent"):
+    if not argv or argv[0] != "agent":
         sys.exit(__doc__)
     opts = {}
     rest = []
@@ -394,39 +282,25 @@ def main(argv):
             opts[argv[i][2:]] = argv[i + 1]; i += 2
         else:
             rest.append(argv[i]); i += 1
-    if argv[0] == "maestro":
-        if not rest:
-            sys.exit("usage: write-reports.py maestro <Task-ID> [--run N] [--device NAME]")
-        jobs = {rest[0]: ("maestro", from_junit(rest[0]))}
-    elif argv[0] == "agent":
-        if not rest:
-            sys.exit("usage: write-reports.py agent <Task-ID> [--run N]")
-        if task_file(rest[0]) is None:
-            sys.exit(f"No task file for {rest[0]} in {ROOT}/test-tasks")
-        res, meta = from_agent(rest[0])
-        known = {c["id"] for c in parse_task(rest[0])[1]}
-        unknown = sorted({r["case"] for r in res} - known)
-        if unknown:
-            sys.exit(f"agent-results.json names cases that are not in the task file: {', '.join(unknown)}")
-        jobs = {rest[0]: ("agent", res)}
-        agent_meta = meta
-    else:
-        jobs = {t: ("playwright", r) for t, r in from_playwright().items()}
-    worst = 0
-    for task, (tool, res) in sorted(jobs.items()):
-        if task_file(task) is None:
-            continue
-        store = load_store(task)
-        store[tool] = res
-        if tool == "agent":
-            store["agent_meta"] = agent_meta
-        if opts.get("device") and tool == "maestro":
-            store["device"] = opts["device"]
-        save_store(task, store)
-        verdict, count, report = write_report(task, store, int(opts["run"]) if "run" in opts else None, opts.get("device"))
-        print(f"{task}: {verdict}  " + " · ".join(f"{k} {v}" for k, v in sorted(count.items())) + f"  -> {os.path.relpath(report, ROOT)}")
-        worst = max(worst, {"PASS": 0, "INCOMPLETE": 0, "BLOCKED": 1, "FAIL": 1}[verdict])
-    return worst
+    if not rest:
+        sys.exit("usage: write-reports.py agent <Task-ID> [--run N] [--device NAME]")
+    task = rest[0]
+    if task_file(task) is None:
+        sys.exit(f"No task file for {task} in {ROOT}/test-tasks")
+    res, meta = from_agent(task)
+    known = {c["id"] for c in parse_task(task)[1]}
+    unknown = sorted({r["case"] for r in res} - known)
+    if unknown:
+        sys.exit(f"agent-results.json names cases that are not in the task file: {', '.join(unknown)}")
+    store = load_store(task)
+    store["agent"] = res
+    store["agent_meta"] = meta
+    if opts.get("device"):
+        store["device"] = opts["device"]
+    save_store(task, store)
+    verdict, count, report = write_report(task, store, int(opts["run"]) if "run" in opts else None, opts.get("device"))
+    print(f"{task}: {verdict}  " + " · ".join(f"{k} {v}" for k, v in sorted(count.items())) + f"  -> {os.path.relpath(report, ROOT)}")
+    return {"PASS": 0, "INCOMPLETE": 0, "BLOCKED": 1, "FAIL": 1}[verdict]
 
 
 if __name__ == "__main__":
