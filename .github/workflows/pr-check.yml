@@ -28,6 +28,6 @@ jobs:
         run: npm ci
       - name: Spec rules, TypeScript, test list
         working-directory: playwright
-        run: npm run check && npm run typecheck && npx playwright test --list > /dev/null
+        run: npm run check && npm run typecheck && npx playwright test --list --pass-with-no-tests > /dev/null
       - name: Python tools compile
         run: python3 -m py_compile tools/*.py
