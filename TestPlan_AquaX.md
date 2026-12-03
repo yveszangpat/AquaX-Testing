@@ -419,7 +419,7 @@ AquaX docs (PRD, SRS, user stories, tickets)
 
 Simulator build: for every release, Dev provides a `.app` built with `-sdk iphonesimulator` for Apple Silicon, zipped, with the build number and environment. An `.ipa` cannot run on the simulator.
 
-Helper scripts cover only steps that repeat across cases: `./maestro/step.sh prepare | launch | open-pond | assert-no-error`, `./tools/agent-login.sh app|web <code>`, `cd playwright && npm run data-reset`. A helper that fails or cannot start is not a stop: the agent does that step by hand at once and notes it in `agent-results.json` → `deviations`.
+Helper scripts cover only steps that repeat across cases: `./maestro/step.sh prepare | launch | open-pond | assert-no-error`, `./tools/agent-login.sh app|web <code>`, `cd playwright && npm run data-reset`, and for "API error / slow / timeout" cases `./tools/net-fault.sh` (Mac, iOS Simulator) or `tools\net-fault.cmd` (Windows, Android emulator or browser), which fake the answer of matching `AQX_API_BASE` calls through mitmproxy and must be turned `off` after the case. A helper that fails or cannot start is not a stop: the agent does that step by hand at once and notes it in `agent-results.json` → `deviations`.
 
 Environment variables used by every task: `AQX_WEB_URL`, `AQX_API_BASE`, `AQX_IOS_APP`; accounts in `aquax-accounts.local.env` (never committed, never printed).
 

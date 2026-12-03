@@ -93,6 +93,7 @@ Before a commit: `cd playwright && npm run check && npm run typecheck`. Full Tha
 | No error on screen | `./maestro/step.sh assert-no-error` | Fails if an error message is shown |
 | Web session | `./tools/agent-login.sh web <code>` | Saves `playwright/.auth/<ROLE>.json` to load as storageState (live token: never share) |
 | Test data | `cd playwright && npm run data-reset` | Makes the `QA-` records the data-changing cases need, through the Admin web (idempotent) |
+| API error / slow / timeout (app) | Mac: `./tools/net-fault.sh on "GET /api/…=500"` → run the case → `./tools/net-fault.sh off`. Windows: `tools\net-fault.cmd on "…=500"` (Android emulator; `-Target web` for browsers) | Proxies only the `AQX_API_BASE` host through mitmproxy and fakes a status, `delay:N`, `timeout` or `drop` on the matching calls; `hits` shows what was hit. Auto-off after 30 min. Dev / UAT only |
 | Page selectors | `node playwright/scripts/ui-snapshot.mjs` | Prints a web page's roles, labels, testIDs and fields |
 | Web hooks check | `cd playwright && npm run selectors` | Checks the stable web hooks in `support/locators.ts` on the current build |
 
@@ -109,6 +110,7 @@ that says what it does) or a helper in `playwright/support/` / `pages/`. Never a
 | `playwright/support/`, `pages/`, `fixtures/` | Reusable web / API helpers: login (`webLogin`, `apiLogin`, `pageAs`), Dashboard Page Object, API client with evidence (`api.ts`, `api-world.ts`), page scan, Dashboard data reader |
 | `playwright/tests/auth.setup.ts`, `tests/data-reset.spec.ts` | The only Playwright "tests": save a login session per role; make the test data |
 | `tools/agent-login.sh` | Log in as a data code (app or web) |
+| `tools/net-fault.sh` (Mac), `tools/net-fault.ps1` + `net-fault.cmd` (Windows), `tools/mitm/fault_rules.py` | Fake API errors / slow answers / timeouts for the app or browser (mitmproxy) |
 | `tools/preflight.sh` | Lists what is still missing before a run (tools, env values, accounts, test data). Changes nothing |
 | `tools/write-reports.py agent <Task-ID>` | Builds `test-report.md` from `agent-results.json` |
 | `tools/report-lint.py` | Checks a report folder: every case has a row, verdict matches the rows, evidence and video exist, no password / token. `--all --catalog --json` feeds the round summary |
