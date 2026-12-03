@@ -1,26 +1,155 @@
 # TT-3188-06 — #3188 §4.6 Filter by status and combined filters
 
-| | |
+| Item | Value |
 |---|---|
-| Ticket | #3188 – Farm-owner Dashboard: metrics and filters |
-| Section | §4.6 Filter by status and combined filters |
-| Verifies | US-AL-003, US-WM-001 · AC-03, AC-04 · FR-03-001, FR-04-003 |
-| Trace fit | Direct |
-| Surface | Web – Playwright |
-| URL | Web (Dev): **https://dev-admin-portal.aquax.vn/dashboard** · on UAT: the value of `$AQX_WEB_URL` |
+| Test task | **TT-3188-06** · 6 cases |
+| Source | Ticket #3188 – Farm-owner Dashboard: metrics and filters · §4.6 Filter by status and combined filters · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
+| Surface | Web – browser, run by the agent (helpers: `playwright/`) |
 | Phase | Phase 2 (cases also in Phase 3) |
 | Priority | P1 (cases: P0 0 · P1 5 · P2 1) |
-| Depends on | TT-SMOKE |
-| Cases | 6 |
-| Video | one recording of the run (recommended) |
+| URL | Web (Dev): **https://dev-admin-portal.aquax.vn/dashboard** · on UAT: the value of `$AQX_WEB_URL` |
 | Evidence folder | `test-reports/TT-3188-06/` |
+| Traceability | US-AL-003, US-WM-001 · AC-03, AC-04 · FR-03-001, FR-04-003 · fit: Direct |
+| Depends on | TT-SMOKE |
+| Video | one recording of the run (recommended) |
 | Status | pending |
 
-## Goal
+## 1. Goal
 
 Prove that **filter by status and combined filters** in ticket #3188 behaves as the ticket, the user stories and the requirements below require, for every role and data-scope condition listed in the cases.
 
-## Traceability (why each case exists)
+## 2. Preconditions
+
+1. TT-SMOKE has passed on the same build (smoke gate).
+2. Web: `$AQX_WEB_URL` = https://dev-admin-portal.aquax.vn on Dev (Admin portal / Dashboard), Chrome via Playwright, viewport 1366×768 and 1920×1080.
+3. The web opens without error at **https://dev-admin-portal.aquax.vn/dashboard**.
+4. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
+5. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
+6. Dev / UAT only, never production; never the App Store demo accounts.
+7. Log in **before** the recording starts: `./tools/agent-login.sh web <code>` (saved web session). The password goes from the env file straight to the app or browser and is never shown.
+8. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
+
+## 3. Test data
+
+- **F1**: farm in U1's scope, with P1 and P2 assigned.
+- No real personal data; synthetic names, phones and emails only.
+
+## 4. Test steps (Cases)
+
+One row per case. Run them in order; each row names the account (data code), the steps, the expected result and the evidence file to save when the result is (or is not) visible.
+
+| # | Case | Type | Priority | Steps | Expected result | Evidence |
+|---|---|---|---|---|---|---|
+| 1 | TC-3188-STATUSFILTER-01 | Happy | P1 | 1. Open the Status filter. | Options are "Tất cả", "Nguy cấp", "Cần chú ý", "Ổn định" (all, critical, attention, stable). | `screenshots/01-statusfilter-01-open-the-status-filter.png` |
+| 2 | TC-3188-STATUSFILTER-02 | Happy | P1 | 1. Choose "Nguy cấp". | Only critical entities in the current scope/filter are shown. | `screenshots/02-statusfilter-02-choose-nguy-cap.png` |
+| 3 | TC-3188-STATUSFILTER-03 | Happy | P1 | 1. Choose "Cần chú ý" or "Ổn định". | Results match each status without mixing others. | `screenshots/03-statusfilter-03-choose-can-chu-y-or.png` |
+| 4 | TC-3188-STATUSFILTER-04 | Happy | P1 | 1. Choose "Tất cả". | All valid data is shown. | `screenshots/04-statusfilter-04-choose-tat-ca.png` |
+| 5 | TC-3188-STATUSFILTER-05 | Happy | P1 | 1. Combine Farm=F1, Time=7 days, Status=critical. | Conditions apply with AND; only entities meeting all three are returned. | `screenshots/05-statusfilter-05-combine-farm-f1-time-7.png` |
+| 6 | TC-3188-STATUSFILTER-06 | Edge | P2 | 1. A valid filter with no results. | A clear empty state, keeping the filter choices so the user can adjust them. | `screenshots/06-statusfilter-06-a-valid-filter-with-no.png` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-3188-STATUSFILTER-01 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh web U1`; skip if already logged in as U1) and go to the screen of #3188 §4.6 Filter by status and combined filters. | The screen opens with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | Open the Status filter. | Options are "Tất cả", "Nguy cấp", "Cần chú ý", "Ổn định" (all, critical, attention, stable). | V02 `screenshots/01-statusfilter-01-open-the-status-filter.png` |
+
+#### 4.2 TC-3188-STATUSFILTER-02 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh web U1`; skip if already logged in as U1) and go to the screen of #3188 §4.6 Filter by status and combined filters. | The screen opens with no error message. | V01 `screenshots/02a-V01-start.png` |
+| 2 | Choose "Nguy cấp". | Only critical entities in the current scope/filter are shown. | V02 `screenshots/02-statusfilter-02-choose-nguy-cap.png` |
+
+#### 4.3 TC-3188-STATUSFILTER-03 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh web U1`; skip if already logged in as U1) and go to the screen of #3188 §4.6 Filter by status and combined filters. | The screen opens with no error message. | V01 `screenshots/03a-V01-start.png` |
+| 2 | Choose "Cần chú ý" or "Ổn định". | Results match each status without mixing others. | V02 `screenshots/03-statusfilter-03-choose-can-chu-y-or.png` |
+
+#### 4.4 TC-3188-STATUSFILTER-04 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh web U1`; skip if already logged in as U1) and go to the screen of #3188 §4.6 Filter by status and combined filters. | The screen opens with no error message. | V01 `screenshots/04a-V01-start.png` |
+| 2 | Choose "Tất cả". | All valid data is shown. | V02 `screenshots/04-statusfilter-04-choose-tat-ca.png` |
+
+#### 4.5 TC-3188-STATUSFILTER-05 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh web U1`; skip if already logged in as U1) and go to the screen of #3188 §4.6 Filter by status and combined filters. | The screen opens with no error message. | V01 `screenshots/05a-V01-start.png` |
+| 2 | Combine Farm=F1, Time=7 days, Status=critical. | Conditions apply with AND; only entities meeting all three are returned. | V02 `screenshots/05-statusfilter-05-combine-farm-f1-time-7.png` |
+
+#### 4.6 TC-3188-STATUSFILTER-06 — Edge · P2
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh web U1`; skip if already logged in as U1) and go to the screen of #3188 §4.6 Filter by status and combined filters. | The screen opens with no error message. | V01 `screenshots/06a-V01-start.png` |
+| 2 | A valid filter with no results. | A clear empty state, keeping the filter choices so the user can adjust them. | V02 `screenshots/06-statusfilter-06-a-valid-filter-with-no.png` |
+
+## 5. Overall expected result
+
+- Every case below meets its *Pass when*; P0 cases 100 % PASS (or each FAIL accepted in writing by the PM, test plan §7.2).
+- No data outside the account's scope is shown anywhere; no crash, raw error or untranslated text.
+- A complete `test-report.md` with every screenshot and the video in `test-reports/TT-3188-06/`.
+
+| # | Case | Pass when | If it fails |
+|---|---|---|---|
+| 1 | TC-3188-STATUSFILTER-01 | Options are "Tất cả", "Nguy cấp", "Cần chú ý", "Ổn định" (all, critical, attention, stable). | P1 – main flow / key acceptance criterion |
+| 2 | TC-3188-STATUSFILTER-02 | Only critical entities in the current scope/filter are shown. | P1 – main flow / key acceptance criterion |
+| 3 | TC-3188-STATUSFILTER-03 | Results match each status without mixing others. | P1 – main flow / key acceptance criterion |
+| 4 | TC-3188-STATUSFILTER-04 | All valid data is shown. | P1 – main flow / key acceptance criterion |
+| 5 | TC-3188-STATUSFILTER-05 | Conditions apply with AND; only entities meeting all three are returned. | P1 – main flow / key acceptance criterion |
+| 6 | TC-3188-STATUSFILTER-06 | A clear empty state, keeping the filter choices so the user can adjust them. | P2 – UI, recovery or minor behaviour |
+
+## 6. Agent's mandatory tasks — evidence & artifacts
+
+1. Create `test-reports/TT-3188-06/` with `screenshots/`, `video/` right before starting. Every artifact of this task goes into this folder only.
+2. Record **one video of the run** (recommended): continuously from before the first case to the end, without cuts with the URL bar showing **https://dev-admin-portal.aquax.vn/dashboard**. web: Playwright `recordVideo` plus a headed-browser screen recording so the URL bar (the URL above) is visible. Save it as `video/TT-3188-06.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
+4. Write `test-reports/TT-3188-06/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
+5. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
+6. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
+
+```text
+test-reports/TT-3188-06/
+├── test-report.md
+├── video/TT-3188-06.mp4
+└── screenshots/
+    ├── 01-statusfilter-01-open-the-status-filter.png
+    ├── 02-statusfilter-02-choose-nguy-cap.png
+    ├── 03-statusfilter-03-choose-can-chu-y-or.png
+    └── ...
+```
+
+Every file the task must produce (12 screenshots, 0 attachments, 1 video):
+
+| Path | Must show |
+|---|---|
+| `test-report.md` | verdict, build, environment, 6 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (12 files in total) |
+| `video/TT-3188-06.mp4` | the whole run, every case, ending on the result summary |
+
+## 7. Pass / Fail criteria
+
+- **PASS** when every case is PASS (P0: 100 %), section 5 is met, and `test-reports/TT-3188-06/` holds the report, every screenshot and the video.
+- **FAIL** when any case fails or an artifact is missing. On FAIL the report, evidence and bug table are still complete; each FAIL has a bug ID.
+- **BLOCKED** when a case cannot run (no data, no account, open question, blocking bug): the reason is written in the report row.
+
+The task is done when:
+
+- Every case has PASS, FAIL (with bug ID) or BLOCKED (with reason) in `test-reports/TT-3188-06/test-report.md`.
+- Every screenshot listed above exists and is embedded in the report; the video exists.
+- P0 cases: 100 % PASS, or each FAIL accepted in writing by the PM (test plan §7.2).
+- The case results are copied into the RTM (test plan §17.4).
+
+## 8. Traceability
 
 | Case | Created to verify (user story) | Acceptance criterion | Requirement | Fit |
 |---|---|---|---|---|
@@ -38,68 +167,26 @@ Story and AC text:
 - **AC-03** — Pond dashboard six metrics, status color, timestamp, sensor status and history chart
 - **AC-04** — Environmental/device alert creation, recipient routing and notification delivery
 
-## Test environment
+Test plan: AQX-TP-001 v2.1, RTM §17 (results copied in §17.4).
 
-| | |
-|---|---|
-| Web | `$AQX_WEB_URL` = https://dev-admin-portal.aquax.vn on Dev (Admin portal / Dashboard), Chrome via Playwright, viewport 1366×768 and 1920×1080 |
-| Accounts | from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below |
-| Build record | build number and environment (Dev / UAT) written at the top of `test-report.md` |
-| Recording | web: Playwright `recordVideo` plus a headed-browser screen recording so the URL bar (the URL above) is visible |
+## 9. test-report.md template (filled into `test-reports/TT-3188-06/test-report.md`)
 
-## Test data
+```markdown
+# Test Report — TT-3188-06: #3188 §4.6 Filter by status and combined filters
 
-- F1: defined by ticket #3188 test data (Test plan Q-19)
-- No real personal data; synthetic names, phones and emails only.
+- **Tester / agent:** … · **Date:** … · **Run:** …
+- **Build:** … · **Environment:** Dev / UAT · **Device / browser:** …
+- **URL tested:** Web (Dev): https://dev-admin-portal.aquax.vn/dashboard · on UAT: the value of `$AQX_WEB_URL`
+- **Accounts used:** data codes only (see the task file) — no credentials
+- **Verdict:** PASS / FAIL / BLOCKED (PASS … · FAIL … · BLOCKED … of 6)
+- **Video:** video/TT-3188-06.mp4
 
-## Cases
+| # | Case | Traces to | Expected | Actual | Result | Evidence | Bug ID |
+|---|---|---|---|---|---|---|---|
+| 1 | TC-3188-STATUSFILTER-01 | … | Options are "Tất cả", "Nguy cấp", "Cần chú ý", "Ổn định" (all, critical, attenti… | … | PASS | screenshots/01-statusfilter-01-open-the-status-filter.png | |
 
-| # | Case | Type | Priority | Steps | Expected result | Evidence |
-|---|---|---|---|---|---|---|
-| 1 | TC-3188-STATUSFILTER-01 | Happy | P1 | 1. Open the Status filter. | Options are "Tất cả", "Nguy cấp", "Cần chú ý", "Ổn định" (all, critical, attention, stable). | `screenshots/01-statusfilter-01-open-the-status-filter.png` |
-| 2 | TC-3188-STATUSFILTER-02 | Happy | P1 | 1. Choose "Nguy cấp". | Only critical entities in the current scope/filter are shown. | `screenshots/02-statusfilter-02-choose-nguy-cap.png` |
-| 3 | TC-3188-STATUSFILTER-03 | Happy | P1 | 1. Choose "Cần chú ý" or "Ổn định". | Results match each status without mixing others. | `screenshots/03-statusfilter-03-choose-can-chu-y-or.png` |
-| 4 | TC-3188-STATUSFILTER-04 | Happy | P1 | 1. Choose "Tất cả". | All valid data is shown. | `screenshots/04-statusfilter-04-choose-tat-ca.png` |
-| 5 | TC-3188-STATUSFILTER-05 | Happy | P1 | 1. Combine Farm=F1, Time=7 days, Status=critical. | Conditions apply with AND; only entities meeting all three are returned. | `screenshots/05-statusfilter-05-combine-farm-f1-time-7.png` |
-| 6 | TC-3188-STATUSFILTER-06 | Edge | P2 | 1. A valid filter with no results. | A clear empty state, keeping the filter choices so the user can adjust them. | `screenshots/06-statusfilter-06-a-valid-filter-with-no.png` |
+Bugs found:
 
-## How to test
-
-1. Read `test-reports/README.md`. Create `test-reports/TT-3188-06/` with `screenshots/`, `video/`, `attachments/`.
-2. Confirm the build number and environment; load the accounts named in **Test data** from `aquax-accounts.local.env` (do not print them).
-3. Start the recording: `video/TT-3188-06.mp4` (iOS: `xcrun simctl io booted recordVideo test-reports/TT-3188-06/video/TT-3188-06.mp4`; web: Playwright `recordVideo` + screen recording with the URL bar visible).
-4. For each row in **Cases**, in order: log in / switch to the account the case names, perform the numbered steps, then save the evidence file named in the row at the moment the expected result is (or is not) visible.
-   - Screenshots show the whole screen (web: URL bar visible).
-   - API steps: save request and response (status + body, token masked) as the `.json` in `attachments/`.
-   - A step that cannot run (missing data, open BA question, blocking bug) → mark the case **BLOCKED** with the reason; continue with the next case.
-5. Stop the recording after the last case; the video ends on the summary of results.
-6. Write `test-report.md` from the template in `test-reports/README.md`: one row per case, embedded screenshots, video link, bug table.
-7. For each FAIL: log the bug in the team Bugs List and write its ID in the report row; update the case result in the RTM (test plan §17) via the report. **Never change application code or data to make a case pass.**
-
-## Expected results
-
-| # | Case | Pass when | If it fails |
-|---|---|---|---|
-| 1 | TC-3188-STATUSFILTER-01 | Options are "Tất cả", "Nguy cấp", "Cần chú ý", "Ổn định" (all, critical, attention, stable). | P1 – main flow / key acceptance criterion |
-| 2 | TC-3188-STATUSFILTER-02 | Only critical entities in the current scope/filter are shown. | P1 – main flow / key acceptance criterion |
-| 3 | TC-3188-STATUSFILTER-03 | Results match each status without mixing others. | P1 – main flow / key acceptance criterion |
-| 4 | TC-3188-STATUSFILTER-04 | All valid data is shown. | P1 – main flow / key acceptance criterion |
-| 5 | TC-3188-STATUSFILTER-05 | Conditions apply with AND; only entities meeting all three are returned. | P1 – main flow / key acceptance criterion |
-| 6 | TC-3188-STATUSFILTER-06 | A clear empty state, keeping the filter choices so the user can adjust them. | P2 – UI, recovery or minor behaviour |
-
-## Test artifacts
-
-Folder `test-reports/TT-3188-06/` (layout and naming in `test-reports/README.md`).
-
-| Path | Must show |
-|---|---|
-| `test-report.md` | verdict, build, environment, 6 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (6 files in total) |
-| `video/TT-3188-06.mp4` | the whole run, every case, ending on the result summary |
-
-## Done when
-
-- Every case has PASS, FAIL (with bug ID) or BLOCKED (with reason) in `test-reports/TT-3188-06/test-report.md`.
-- Every screenshot listed above exists and is embedded in the report; the video exists.
-- P0 cases: 100 % PASS, or each FAIL accepted in writing by the PM (test plan §7.2).
-- The case results are copied into the RTM (test plan §17.4).
+| Bug ID | Case | Description | Severity | Evidence |
+|---|---|---|---|---|
+```

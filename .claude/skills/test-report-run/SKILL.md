@@ -45,10 +45,13 @@ Paths below are relative to the repository root (the folder with `test-tasks/` a
 
 Open `test-tasks/<Task-ID>-*.md` and note:
 - header: Surface, Priority, Video (required or not), Depends on;
-- **Traceability**, **Test environment**, **Test data** (data codes and AQX_DATA_* the cases need);
-- **Cases**: numbered steps, expected result, and the exact evidence file names (`screenshots/NN-…png`,
+- **2. Preconditions** (build, how to prepare the device, accounts, log in before recording) and **3. Test data**
+  (data codes with meaning and env keys; AQX_DATA_* the cases need);
+- **4. Test steps (Cases)**: the case table, then **Steps per case** — numbered steps, each with its expected result
+  and the exact V-code file name (`screenshots/NNa-V01-….png`; the last step uses `screenshots/NN-…png` /
   `attachments/NN-…json`). Use these names exactly;
-- **How to test**, **Expected results** (pass when / if it fails) and **Done when**.
+- **5. Overall expected result** (pass when / if it fails), **6. Agent's mandatory tasks**, **7. Pass / Fail
+  criteria** (done when) and **8. Traceability**.
 
 Then open the existing report folder, if any:
 - `results.json` and `test-report.md` show what is already decided. By default run only the cases that are still
@@ -86,9 +89,9 @@ or `xcrun simctl` for the app, `adb` for Android, `curl` for API. Note the tool 
 
 ### 4. Run each case in order
 
-For each row of **Cases** (only the selected ones):
+For each case (only the selected ones), follow its **Steps per case** table:
 1. Switch to the account (data code) the case names (`tools/agent-login.sh`, see rule 4). Do the numbered steps exactly.
-2. Take each screenshot **when the expected result is (or is not) visible**, with the name from the task. A short-lived
+2. Take the V-code file of each step **when that step's expected result is (or is not) visible**, with the name from the task. A short-lived
    state (loading, toast) is captured before it goes. Extra shots: add a letter (`03b-…png`).
    - iOS: `xcrun simctl io booted screenshot test-reports/<Task-ID>/screenshots/<name>.png`
    - Android: `adb exec-out screencap -p > test-reports/android/<Task-ID>/screenshots/<name>.png`

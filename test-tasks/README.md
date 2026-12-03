@@ -18,15 +18,75 @@ traceability to user stories / acceptance criteria / requirements, and the evide
 AquaX docs (PRD, SRS, user stories, tickets)
   → TestPlan_AquaX.md (IEEE 829, RTM in §17)
   → test-tasks/TT-*.md (this folder)
-  → agent runs each task: Playwright (web, API) / Maestro on iOS Simulator (app)
+  → agent runs every case by hand: browser (web), iOS Simulator / Android emulator (app), curl (API);
+    helper scripts only for repeated steps (login, app start, open pond, test data)
   → test-reports/<Task-ID>/: test-report.md + screenshots/ + video/ (+ attachments/)
   → RTM results (plan §17.4) → Test Summary Report
 ```
 
-## Running app tasks
+## Task file layout
 
-iOS app tasks are run by following the **How to test** steps in each task file. Automated scripts for every case are in `../maestro/` and `../playwright/` (see `../README.md` and `../SCRIPT-INDEX.md`). As of 2026-12-01 they are drafts except TC-SM-01 and TC-SM-07, so a task is run by hand until its scripts are finished and pass three runs in a row (`tools/stability.sh`). An agent runs a task by hand with the skill `.claude/skills/test-report-run` (results in `agent-results.json`,
-merged into the same report); `test-report-check` reviews reports and `test-report-summary` writes the round summary.
+Every `TT-*` file has the same layout (modelled on the team's example task EV-02):
+
+| Part | What it holds |
+|---|---|
+| Header table | Test task, Source (ticket / group), Surface, Phase, Priority, **URL** (pages the task opens), Evidence folder, Traceability, Depends on, Video, Status |
+| 1. Goal | What the task proves |
+| 2. Preconditions | Smoke gate, environment URLs, build and how to prepare it (`maestro/step.sh`), accounts (data codes only), log in before recording (`tools/agent-login.sh`), what to do when a helper fails |
+| 3. Test data | Data codes used (`- **CODE**: meaning · account env keys`), from the glossary below |
+| 4. Test steps (Cases) | One row per case: steps, expected result, evidence file names. Then **Steps per case**: each case split into numbered steps (start → actions → check, plus a reload check when the result must be stored), each with its expected result and a V-code evidence file, like the example card ST-01 |
+| 5. Overall expected result | Task-level expectations + *Pass when* / *If it fails* per case |
+| 6. Agent's mandatory tasks | Evidence folder, continuous video (URL bar visible), one screenshot per evidence name, report, FAIL / BLOCKED handling, folder tree |
+| 7. Pass / Fail criteria | PASS / FAIL / BLOCKED rules and *Done when* |
+| 8. Traceability | Case → user story / AC / requirement, with story text |
+| 9. test-report.md template | The report the run fills in `test-reports/<Task-ID>/` |
+
+Tools find sections by keyword (`Cases`, `Test data`, `Traceability`), so keep those words in the headings.
+
+## Running tasks
+
+There is **no script per case**: the AI agent runs every case by hand, step by step, from section 4 (*Steps per case*)
+and section 6 (*Agent's mandatory tasks*) of each task file, with the skill `.claude/skills/test-report-run` (results
+in `agent-results.json`, report by `tools/write-reports.py agent <Task-ID>`); `test-report-check` reviews reports and
+`test-report-summary` writes the round summary. Cases that need a real iPhone go to a tester
+(`../manual/REAL-IPHONE-CASES.md`).
+
+Helper scripts cover only the steps that repeat across cases (see `../README.md` → "Reusable steps"):
+`./maestro/step.sh prepare | launch | open-pond | assert-no-error`, `./tools/agent-login.sh app|web <code>`,
+`cd playwright && npm run data-reset` (changes Dev data). A helper that fails or cannot start is not a stop: the agent
+does that step by hand at once and notes it in `agent-results.json` → `deviations`.
+
+Bugs get report IDs `BUG-<TASK>-NN` in the report; rows go into the team Bugs List only when the user asks.
+
+## Data codes
+
+From the team case file, sheet "Quy ước" (test plan Appendix C and §11.1). Accounts come from
+`aquax-accounts.local.env`; reports name the code, never the email or password.
+
+| Code | Meaning | Account (env keys) |
+|---|---|---|
+| Admin | Admin web portal account | `AQX_ADMIN_*` (ADMIN) |
+| O1 | Farm owner (Chủ hộ tôm) | `AQX_OWNER_*` (OWNER) |
+| O2 | Second farm owner: another farm, no permission on O1's farm | `AQX_O2_*` — not created yet (Q-19) |
+| U1 | Active pond assistant who can view the screens, assigned P1, P2 of F1 | `AQX_MANAGER_*` (MANAGER) |
+| U2 | Active pond assistant assigned only some ponds of F1 | `AQX_U2_*` — not created yet (Q-19) |
+| U3 | Active pond assistant with no farm / pond assignment | `AQX_U3_*` — not created yet (Q-19) |
+| U4 | User who is not a pond assistant or has no matching permission | `AQX_U4_*` — not created yet (Q-19) |
+| U5 | Deactivated pond assistant, or one whose session has expired | `AQX_U5_*` — not created yet (Q-19) |
+| S1 | Pond assistant (same base account as U1) | `AQX_MANAGER_*` (MANAGER) |
+| S2–S4 | Other pond assistants | `AQX_S2_*` … `AQX_S4_*` — not created yet (Q-19) |
+| T1 | Pond technician (Kỹ thuật tại hồ) | `AQX_TECHNICIAN_*` (TECHNICIAN) |
+| T2, T3 | Other pond technicians | `AQX_T2_*`, `AQX_T3_*` — not created yet (Q-19) |
+| F1 | Farm in U1's scope, with P1 and P2 assigned | — |
+| F2 | Farm that exists but has no pond assigned to U1 | — |
+| F3 | Farm outside U1's assignment | — |
+| P1, P2 | Ponds of F1 assigned to U1 | — |
+| P3 | Pond of F1 or another farm, not assigned to U1 | — |
+| H1 | Home data (overview, metrics, status, alerts) of P1 / P2 | — |
+| H2 | H1 plus data of P3, to check for data leakage | — |
+| D1 | Farm card with name, status, area, size and pond count per the data contract | — |
+| D2 | Farm detail with the farm info and the pond list P1 / P2 | — |
+| A1–A5, C1–C6, D3, D4, E1, E2, I1–I4, P4, W1, W2, X1 | Defined per ticket; not in the glossary yet (BA, Q-19). The task file says so; read the meaning from the case steps, or mark the case BLOCKED | — |
 
 ## Task list
 

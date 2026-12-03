@@ -45,7 +45,7 @@ Read `test-report.md` next to the task file:
    account — all listed under Notes and deviations.
 8. **Secrets in pictures**: no password field with visible text, token, OTP or real personal data in screenshots
    or video frames you looked at.
-9. **Done when** (end of the task file): which conditions are met and which are not.
+9. **7. Pass / Fail criteria** → *Done when* (task file): which conditions are met and which are not.
 
 ## Step 3 — report back
 
