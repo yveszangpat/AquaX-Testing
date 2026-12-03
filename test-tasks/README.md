@@ -23,9 +23,28 @@ AquaX docs (PRD, SRS, user stories, tickets)
   → RTM results (plan §17.4) → Test Summary Report
 ```
 
+## Task file layout
+
+Every `TT-*` file has the same layout (modelled on the team's example task EV-02):
+
+| Part | What it holds |
+|---|---|
+| Header table | Test task, Source (ticket / group), Surface, Phase, Priority, **URL** (pages the task opens), Evidence folder, Traceability, Depends on, Video, Status |
+| 1. Goal | What the task proves |
+| 2. Preconditions | Smoke gate, environment URLs, build, accounts (data codes only) |
+| 3. Test data | Data codes used (`- CODE: text`) |
+| 4. Test steps (Cases) | One row per case: steps, expected result, evidence file names |
+| 5. Overall expected result | Task-level expectations + *Pass when* / *If it fails* per case |
+| 6. Agent's mandatory tasks | Evidence folder, continuous video (URL bar visible), one screenshot per evidence name, report, FAIL / BLOCKED handling, folder tree |
+| 7. Pass / Fail criteria | PASS / FAIL / BLOCKED rules and *Done when* |
+| 8. Traceability | Case → user story / AC / requirement, with story text |
+| 9. test-report.md template | The report the run fills in `test-reports/<Task-ID>/` |
+
+Tools find sections by keyword (`Cases`, `Test data`, `Traceability`), so keep those words in the headings.
+
 ## Running app tasks
 
-iOS app tasks are run by following the **How to test** steps in each task file. Automated scripts for every case are in `../maestro/` and `../playwright/` (see `../README.md` and `../SCRIPT-INDEX.md`). As of 2026-12-01 they are drafts except TC-SM-01 and TC-SM-07, so a task is run by hand until its scripts are finished and pass three runs in a row (`tools/stability.sh`). An agent runs a task by hand with the skill `.claude/skills/test-report-run` (results in `agent-results.json`,
+iOS app tasks are run by following section 4 (*Test steps*) and section 6 (*Agent's mandatory tasks*) of each task file. Automated scripts for every case are in `../maestro/` and `../playwright/` (see `../README.md` and `../SCRIPT-INDEX.md`). As of 2026-12-01 they are drafts except TC-SM-01 and TC-SM-07, so a task is run by hand until its scripts are finished and pass three runs in a row (`tools/stability.sh`). An agent runs a task by hand with the skill `.claude/skills/test-report-run` (results in `agent-results.json`,
 merged into the same report); `test-report-check` reviews reports and `test-report-summary` writes the round summary.
 
 ## Task list

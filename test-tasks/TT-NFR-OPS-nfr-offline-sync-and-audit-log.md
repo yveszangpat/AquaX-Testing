@@ -1,25 +1,101 @@
 # TT-NFR-OPS — NFR – offline sync and audit log
 
-| | |
+| Item | Value |
 |---|---|
+| Test task | **TT-NFR-OPS** · 2 cases |
+| Source | cross-ticket group (see Group) · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
 | Group | NFR (cross-ticket, added in test plan v2.0) |
-| Verifies | US-AU-008, US-FD-001, US-IOT-003, US-NFR-006 · AC-11, AC-12 · FR-01-008, NFR-11, NFR-13 |
-| Trace fit | Direct |
 | Surface | Web – Playwright; iOS app – Maestro on iOS Simulator (+ real iPhone for push/offline/camera) |
-| URL | Web (Dev): **https://dev-admin-portal.aquax.vn/ponds**, **https://dev-admin-portal.aquax.vn/activity-logs** (pages taken from the case steps; check on the first run) · iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · on UAT: the value of `$AQX_WEB_URL` |
 | Phase | Phase 5 |
 | Priority | P1 (cases: P0 0 · P1 2 · P2 0) |
-| Depends on | screens stable (Phase 2 done) |
-| Cases | 2 |
-| Video | one recording of the run (recommended) |
+| URL | Web (Dev): **https://dev-admin-portal.aquax.vn/ponds**, **https://dev-admin-portal.aquax.vn/activity-logs** (pages taken from the case steps; check on the first run) · iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · on UAT: the value of `$AQX_WEB_URL` |
 | Evidence folder | `test-reports/TT-NFR-OPS/` |
+| Traceability | US-AU-008, US-FD-001, US-IOT-003, US-NFR-006 · AC-11, AC-12 · FR-01-008, NFR-11, NFR-13 · fit: Direct |
+| Depends on | screens stable (Phase 2 done) |
+| Video | one recording of the run (recommended) |
 | Status | pending |
 
-## Goal
+## 1. Goal
 
 Prove the flow or rule in the title for every case below. Added in test plan v2.0 because: Measurable NFR without a test case (Test plan v1.5 §6.6, RTM v1.1 gaps).
 
-## Traceability (why each case exists)
+## 2. Preconditions
+
+1. screens stable (Phase 2 done) has passed on the same build (smoke gate).
+2. Web: `$AQX_WEB_URL` = https://dev-admin-portal.aquax.vn on Dev (Admin portal / Dashboard), Chrome via Playwright, viewport 1366×768 and 1920×1080.
+3. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+4. The web opens without error at **https://dev-admin-portal.aquax.vn/ponds**, **https://dev-admin-portal.aquax.vn/activity-logs**.
+5. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
+6. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
+7. Dev / UAT only, never production; never the App Store demo accounts.
+
+## 3. Test data
+
+- Test accounts; synthetic data.
+- No real personal data; synthetic names, phones and emails only.
+
+## 4. Test steps (Cases)
+
+One row per case. Run them in order; each row names the account (data code), the steps, the expected result and the evidence file to save when the result is (or is not) visible.
+
+| # | Case | Type | Priority | Steps | Expected result | Evidence |
+|---|---|---|---|---|---|---|
+| 1 | TC-NFR-08 | Reliability | P1 | 1. Turn on Airplane mode and enter 2 feeding records for P1.<br>2. Turn off Airplane mode, wait for sync, open the history in the app and on the web. | Full sync with no duplicates, or the app clearly says offline is not supported (report to BA). | `screenshots/01-nfr-08-turn-on-airplane-mode-and.png`<br>`screenshots/02-nfr-08-turn-off-airplane-mode-wait.png` |
+| 2 | TC-NFR-09 | Audit | P1 | 1. Perform in turn: grant a permission, send a device command, close a crop, change an alert threshold, close an incident.<br>2. Open the audit log and find the 5 matching records. | 5/5 actions have complete audit records. | `screenshots/03-nfr-09-perform-in-turn-grant-a.png`<br>`screenshots/04-nfr-09-open-the-audit-log-and.png` |
+
+## 5. Overall expected result
+
+- Every case below meets its *Pass when*; P0 cases 100 % PASS (or each FAIL accepted in writing by the PM, test plan §7.2).
+- No data outside the account's scope is shown anywhere; no crash, raw error or untranslated text.
+- A complete `test-report.md` with every screenshot and the video in `test-reports/TT-NFR-OPS/`.
+
+| # | Case | Pass when | If it fails |
+|---|---|---|---|
+| 1 | TC-NFR-08 | Full sync with no duplicates, or the app clearly says offline is not supported (report to BA). | P1 – main flow / key acceptance criterion |
+| 2 | TC-NFR-09 | 5/5 actions have complete audit records. | P1 – main flow / key acceptance criterion |
+
+## 6. Agent's mandatory tasks — evidence & artifacts
+
+1. Create `test-reports/TT-NFR-OPS/` with `screenshots/`, `video/` right before starting. Every artifact of this task goes into this folder only.
+2. Record **one video of the run** (recommended): continuously from before the first case to the end, without cuts with the URL bar showing **https://dev-admin-portal.aquax.vn/ponds**, **https://dev-admin-portal.aquax.vn/activity-logs**. web: Playwright `recordVideo` plus a headed-browser screen recording so the URL bar is visible; iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-NFR-OPS.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
+3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen (web: URL bar visible).
+4. Write `test-reports/TT-NFR-OPS/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+5. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
+6. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
+
+```text
+test-reports/TT-NFR-OPS/
+├── test-report.md
+├── video/TT-NFR-OPS.mp4
+└── screenshots/
+    ├── 01-nfr-08-turn-on-airplane-mode-and.png
+    ├── 02-nfr-08-turn-off-airplane-mode-wait.png
+    ├── 03-nfr-09-perform-in-turn-grant-a.png
+    └── ...
+```
+
+Every file the task must produce (4 screenshots, 0 attachments, 1 video):
+
+| Path | Must show |
+|---|---|
+| `test-report.md` | verdict, build, environment, 2 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
+| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (4 files in total) |
+| `video/TT-NFR-OPS.mp4` | the whole run, every case, ending on the result summary |
+
+## 7. Pass / Fail criteria
+
+- **PASS** when every case is PASS (P0: 100 %), section 5 is met, and `test-reports/TT-NFR-OPS/` holds the report, every screenshot and the video.
+- **FAIL** when any case fails or an artifact is missing. On FAIL the report, evidence and bug table are still complete; each FAIL has a bug ID.
+- **BLOCKED** when a case cannot run (no data, no account, open question, blocking bug): the reason is written in the report row.
+
+The task is done when:
+
+- Every case has PASS, FAIL (with bug ID) or BLOCKED (with reason) in `test-reports/TT-NFR-OPS/test-report.md`.
+- Every screenshot listed above exists and is embedded in the report; the video exists.
+- P0 cases: 100 % PASS, or each FAIL accepted in writing by the PM (test plan §7.2).
+- The case results are copied into the RTM (test plan §17.4).
+
+## 8. Traceability
 
 | Case | Created to verify (user story) | Acceptance criterion | Requirement | Fit |
 |---|---|---|---|---|
@@ -35,61 +111,26 @@ Story and AC text:
 - **AC-11** — Mobile notifications, quick field entry, device control and offline cache/sync
 - **AC-12** — Activity/audit logs for permissions, device control, crop close, threshold change and ticket close
 
-## Test environment
+Test plan: AQX-TP-001 v2.1, RTM §17 (results copied in §17.4).
 
-| | |
-|---|---|
-| Web | `$AQX_WEB_URL` = https://dev-admin-portal.aquax.vn on Dev (Admin portal / Dashboard), Chrome via Playwright, viewport 1366×768 and 1920×1080 |
-| iOS app | bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI |
-| Accounts | from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below |
-| Build record | build number and environment (Dev / UAT) written at the top of `test-report.md` |
-| Recording | web: Playwright `recordVideo` plus a headed-browser screen recording so the URL bar is visible; iOS: `xcrun simctl io booted recordVideo` |
+## 9. test-report.md template (filled into `test-reports/TT-NFR-OPS/test-report.md`)
 
-## Test data
+```markdown
+# Test Report — TT-NFR-OPS: NFR – offline sync and audit log
 
-- Test accounts; synthetic data.
-- No real personal data; synthetic names, phones and emails only.
+- **Tester / agent:** … · **Date:** … · **Run:** …
+- **Build:** … · **Environment:** Dev / UAT · **Device / browser:** …
+- **URL tested:** Web (Dev): https://dev-admin-portal.aquax.vn/ponds, https://dev-admin-portal.aquax.vn/activity-logs (pages taken from the case steps; check on the first run) · iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · on UAT: the value of `$AQX_WEB_URL`
+- **Accounts used:** data codes only (see the task file) — no credentials
+- **Verdict:** PASS / FAIL / BLOCKED (PASS … · FAIL … · BLOCKED … of 2)
+- **Video:** video/TT-NFR-OPS.mp4
 
-## Cases
+| # | Case | Traces to | Expected | Actual | Result | Evidence | Bug ID |
+|---|---|---|---|---|---|---|---|
+| 1 | TC-NFR-08 | … | Full sync with no duplicates, or the app clearly says offline is not supported (… | … | PASS | screenshots/01-nfr-08-turn-on-airplane-mode-and.png<br>screenshots/02-nfr-08-turn-off-airplane-mode-wait.png | |
 
-| # | Case | Type | Priority | Steps | Expected result | Evidence |
-|---|---|---|---|---|---|---|
-| 1 | TC-NFR-08 | Reliability | P1 | 1. Turn on Airplane mode and enter 2 feeding records for P1.<br>2. Turn off Airplane mode, wait for sync, open the history in the app and on the web. | Full sync with no duplicates, or the app clearly says offline is not supported (report to BA). | `screenshots/01-nfr-08-turn-on-airplane-mode-and.png`<br>`screenshots/02-nfr-08-turn-off-airplane-mode-wait.png` |
-| 2 | TC-NFR-09 | Audit | P1 | 1. Perform in turn: grant a permission, send a device command, close a crop, change an alert threshold, close an incident.<br>2. Open the audit log and find the 5 matching records. | 5/5 actions have complete audit records. | `screenshots/03-nfr-09-perform-in-turn-grant-a.png`<br>`screenshots/04-nfr-09-open-the-audit-log-and.png` |
+Bugs found:
 
-## How to test
-
-1. Read `test-reports/README.md`. Create `test-reports/TT-NFR-OPS/` with `screenshots/`, `video/`, `attachments/`.
-2. Confirm the build number and environment; load the accounts named in **Test data** from `aquax-accounts.local.env` (do not print them).
-3. Start the recording: `video/TT-NFR-OPS.mp4` (iOS: `xcrun simctl io booted recordVideo test-reports/TT-NFR-OPS/video/TT-NFR-OPS.mp4`; web: Playwright `recordVideo` + screen recording with the URL bar visible).
-4. For each row in **Cases**, in order: log in / switch to the account the case names, perform the numbered steps, then save the evidence file named in the row at the moment the expected result is (or is not) visible.
-   - Screenshots show the whole screen (web: URL bar visible).
-   - API steps: save request and response (status + body, token masked) as the `.json` in `attachments/`.
-   - A step that cannot run (missing data, open BA question, blocking bug) → mark the case **BLOCKED** with the reason; continue with the next case.
-5. Stop the recording after the last case; the video ends on the summary of results.
-6. Write `test-report.md` from the template in `test-reports/README.md`: one row per case, embedded screenshots, video link, bug table.
-7. For each FAIL: log the bug in the team Bugs List and write its ID in the report row; update the case result in the RTM (test plan §17) via the report. **Never change application code or data to make a case pass.**
-
-## Expected results
-
-| # | Case | Pass when | If it fails |
-|---|---|---|---|
-| 1 | TC-NFR-08 | Full sync with no duplicates, or the app clearly says offline is not supported (report to BA). | P1 – main flow / key acceptance criterion |
-| 2 | TC-NFR-09 | 5/5 actions have complete audit records. | P1 – main flow / key acceptance criterion |
-
-## Test artifacts
-
-Folder `test-reports/TT-NFR-OPS/` (layout and naming in `test-reports/README.md`).
-
-| Path | Must show |
-|---|---|
-| `test-report.md` | verdict, build, environment, 2 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (4 files in total) |
-| `video/TT-NFR-OPS.mp4` | the whole run, every case, ending on the result summary |
-
-## Done when
-
-- Every case has PASS, FAIL (with bug ID) or BLOCKED (with reason) in `test-reports/TT-NFR-OPS/test-report.md`.
-- Every screenshot listed above exists and is embedded in the report; the video exists.
-- P0 cases: 100 % PASS, or each FAIL accepted in writing by the PM (test plan §7.2).
-- The case results are copied into the RTM (test plan §17.4).
+| Bug ID | Case | Description | Severity | Evidence |
+|---|---|---|---|---|
+```

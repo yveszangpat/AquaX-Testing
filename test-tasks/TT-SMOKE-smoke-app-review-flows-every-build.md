@@ -1,25 +1,111 @@
 # TT-SMOKE — Smoke – App Review flows (every build)
 
-| | |
+| Item | Value |
 |---|---|
+| Test task | **TT-SMOKE** · 8 cases |
+| Source | cross-ticket group (see Group) · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
 | Group | Smoke (cross-ticket, added in test plan v2.0) |
-| Verifies | US-AL-003, US-AU-001, US-FD-001, US-FP-003, US-FP-004, US-FP-007, US-IOT-001, US-LOG-001, US-TK-001, US-TK-005, US-WM-002 · AC-01, AC-02, AC-03, AC-04, AC-06, AC-08 · FR-01-001, FR-02-003, FR-02-006, FR-03-002, FR-04-003, FR-05-001, FR-06-001, FR-07-001, FR-09-001, FR-09-005 |
-| Trace fit | Direct |
 | Surface | iOS app – Maestro on iOS Simulator |
-| URL | iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) |
 | Phase | Phase 0 |
 | Priority | P0 (cases: P0 8 · P1 0 · P2 0) |
-| Depends on | build available (entry criteria §7.3) |
-| Cases | 8 |
-| Video | required (contains P0 / smoke / integration cases) |
+| URL | iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) |
 | Evidence folder | `test-reports/TT-SMOKE/` |
+| Traceability | US-AL-003, US-AU-001, US-FD-001, US-FP-003, US-FP-004, US-FP-007, US-IOT-001, US-LOG-001, US-TK-001, US-TK-005, US-WM-002 · AC-01, AC-02, AC-03, AC-04, AC-06, AC-08 · FR-01-001, FR-02-003, FR-02-006, FR-03-002, FR-04-003, FR-05-001, FR-06-001, FR-07-001, FR-09-001, FR-09-005 · fit: Direct |
+| Depends on | build available (entry criteria §7.3) |
+| Video | required (contains P0 / smoke / integration cases) |
 | Status | pending |
 
-## Goal
+## 1. Goal
 
 Prove the flow or rule in the title for every case below. Added in test plan v2.0 because: The 8 App Review flows had no test case (RTM v1.1 gaps SM-01..SM-08).
 
-## Traceability (why each case exists)
+## 2. Preconditions
+
+1. build available (entry criteria §7.3) has passed on the same build (smoke gate).
+2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+3. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
+4. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
+5. Dev / UAT only, never production; never the App Store demo accounts.
+
+## 3. Test data
+
+- Test accounts per role; test farm/pond data.
+- No real personal data; synthetic names, phones and emails only.
+
+## 4. Test steps (Cases)
+
+One row per case. Run them in order; each row names the account (data code), the steps, the expected result and the evidence file to save when the result is (or is not) visible.
+
+| # | Case | Type | Priority | Steps | Expected result | Evidence |
+|---|---|---|---|---|---|---|
+| 1 | TC-SM-01 | Smoke | P0 | 1. Open the app and enter the farm-owner test account's email/password.<br>2. Look at the screen after login. | The flow completes without errors on the build under test. | `screenshots/01-sm-01-open-the-app-and-enter.png`<br>`screenshots/02-sm-01-look-at-the-screen-after.png` |
+| 2 | TC-SM-02 | Smoke | P0 | 1. Open the farm list.<br>2. Open a farm, then a pond. | The flow completes without errors on the build under test. | `screenshots/03-sm-02-open-the-farm-list.png`<br>`screenshots/04-sm-02-open-a-farm-then-a.png` |
+| 3 | TC-SM-03 | Smoke | P0 | 1. In a pond detail with no active crop, choose create crop and enter valid data.<br>2. Save. | The flow completes without errors on the build under test. | `screenshots/05-sm-03-in-a-pond-detail-with.png`<br>`screenshots/06-sm-03-save.png` |
+| 4 | TC-SM-04 | Smoke | P0 | 1. Open a pond and enter one feeding record and one manual environment record.<br>2. Save and open the history. | The flow completes without errors on the build under test. | `screenshots/07-sm-04-open-a-pond-and-enter.png`<br>`screenshots/08-sm-04-save-and-open-the-history.png` |
+| 5 | TC-SM-05 | Smoke | P0 | 1. Open a pond detail with sensor data.<br>2. Open the devices section and the Alerts tab. | The flow completes without errors on the build under test. | `screenshots/09-sm-05-open-a-pond-detail-with.png`<br>`screenshots/10-sm-05-open-the-devices-section-and.png` |
+| 6 | TC-SM-06 | Smoke | P0 | 1. Create a valid fault report for a pond.<br>2. Open the incident list. | The flow completes without errors on the build under test. | `screenshots/11-sm-06-create-a-valid-fault-report.png`<br>`screenshots/12-sm-06-open-the-incident-list.png` |
+| 7 | TC-SM-07 | Smoke | P0 | 1. Log in with the on-site technician test account.<br>2. Look at the screen after login. | The flow completes without errors on the build under test. | `screenshots/13-sm-07-log-in-with-the-on.png`<br>`screenshots/14-sm-07-look-at-the-screen-after.png` |
+| 8 | TC-SM-08 | Smoke | P0 | 1. Open an assigned incident and tap Accept.<br>2. Update the note and tap Complete. | The flow completes without errors on the build under test. | `screenshots/15-sm-08-open-an-assigned-incident-and.png`<br>`screenshots/16-sm-08-update-the-note-and-tap.png` |
+
+## 5. Overall expected result
+
+- Every case below meets its *Pass when*; P0 cases 100 % PASS (or each FAIL accepted in writing by the PM, test plan §7.2).
+- No data outside the account's scope is shown anywhere; no crash, raw error or untranslated text.
+- A complete `test-report.md` with every screenshot and the video in `test-reports/TT-SMOKE/`.
+
+| # | Case | Pass when | If it fails |
+|---|---|---|---|
+| 1 | TC-SM-01 | The flow completes without errors on the build under test. | P0 – blocks access or exposes out-of-scope data |
+| 2 | TC-SM-02 | The flow completes without errors on the build under test. | P0 – blocks access or exposes out-of-scope data |
+| 3 | TC-SM-03 | The flow completes without errors on the build under test. | P0 – blocks access or exposes out-of-scope data |
+| 4 | TC-SM-04 | The flow completes without errors on the build under test. | P0 – blocks access or exposes out-of-scope data |
+| 5 | TC-SM-05 | The flow completes without errors on the build under test. | P0 – blocks access or exposes out-of-scope data |
+| 6 | TC-SM-06 | The flow completes without errors on the build under test. | P0 – blocks access or exposes out-of-scope data |
+| 7 | TC-SM-07 | The flow completes without errors on the build under test. | P0 – blocks access or exposes out-of-scope data |
+| 8 | TC-SM-08 | The flow completes without errors on the build under test. | P0 – blocks access or exposes out-of-scope data |
+
+## 6. Agent's mandatory tasks — evidence & artifacts
+
+1. Create `test-reports/TT-SMOKE/` with `screenshots/`, `video/` right before starting. Every artifact of this task goes into this folder only.
+2. Record a **video of the whole run**: continuously from before the first case to the end, without cuts. iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-SMOKE.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
+3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen.
+4. Write `test-reports/TT-SMOKE/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+5. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
+6. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
+
+```text
+test-reports/TT-SMOKE/
+├── test-report.md
+├── video/TT-SMOKE.mp4
+└── screenshots/
+    ├── 01-sm-01-open-the-app-and-enter.png
+    ├── 02-sm-01-look-at-the-screen-after.png
+    ├── 03-sm-02-open-the-farm-list.png
+    └── ...
+```
+
+Every file the task must produce (16 screenshots, 0 attachments, 1 video):
+
+| Path | Must show |
+|---|---|
+| `test-report.md` | verdict, build, environment, 8 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
+| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (16 files in total) |
+| `video/TT-SMOKE.mp4` | the whole run, every case, ending on the result summary |
+
+## 7. Pass / Fail criteria
+
+- **PASS** when every case is PASS (P0: 100 %), section 5 is met, and `test-reports/TT-SMOKE/` holds the report, every screenshot and the video.
+- **FAIL** when any case fails or an artifact is missing. On FAIL the report, evidence and bug table are still complete; each FAIL has a bug ID.
+- **BLOCKED** when a case cannot run (no data, no account, open question, blocking bug): the reason is written in the report row.
+
+The task is done when:
+
+- Every case has PASS, FAIL (with bug ID) or BLOCKED (with reason) in `test-reports/TT-SMOKE/test-report.md`.
+- Every screenshot listed above exists and is embedded in the report; the video exists.
+- P0 cases: 100 % PASS, or each FAIL accepted in writing by the PM (test plan §7.2).
+- The case results are copied into the RTM (test plan §17.4).
+
+## 8. Traceability
 
 | Case | Created to verify (user story) | Acceptance criterion | Requirement | Fit |
 |---|---|---|---|---|
@@ -52,72 +138,26 @@ Story and AC text:
 - **AC-06** — Feeding, manual environment, mineral, siphon and productivity entry in allowed scope
 - **AC-08** — Ticket creation with attachments and configured email delivery
 
-## Test environment
+Test plan: AQX-TP-001 v2.1, RTM §17 (results copied in §17.4).
 
-| | |
-|---|---|
-| iOS app | bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI |
-| Accounts | from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below |
-| Build record | build number and environment (Dev / UAT) written at the top of `test-report.md` |
-| Recording | iOS: `xcrun simctl io booted recordVideo` |
+## 9. test-report.md template (filled into `test-reports/TT-SMOKE/test-report.md`)
 
-## Test data
+```markdown
+# Test Report — TT-SMOKE: Smoke – App Review flows (every build)
 
-- Test accounts per role; test farm/pond data.
-- No real personal data; synthetic names, phones and emails only.
+- **Tester / agent:** … · **Date:** … · **Run:** …
+- **Build:** … · **Environment:** Dev / UAT · **Device / browser:** …
+- **URL tested:** iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator)
+- **Accounts used:** data codes only (see the task file) — no credentials
+- **Verdict:** PASS / FAIL / BLOCKED (PASS … · FAIL … · BLOCKED … of 8)
+- **Video:** video/TT-SMOKE.mp4
 
-## Cases
+| # | Case | Traces to | Expected | Actual | Result | Evidence | Bug ID |
+|---|---|---|---|---|---|---|---|
+| 1 | TC-SM-01 | … | The flow completes without errors on the build under test.… | … | PASS | screenshots/01-sm-01-open-the-app-and-enter.png<br>screenshots/02-sm-01-look-at-the-screen-after.png | |
 
-| # | Case | Type | Priority | Steps | Expected result | Evidence |
-|---|---|---|---|---|---|---|
-| 1 | TC-SM-01 | Smoke | P0 | 1. Open the app and enter the farm-owner test account's email/password.<br>2. Look at the screen after login. | The flow completes without errors on the build under test. | `screenshots/01-sm-01-open-the-app-and-enter.png`<br>`screenshots/02-sm-01-look-at-the-screen-after.png` |
-| 2 | TC-SM-02 | Smoke | P0 | 1. Open the farm list.<br>2. Open a farm, then a pond. | The flow completes without errors on the build under test. | `screenshots/03-sm-02-open-the-farm-list.png`<br>`screenshots/04-sm-02-open-a-farm-then-a.png` |
-| 3 | TC-SM-03 | Smoke | P0 | 1. In a pond detail with no active crop, choose create crop and enter valid data.<br>2. Save. | The flow completes without errors on the build under test. | `screenshots/05-sm-03-in-a-pond-detail-with.png`<br>`screenshots/06-sm-03-save.png` |
-| 4 | TC-SM-04 | Smoke | P0 | 1. Open a pond and enter one feeding record and one manual environment record.<br>2. Save and open the history. | The flow completes without errors on the build under test. | `screenshots/07-sm-04-open-a-pond-and-enter.png`<br>`screenshots/08-sm-04-save-and-open-the-history.png` |
-| 5 | TC-SM-05 | Smoke | P0 | 1. Open a pond detail with sensor data.<br>2. Open the devices section and the Alerts tab. | The flow completes without errors on the build under test. | `screenshots/09-sm-05-open-a-pond-detail-with.png`<br>`screenshots/10-sm-05-open-the-devices-section-and.png` |
-| 6 | TC-SM-06 | Smoke | P0 | 1. Create a valid fault report for a pond.<br>2. Open the incident list. | The flow completes without errors on the build under test. | `screenshots/11-sm-06-create-a-valid-fault-report.png`<br>`screenshots/12-sm-06-open-the-incident-list.png` |
-| 7 | TC-SM-07 | Smoke | P0 | 1. Log in with the on-site technician test account.<br>2. Look at the screen after login. | The flow completes without errors on the build under test. | `screenshots/13-sm-07-log-in-with-the-on.png`<br>`screenshots/14-sm-07-look-at-the-screen-after.png` |
-| 8 | TC-SM-08 | Smoke | P0 | 1. Open an assigned incident and tap Accept.<br>2. Update the note and tap Complete. | The flow completes without errors on the build under test. | `screenshots/15-sm-08-open-an-assigned-incident-and.png`<br>`screenshots/16-sm-08-update-the-note-and-tap.png` |
+Bugs found:
 
-## How to test
-
-1. Read `test-reports/README.md`. Create `test-reports/TT-SMOKE/` with `screenshots/`, `video/`, `attachments/`.
-2. Confirm the build number and environment; load the accounts named in **Test data** from `aquax-accounts.local.env` (do not print them).
-3. Start the recording: `video/TT-SMOKE.mp4` (iOS: `xcrun simctl io booted recordVideo test-reports/TT-SMOKE/video/TT-SMOKE.mp4`; web: Playwright `recordVideo` + screen recording with the URL bar visible).
-4. For each row in **Cases**, in order: log in / switch to the account the case names, perform the numbered steps, then save the evidence file named in the row at the moment the expected result is (or is not) visible.
-   - Screenshots show the whole screen (web: URL bar visible).
-   - API steps: save request and response (status + body, token masked) as the `.json` in `attachments/`.
-   - A step that cannot run (missing data, open BA question, blocking bug) → mark the case **BLOCKED** with the reason; continue with the next case.
-5. Stop the recording after the last case; the video ends on the summary of results.
-6. Write `test-report.md` from the template in `test-reports/README.md`: one row per case, embedded screenshots, video link, bug table.
-7. For each FAIL: log the bug in the team Bugs List and write its ID in the report row; update the case result in the RTM (test plan §17) via the report. **Never change application code or data to make a case pass.**
-
-## Expected results
-
-| # | Case | Pass when | If it fails |
-|---|---|---|---|
-| 1 | TC-SM-01 | The flow completes without errors on the build under test. | P0 – blocks access or exposes out-of-scope data |
-| 2 | TC-SM-02 | The flow completes without errors on the build under test. | P0 – blocks access or exposes out-of-scope data |
-| 3 | TC-SM-03 | The flow completes without errors on the build under test. | P0 – blocks access or exposes out-of-scope data |
-| 4 | TC-SM-04 | The flow completes without errors on the build under test. | P0 – blocks access or exposes out-of-scope data |
-| 5 | TC-SM-05 | The flow completes without errors on the build under test. | P0 – blocks access or exposes out-of-scope data |
-| 6 | TC-SM-06 | The flow completes without errors on the build under test. | P0 – blocks access or exposes out-of-scope data |
-| 7 | TC-SM-07 | The flow completes without errors on the build under test. | P0 – blocks access or exposes out-of-scope data |
-| 8 | TC-SM-08 | The flow completes without errors on the build under test. | P0 – blocks access or exposes out-of-scope data |
-
-## Test artifacts
-
-Folder `test-reports/TT-SMOKE/` (layout and naming in `test-reports/README.md`).
-
-| Path | Must show |
-|---|---|
-| `test-report.md` | verdict, build, environment, 8 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (16 files in total) |
-| `video/TT-SMOKE.mp4` | the whole run, every case, ending on the result summary |
-
-## Done when
-
-- Every case has PASS, FAIL (with bug ID) or BLOCKED (with reason) in `test-reports/TT-SMOKE/test-report.md`.
-- Every screenshot listed above exists and is embedded in the report; the video exists.
-- P0 cases: 100 % PASS, or each FAIL accepted in writing by the PM (test plan §7.2).
-- The case results are copied into the RTM (test plan §17.4).
+| Bug ID | Case | Description | Severity | Evidence |
+|---|---|---|---|---|
+```

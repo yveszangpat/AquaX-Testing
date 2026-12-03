@@ -67,6 +67,12 @@ def task_file(task):
     return hits[0] if hits else None
 
 
+def task_section(t, key):
+    """Body of the first '## ' section whose heading contains key (old '## Cases' or new '## 4. Test steps (Cases)')."""
+    m = re.search(r"^## [^\n]*" + re.escape(key) + r"[^\n]*\n", t, re.M)
+    return t[m.end():].split("\n## ", 1)[0] if m else ""
+
+
 def task_url(task):
     """The task file's URL row (web page / API base / app), as the report's URL line."""
     f = task_file(task)
@@ -81,13 +87,13 @@ def parse_task(task):
     t = open(f, encoding="utf-8").read()
     title = t.splitlines()[0].split("—", 1)[-1].strip()
     trace = {}
-    if "## Traceability" in t:
-        for l in t.split("## Traceability", 1)[1].split("\n## ", 1)[0].splitlines():
+    if task_section(t, "Traceability"):
+        for l in task_section(t, "Traceability").splitlines():
             c = [x.strip() for x in l.strip().strip("|").split("|")]
             if len(c) >= 4 and c[0].startswith("TC-"):
                 trace[c[0]] = " · ".join(x for x in c[1:4] if x and x != "—")
     cases = []
-    for l in t.split("## Cases", 1)[1].split("\n## ", 1)[0].splitlines():
+    for l in task_section(t, "Cases").splitlines():
         if not re.match(r"\| \d+ \| TC-", l):
             continue
         c = [x.strip() for x in l.strip().strip("|").split(" | ")]

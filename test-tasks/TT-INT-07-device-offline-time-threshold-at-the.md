@@ -1,25 +1,99 @@
 # TT-INT-07 — Device offline-time threshold at the boundary
 
-| | |
+| Item | Value |
 |---|---|
+| Test task | **TT-INT-07** · 1 cases |
+| Source | cross-ticket group (see Group) · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
 | Group | Integration (cross-ticket, added in test plan v2.0) |
-| Verifies | US-AL-002, US-WM-005 · AC-04 · FR-03-005, FR-04-002 |
-| Trace fit | Direct |
 | Surface | Web – Playwright; iOS app – Maestro on iOS Simulator; API – Playwright `request` / curl |
-| URL | Web (Dev): **https://dev-admin-portal.aquax.vn/iot-devices**, **https://dev-admin-portal.aquax.vn/alerts** (pages taken from the case steps; check on the first run) · API (Dev): **https://dev-api.aquax.vn** · iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · on UAT: the value of `$AQX_WEB_URL` / `$AQX_API_BASE` |
 | Phase | Phase 2 |
 | Priority | P0 (cases: P0 1 · P1 0 · P2 0) |
-| Depends on | TT-3196-06 (related screens passed) |
-| Cases | 1 |
-| Video | required (contains P0 / smoke / integration cases) |
+| URL | Web (Dev): **https://dev-admin-portal.aquax.vn/iot-devices**, **https://dev-admin-portal.aquax.vn/alerts** (pages taken from the case steps; check on the first run) · API (Dev): **https://dev-api.aquax.vn** · iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · on UAT: the value of `$AQX_WEB_URL` / `$AQX_API_BASE` |
 | Evidence folder | `test-reports/TT-INT-07/` |
+| Traceability | US-AL-002, US-WM-005 · AC-04 · FR-03-005, FR-04-002 · fit: Direct |
+| Depends on | TT-3196-06 (related screens passed) |
+| Video | required (contains P0 / smoke / integration cases) |
 | Status | pending |
 
-## Goal
+## 1. Goal
 
 Prove the flow or rule in the title for every case below. Added in test plan v2.0 because: US-AL-002 (P0) had no boundary case.
 
-## Traceability (why each case exists)
+## 2. Preconditions
+
+1. TT-3196-06 (related screens passed) has passed on the same build (smoke gate).
+2. Web: `$AQX_WEB_URL` = https://dev-admin-portal.aquax.vn on Dev (Admin portal / Dashboard), Chrome via Playwright, viewport 1366×768 and 1920×1080.
+3. API: `$AQX_API_BASE` = https://dev-api.aquax.vn on Dev, with the bearer token of the account named in the case; tokens are masked in every saved file.
+4. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+5. The web opens without error at **https://dev-admin-portal.aquax.vn/iot-devices**, **https://dev-admin-portal.aquax.vn/alerts**.
+6. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
+7. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
+8. Dev / UAT only, never production; never the App Store demo accounts.
+
+## 3. Test data
+
+- D1 in P1; X per Q-12.
+- No real personal data; synthetic names, phones and emails only.
+
+## 4. Test steps (Cases)
+
+One row per case. Run them in order; each row names the account (data code), the steps, the expected result and the evidence file to save when the result is (or is not) visible.
+
+| # | Case | Type | Priority | Steps | Expected result | Evidence |
+|---|---|---|---|---|---|---|
+| 1 | TC-INT-07 | Boundary | P0 | 1. Stop data from device D1 (P1); check at X − 1 minute.<br>2. Check at X + 1 minute. | The offline alert appears exactly at the time threshold. | `screenshots/01-int-07-stop-data-from-device-d1.png`<br>`screenshots/02-int-07-check-at-x-1-minute.png` |
+
+## 5. Overall expected result
+
+- Every case below meets its *Pass when*; P0 cases 100 % PASS (or each FAIL accepted in writing by the PM, test plan §7.2).
+- No data outside the account's scope is shown anywhere; no crash, raw error or untranslated text.
+- A complete `test-report.md` with every screenshot and the video in `test-reports/TT-INT-07/`.
+
+| # | Case | Pass when | If it fails |
+|---|---|---|---|
+| 1 | TC-INT-07 | The offline alert appears exactly at the time threshold. | P0 – blocks access or exposes out-of-scope data |
+
+## 6. Agent's mandatory tasks — evidence & artifacts
+
+1. Create `test-reports/TT-INT-07/` with `screenshots/`, `video/`, `attachments/` right before starting. Every artifact of this task goes into this folder only.
+2. Record a **video of the whole run**: continuously from before the first case to the end, without cuts with the URL bar showing **https://dev-admin-portal.aquax.vn/iot-devices**, **https://dev-admin-portal.aquax.vn/alerts**. web: Playwright `recordVideo` plus a headed-browser screen recording so the URL bar is visible; iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-INT-07.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
+3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen (web: URL bar visible).
+4. API steps: save request and response (status + body, token masked) as the `.json` named in section 4, in `attachments/`.
+5. Write `test-reports/TT-INT-07/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+6. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
+7. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
+
+```text
+test-reports/TT-INT-07/
+├── test-report.md
+├── video/TT-INT-07.mp4
+└── screenshots/
+    ├── 01-int-07-stop-data-from-device-d1.png
+    ├── 02-int-07-check-at-x-1-minute.png
+```
+
+Every file the task must produce (2 screenshots, 0 attachments, 1 video):
+
+| Path | Must show |
+|---|---|
+| `test-report.md` | verdict, build, environment, 1 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
+| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (2 files in total) |
+| `video/TT-INT-07.mp4` | the whole run, every case, ending on the result summary |
+
+## 7. Pass / Fail criteria
+
+- **PASS** when every case is PASS (P0: 100 %), section 5 is met, and `test-reports/TT-INT-07/` holds the report, every screenshot and the video.
+- **FAIL** when any case fails or an artifact is missing. On FAIL the report, evidence and bug table are still complete; each FAIL has a bug ID.
+- **BLOCKED** when a case cannot run (no data, no account, open question, blocking bug): the reason is written in the report row.
+
+The task is done when:
+
+- Every case has PASS, FAIL (with bug ID) or BLOCKED (with reason) in `test-reports/TT-INT-07/test-report.md`.
+- Every screenshot listed above exists and is embedded in the report; the video exists.
+- P0 cases: 100 % PASS, or each FAIL accepted in writing by the PM (test plan §7.2).
+- The case results are copied into the RTM (test plan §17.4).
+
+## 8. Traceability
 
 | Case | Created to verify (user story) | Acceptance criterion | Requirement | Fit |
 |---|---|---|---|---|
@@ -31,60 +105,26 @@ Story and AC text:
 - **US-WM-005** — As a on-site technician, I want sensor status to show online/offline/error, so that I know whether readings are reliable.
 - **AC-04** — Environmental/device alert creation, recipient routing and notification delivery
 
-## Test environment
+Test plan: AQX-TP-001 v2.1, RTM §17 (results copied in §17.4).
 
-| | |
-|---|---|
-| Web | `$AQX_WEB_URL` = https://dev-admin-portal.aquax.vn on Dev (Admin portal / Dashboard), Chrome via Playwright, viewport 1366×768 and 1920×1080 |
-| iOS app | bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI |
-| API | `$AQX_API_BASE` = https://dev-api.aquax.vn on Dev, with the bearer token of the account named in the case; tokens are masked in every saved file |
-| Accounts | from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below |
-| Build record | build number and environment (Dev / UAT) written at the top of `test-report.md` |
-| Recording | web: Playwright `recordVideo` plus a headed-browser screen recording so the URL bar is visible; iOS: `xcrun simctl io booted recordVideo` |
+## 9. test-report.md template (filled into `test-reports/TT-INT-07/test-report.md`)
 
-## Test data
+```markdown
+# Test Report — TT-INT-07: Device offline-time threshold at the boundary
 
-- D1 in P1; X per Q-12.
-- No real personal data; synthetic names, phones and emails only.
+- **Tester / agent:** … · **Date:** … · **Run:** …
+- **Build:** … · **Environment:** Dev / UAT · **Device / browser:** …
+- **URL tested:** Web (Dev): https://dev-admin-portal.aquax.vn/iot-devices, https://dev-admin-portal.aquax.vn/alerts (pages taken from the case steps; check on the first run) · API (Dev): https://dev-api.aquax.vn · iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · on UAT: the value of `$AQX_WEB_URL` / `$AQX_API_BASE`
+- **Accounts used:** data codes only (see the task file) — no credentials
+- **Verdict:** PASS / FAIL / BLOCKED (PASS … · FAIL … · BLOCKED … of 1)
+- **Video:** video/TT-INT-07.mp4
 
-## Cases
+| # | Case | Traces to | Expected | Actual | Result | Evidence | Bug ID |
+|---|---|---|---|---|---|---|---|
+| 1 | TC-INT-07 | … | The offline alert appears exactly at the time threshold.… | … | PASS | screenshots/01-int-07-stop-data-from-device-d1.png<br>screenshots/02-int-07-check-at-x-1-minute.png | |
 
-| # | Case | Type | Priority | Steps | Expected result | Evidence |
-|---|---|---|---|---|---|---|
-| 1 | TC-INT-07 | Boundary | P0 | 1. Stop data from device D1 (P1); check at X − 1 minute.<br>2. Check at X + 1 minute. | The offline alert appears exactly at the time threshold. | `screenshots/01-int-07-stop-data-from-device-d1.png`<br>`screenshots/02-int-07-check-at-x-1-minute.png` |
+Bugs found:
 
-## How to test
-
-1. Read `test-reports/README.md`. Create `test-reports/TT-INT-07/` with `screenshots/`, `video/`, `attachments/`.
-2. Confirm the build number and environment; load the accounts named in **Test data** from `aquax-accounts.local.env` (do not print them).
-3. Start the recording: `video/TT-INT-07.mp4` (iOS: `xcrun simctl io booted recordVideo test-reports/TT-INT-07/video/TT-INT-07.mp4`; web: Playwright `recordVideo` + screen recording with the URL bar visible).
-4. For each row in **Cases**, in order: log in / switch to the account the case names, perform the numbered steps, then save the evidence file named in the row at the moment the expected result is (or is not) visible.
-   - Screenshots show the whole screen (web: URL bar visible).
-   - API steps: save request and response (status + body, token masked) as the `.json` in `attachments/`.
-   - A step that cannot run (missing data, open BA question, blocking bug) → mark the case **BLOCKED** with the reason; continue with the next case.
-5. Stop the recording after the last case; the video ends on the summary of results.
-6. Write `test-report.md` from the template in `test-reports/README.md`: one row per case, embedded screenshots, video link, bug table.
-7. For each FAIL: log the bug in the team Bugs List and write its ID in the report row; update the case result in the RTM (test plan §17) via the report. **Never change application code or data to make a case pass.**
-
-## Expected results
-
-| # | Case | Pass when | If it fails |
-|---|---|---|---|
-| 1 | TC-INT-07 | The offline alert appears exactly at the time threshold. | P0 – blocks access or exposes out-of-scope data |
-
-## Test artifacts
-
-Folder `test-reports/TT-INT-07/` (layout and naming in `test-reports/README.md`).
-
-| Path | Must show |
-|---|---|
-| `test-report.md` | verdict, build, environment, 1 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (2 files in total) |
-| `video/TT-INT-07.mp4` | the whole run, every case, ending on the result summary |
-
-## Done when
-
-- Every case has PASS, FAIL (with bug ID) or BLOCKED (with reason) in `test-reports/TT-INT-07/test-report.md`.
-- Every screenshot listed above exists and is embedded in the report; the video exists.
-- P0 cases: 100 % PASS, or each FAIL accepted in writing by the PM (test plan §7.2).
-- The case results are copied into the RTM (test plan §17.4).
+| Bug ID | Case | Description | Severity | Evidence |
+|---|---|---|---|---|
+```
