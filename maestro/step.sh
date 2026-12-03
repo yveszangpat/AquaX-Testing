@@ -144,12 +144,12 @@ fi
 # ---------- 4. Install the build ----------
 if [[ "$STEP" == prepare ]]; then
   if [[ "$PLATFORM" == ios ]]; then
-    APP_PATH="$AQX_IOS_APP"
+    APP_PATH="${AQX_IOS_APP/#\~/$HOME}"
     if [[ "$APP_PATH" == *.zip ]]; then
       TMP_APP="$(mktemp -d)"; unzip -q "$APP_PATH" -d "$TMP_APP"
       APP_PATH="$(find "$TMP_APP" -maxdepth 3 -name '*.app' -type d | head -1)"
     fi
-    [[ -d "$APP_PATH" ]] || die "No .app found at AQX_IOS_APP. It must be a Simulator build (-sdk iphonesimulator), not an .ipa."
+    [[ -d "$APP_PATH" ]] || die "No .app found at AQX_IOS_APP. Put the Simulator build there: ./tools/setup.sh ios-app <file from Dev> (-sdk iphonesimulator, not an .ipa)."
     info "Installing $(basename "$APP_PATH")"
     xcrun simctl install "$UDID" "$APP_PATH"
   else

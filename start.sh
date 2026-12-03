@@ -149,8 +149,8 @@ ok "Simulator open: $NAME"
 if [[ -n "$(env_val AQX_IOS_APP)" ]]; then
   DEVICE="$UDID" "$ROOT/maestro/step.sh" prepare
 elif [[ ! -f "$ENV_FILE" ]]; then
-  note "No env file yet: cp .env.example aquax-accounts.local.env and fill it in (accounts, AQX_IOS_APP), then ./start.sh again."
+  note "No env file yet: ./tools/make-env.sh (or ask the agent: create the env file), then ./tools/make-env.sh accounts, then ./start.sh again."
 else
-  note "AQX_IOS_APP is empty in the env file: ask Dev for the Simulator build (.app or .zip), then ./start.sh again."
+  note "AQX_IOS_APP is empty in the env file: ./tools/make-env.sh sync, then ./tools/setup.sh ios-app <file from Dev>, then ./start.sh again."
 fi
 echo; echo "Next: ./tools/preflight.sh, then ./tools/agent-login.sh app O1"

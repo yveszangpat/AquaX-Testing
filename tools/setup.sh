@@ -5,6 +5,8 @@
 #   ./tools/setup.sh web                 Playwright packages + Chromium (web and API tests)
 #   ./tools/setup.sh android             Android SDK (command-line tools, no Android Studio), emulator, one AVD, Maestro
 #   ./tools/setup.sh apk <file.apk|zip>  check the APK from Dev and put its path / package name into the env file
+#   ./tools/setup.sh ios-app [file]      check the iOS Simulator build from Dev (.app, .zip or .tar.gz with one) and
+#                                        put it at AQX_IOS_APP (locked, ~/Downloads/AquaX.app); no file: check the one there
 #   ./tools/setup.sh maestro             Java 17 + Maestro only (start.sh uses it before the iOS Simulator)
 #   ./tools/setup.sh all                 web + android
 #
@@ -118,6 +120,69 @@ maestro/step.sh finds the SDK without it. Next: ./tools/setup.sh apk <file from 
 EOF
 }
 
+env_val() { [[ -f "$ENV_FILE" ]] && grep -E "^[[:space:]]*$1=" "$ENV_FILE" | tail -1 | cut -d= -f2- | sed -E "s/^[\"']//; s/[\"']$//" || true; }
+
+# Read one key of an app's Info.plist (empty if missing).
+plist() { /usr/bin/plutil -extract "$2" raw -o - "$1/Info.plist" 2>/dev/null || true; }
+
+# The .app must be a Simulator build (-sdk iphonesimulator) of the right bundle; prints its version.
+check_ios_app() {
+  local app="$1" want_id="$2" want_build="$3"
+  [[ -d "$app" && "$app" == *.app ]] || die "not an .app folder: $app"
+  [[ -f "$app/Info.plist" ]] || die "$app has no Info.plist: the build is incomplete, ask Dev for it again"
+  local platform supported id ver num
+  platform="$(plist "$app" DTPlatformName)"; supported="$(plist "$app" CFBundleSupportedPlatforms.0)"
+  if [[ "$platform" != iphonesimulator && "$supported" != iPhoneSimulator ]]; then
+    die "this is a build for a real iPhone ($platform${supported:+ / $supported}), not for the Simulator. Ask Dev for a build made with -sdk iphonesimulator (Expo: eas build --profile <simulator profile> with ios.simulator: true)."
+  fi
+  ok "Simulator build ($platform)"
+  id="$(plist "$app" CFBundleIdentifier)"
+  [[ -z "$want_id" || "$id" == "$want_id" ]] || die "bundle ID is $id, the team expects $want_id (AQX_IOS_BUNDLE_ID): wrong app, or the QA lead must update .env.example"
+  ok "bundle ID $id"
+  ver="$(plist "$app" CFBundleShortVersionString)"; num="$(plist "$app" CFBundleVersion)"
+  ok "version $ver ($num)"
+  if [[ -n "$want_build" && "$want_build" != "$ver ($num)" ]]; then
+    printf '[WARN] the team build number is "%s" (AQX_BUILD, locked) but this app is "%s (%s)".\n' "$want_build" "$ver" "$num"
+    printf '       If this is the new build to test, the QA lead updates AQX_BUILD in .env.example; then ./tools/make-env.sh sync\n'
+  fi
+}
+
+setup_ios_app() {
+  local src="${1:-}" dest want_id want_build
+  [[ -f "$ENV_FILE" ]] || die "no env file yet: ./tools/make-env.sh first"
+  dest="$(env_val AQX_IOS_APP)"; dest="${dest/#\~/$HOME}"
+  [[ -n "$dest" ]] || die "AQX_IOS_APP is empty: run ./tools/make-env.sh sync (it is a locked team value)"
+  [[ "$dest" == *.app ]] || die "AQX_IOS_APP must end in .app (it is $dest)"
+  want_id="$(env_val AQX_IOS_BUNDLE_ID)"; want_build="$(env_val AQX_BUILD)"
+  if [[ -z "$src" ]]; then
+    [[ -d "$dest" ]] || die "no build at $dest yet. Give the file from Dev: ./tools/setup.sh ios-app <file .app / .zip / .tar.gz>"
+    check_ios_app "$dest" "$want_id" "$want_build"; ok "build ready at $dest"; return
+  fi
+  src="${src/#\~/$HOME}"; src="${src%/}"
+  [[ -e "$src" ]] || die "file not found: $src"
+  [[ "$src" == *.ipa ]] && die "this is an .ipa: it installs only on a real iPhone, not on the Simulator. Ask Dev for the Simulator build (.app, or a .zip / .tar.gz with one, made with -sdk iphonesimulator)."
+  local tmp="" app=""
+  case "$src" in
+    *.app) app="$src" ;;
+    *.zip) tmp="$(mktemp -d)"; unzip -q "$src" -d "$tmp" ;;
+    *.tar.gz|*.tgz|*.tar) tmp="$(mktemp -d)"; tar -xf "$src" -C "$tmp" ;;
+    *) die "unknown file type: $src (want .app, .zip or .tar.gz)" ;;
+  esac
+  if [[ -n "$tmp" ]]; then
+    app="$(find "$tmp" -maxdepth 4 -name '*.app' -type d -not -path '*/__MACOSX/*' | head -1)"
+    [[ -n "$app" ]] || { rm -rf "$tmp"; die "no .app inside $src"; }
+    ok "unpacked $(basename "$app")"
+  fi
+  check_ios_app "$app" "$want_id" "$want_build"
+  if [[ "$(cd "$app" && pwd -P)" != "$( [[ -d "$dest" ]] && cd "$dest" && pwd -P)" ]]; then
+    if [[ -d "$dest" ]]; then rm -rf "$dest.prev"; mv "$dest" "$dest.prev"; ok "old build kept as $(basename "$dest").prev"; fi
+    mkdir -p "$(dirname "$dest")"; /usr/bin/ditto "$app" "$dest"
+  fi
+  [[ -n "$tmp" ]] && rm -rf "$tmp"
+  ok "build ready at $dest (AQX_IOS_APP)"
+  echo "Next: ./start.sh (installs it on the Simulator), or ./maestro/step.sh prepare"
+}
+
 setup_apk() {
   local src="${1:-}"
   [[ -n "$src" ]] || die "usage: ./tools/setup.sh apk <path to the .apk (or a .zip with one) from Dev>"
@@ -158,7 +223,8 @@ case "${1:-}" in
   web) setup_web ;;
   android) setup_android ;;
   apk) setup_apk "${2:-}" ;;
+  ios-app) setup_ios_app "${2:-}" ;;
   maestro) setup_java; setup_maestro ;;
   all) setup_web; setup_android ;;
-  *) sed -n '2,12p' "$0"; exit 1 ;;
+  *) sed -n '2,14p' "$0"; exit 1 ;;
 esac

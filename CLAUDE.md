@@ -45,7 +45,27 @@ Plan: `TestPlan_AquaX.md` (AQX-TP-001 v2.1, RTM in §17). Work packages: `test-t
 
 ## New machine (after git clone)
 
-A tester who cloned the repository starts with `START-HERE.md`. When the user asks to set up the machine, run
+A tester who cloned the repository starts with `START-HERE.md`.
+
+**First step, before `start.sh`, setup, preflight or any run: the env file.** If `aquax-accounts.local.env` is
+missing, create it at once with `./tools/make-env.sh` (from `.env.example`; `./tools/make-env.sh from <file>` when the
+user has a file from the QA lead). Every key with a value in `.env.example` (environment, API, `AQX_IOS_APP`,
+`AQX_BUILD`, `AQX_DATA_*`) is **locked**: `make-env.sh` writes the team value and `set` refuses it. Do not change a
+locked value; if it is wrong, tell the user that the QA lead changes `.env.example` in git, then run
+`./tools/make-env.sh sync`. Run `sync` at the start of every round. `set` is only for keys left empty in the template
+(e.g. `AQX_ANDROID_APK`). Never ask for, type or write a login: tell the user to run `./tools/make-env.sh accounts` (default Admin O1 T1 U1; extra codes O2 T2 … from the BA)
+in their own terminal, then wait for "accounts are in" and check with `./tools/make-env.sh missing` (key names only).
+If the user pastes a password in the chat anyway, do not repeat it or write it; ask them to use `accounts`.
+**Then the iOS build:** right after the accounts are in, ask the tester for the Simulator build from Dev (`.app` made
+with `-sdk iphonesimulator`, or a `.zip` / `.tar.gz` with one) and run `./tools/setup.sh ios-app <file>`: it checks
+platform, bundle ID and version and puts it at the locked `AQX_IOS_APP`. An `.ipa` or a real-iPhone build is refused:
+tell the user to ask Dev for the simulator build; do not try to convert it. A version that differs from `AQX_BUILD`
+is a warning for the QA lead, not a stop. No file yet → iOS cases wait; web, API and Android can go on.
+**On a PC (Windows) the APK instead of the .app** (no iOS Simulator there): ask for the `.apk` from Dev (or a `.zip`
+with one; refuse an `.aab`) and run `start.cmd apk <file>` (PowerShell: checks it, copies it to
+`builds\android\AquaX.apk`, writes `AQX_ANDROID_APK`), then `start.cmd`. A Mac testing Android: `./tools/setup.sh apk <file>`.
+
+When the user asks to set up the machine, run
 `./tools/setup.sh web` (Playwright + Chromium) and, for the Android app, `./tools/setup.sh android` (SDK, emulator,
 AVD, Maestro; ~6 GB disk). Do not install on your own. When the user gives the APK from Dev: `./tools/setup.sh apk
 <file>` (fills `AQX_ANDROID_APK` / `AQX_ANDROID_PACKAGE` in the env file when empty). Then `./tools/preflight.sh`. A

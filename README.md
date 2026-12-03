@@ -54,11 +54,23 @@ these when you ask ("ติดตั้งเครื่องมือให�
 cd playwright && npm ci && npx playwright install chromium
 ```
 
-**3. Env file (สำคัญที่สุด)**
+**3. Env file (สำคัญที่สุด) — do this first, before step 0**
+
+Ask the AI agent "สร้างไฟล์ env" (create the env file), or run it yourself:
 
 ```bash
-cp .env.example aquax-accounts.local.env
+./tools/make-env.sh                        # creates aquax-accounts.local.env from .env.example, lists empty keys
+./tools/make-env.sh from <file>            # or start from the file the QA lead sent
+./tools/make-env.sh accounts               # the ONLY thing a tester fills in: logins, typed in a terminal (hidden)
+./tools/make-env.sh missing                # what is still empty (names only)
+./tools/make-env.sh sync                   # put the locked team values back (after a git pull)
+./tools/setup.sh ios-app <file>            # Mac: then the iOS Simulator build from Dev (.app / .zip / .tar.gz, -sdk iphonesimulator)
+start.cmd apk <file>                       # PC (Windows): the Android .apk from Dev instead (.zip ok, .aab refused)
 ```
+
+Everything else is **locked**: every key with a value in `.env.example` (environment, API, build path and number,
+test data names) is the team value set by the QA lead in git. `make-env.sh` copies it into each tester's file and
+puts it back if it is changed; `set` refuses it. `set` is only for keys left empty in the template (e.g. the APK path).
 
 - Passwords: ask the team in private. Never post them in a group chat or commit them.
 - `AQX_IOS_APP`: path to the Simulator build (`.app` or `.zip`) on your own machine. Get the build from Dev; it is not in git.

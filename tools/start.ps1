@@ -6,8 +6,11 @@
 # Options (environment variables): DEVICE=<AVD name> picks the emulator; ENV_FILE=<path> the accounts file;
 # API_LEVEL (default 34); AQX_CMDLINE_TOOLS_URL when Google moves the command-line tools download.
 # When the env file has AQX_ANDROID_APK, the APK is installed on the emulator too.
+#
+#   start.cmd apk <file.apk|zip>   PC tester, after the accounts: check the APK from Dev, copy it to
+#                                  builds\android\AquaX.apk and write AQX_ANDROID_APK into the env file. Then start.cmd.
 # Asks a person only for what needs one: the Windows admin prompt (UAC) for winget.
-param([string]$Target = "android")
+param([string]$Target = "android", [string]$File = "")
 $ErrorActionPreference = "Continue"
 $ProgressPreference = "SilentlyContinue"   # Invoke-WebRequest is very slow with the progress bar
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -55,6 +58,56 @@ function Get-JavaMajor {
 function Save-Download($url, $file) {
   Note "downloading $url"
   try { Invoke-WebRequest -Uri $url -OutFile $file -UseBasicParsing } catch { Die "Download failed: $url ($($_.Exception.Message))" }
+}
+
+# ---------- start.cmd apk <file>: put the APK from Dev in place (no install, no download) ----------
+function Set-EnvValue($key, $value) {
+  # LF line endings and no BOM: Git Bash scripts source this file.
+  $text = [IO.File]::ReadAllText($EnvFile) -replace "`r`n", "`n"
+  $lines = [Collections.Generic.List[string]]($text -split "`n")
+  $done = $false
+  for ($i = 0; $i -lt $lines.Count; $i++) {
+    if ($lines[$i] -match "^\s*(#\s*)?$key\s*=") { if (-not $done) { $lines[$i] = "$key=$value"; $done = $true } }
+  }
+  if (-not $done) { if ($lines.Count -gt 0 -and $lines[$lines.Count - 1] -eq "") { $lines.Insert($lines.Count - 1, "$key=$value") } else { $lines.Add("$key=$value") } }
+  [IO.File]::WriteAllText($EnvFile, ($lines -join "`n"), (New-Object Text.UTF8Encoding $false))
+}
+
+if ($Target -eq "apk") {
+  Add-Type -AssemblyName System.IO.Compression.FileSystem
+  if (-not (Test-Path $EnvFile)) { Die "No env file yet. In Git Bash: ./tools/make-env.sh, then ./tools/make-env.sh accounts. Then start.cmd apk <file>." }
+  if (-not $File) { Die "Usage: start.cmd apk <path to the .apk (or a .zip with one) from Dev>" }
+  if ($File.StartsWith("~")) { $File = $HOME + $File.Substring(1) }
+  if (-not (Test-Path $File -PathType Leaf)) { Die "File not found: $File" }
+  if ($File -like "*.aab") { Die "This is an .aab (Play Store bundle): it does not install on an emulator. Ask Dev for an .apk." }
+  if ($File -like "*.ipa" -or $File -like "*.app") { Die "This is an iOS build: a PC runs the Android emulator only. Ask Dev for the .apk." }
+  $src = (Resolve-Path $File).Path
+  $tmp = $null
+  if ($src -like "*.zip") {
+    $tmp = Join-Path $env:TEMP ("aquax-apk-" + [guid]::NewGuid())
+    Expand-Archive -Path $src -DestinationPath $tmp -Force
+    $found = Get-ChildItem $tmp -Recurse -Filter "*.apk" | Select-Object -First 1
+    if (-not $found) { Remove-Item $tmp -Recurse -Force; Die "No .apk inside $src" }
+    $src = $found.FullName; Ok "unpacked $($found.Name)"
+  }
+  if ($src -notlike "*.apk") { Die "Not an .apk: $src" }
+  try {
+    $zip = [IO.Compression.ZipFile]::OpenRead($src)
+    $manifest = $zip.Entries | Where-Object { $_.FullName -eq "AndroidManifest.xml" } | Select-Object -First 1
+    $zip.Dispose()
+  } catch { Die "The .apk is damaged (not a valid zip): download it again." }
+  if (-not $manifest) { Die "No AndroidManifest.xml in the file: it is not an Android app. Ask Dev for the .apk." }
+  $dir = Join-Path $Root "builds\android"; New-Item -ItemType Directory -Force -Path $dir | Out-Null
+  $dest = Join-Path $dir "AquaX.apk"
+  if ((Test-Path $dest) -and ((Resolve-Path $dest).Path -ne $src)) { Move-Item $dest "$dest.prev" -Force; Ok "old APK kept as AquaX.apk.prev" }
+  if ((Resolve-Path $src).Path -ne $dest) { Copy-Item $src $dest -Force }
+  if ($tmp) { Remove-Item $tmp -Recurse -Force }
+  Ok ("APK: $dest ({0:N1} MB)" -f ((Get-Item $dest).Length / 1MB))
+  Set-EnvValue "AQX_ANDROID_APK" ($dest -replace "\\", "/")
+  Ok "AQX_ANDROID_APK written to the env file"
+  Write-Host ""
+  Write-Host "Next: start.cmd (opens the emulator and installs the APK)"
+  exit 0
 }
 
 Write-Host "AquaX start - Windows ($env:PROCESSOR_ARCHITECTURE)"
@@ -172,9 +225,9 @@ Ok "Android emulator ready: $serial"
 # ---------- 6. The APK from the env file ----------
 $apk = Get-EnvValue "AQX_ANDROID_APK"
 if (-not (Test-Path $EnvFile)) {
-  Note "No env file yet: copy .env.example to aquax-accounts.local.env and fill it in (accounts, AQX_ANDROID_APK), then run start.cmd again."
+  Note "No env file yet. In Git Bash: ./tools/make-env.sh, then ./tools/make-env.sh accounts. Then start.cmd apk <file from Dev>, then start.cmd again."
 } elseif (-not $apk) {
-  Note "AQX_ANDROID_APK is empty: ask Dev for the .apk, put its path in the env file, then run start.cmd again."
+  Note "AQX_ANDROID_APK is empty: ask Dev for the .apk, run start.cmd apk <file>, then start.cmd again."
 } elseif ($apk -like "*.aab") {
   Die "AQX_ANDROID_APK is an .aab (Play Store bundle): it does not install on an emulator. Ask Dev for an .apk."
 } elseif (-not (Test-Path $apk)) {

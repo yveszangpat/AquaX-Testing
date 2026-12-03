@@ -24,6 +24,12 @@ tasks done / open, cases with a result / open. Continue with the first step that
 
 ## Step 1 — machine ready (once per machine)
 
+0. Env file first: no `aquax-accounts.local.env` → `./tools/make-env.sh` (or `from <file>` from the QA lead); file
+   exists → `./tools/make-env.sh sync` (locked team values from `.env.example`; never change them). Then ask the tester to type the logins with
+   `./tools/make-env.sh accounts` in their own terminal and wait for "accounts are in" (`./tools/make-env.sh missing`).
+   Never ask for a password in the chat. Then ask for the iOS Simulator build (`.app` from `-sdk iphonesimulator`,
+   or `.zip` / `.tar.gz`) and run `./tools/setup.sh ios-app <file>`; an existing one: `./tools/setup.sh ios-app`.
+   On a PC (Windows): the `.apk` instead (`.zip` ok, `.aab` refused) with `start.cmd apk <file>`, then `start.cmd`.
 1. `./tools/preflight.sh`. For each `[MISS]`:
    - tools → `./tools/setup.sh web` / `android` (install only when the user asked to set up the machine);
    - APK from the user → `./tools/setup.sh apk <file>`;
