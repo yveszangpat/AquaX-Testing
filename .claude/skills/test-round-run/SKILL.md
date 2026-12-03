@@ -1,12 +1,13 @@
 ---
 name: test-round-run
-description: Run a whole AquaX test round end to end — set up, run every case by hand (no per-case scripts), check the reports, pack the evidence and hand the results back — until every case of every task has a result (PASS / FAIL / BLOCKED / N/A). Resumes where the last session stopped. Use when the user says "run everything", "run the whole round", "test all cases", "รันเทสทั้งหมด", "ทำให้ครบทุกเคส", "chạy toàn bộ test", or follows START-HERE.md.
+description: Run a whole AquaX test round end to end — set up, run every case by hand (no per-case scripts), check the reports, pack the evidence and hand the results back — until every case of every task has a result (PASS / FAIL / BLOCKED / N/A). Resumes where the last session stopped. Use when the user says "run everything", "run the whole round", "test all cases", "รันเทสทั้งหมด", "ทำให้ครบทุกเคส", "chạy toàn bộ test", follows START-HERE.md, or when `tools/first-run.sh` (session start) shows a NEXT step.
 ---
 
 # test-round-run — every case gets a result
 
-Input: optional scope (`web`, `api`, `ios`, `android`, a list of Task IDs; default = everything the machine can run),
-a pack label (`round1-<tester code>`, never a person's name), and whether data-changing cases may run.
+Input (all optional; do not ask for them, use the defaults of CLAUDE.md "New machine" step 5): scope (`web`, `api`,
+`ios`, `android`, a list of Task IDs; default = everything the machine can run), pack label (default
+`round1-<yyyymmdd>`, never a person's name), data-changing cases (default allowed, dedicated test accounts).
 Output: `test-reports/<Task-ID>/` for every task in scope, an evidence pack, a pull request with the text results,
 and a short hand-over. A round is far bigger than one session: **the report folders are the progress**, so a new
 session continues from them instead of starting again.
@@ -24,20 +25,21 @@ tasks done / open, cases with a result / open. Continue with the first step that
 
 ## Step 1 — machine ready (once per machine)
 
-0. Env file first: no `aquax-accounts.local.env` → `./tools/make-env.sh` (or `from <file>` from the QA lead); file
-   exists → `./tools/make-env.sh sync` (locked team values from `.env.example`; never change them). Then ask the tester for the 4 test
-   accounts: typed in the chat (`CODE email password` per line → `./tools/make-env.sh login <<'EOF' … EOF`, never
-   repeat them) or with `./tools/make-env.sh accounts` in their own terminal ("accounts are in"). Check with
-   `./tools/make-env.sh missing`. Then ask for the iOS Simulator build (`.app` from `-sdk iphonesimulator`,
-   or `.zip` / `.tar.gz`) and run `./tools/setup.sh ios-app <file>`; an existing one: `./tools/setup.sh ios-app`.
-   On a PC (Windows): the `.apk` instead (`.zip` ok, `.aab` refused) with `start.cmd apk <file>`, then `start.cmd`.
-1. `./tools/preflight.sh`. For each `[MISS]`:
-   - tools → `./tools/setup.sh web` / `android` (install only when the user asked to set up the machine);
-   - APK from the user → `./tools/setup.sh apk <file>`;
-   - passwords, `AQX_IOS_APP`, missing accounts (Q-19), `AQX_DATA_*` → only a person can fix: list them and ask.
-2. Reusable steps ready: web sessions `./tools/agent-login.sh web <code>` for O1, Admin, MANAGER, TECHNICIAN;
-   app device `./maestro/step.sh prepare` (`PLATFORM=android` for the emulator); test data
-   `cd playwright && npm run data-reset` when data-changing cases may run.
+0. The automatic start of CLAUDE.md "New machine": `./tools/first-run.sh` shows which of its steps is open. Env
+   file (`./tools/make-env.sh`, or `sync` when it exists), then ask the tester for the 4 test accounts (chat →
+   `./tools/make-env.sh login <<'EOF' … EOF`, never repeat them; or `./tools/make-env.sh accounts` in their
+   terminal), then the build (Mac: Simulator `.app` → `./tools/setup.sh ios-app <file>`; PC: `.apk` →
+   `start.cmd apk <file>`). These are the only questions of the start.
+1. `./tools/first-run.sh prepare` (installs the tools, opens the device with the build, preflight, web sessions),
+   without asking. For each failed part or `[MISS]`:
+   - a tool or step that failed → run it again or do it by hand; install what is missing (`./tools/setup.sh web` /
+     `android` / `maestro`) without asking;
+   - Mac password / sudo, Apple ID or the Xcode install, Windows administrator → only a person: say exactly what to
+     do, go on with the rest (web / API) meanwhile;
+   - missing extra accounts (Q-19) or `AQX_DATA_*` → note them; their cases end BLOCKED in Step 4.
+2. Reusable steps ready: web sessions `./tools/agent-login.sh web <code>` for O1, Admin, MANAGER, TECHNICIAN
+   (done by `prepare`; again when a session expired); app device `./maestro/step.sh prepare` (`PLATFORM=android`
+   for the emulator); test data `cd playwright && npm run data-reset` when data-changing cases may run.
 3. Write down what this machine cannot run (no Xcode → no iOS; no APK → no Android). Those tasks are not skipped
    silently: they end as BLOCKED with that reason in Step 4.
 
@@ -54,8 +56,8 @@ session continues (it re-reads Step 0).
 
 ## Step 3 — repeated work becomes a step
 
-When the same sequence was done by hand in many cases (and will be again), propose a reusable step for it
-(`maestro/subflows/` or `playwright/support/`); write it only when the user agrees. Never a script per case.
+When the same sequence was done by hand in many cases (and will be again), write a reusable step for it
+(`maestro/subflows/` or `playwright/support/`) without asking and list it in the hand-over. Never a script per case.
 
 ## Step 4 — close the cases that cannot run here
 
@@ -68,7 +70,7 @@ A case nobody can run in this round still gets a result, with the reason, in `ag
 | Platform this machine cannot run (no Xcode, no APK) | BLOCKED "no <iOS build / APK> on the test machine" |
 | BA confirmed out of scope | N/A with the BA answer |
 
-Ask the user before closing MANUAL cases this way: a tester with an iPhone may still run them.
+Close them without asking; the hand-over lists them, so a tester with an iPhone may still run them later.
 Done when Step 0 shows **no** MISSING / NOT RUN / NOT AUTOMATED / AGENT RUN / MANUAL left in scope.
 
 ## Step 5 — hand back (test-reports/README.md §8)
@@ -77,7 +79,7 @@ Done when Step 0 shows **no** MISSING / NOT RUN / NOT AUTOMATED / AGENT RUN / MA
 python3 -I tools/report-lint.py --all                   # no ERROR (fix the report, never the result)
 ./tools/pack-evidence.sh <label>                        # media zip + row in test-reports/EVIDENCE-PACKS.md
 ```
-Tell the user to upload `evidence-packs/<zip>` to the team's private folder and give you the link; write it into
+The two stops of the round (CLAUDE.md "New machine"): tell the user to upload `evidence-packs/<zip>` to the team's private folder and give you the link; write it into
 `test-reports/EVIDENCE-PACKS.md`. Then, with the user's yes: branch `qa/results-<label>`, commit `test-reports/`
 (git takes only the text files), push, open a pull request. New bugs go into the team Bugs List only when the user
 asks.

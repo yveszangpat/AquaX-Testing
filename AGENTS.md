@@ -3,6 +3,9 @@
 This repository's agent instructions live in [CLAUDE.md](CLAUDE.md). Read it first and follow its rules exactly
 (Dev/UAT only, no secrets in any output, never invent a result, never change the app or its data to make a case pass).
 
+- **First thing in every session:** run `./tools/first-run.sh` and act on its `NEXT` line (CLAUDE.md "New machine":
+  env file → ask for the 4 test accounts → ask for the build, `.app` on a Mac / `.apk` on a PC → `./tools/first-run.sh
+  prepare` → the whole round, without asking in between; ask only when a step needs a person).
 - New machine or a whole test round: [START-HERE.md](START-HERE.md).
 - Procedures are written as skills in `.claude/skills/<name>/SKILL.md`. Your tool does not load them on its own:
   open the one that fits and follow it step by step.

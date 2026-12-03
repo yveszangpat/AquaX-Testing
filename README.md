@@ -25,6 +25,11 @@ Git holds the code, the docs and `.env.example` only. Each person creates the re
 Not in git, on purpose: `aquax-accounts.local.env` (passwords), `playwright/.auth/` (saved sessions),
 `node_modules/`, the iOS build, and the evidence in `test-reports/<Task-ID>/`.
 
+**With an AI agent (recommended / แนะนำ):** open Claude Code in the folder and type anything. The agent runs
+`tools/first-run.sh`, creates the env file, asks you only for the 4 test accounts and the build file (Mac: `.app`,
+PC: `.apk`), then installs, checks and runs the whole round on its own (`START-HERE.md`). The steps below are what it
+runs, for doing it by hand.
+
 **0. One command (คำสั่งเดียวหลังโคลน)**
 
 | Computer | Run | What it does |
@@ -136,7 +141,7 @@ that says what it does) or a helper in `playwright/support/` / `pages/`. Never a
 | `.claude/skills/test-report-run` | Agent runs one task case by case and writes the report |
 | `.claude/skills/test-round-run` | Agent runs a whole round, resumable across sessions |
 | `.claude/skills/test-report-check`, `test-report-summary` | Review reports; Test Summary Report (IEEE 829 §7) |
-| `CLAUDE.md`, `AGENTS.md`, `START-HERE.md` | Rules for the AI agent; entry for a tester who cloned the repo |
+| `CLAUDE.md`, `AGENTS.md`, `START-HERE.md`, `tools/first-run.sh` | Rules for the AI agent; entry for a tester who cloned the repo; automatic start |
 | `manual/TEST-DATA-RESET.md` | What every data-changing case changes and how to put it back |
 | `.github/workflows/pr-check.yml` | On every PR: `npm run check`, `typecheck`, `--list`, Python compile. No secret, never calls Dev |
 | `NEXT-STEPS.md`, `TODO-READY.md` | Ordered next steps and progress |

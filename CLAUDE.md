@@ -7,7 +7,7 @@ Plan: `TestPlan_AquaX.md` (AQX-TP-001 v2.1, RTM in §17). Work packages: `test-t
 ## Rules (always)
 
 - **Runs go to the Dev/UAT environment only** (`AQX_WEB_URL`, `AQX_API_BASE`, the build in `AQX_IOS_APP` /
-  `AQX_ANDROID_APK`), never production. Run the tests when asked; no extra approval step.
+  `AQX_ANDROID_APK`), never production. Run the tests without an extra approval step (new machine: the automatic start below).
 - **Accounts only from `aquax-accounts.local.env`, only on Dev/UAT, never production.** Log in with
   `tools/agent-login.sh` (app: password never shown; web: saved Playwright session) or type the test account in the
   browser. Never print, copy or commit the env file or `playwright/.auth/` (live tokens). No password, token, OTP or
@@ -43,43 +43,60 @@ Plan: `TestPlan_AquaX.md` (AQX-TP-001 v2.1, RTM in §17). Work packages: `test-t
 - **Data scope is checked on the backend's real data**, never on data injected into a response: the page is not the
   place that filters scope. Use `playwright/support/dashboard-data.ts` (the page's own API calls) or `[API]` tests.
 
-## New machine (after git clone)
+## New machine (after git clone): automatic start
 
-A tester who cloned the repository starts with `START-HERE.md`.
+**Decided by the QA user on 2026-12-03:** after `git clone` the tester only opens the agent in the repository. The
+agent does every step of the guide on its own, in this order, and asks the tester only for **(a) the 4 test
+accounts, (b) the build file, (c) what an error says only a person can do** (Mac password / sudo, Apple ID or the
+Xcode install, Windows administrator, a production-looking account). No "shall I install / run / continue?" between
+the steps.
 
-**First step, before `start.sh`, setup, preflight or any run: the env file.** If `aquax-accounts.local.env` is
-missing, create it at once with `./tools/make-env.sh` (from `.env.example`; `./tools/make-env.sh from <file>` when the
-user has a file from the QA lead). Every key with a value in `.env.example` (environment, API, `AQX_IOS_APP`,
-`AQX_BUILD`, `AQX_DATA_*`) is **locked**: `make-env.sh` writes the team value and `set` refuses it. Do not change a
-locked value; if it is wrong, tell the user that the QA lead changes `.env.example` in git, then run
-`./tools/make-env.sh sync`. Run `sync` at the start of every round. `set` is only for keys left empty in the template
-(e.g. `AQX_ANDROID_APK`). **Logins (decided by the QA user on 2026-12-03):** ask the tester for the 4 test accounts (Admin O1 T1 U1; extra
-codes O2 T2 … from the BA). Offer both ways: type them in the chat, or `./tools/make-env.sh accounts` in their own
-terminal (more private). When the tester types them in the chat, write them at once with
-```bash
-./tools/make-env.sh login <<'EOF'
-Admin <email> <password>
-O1 <email> <password>
-EOF
-```
-(quoted `'EOF'`, values on stdin, never as arguments of another command). Then never repeat, quote, summarise or
-mask-and-show a password or login email in the chat, a file, a report or a commit; say only "Admin: saved".
-Dev/UAT test accounts only: if the tester gives what looks like a production or personal account, do not write it
-and say why. Check with `./tools/make-env.sh missing` (key names only). The terminal way ends with "accounts are in".
-**Then the iOS build:** right after the accounts are in, ask the tester for the Simulator build from Dev (`.app` made
-with `-sdk iphonesimulator`, or a `.zip` / `.tar.gz` with one) and run `./tools/setup.sh ios-app <file>`: it checks
-platform, bundle ID and version and puts it at the locked `AQX_IOS_APP`. An `.ipa` or a real-iPhone build is refused:
-tell the user to ask Dev for the simulator build; do not try to convert it. A version that differs from `AQX_BUILD`
-is a warning for the QA lead, not a stop. No file yet → iOS cases wait; web, API and Android can go on.
-**On a PC (Windows) the APK instead of the .app** (no iOS Simulator there): ask for the `.apk` from Dev (or a `.zip`
-with one; refuse an `.aab`) and run `start.cmd apk <file>` (PowerShell: checks it, copies it to
-`builds\android\AquaX.apk`, writes `AQX_ANDROID_APK`), then `start.cmd`. A Mac testing Android: `./tools/setup.sh apk <file>`.
+Claude Code runs `tools/first-run.sh status` at every session start (hook in `.claude/settings.json`); its output
+shows the 5 steps and a `NEXT` line. **Act on `NEXT` in your first answer, whatever the first message is** (a
+greeting, "start", "เริ่ม"), unless the user asks for something else. Other agents run `./tools/first-run.sh` first.
+Answer the tester in their language; keep each question to what is needed.
 
-When the user asks to set up the machine, run
-`./tools/setup.sh web` (Playwright + Chromium) and, for the Android app, `./tools/setup.sh android` (SDK, emulator,
-AVD, Maestro; ~6 GB disk). Do not install on your own. When the user gives the APK from Dev: `./tools/setup.sh apk
-<file>` (fills `AQX_ANDROID_APK` / `AQX_ANDROID_PACKAGE` in the env file when empty). Then `./tools/preflight.sh`. A
-person still adds the passwords to `aquax-accounts.local.env` and the iOS build / Xcode.
+1. **Env file** — missing → `./tools/make-env.sh` at once (`from <file>` when the tester has one from the QA lead);
+   exists → `./tools/make-env.sh sync`. Every key with a value in `.env.example` (environment, API, `AQX_IOS_APP`,
+   `AQX_BUILD`, `AQX_DATA_*`) is **locked**: `make-env.sh` writes the team value and `set` refuses it. Do not change a
+   locked value; if it is wrong, the QA lead changes `.env.example` in git, then `sync`. `set` is only for keys empty
+   in the template (e.g. `AQX_ANDROID_APK`).
+2. **Accounts** — **Logins (decided by the QA user on 2026-12-03):** ask for the 4 test accounts (Admin O1 T1 U1;
+   extra codes O2 T2 … from the BA). Offer both ways: type them in the chat, or `./tools/make-env.sh accounts` in
+   their own terminal (more private; it ends with "accounts are in"). Chat lines go in at once with
+   ```bash
+   ./tools/make-env.sh login <<'EOF'
+   Admin <email> <password>
+   O1 <email> <password>
+   EOF
+   ```
+   (quoted `'EOF'`, values on stdin, never as arguments of another command). Then never repeat, quote, summarise or
+   mask-and-show a password or login email in the chat, a file, a report or a commit; say only "Admin: saved".
+   Dev/UAT test accounts only: what looks like a production or personal account is not written; say why. Check with
+   `./tools/make-env.sh missing` (key names only).
+3. **Build** — right after the accounts, by machine (`first-run.sh` tells which):
+   - **Mac:** the iOS Simulator build from Dev (`.app` made with `-sdk iphonesimulator`, or a `.zip` / `.tar.gz`
+     with one) → `./tools/setup.sh ios-app <file>`: checks platform, bundle ID and version and puts it at the locked
+     `AQX_IOS_APP`. An `.ipa` or a real-iPhone build is refused: the tester asks Dev for the simulator build; do not
+     convert it. A version that differs from `AQX_BUILD` is a note for the QA lead, not a stop.
+   - **PC (Windows):** the `.apk` (or a `.zip` with one; an `.aab` is refused) → `start.cmd apk <file>`. A Mac that
+     also tests Android: `./tools/setup.sh apk <file>`.
+   No build yet → do not wait: go on with step 4 and run web and API; app cases wait for the file.
+4. **Prepare the machine, no questions** — `./tools/first-run.sh prepare`: env sync, `start.sh` (Homebrew, Java,
+   Maestro, Xcode check, iOS Simulator and the build; on a PC `start.ps1`: Android SDK, emulator and the APK),
+   `setup.sh web`, preflight, web sessions for Admin O1 U1 T1. Installing these tools is part of the start: do not
+   ask. It goes on past a failed part and lists the failures at the end. Fix what you can (run the part again, the
+   step by hand — rule "a script that cannot run is never a stop"); ask the tester only for what needs a person,
+   then run `prepare` again. U1 / T1 without a web session is normal (no web access for those roles).
+5. **The round, no questions** — skill `test-round-run` with these defaults unless the tester or the QA lead said
+   otherwise: scope = everything this machine can run; data-changing cases allowed (Dev, dedicated test accounts,
+   `data-reset` first); pack label `round1-<yyyymmdd>`; real-iPhone cases closed as BLOCKED with the reason
+   (a tester with an iPhone may re-run them later); reusable steps written when many cases repeat them. It keeps
+   going over sessions; a new session continues from Step 0.
+
+**The only stops at the end (outside the machine, the tester's call):** uploading the evidence zip to the team's
+private folder (only the tester has access: ask for the link) and one "yes" before pushing the results branch and
+opening the pull request (the repository is public). New rows in the team Bugs List only when the user asks.
 
 ## Which skill
 
@@ -106,7 +123,8 @@ Usual order for a task: `test-report-run` → `test-report-check` → at the end
 | `tools/report-lint.py` | Checks report folders; `--all --catalog --json` for summaries |
 | `TODO-READY.md` | Checklist (Thai) to make the repo clone-and-run ready, with who does what |
 | `START-HERE.md`, `AGENTS.md` | Entry for a tester who cloned the repo; pointer for non-Claude agents |
-| `tools/setup.sh` | Install tools on a new Mac: `web`, `android`, `apk <file>`, `all` |
+| `tools/first-run.sh` | Automatic start after clone: `status` (session-start hook, NEXT step), `prepare` (tools, device, build, preflight, web sessions) |
+| `tools/setup.sh` | Install tools on a new Mac: `web`, `android`, `apk <file>`, `ios-app <file>`, `all` |
 | `tools/pack-evidence.sh`, `test-reports/EVIDENCE-PACKS.md` | Zip screenshots / videos / attachments for the team's private folder (not git) |
 | `tools/preflight.sh`, `tools/results-to-csv.py` | Pre-run check, CSV for the sheet |
 | `SCRIPT-INDEX.md` | Every case → `agent` or `manual (real iPhone)` |
