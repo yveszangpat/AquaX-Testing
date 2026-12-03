@@ -3,15 +3,21 @@
 # Maestro uses them; until then it falls back to the placeholders (calibrated 2026-12-02, see below).
 appId: ${APP_ID}
 ---
+# iOS may show an "Apple Account Verification" alert over a fresh Simulator; it is not part of the app. It covers
+# the email field, so wait for the login screen OR the alert, close the alert, then wait for the email field
+# (2026-12-03: a new iPhone 17 Pro Simulator showed it on the first launch and the login timed out).
 - extendedWaitUntil:
-    visible: "(?i).*(email|e-mail).*"
+    visible: "(?i).*(email|e-mail|not now).*"
     timeout: 30000
-# iOS may show an "Apple Account Verification" sheet over a fresh Simulator; it is not part of the app.
 - runFlow:
     when:
       visible: "Not Now"
     commands:
       - tapOn: "Not Now"
+      - waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "(?i).*(email|e-mail).*"
+    timeout: 30000
 - runFlow:
     when:
       visible:

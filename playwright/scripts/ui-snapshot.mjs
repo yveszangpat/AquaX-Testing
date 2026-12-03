@@ -1,4 +1,4 @@
-// Print what a page of the admin web really contains, to choose selectors from (skill selector-calibrate).
+// Print what a page of the admin web really contains: roles, labels, testIDs (for the agent running a case by hand).
 //
 //   node scripts/ui-snapshot.mjs /dashboard --as O1          accessibility tree, data-testid list, form fields
 //   node scripts/ui-snapshot.mjs /farms --as Admin --out ../test-reports/_snapshots/farms.yaml

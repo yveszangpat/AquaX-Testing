@@ -23,7 +23,7 @@ test-reports/TT-3197-01/
     └── TT-3197-01.mp4                      # required — the whole run
 ```
 
-Android emulator runs (`maestro/run-android.sh`) use the same layout under `test-reports/android/<Task-ID>/`, so iOS and Android evidence never overwrite each other.
+Android emulator runs (`PLATFORM=android`) use the same layout under `test-reports/android/<Task-ID>/`, so iOS and Android evidence never overwrite each other.
 
 Rules:
 
@@ -94,24 +94,24 @@ Rules:
 
 Task verdict: PASS only when every case is PASS; FAIL if any case is FAIL; otherwise BLOCKED.
 
-**Automated runs set the verdicts.** After every `maestro/run.sh` and Playwright run, `tools/write-reports.py`
-writes `test-report.md` with one row per case of the task file and its result:
+**The agent sets the verdicts.** There are no per-case scripts (since 2026-12-03): the agent runs each case
+(skill `.claude/skills/test-report-run`), writes `agent-results.json` in the task folder, and
+`python3 -I tools/write-reports.py agent <Task-ID>` writes `test-report.md` with one row per case of the task file:
 
-| Script outcome | Result in the report |
+| What happened | Result in the report |
 |---|---|
-| every script of the case passed and every evidence file exists | PASS |
-| a script failed | FAIL (Actual = the failure message) |
-| missing account, empty setting or test data, or a passing script did not save its evidence | BLOCKED (reason in the row) |
-| draft script / real-iPhone case / not in this run | NOT AUTOMATED / MANUAL / NOT RUN (task verdict INCOMPLETE) |
+| the agent saw the expected result and every evidence file exists | PASS |
+| the agent saw something else | FAIL (Actual = what was seen) |
+| missing account, setting or test data, or a PASS without its evidence | BLOCKED (reason in the row) |
+| BA confirmed out of scope | N/A |
+| not run yet / real-iPhone case | AGENT RUN / MANUAL (task verdict INCOMPLETE) |
 
-Cases run by hand by an agent or a tester go into `agent-results.json` in the same folder (skill
-`.claude/skills/test-report-run`); `python3 -I tools/write-reports.py agent <Task-ID>` merges them into the report.
-A case with several results takes the worst (FAIL > BLOCKED > PASS > N/A), unless the agent entry has `supersedes`
-with the reason. Check a folder with `python3 -I tools/report-lint.py <Task-ID>` before calling the task done.
+A case with several results takes the worst (FAIL > BLOCKED > PASS > N/A), unless an entry has `supersedes` with the
+reason. Old reports may still hold Maestro / Playwright results (and NOT AUTOMATED / NOT RUN); they are read as
+before. Check a folder with `python3 -I tools/report-lint.py <Task-ID>` before calling the task done.
 
-The tester then only: checks each FAIL against the screenshots and video (app bug or wrong selector?), logs real
-bugs and writes the Bug ID in the row, clears each BLOCKED, and tests MANUAL / NOT AUTOMATED cases by hand.
-Results of both tools are kept in `results.json`, so a task with app and web cases gets one report.
+The tester then checks each FAIL against the screenshots and video, logs real bugs and writes the Bug ID in the row,
+clears each BLOCKED, and runs the MANUAL cases on a real iPhone.
 
 ## 7. Per-run checklist
 

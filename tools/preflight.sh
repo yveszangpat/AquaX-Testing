@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Pre-run check: what is still missing before the automated tests can run.
+# Pre-run check: what is still missing before the agent can run the test cases.
 # Changes nothing and never prints a secret value. Exit code = number of blocking problems.
 #
 #   ./tools/preflight.sh
 #
-# Same AQX_ROOT / ENV_FILE overrides as maestro/run.sh.
+# Same AQX_ROOT / ENV_FILE overrides as maestro/step.sh.
 set -uo pipefail
 
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
@@ -12,15 +12,15 @@ ROOT_DEFAULT="$HERE"
 [[ ! -d "$ROOT_DEFAULT/test-tasks" && -d "$HERE/../AquaX-Testing-v2.1/test-tasks" ]] && ROOT_DEFAULT="$(cd "$HERE/../AquaX-Testing-v2.1" && pwd)"
 ROOT="${AQX_ROOT:-$ROOT_DEFAULT}"
 ENV_FILE="${ENV_FILE:-$ROOT/aquax-accounts.local.env}"
-FLOWS="$HERE/maestro/flows"
-SPECS="$HERE/playwright/tests"
+STEPS="$HERE/maestro/subflows"
+TASKS="$ROOT/test-tasks"
 
 BLOCK=0
 ok()   { printf '  [OK]   %s\n' "$*"; }
 warn() { printf '  [WARN] %s\n' "$*"; }
 bad()  { printf '  [MISS] %s\n' "$*"; BLOCK=$((BLOCK + 1)); }
 
-echo "AquaX automation preflight · test folder: $ROOT"
+echo "AquaX preflight · test folder: $ROOT"
 
 echo; echo "1. Tools"
 command -v maestro >/dev/null && ok "maestro" || bad "maestro: ./tools/setup.sh android (or curl -fsSL \"https://get.maestro.mobile.dev\" | bash)"
@@ -41,8 +41,8 @@ need() {  # key, why
 }
 need AQX_WEB_URL       "web portal URL"
 need AQX_WEB_LOGIN_URL "web login URL"
-need AQX_API_BASE      "ask Dev: back-end API base (all [API] tests fail without it)"
-need AQX_IOS_APP       "ask Dev: Simulator build .app/.zip (maestro/run.sh stops without it)"
+need AQX_API_BASE      "ask Dev: back-end API base ([API] cases are BLOCKED without it)"
+need AQX_IOS_APP       "ask Dev: Simulator build .app/.zip (./maestro/step.sh prepare stops without it)"
 need AQX_BUILD         "ask Dev: build number (goes into every report)"
 app="$(val AQX_IOS_APP)"
 if [[ -n "$app" && ! -e "${app/#\~/$HOME}" ]]; then bad "AQX_IOS_APP points to a path that does not exist"; fi
@@ -51,7 +51,7 @@ for r in ADMIN OWNER TECHNICIAN MANAGER; do
   [[ -n "$(val AQX_${r}_EMAIL)" && -n "$(val AQX_${r}_PASSWORD)" ]] && ok "account $r" || bad "account $r (AQX_${r}_EMAIL / _PASSWORD)"
 done
 
-echo; echo "2b. Android emulator (only for ./maestro/run-android.sh; warnings do not block iOS)"
+echo; echo "2b. Android emulator (only for PLATFORM=android; warnings do not block iOS)"
 SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"
 ADB="$(command -v adb || echo "$SDK/platform-tools/adb")"
 EMU="$(command -v emulator || echo "$SDK/emulator/emulator")"
@@ -68,41 +68,32 @@ elif [[ "$apk" == *.aab ]]; then warn "AQX_ANDROID_APK is an .aab: the emulator 
 elif [[ ! -e "${apk/#\~/$HOME}" ]]; then warn "AQX_ANDROID_APK points to a path that does not exist"
 else ok "AQX_ANDROID_APK"; fi
 
-echo; echo "3. Extra accounts the scripts use (data codes from the task files)"
-# Codes that map to the 4 base roles (support/aquax.ts ROLE_OF).
+echo; echo "3. Extra accounts the cases use (data codes in the task files)"
+# Codes that map to the 4 base roles (playwright/support/aquax.ts ROLE_OF).
 base='^(O1|U1|S1|T1|Admin|OWNER|MANAGER|TECHNICIAN|ADMIN)$'
-codes="$( { grep -rhoE "(webLogin\(page|apiLogin\(request), '[A-Za-z0-9]+'" "$SPECS" 2>/dev/null | grep -oE "'[^']+'" | tr -d "'";
-            grep -rhoE '\$\{[A-Z0-9]+_EMAIL\}' "$FLOWS" 2>/dev/null | sed -E 's/\$\{([A-Z0-9]+)_EMAIL\}/\1/'; } | sort -u)"
+codes="$(grep -rhoE '\b[OUST][0-9]\b' "$TASKS" 2>/dev/null | sort -u)"
 missing_codes=0
 for c in $codes; do
   [[ "$c" =~ $base ]] && continue
-  k="$(echo "$c" | tr '[:lower:]' '[:upper:]')"
-  if [[ -n "$(val AQX_${k}_EMAIL)" && -n "$(val AQX_${k}_PASSWORD)" ]]; then ok "account $c"
+  if [[ -n "$(val AQX_${c}_EMAIL)" && -n "$(val AQX_${c}_PASSWORD)" ]]; then ok "account $c"
   else
-    n=$(grep -rlE "'$c'|\\\$\{${k}_EMAIL\}" "$SPECS" "$FLOWS" 2>/dev/null | wc -l | tr -d ' ')
-    warn "account $c missing (AQX_${k}_EMAIL / _PASSWORD) · used in $n script file(s) · ask BA (Q-19)"
+    n=$(grep -rlE "\\b$c\\b" "$TASKS" 2>/dev/null | wc -l | tr -d ' ')
+    warn "account $c missing (AQX_${c}_EMAIL / _PASSWORD) · named in $n task file(s) · ask BA (Q-19)"
     missing_codes=$((missing_codes + 1))
   fi
 done
 [[ $missing_codes -eq 0 ]] && ok "no extra accounts missing"
 
-echo; echo "4. Test data names (AQX_DATA_*, used by TT-SMOKE)"
-for d in $(grep -rhoE '\$\{(FARM_NAME|POND_NAME|POND_NO_CROP|ASSIGNED_INCIDENT)\}' "$FLOWS" "$HERE/maestro/subflows" 2>/dev/null | tr -d '${}' | sort -u); do
+echo; echo "4. Test data names (AQX_DATA_*, used by the reusable steps)"
+for d in $(grep -rhoE '\$\{(FARM_NAME|POND_NAME|POND_NO_CROP|ASSIGNED_INCIDENT)\}' "$STEPS" 2>/dev/null | tr -d '${}' | sort -u); do
   [[ -n "$(val AQX_DATA_$d)" ]] && ok "AQX_DATA_$d" || bad "AQX_DATA_$d empty: see maestro/README.md \"Test data variables\""
 done
 
-echo; echo "5. Script state"
-total_f=$(ls "$FLOWS"/*.yaml 2>/dev/null | wc -l | tr -d ' ')
-draft_f=$(grep -lE '^[[:space:]]*-[[:space:]]*draft[[:space:]]*$' "$FLOWS"/*.yaml 2>/dev/null | wc -l | tr -d ' ')
-total_t=$(grep -hcE "^test\(" "$SPECS"/*.ts 2>/dev/null | awk '{s+=$1} END {print s+0}')
-draft_t=$(grep -hoE "^test\(.*'@draft'" "$SPECS"/*.ts 2>/dev/null | wc -l | tr -d ' ')
-echo "  Maestro flows:    $((total_f - draft_f)) ready / $total_f   ($draft_f still draft)"
-echo "  Playwright tests: $((total_t - draft_t)) ready / $total_t   ($draft_t still draft)"
-ids=$(grep -lE '^[^#]*[{ ]id:[[:space:]]*"' "$FLOWS"/*.yaml "$HERE/maestro/subflows"/*.yaml 2>/dev/null | wc -l | tr -d ' ')
-tids=$(grep -lE 'getByTestId' "$SPECS"/*.ts "$HERE/playwright/support"/*.ts "$HERE/playwright/pages"/*.ts 2>/dev/null | wc -l | tr -d ' ')
-echo "  Files using testID selectors: Maestro $ids · Playwright $tids  (see tools/TESTID-REQUEST.md)"
+echo; echo "5. Reusable steps (no script per case: the agent runs every case)"
+echo "  App steps:  $(ls "$STEPS"/*.yaml 2>/dev/null | xargs -n1 basename | sed 's/\.yaml$//' | tr '\n' ' ')"
+echo "  Web steps:  tools/agent-login.sh web <code> · playwright/tests/data-reset.spec.ts · playwright/scripts/ui-snapshot.mjs"
 
 echo
-if [[ $BLOCK -eq 0 ]]; then echo "Ready: no blocking problems. Start with ./maestro/run.sh (TT-SMOKE)."
+if [[ $BLOCK -eq 0 ]]; then echo "Ready: no blocking problems. Start a task with skill test-report-run (TT-SMOKE first)."
 else echo "Blocking problems: $BLOCK. Fix the [MISS] lines first (คู่มือ ส่วนที่ 2 บอกว่าต้องขอใคร)."; fi
 exit "$BLOCK"

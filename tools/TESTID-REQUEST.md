@@ -34,10 +34,10 @@ at runtime.
 | `incident-accept`, `incident-note`, `incident-complete` | Incident detail (technician) | Actions |
 | `error-banner`, `retry-button`, `loading-indicator`, `empty-state` | Every screen | Shared states |
 
-### Smoke flows: every element tapped or checked (from `maestro/flows/TT-SMOKE__*.yaml`, 2026-12-02)
+### Smoke cases: every element tapped or checked (from the former `TT-SMOKE` flows, 2026-12-02; now run by the agent)
 
 Element by element, what the 8 smoke flows do today and the testID that would replace the text match.
-Flows SM-02 to SM-06 and SM-08 are still drafts: the labels marked "guess" are not confirmed on a build yet.
+SM-02 to SM-06 and SM-08: the labels marked "guess" are not confirmed on a build yet.
 
 | Flow | Screen | Element | What the flow does | Matched today by | Suggested testID |
 |---|---|---|---|---|---|

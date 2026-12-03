@@ -1,5 +1,9 @@
 # [API] tests (Q-18)
 
+> **2026-12-03:** the per-case `[API]` specs were removed (the agent runs every case; see `CLAUDE.md`). The helpers
+> stay in `support/api.ts` and `support/api-world.ts`; this page is kept for the case notes and the safety rules
+> for calling the Dev API. The old specs are in git history.
+
 Written 2026-12-02 after the user approved Q-18 in the session ("Q-18 ทำไปเลย"). **Not run yet**: the first run on
 Dev confirms the response shapes (see "First run" below). Written confirmation of Q-18 from Dev / PM is still
 recommended for the record.

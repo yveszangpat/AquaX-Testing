@@ -7,7 +7,7 @@ Write it during the run, one case at a time. Never put a password, token, OTP or
 ```json
 {
   "tester": "Claude Code (<model>), run for <who asked>",
-  "device": "Chrome 131 headed, 1366×768, built-in browser · iPhone 16 Simulator (iOS 18.2)",
+  "device": "Chrome 131 headed, 1366×768, built-in browser · iPhone 17 Pro Simulator (iOS 26.5)",
   "deviations": [
     {"item": "Login", "required": "log in as U1", "actual": "tools/agent-login.sh app U1 before the recording started"},
     {"item": "URL in video", "required": "address bar visible", "actual": "URL badge added by JS (references/conventions.md)"}
@@ -47,17 +47,17 @@ Write it during the run, one case at a time. Never put a password, token, OTP or
 | `cases[].status` | yes, except notes | `PASS` · `FAIL` · `BLOCKED` · `N/A` (BA confirmed out of scope; say who and where) |
 | `cases[].actual` | yes for PASS / FAIL / BLOCKED / N/A | what was observed; for BLOCKED / N/A the reason |
 | `cases[].bug` | FAIL | `BUG-<TASK>-NN` (or `OBS-…`, or an earlier ID + " (repeat)"); references/conventions.md |
-| `cases[].supersedes` | rarely | the agent result replaces the script result for this case; say why (normally a broken selector). Without it the worst result wins |
+| `cases[].supersedes` | rarely | only for reports that still hold an old script result (before 2026-12-03): the agent result replaces it; say why. Without it the worst result wins |
 | `cases[]` without `status` | — | a note only, e.g. to attach a Bug ID to a script FAIL |
 | `bugs[]` | per new bug | `id, bugs_list_id, case, severity, summary, steps, expected, actual, role, module, evidence`; `bugs_list_id` stays empty until the row is in the team Bugs List |
 | `data_left` | when data was changed | what the run created or changed and did not clean up |
 
-Status values match test plan §7.1. MANUAL, NOT AUTOMATED and NOT RUN are not written here: they are what a case
+Status values match test plan §7.1. AGENT RUN, MANUAL (and NOT AUTOMATED / NOT RUN in old reports) are not written here: they are what a case
 shows when nobody has a result for it yet.
 
 ## How a case gets its result
 
-`write-reports.py` takes every result for the case (Maestro, Playwright, agent):
+`write-reports.py` takes every result for the case (the agent's, plus old Maestro / Playwright results if the folder has them):
 - results that are only "draft" or "not in this run" are ignored when a real result exists;
 - among real results the worst wins: FAIL > BLOCKED > PASS > N/A;
 - an agent entry with `supersedes` wins over the scripts;

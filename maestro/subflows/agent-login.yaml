@@ -1,5 +1,5 @@
 # Used by tools/agent-login.sh only: fresh start, log in with EMAIL / PASSWORD, check the login screen is gone.
-# Not a test case (no tag, not in flows/), so maestro/run.sh never runs it.
+# Not a test case; maestro/step.sh refuses it (accounts go through agent-login.sh).
 appId: ${APP_ID}
 name: agent login
 ---

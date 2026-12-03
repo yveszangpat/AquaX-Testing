@@ -17,7 +17,7 @@ Paths below are relative to the repository root (the folder with `test-tasks/` a
 1. **Dev/UAT only.** Run against the environment and build in the env file, never production.
 2. **Never change application code or data to make a case pass.** Seen a bug: record it, take the evidence, go on.
 3. **Never invent a result.** Actual = what the screen, response or log showed (text in quotes, numbers, IDs).
-   A step that could not run is BLOCKED with the reason, never PASS.
+   A step that could not be done, even by hand, is BLOCKED with the reason, never PASS.
 4. **Log in yourself, keep credentials out of sight.** Accounts come only from `aquax-accounts.local.env`
    (test plan RSK-009), only on the Dev/UAT environment of `AQX_WEB_URL` / the build under test, never production.
    - App: `./tools/agent-login.sh app <code> [android]` logs in through Maestro; the password is never shown.
@@ -26,10 +26,16 @@ Paths below are relative to the repository root (the folder with `test-tasks/` a
    - Log in **before** starting the video. Never put a password, token, OTP or login email in chat, a report, a log
      or a screenshot; reports name data codes (O1, U1, T1). If a tool refuses to enter the credentials, ask the
      tester to log in and record that as a deviation.
-5. **Data-changing cases** (`@writes-data`, create/edit/delete/assign) only with dedicated test accounts, never the
+   - `agent-login.sh` failed? Log in by hand at once (type the test account in the Simulator / emulator / browser),
+     see rule 5.
+5. **A script that cannot run is not a stop.** When a reusable step (`maestro/step.sh`, `tools/agent-login.sh`,
+   a Playwright helper, `npm run data-reset`) fails or cannot start, do that step by hand right away and continue the
+   case; do not ask first and do not mark the case BLOCKED because of the script. Add a `deviations` entry (step,
+   error in one line). BLOCKED only when a hand run cannot do it either (no account, build, data, or Dev is down).
+6. **Data-changing cases** (`@writes-data`, create/edit/delete/assign) only with dedicated test accounts, never the
    App Store demo accounts (risk RSK-010). Do not delete data that was there before the run; ask first.
-6. **API calls** need the written permission in the test plan (Q-18). Without it the API case is BLOCKED.
-7. **Bugs get IDs in the report** (`BUG-<TASK>-NN`, `OBS-…`, reuse + "(repeat)"; references/conventions.md).
+7. **API calls** need the written permission in the test plan (Q-18). Without it the API case is BLOCKED.
+8. **Bugs get IDs in the report** (`BUG-<TASK>-NN`, `OBS-…`, reuse + "(repeat)"; references/conventions.md).
    Add them to the team Bugs List (shared sheet) only when the user asks in this session; then fill `bugs_list_id`.
 8. Everything for the run lives in the task's evidence folder. Test files the agent makes go in `test-data/`.
 
@@ -45,9 +51,8 @@ Open `test-tasks/<Task-ID>-*.md` and note:
 - **How to test**, **Expected results** (pass when / if it fails) and **Done when**.
 
 Then open the existing report folder, if any:
-- `results.json` and `test-report.md` show what Maestro / Playwright already decided. By default run only the cases
-  that are AGENT RUN (no stable selector, `SCRIPT-INDEX.md` says `agent`), MANUAL, NOT AUTOMATED or NOT RUN, and
-  check each script FAIL by hand (app bug or broken selector?).
+- `results.json` and `test-report.md` show what is already decided. By default run only the cases that are still
+  AGENT RUN (or NOT RUN / NOT AUTOMATED in an old report); there are no per-case scripts, every case is yours.
   Do not re-run PASS cases unless the user asks.
 - Retest: the run replaces the folder contents and `Run` goes up by one (test-reports/README.md §1 rule 1). If the
   old evidence is not in git yet, ask whether to keep a copy outside the folder first.
@@ -72,7 +77,7 @@ tools/preflight.sh                       # read-only: tools, env values, account
 Create `screenshots/`, `video/` (and `attachments/` for API cases). Start the video **before** the first case and
 keep it running to the result summary: `video/<Task-ID>.mp4`.
 - iOS: `xcrun simctl io booted recordVideo test-reports/<Task-ID>/video/<Task-ID>.mp4` (stop with Ctrl+C / SIGINT).
-- Android: `adb shell screenrecord` stops at 3 minutes; record in parts like `maestro/run.sh` does and list every part.
+- Android: `adb shell screenrecord` stops at 3 minutes; record 3-minute parts in a loop and list every part.
 - Web: the URL must be visible. If the recorder shows only the page (headless, Playwright `recordVideo`, browser
   pane), add the URL badge from [references/conventions.md](references/conventions.md) and record that as a deviation.
 
@@ -97,12 +102,12 @@ For each row of **Cases** (only the selected ones):
 ### 5. Finish the report
 
 1. Stop the video after the last case.
-2. Build the report from all sources (scripts + agent):
+2. Build the report:
    ```bash
    python3 -I tools/write-reports.py agent <Task-ID>                                   # iOS / web folder
    AQX_REPORTS="$PWD/test-reports/android" python3 -I tools/write-reports.py agent <Task-ID>   # Android folder
    ```
-   It rewrites `test-report.md` and keeps the agent results, so later script runs do not erase them.
+   It rewrites `test-report.md` from `agent-results.json`.
 3. Check it:
    ```bash
    python3 -I tools/report-lint.py <Task-ID>          # add --android for the Android folder

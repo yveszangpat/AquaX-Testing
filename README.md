@@ -1,20 +1,22 @@
 # AquaX testing v2.1
 
-One repository for the test plan, the test tasks and the scripts (evidence stays local). It combines the former
+One repository for the test plan, the test tasks and the reusable test steps (evidence stays local). It combines the former
 `AquaX-Testing-v2.1/` (plan, tasks, reports) and `AquaX-Testing-v2.1_runner-backup/` (scripts) on 2026-12-02.
 What to do next, in order, and where the work stands: `NEXT-STEPS.md`.
 
-Scripts for every case in `test-tasks/` (116 tasks, 1,109 cases, 1,207 evidence files).
-They read the accounts from `aquax-accounts.local.env` and write the evidence to
-`test-reports/<Task-ID>/` (set `AQX_ROOT=<path>` to use another test folder).
+Every case in `test-tasks/` (116 tasks, 1,109 cases) is run by the AI agent, one case at a time (skill
+`test-report-run`); the 42 real-iPhone cases are run by a tester. **There is no script per case** (decided
+2026-12-03). Playwright and Maestro hold only the steps that repeat across many cases: log in, start the app, open a
+pond, save a web session, make test data, read a page's selectors. The agent calls them and does each case's own
+steps itself. Accounts come from `aquax-accounts.local.env`; evidence goes to `test-reports/<Task-ID>/`.
 
 | Path | What |
 |---|---|
 | `TestPlan_AquaX.md`, `AQX-TP-001_Checklist-Review_v2.1.xlsx` | Test plan and checklist review |
 | `test-tasks/` | One file per test task (steps, expected results, evidence names) |
 | `test-reports/` | Evidence and reports, one folder per task (git-ignored except README) |
-| `maestro/`, `playwright/`, `tools/`, `ci/`, `manual/` | Automated scripts and helpers (below) |
-| `คู่มือการเทส.md` | Thai guide: part 1 manual testing, part 2 what a person must do for automation |
+| `maestro/`, `playwright/`, `tools/`, `manual/` | Reusable steps and tools (below) |
+| `คู่มือการเทส.md` | Thai guide: how a case is run, and what a person must prepare |
 | `.env.example` → `aquax-accounts.local.env` | Settings and accounts (the local file is secret, never commit it) |
 
 ## Getting started after cloning (เริ่มต้นหลังโคลน)
@@ -22,6 +24,17 @@ They read the accounts from `aquax-accounts.local.env` and write the evidence to
 Git holds the code, the docs and `.env.example` only. Each person creates the rest on their own machine.
 Not in git, on purpose: `aquax-accounts.local.env` (passwords), `playwright/.auth/` (saved sessions),
 `node_modules/`, the iOS build, and the evidence in `test-reports/<Task-ID>/`.
+
+**0. One command (คำสั่งเดียวหลังโคลน)**
+
+| Computer | Run | What it does |
+|---|---|---|
+| Mac | `./start.sh` | Installs Homebrew, Java 17 and Maestro if missing, checks Xcode (opens the App Store page if it is not installed: it needs your Apple ID), downloads an iOS runtime and creates an iPhone simulator if there is none, opens the simulator it finds, installs `AQX_IOS_APP` |
+| Mac, Android | `./start.sh android` | The same with the Android SDK, emulator and one AVD (`tools/setup.sh android`), installs `AQX_ANDROID_APK` |
+| Windows | double-click `start.cmd` | Installs Java 17 (winget), Maestro, the Android SDK, emulator and one AVD if missing, opens the emulator, installs `AQX_ANDROID_APK`. No iOS Simulator on Windows |
+
+Safe to run again: every step skips what is already there. Only the Mac password, the Windows admin prompt and the
+Apple ID for Xcode need a person.
 
 **1. Tools (once / ติดตั้งครั้งเดียว)**
 
@@ -58,123 +71,67 @@ cp .env.example aquax-accounts.local.env
 ./tools/preflight.sh
 ```
 
-**5. Run (รันเทส)**
+**5. Run (รันเทส)** — ask the AI agent in this folder, e.g. "รัน TT-3188-01" (skill `test-report-run`), or a
+whole round (skill `test-round-run`). The agent:
 
-- Web / API: `cd playwright && npx playwright test tests/<Task-ID>.spec.ts --headed`
-- Android app: `./maestro/run-android.sh TT-SMOKE` (evidence in `test-reports/android/<Task-ID>/`)
-- iOS app: `./maestro/run.sh TT-SMOKE`, or double-click `Run-AquaX-App-Tests.command` (if macOS blocks it: right-click > **Open** once)
-- Result: `test-reports/<Task-ID>/test-report.md`, with PASS / FAIL / BLOCKED per case already set. Check the FAIL and BLOCKED rows.
-- Evidence stays on your machine. Share reports with the team outside git (Drive, or the CI artifact in `ci/aquax-tests.yml`).
+- logs in with the reusable steps (`./tools/agent-login.sh app O1`, `./tools/agent-login.sh web Admin`);
+- does each case's steps by hand in the browser, the Simulator, the emulator or with `curl`, and saves the evidence;
+- writes `test-reports/<Task-ID>/agent-results.json` and builds `test-report.md` with
+  `python3 -I tools/write-reports.py agent <Task-ID>` (PASS / FAIL / BLOCKED / N/A per case).
 
+Evidence stays on your machine; text results go back through git (`test-reports/README.md` §8).
 Before a commit: `cd playwright && npm run check && npm run typecheck`. Full Thai guide: `คู่มือการเทส.md`.
+
+## Reusable steps
+
+| Step | Command | What it does |
+|---|---|---|
+| Prepare the device | `./maestro/step.sh prepare` (`PLATFORM=android` for the emulator) | Boots the Simulator / emulator and installs the build from the env file |
+| App login | `./tools/agent-login.sh app <code> [android]` | Fresh start and login as a data code (O1, U1, T1, Admin …); password never shown |
+| App fresh start | `./maestro/step.sh launch` | Clears app data and keychain, waits for the first screen |
+| Open a pond | `./maestro/step.sh open-pond [POND_NAME=…]` | Farm tab → farm `AQX_DATA_FARM_NAME` → pond `AQX_DATA_POND_NAME` |
+| No error on screen | `./maestro/step.sh assert-no-error` | Fails if an error message is shown |
+| Web session | `./tools/agent-login.sh web <code>` | Saves `playwright/.auth/<ROLE>.json` to load as storageState (live token: never share) |
+| Test data | `cd playwright && npm run data-reset` | Makes the `QA-` records the data-changing cases need, through the Admin web (idempotent) |
+| Page selectors | `node playwright/scripts/ui-snapshot.mjs` | Prints a web page's roles, labels, testIDs and fields |
+| Web hooks check | `cd playwright && npm run selectors` | Checks the stable web hooks in `support/locators.ts` on the current build |
+
+Add a new step only when several cases repeat it: a Maestro file in `maestro/subflows/` (first line = a `#` comment
+that says what it does) or a helper in `playwright/support/` / `pages/`. Never add a file per case.
 
 ## What is where
 
-| Folder | Tool | Cases | State |
-|---|---|---|---|
-| `maestro/flows/TT-SMOKE__*.yaml` | Maestro, iOS Simulator | 8 | Hand-written; SM-01 and SM-07 ready for the pilot run, the rest `draft` (labels to calibrate) |
-| `maestro/flows/TT-*__*.yaml` (other tasks) | Maestro, iOS Simulator | 800 app cases | Generated drafts |
-| `playwright/tests/<Task-ID>.spec.ts` | Playwright browser | 107 web cases | 11 P0 cases written and run on Dev 2026-12-02 (TT-3188-01/03/07/10/13, TT-3214-04/05, TT-NFR-SEC); the rest generated drafts |
-| `playwright/tests/<Task-ID>.spec.ts` (`[API]` tests) | Playwright request | 171 cases with JSON evidence | Generated drafts |
-| `manual/REAL-IPHONE-CASES.md` | Tester on a real iPhone | 42 cases | Checklist (push, camera, offline, background) |
-| `SCRIPT-INDEX.md` | — | 1,109 rows | Every case and where its script is |
-| `tools/parse.py`, `tools/generate.py` | Python | — | Generator that rebuilt the drafts from the task files |
-| `tools/preflight.sh` | bash | — | Lists what is still missing before a run (tools, env values, accounts, test data, drafts). Changes nothing |
-| `tools/stability.sh` | bash | — | Runs one Maestro task N times (default 3) and reports flows that fail only sometimes (flaky) |
-| `tools/write-reports.py` | Python | — | Writes `test-reports/<Task-ID>/test-report.md` with PASS / FAIL / BLOCKED per case after every Maestro and Playwright run (called automatically) |
-| `tools/write-reports.py agent <Task-ID>` | Python | — | Adds the cases an agent ran by hand (`agent-results.json`) to the same report, so script runs do not erase them |
-| `tools/report-lint.py` | Python | — | Checks a report folder: every case has a row, verdict matches the rows, evidence and video exist, no password / token. `--all --catalog --json` feeds the round summary |
-| `tools/results-to-csv.py` | Python | — | Collects Maestro `junit.xml` + Playwright JSON + agent results into `test-reports/_results/results-<date>.csv` for the test-case sheet |
-| `CLAUDE.md` | — | — | Rules and skill choice for the AI agent (read automatically by Claude Code in this folder) |
-| `tools/agent-login.sh` | bash | — | Logs an agent in as a data code: app through Maestro (password never shown), web as a saved Playwright session |
-| `playwright/support/locators.ts` + `WEB-SELECTORS.md` | TypeScript | — | Web locators without testIDs (route, field id, `data-row-key`, column header, card); `npm run selectors` checks them on the current build (read-only) |
-| `tools/route-to-agent.py` | Python | — | Cases with no stable selector go to the AI agent instead of a script (`SCRIPT-INDEX.md` → `agent`, tag `agent-run`); `--back` when Dev adds the testID |
-| `playwright/scripts/ui-snapshot.mjs` | Node | — | Prints a web page's accessibility tree, `data-testid` list and form fields (logged in as a data code), to pick selectors from |
-| `.claude/skills/selector-calibrate` | Claude Code skill | — | Agent finishes draft scripts against the real screen (role / label / text selectors, testID when present), runs them 3× and removes `draft`; fills `AQX_DATA_*` |
-| `.claude/skills/test-script-run` | Claude Code skill | — | Agent runs the Maestro / Playwright scripts (preflight, `--list`, run, sorts each FAIL into app bug or script problem) |
-| `.claude/skills/test-report-run` | Claude Code skill | — | Agent runs one task by hand (browser / Simulator / emulator / curl), saves evidence, writes `agent-results.json` and the report |
-| `.claude/skills/test-report-check` | Claude Code skill | — | Agent reviews reports: `report-lint.py` plus a read of the screenshots against Actual |
-| `.claude/skills/test-report-summary` | Claude Code skill | — | Agent writes the Test Summary Report (IEEE 829 §7): pass rates, coverage, bug register, exit criteria §7.4, Go / No-go |
-| `tools/TESTID-REQUEST.md` | — | — | List of `testID` / `data-testid` names to ask Dev for, with every element the smoke flows use |
-| `playwright/pages/DashboardPage.ts` | TypeScript | — | Owner Dashboard Page Object (sections, metrics, cards, drawer) |
-| `playwright/support/scan.ts` | TypeScript | — | Read-only scan of the visible text of every admin page (wording and UI-quality cases) |
-| `playwright/support/dashboard-data.ts` | TypeScript | — | Reads the owner Dashboard's own API responses while the page loads, to check data scope and the numbers on the page |
-| `.github/workflows/pr-check.yml` | GitHub Actions | — | On every PR: `npm run check`, `typecheck`, `--list`, Python compile. No secret, never calls Dev |
-| `manual/TEST-DATA-RESET.md` | — | — | What every data-changing case changes and how to put it back; open questions for Dev |
-| `NEXT-STEPS.md` | — | — | Ordered next steps and progress, for the next session or agent |
-| `ci/aquax-tests.yml` | GitHub Actions | — | CI template for full runs, not active until set up (คู่มือ ส่วนที่ 2 ข้อ 9) |
+| Path | What |
+|---|---|
+| `SCRIPT-INDEX.md` | Every case (1,109) and who runs it: `agent` or `manual (real iPhone)` |
+| `manual/REAL-IPHONE-CASES.md` | 42 cases a tester runs on a real iPhone (push, camera, offline, background) |
+| `maestro/step.sh`, `maestro/subflows/` | Reusable app steps (above) |
+| `playwright/support/`, `pages/`, `fixtures/` | Reusable web / API helpers: login (`webLogin`, `apiLogin`, `pageAs`), Dashboard Page Object, API client with evidence (`api.ts`, `api-world.ts`), page scan, Dashboard data reader |
+| `playwright/tests/auth.setup.ts`, `tests/data-reset.spec.ts` | The only Playwright "tests": save a login session per role; make the test data |
+| `tools/agent-login.sh` | Log in as a data code (app or web) |
+| `tools/preflight.sh` | Lists what is still missing before a run (tools, env values, accounts, test data). Changes nothing |
+| `tools/write-reports.py agent <Task-ID>` | Builds `test-report.md` from `agent-results.json` |
+| `tools/report-lint.py` | Checks a report folder: every case has a row, verdict matches the rows, evidence and video exist, no password / token. `--all --catalog --json` feeds the round summary |
+| `tools/results-to-csv.py` | Collects the agent results into `test-reports/_results/results-<date>.csv` for the test-case sheet |
+| `tools/pack-evidence.sh`, `tools/setup.sh` | Zip the evidence for the team folder; install tools on a new Mac |
+| `tools/TESTID-REQUEST.md` | `testID` names to ask Dev for (make the reusable steps sturdier) |
+| `.claude/skills/test-report-run` | Agent runs one task case by case and writes the report |
+| `.claude/skills/test-round-run` | Agent runs a whole round, resumable across sessions |
+| `.claude/skills/test-report-check`, `test-report-summary` | Review reports; Test Summary Report (IEEE 829 §7) |
+| `CLAUDE.md`, `AGENTS.md`, `START-HERE.md` | Rules for the AI agent; entry for a tester who cloned the repo |
+| `manual/TEST-DATA-RESET.md` | What every data-changing case changes and how to put it back |
+| `.github/workflows/pr-check.yml` | On every PR: `npm run check`, `typecheck`, `--list`, Python compile. No secret, never calls Dev |
+| `NEXT-STEPS.md`, `TODO-READY.md` | Ordered next steps and progress |
 
-Playwright options: `WORKERS=3` runs read-only tests in parallel (checked on Dev 2026-12-02; data-changing runs
-stay one at a time), `TRACE=1` keeps a trace of failed tests for debugging (holds live tokens: delete it after),
-`pageAs(browser, code)` opens a second account in its own browser context.
-
-Step-by-step for the parts a person must do (requests to Dev/BA, calibrating, finishing drafts, CI): see
-`คู่มือการเทส.md`, part 2.
-
-A case with both screenshots and JSON evidence has a UI script and an `[API]` test.
-
-## What "generated draft" means
-
-The task files describe most cases as scenarios ("Global on, category on, inside DND"), not as button presses,
-and the docs do not name most buttons. So each generated script contains everything that can be known from the
-task file, and stops there:
-
-- logs in with the account of the data code in the steps (O1 → OWNER, U1/S1 → MANAGER, T1 → TECHNICIAN,
-  Admin → ADMIN; other codes such as T2 → `AQX_T2_EMAIL`), defaulting to OWNER (app) or ADMIN (web);
-- carries the steps, the expected result and the priority as comments;
-- has a suggested `tapOn` / `getByText` line for every quoted label in the steps, e.g. "Thêm mới cho ăn";
-- saves the evidence with exactly the names the task file asks for;
-- **fails on purpose** with `NOT AUTOMATED YET: <case>` before the evidence step, so an unwritten script can
-  never report PASS.
-
-To finish a script: write the real steps, remove the failing line (`assertTrue ${false}` in Maestro,
-`notAutomated()` in Playwright), remove the `draft` tag, run it once with a tester watching.
-
-Tags: `draft` (not finished), `writes-data` (changes data: dedicated test accounts only, never App Store demo
-accounts), `read-only`, `P0`/`P1`/`P2`. Drafts and data-changing scripts are skipped unless `INCLUDE_DRAFT=1` /
-`ALLOW_WRITE=1`. Tags `writes-data` / `read-only` were guessed from verbs in the steps; 32 cases that only open,
-close or look at screens were moved to `read-only` on 2026-12-02 (`manual/TEST-DATA-RESET.md`). Check the rest.
-
-## Run
-
-iOS app (Maestro, see `maestro/README.md`):
-
-```bash
-./maestro/run.sh TT-3216-03
-```
-
-Web and API (Playwright, once):
-
-```bash
-cd playwright && npm install && npx playwright install chromium
-```
-
-```bash
-cd playwright && npx playwright test tests/TT-3188-03.spec.ts
-```
+Step-by-step for the parts a person must do (accounts, builds, test data, requests to Dev / BA): see
+`คู่มือการเทส.md`.
 
 Playwright layout follows the team guide (`playwright-automation-guide.md`): `pages/` Page Objects (locators and
-actions only), `fixtures/index.ts` injects them (specs import `{ test, expect }` from `../fixtures`),
-`tests/auth.setup.ts` logs in once per role and saves the session to `playwright/.auth/` (git-ignored, holds live
-tokens), and `webLogin()` reuses it unless a case passes `{ fresh: true }` (login, session, token and password
-cases). `npm run check` enforces the pre-commit checklist; CI runs it with `npm run typecheck`.
+actions only), `fixtures/index.ts` injects them, `tests/auth.setup.ts` logs in once per role and saves the session to
+`playwright/.auth/` (git-ignored, holds live tokens). `npm run check` enforces the pre-commit checklist.
 
-For a task with both kinds, run Maestro first: `maestro/run.sh` clears `test-reports/<Task-ID>/` before it starts.
+## History
 
-## Verified (2026-12-01)
-
-- `maestro check-syntax`: all 12 hand-written smoke files, plus one generated flow per task (96) and 12 flows with
-  special characters in their names: all OK.
-- `tsc --noEmit` passes; `playwright test --list` finds 278 tests in 89 files with drafts included, 0 without.
-- Every one of the 1,191 evidence names outside TT-SMOKE is produced by exactly one script or listed in the
-  manual checklist (smoke has its own 16).
-- Nothing has run against the app, the web portal or the API yet.
-
-## Regenerate after the task files change
-
-Generated drafts are overwritten; hand-written TT-SMOKE flows are not touched. Do not regenerate over drafts you
-have already finished, or move them first.
-
-```bash
-python3 -I tools/parse.py . /tmp/aquax-tasks.json && python3 -I tools/generate.py /tmp/aquax-tasks.json .
-```
+Until 2026-12-02 the repo had a generated script for every case (808 Maestro flows, 91 Playwright spec files, of
+which 20 flows and 145 tests were finished). On 2026-12-03 they were removed: an agent runs each case, and only the
+repeated steps stay as scripts. The old scripts are in git history (commit before branch `qa/helpers-only`).

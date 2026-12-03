@@ -19,6 +19,8 @@ case has a result. ภาษาไทย: ดูสรุปท้ายไฟ�
 ```bash
 git clone https://github.com/yveszangpat/AquaX-Testing.git && cd AquaX-Testing
 cp /path/from/lead/aquax-accounts.local.env .      # or: cp .env.example aquax-accounts.local.env and fill it in
+./start.sh                                          # Mac: installs what is missing, opens the iOS Simulator
+                                                    # Windows: double-click start.cmd (Android emulator)
 claude                                              # start Claude Code in this folder
 ```
 
@@ -27,7 +29,7 @@ Then tell the agent, in your own words (Thai, English or Vietnamese all work):
 1. **"Set up this machine for web, API and Android"** → `tools/setup.sh` (and `setup.sh apk <file>` for the APK).
 2. **"Check the machine"** → `tools/preflight.sh`; give the agent whatever it lists as missing.
 3. **"Run the whole round for <your tasks>, data-changing cases allowed / not allowed, pack label round1-tester-a"**
-   → skill `test-round-run`. It runs the scripts, then the remaining cases by hand, and keeps going over several
+   → skill `test-round-run`. It runs every case by hand (only login / app start / test data are scripted), and keeps going over several
    sessions; say **"continue the round"** in a new session.
 4. When it asks: upload the evidence zip from `evidence-packs/` to the team folder and give it the link.
 5. **"Open the pull request with the results"** → branch `qa/results-<label>`, text results only.

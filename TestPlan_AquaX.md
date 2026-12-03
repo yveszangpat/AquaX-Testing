@@ -399,7 +399,7 @@ The agent loads `aquax-accounts.local.env` before each task and reads accounts o
 | MANAGER, Hỗ trợ viên (app) | `AQX_MANAGER_EMAIL`, `AQX_MANAGER_PASSWORD` | U1, S1 |
 | TECHNICIAN, Kỹ thuật tại hồ (app) | `AQX_TECHNICIAN_EMAIL`, `AQX_TECHNICIAN_PASSWORD` | T1 |
 
-App tasks are run by following the **How to test** steps in each task file (Maestro on the iOS Simulator). The automated scripts are in this folder (Maestro `maestro/run.sh`, Playwright `playwright/`, pre-run check `tools/preflight.sh`). As of 2026-12-01 only TC-SM-01 and TC-SM-07 are ready for a pilot run; every other script is a generated draft that fails with "NOT AUTOMATED YET" until written, so those cases are still run by hand. Cases that change data use dedicated test accounts only (RSK-010).
+App tasks are run by following the **How to test** steps in each task file (Maestro on the iOS Simulator). The AI agent runs every case by hand (no per-case scripts since 2026-12-03); reusable steps are in `maestro/step.sh`, `tools/agent-login.sh` and `playwright/support/`, pre-run check `tools/preflight.sh`. As of 2026-12-01 only TC-SM-01 and TC-SM-07 are ready for a pilot run; every other script is a generated draft that fails with "NOT AUTOMATED YET" until written, so those cases are still run by hand. Cases that change data use dedicated test accounts only (RSK-010).
 
 Open items before the first run (owner: PM / BA / Dev, due 2026-12-02):
 

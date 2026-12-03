@@ -26,5 +26,5 @@ Not stable, never use: React ids like `_r_d_`, Ant Design / Tailwind class names
 lists that change. Language: the UI is Vietnamese by default and nothing is stored in localStorage
 (`<html lang="en">` is the page default, not the UI language).
 
-**No hook for a step?** Then the case is not scripted: `python3 -I tools/route-to-agent.py <case> --reason "…"`
-and the AI agent runs it (skill test-report-run). See `.claude/skills/selector-calibrate`.
+**No hook for a step?** Use role / label / text in the browser; the agent runs every case by hand (skill
+`test-report-run`). Hooks here are for the reusable steps and Page Objects only.

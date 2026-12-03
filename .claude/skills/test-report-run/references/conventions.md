@@ -10,7 +10,7 @@
 | **N/A** | The BA confirmed the case is out of scope. Name the answer (Q-xx, date). |
 
 Task verdict: FAIL if any case FAIL, else BLOCKED if any BLOCKED, else PASS when every case is PASS or N/A, else
-INCOMPLETE (cases still NOT RUN / NOT AUTOMATED / MANUAL). P0: 100 % PASS unless the team accepts the risk in
+INCOMPLETE (cases still AGENT RUN / MANUAL, or NOT RUN / NOT AUTOMATED in old reports). P0: 100 % PASS unless the team accepts the risk in
 writing; P1: ≥ 95 % PASS with no Critical or High bug among the failures (§7.2).
 
 ## Bug IDs (same scheme as the chat_voi_document reference repo)
