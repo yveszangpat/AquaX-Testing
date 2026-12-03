@@ -32,25 +32,28 @@ lock_down() {
   fi
 }
 
-# Write KEY=VALUE pairs. Values come in through the environment (MAKE_ENV_PAIRS, NUL-separated), never argv, so they
-# do not show up in the process list. A commented "# KEY=" line from the template is filled in place.
+# Write KEY=VALUE pairs. Values come in through the environment (MAKE_ENV_PAIRS, one pair per line; bash strings cannot
+# hold NUL), never argv, so they do not show up in the process list. A commented "# KEY=" line from the template is
+# filled in place; when a key appears more than once, the last line (the one every reader uses) is set, the others go.
 write_pairs() {
   MAKE_ENV_FILE="$ENV_FILE" python3 -I - <<'PY'
 import os, re
 path = os.environ["MAKE_ENV_FILE"]
-pairs = [p for p in os.environ.get("MAKE_ENV_PAIRS", "").split("\0") if p]
+pairs = [p for p in os.environ.get("MAKE_ENV_PAIRS", "").split("\n") if p]
 lines = open(path, encoding="utf-8").read().split("\n")
 for pair in pairs:
     key, val = pair.split("=", 1)
-    if "\n" in val or "\r" in val:
+    if "\r" in val:
         raise SystemExit(f"[ERROR] {key}: value has a line break")
     if val and (val[0] in "'\"" or val[-1] in "'\""):
         val = f"'{val}'"                      # every reader strips one pair of outer quotes
     new = f"{key}={val}"
-    for i, line in enumerate(lines):
-        if re.match(rf"^\s*(#\s*)?{re.escape(key)}=", line):
-            lines[i] = new
-            break
+    hits = [i for i, l in enumerate(lines) if re.match(rf"^\s*(#\s*)?{re.escape(key)}\s*=", l)]
+    if hits:
+        lines[hits[-1]] = new
+        for i in reversed(hits[:-1]):
+            if not lines[i].lstrip().startswith("#"):
+                del lines[i]
     else:
         if lines and lines[-1] == "":
             lines.insert(len(lines) - 1, new)
@@ -169,7 +172,8 @@ case "${1:-new}" in
         && die "${BASH_REMATCH[1]}: logins go through './tools/make-env.sh accounts' (typed by the tester), not set"
       is_locked "${BASH_REMATCH[1]}" \
         && die "${BASH_REMATCH[1]} is locked: the QA lead changes it in .env.example (git), then ./tools/make-env.sh sync"
-      pairs+="$a"$'\0'
+      [[ "$a" != *$'\n'* && "$a" != *$'\r'* ]] || die "${BASH_REMATCH[1]}: value has a line break"
+      pairs+="$a"$'\n'
       info "set ${BASH_REMATCH[1]}"
     done
     MAKE_ENV_PAIRS="$pairs" write_pairs; lock_down
@@ -182,10 +186,10 @@ case "${1:-new}" in
     echo "Type the Dev / UAT test account for each code. Nothing is shown; press Enter to keep the current value."
     for c in "${codes[@]}"; do
       p="$(role_of "$c")"
-      read -rs -p "  $c email:    " e; echo
-      read -rs -p "  $c password: " w; echo
-      [[ -n "$e" ]] && pairs+="AQX_${p}_EMAIL=$e"$'\0'
-      [[ -n "$w" ]] && pairs+="AQX_${p}_PASSWORD=$w"$'\0'
+      read -rs -p "  $c email:    " e || die "input ended: nothing saved"; echo
+      read -rs -p "  $c password: " w || die "input ended: nothing saved"; echo
+      [[ -n "$e" ]] && pairs+="AQX_${p}_EMAIL=$e"$'\n'
+      [[ -n "$w" ]] && pairs+="AQX_${p}_PASSWORD=$w"$'\n'
       printf '  %s: %s\n' "$c" "$([[ -n "$e$w" ]] && echo saved || echo unchanged)"
     done
     MAKE_ENV_PAIRS="$pairs" write_pairs; unset e w pairs; sync_locked; lock_down
