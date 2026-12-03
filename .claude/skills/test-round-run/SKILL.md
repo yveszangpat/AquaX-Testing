@@ -25,9 +25,10 @@ tasks done / open, cases with a result / open. Continue with the first step that
 ## Step 1 — machine ready (once per machine)
 
 0. Env file first: no `aquax-accounts.local.env` → `./tools/make-env.sh` (or `from <file>` from the QA lead); file
-   exists → `./tools/make-env.sh sync` (locked team values from `.env.example`; never change them). Then ask the tester to type the logins with
-   `./tools/make-env.sh accounts` in their own terminal and wait for "accounts are in" (`./tools/make-env.sh missing`).
-   Never ask for a password in the chat. Then ask for the iOS Simulator build (`.app` from `-sdk iphonesimulator`,
+   exists → `./tools/make-env.sh sync` (locked team values from `.env.example`; never change them). Then ask the tester for the 4 test
+   accounts: typed in the chat (`CODE email password` per line → `./tools/make-env.sh login <<'EOF' … EOF`, never
+   repeat them) or with `./tools/make-env.sh accounts` in their own terminal ("accounts are in"). Check with
+   `./tools/make-env.sh missing`. Then ask for the iOS Simulator build (`.app` from `-sdk iphonesimulator`,
    or `.zip` / `.tar.gz`) and run `./tools/setup.sh ios-app <file>`; an existing one: `./tools/setup.sh ios-app`.
    On a PC (Windows): the `.apk` instead (`.zip` ok, `.aab` refused) with `start.cmd apk <file>`, then `start.cmd`.
 1. `./tools/preflight.sh`. For each `[MISS]`:

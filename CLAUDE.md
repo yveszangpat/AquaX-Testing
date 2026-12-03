@@ -53,9 +53,19 @@ user has a file from the QA lead). Every key with a value in `.env.example` (env
 `AQX_BUILD`, `AQX_DATA_*`) is **locked**: `make-env.sh` writes the team value and `set` refuses it. Do not change a
 locked value; if it is wrong, tell the user that the QA lead changes `.env.example` in git, then run
 `./tools/make-env.sh sync`. Run `sync` at the start of every round. `set` is only for keys left empty in the template
-(e.g. `AQX_ANDROID_APK`). Never ask for, type or write a login: tell the user to run `./tools/make-env.sh accounts` (default Admin O1 T1 U1; extra codes O2 T2 … from the BA)
-in their own terminal, then wait for "accounts are in" and check with `./tools/make-env.sh missing` (key names only).
-If the user pastes a password in the chat anyway, do not repeat it or write it; ask them to use `accounts`.
+(e.g. `AQX_ANDROID_APK`). **Logins (decided by the QA user on 2026-12-03):** ask the tester for the 4 test accounts (Admin O1 T1 U1; extra
+codes O2 T2 … from the BA). Offer both ways: type them in the chat, or `./tools/make-env.sh accounts` in their own
+terminal (more private). When the tester types them in the chat, write them at once with
+```bash
+./tools/make-env.sh login <<'EOF'
+Admin <email> <password>
+O1 <email> <password>
+EOF
+```
+(quoted `'EOF'`, values on stdin, never as arguments of another command). Then never repeat, quote, summarise or
+mask-and-show a password or login email in the chat, a file, a report or a commit; say only "Admin: saved".
+Dev/UAT test accounts only: if the tester gives what looks like a production or personal account, do not write it
+and say why. Check with `./tools/make-env.sh missing` (key names only). The terminal way ends with "accounts are in".
 **Then the iOS build:** right after the accounts are in, ask the tester for the Simulator build from Dev (`.app` made
 with `-sdk iphonesimulator`, or a `.zip` / `.tar.gz` with one) and run `./tools/setup.sh ios-app <file>`: it checks
 platform, bundle ID and version and puts it at the locked `AQX_IOS_APP`. An `.ipa` or a real-iPhone build is refused:

@@ -1,13 +1,17 @@
 #!/usr/bin/env bash
 # Create and fill aquax-accounts.local.env: the first step on a new machine, before start.sh, setup or any run.
-# The agent runs everything except `accounts`; the tester types the logins in their own terminal (hidden input), so
-# no email or password ever passes through the chat. The file is git-ignored and made readable by you only.
+# The tester gives the logins one of two ways: types them in the chat and the agent writes them with `login` (values
+# go in on stdin, never shown again), or types them in a terminal with `accounts` (hidden input, never in the chat).
+# The file is git-ignored and made readable by you only.
 #
 #   ./tools/make-env.sh                      create it from .env.example (keeps an existing file), then list what is empty
 #   ./tools/make-env.sh from FILE            create it from the file the QA lead sent (never overwrites)
 #   ./tools/make-env.sh set KEY=VALUE …      fill non-secret values (build path, build number, farm / pond names …)
 #   ./tools/make-env.sh accounts [CODE …]    TESTER ONLY, in a terminal: type email + password (hidden) per account;
 #                                            default Admin O1 T1 U1; extra codes: O2 T2 T3 U2 U3 U4 U5 S2 S3 S4
+#   ./tools/make-env.sh login <<'EOF'        AGENT, logins the tester typed in the chat: one line per account,
+#   Admin <email> <password>                 "CODE EMAIL PASSWORD" (CODE: Admin O1 T1 U1 or OWNER, MANAGER …).
+#   EOF                                      Quoted 'EOF' so $ and ` stay as typed. Prints only "Admin: saved".
 #   ./tools/make-env.sh missing              which keys are still empty (names only, never values)
 #   After the accounts: Mac → ./tools/setup.sh ios-app <file>; PC (Windows) → start.cmd apk <file>.
 #   ./tools/make-env.sh sync                 put the LOCKED values back from .env.example (after a git pull)
@@ -45,8 +49,13 @@ for pair in pairs:
     key, val = pair.split("=", 1)
     if "\r" in val:
         raise SystemExit(f"[ERROR] {key}: value has a line break")
-    if val and (val[0] in "'\"" or val[-1] in "'\""):
-        val = f"'{val}'"                      # every reader strips one pair of outer quotes
+    # Bash scripts `source` this file: a space, $, `, quote, # … would break it. Single quotes keep the value as typed;
+    # every reader (env.ts, make-env, start.ps1) strips one pair of outer quotes.
+    if re.search(r"[\s$`\\\"'!;&|<>()*?\[\]{}~#]", val):
+        if "'" in val:
+            raise SystemExit(f"[ERROR] {key}: a value with a ' and other special characters cannot be stored safely; "
+                             "ask the QA lead for another test password")
+        val = f"'{val}'"
     new = f"{key}={val}"
     hits = [i for i, l in enumerate(lines) if re.match(rf"^\s*(#\s*)?{re.escape(key)}\s*=", l)]
     if hits:
@@ -115,9 +124,9 @@ next_build() {
 role_of() {  # data code -> env prefix
   case "$1" in
     Admin|ADMIN|admin) echo ADMIN ;;
-    O1) echo OWNER ;;
-    T1) echo TECHNICIAN ;;
-    U1|S1) echo MANAGER ;;
+    O1|OWNER|owner) echo OWNER ;;
+    T1|TECHNICIAN|technician) echo TECHNICIAN ;;
+    U1|S1|MANAGER|manager) echo MANAGER ;;
     O2|T2|T3|U2|U3|U4|U5|S2|S3|S4) echo "$1" ;;
     *) die "Unknown data code '$1' (Admin O1 T1 U1 O2 T2 T3 U2 U3 U4 U5 S2 S3 S4)" ;;
   esac
@@ -128,7 +137,7 @@ missing() {
   local k empty=0 group
   for group in \
     "Every run:AQX_WEB_URL AQX_API_BASE AQX_BUILD" \
-    "Accounts (tester runs ./tools/make-env.sh accounts):AQX_ADMIN_EMAIL AQX_ADMIN_PASSWORD AQX_OWNER_EMAIL AQX_OWNER_PASSWORD AQX_TECHNICIAN_EMAIL AQX_TECHNICIAN_PASSWORD AQX_MANAGER_EMAIL AQX_MANAGER_PASSWORD" \
+    "Accounts (chat → login, or terminal → accounts):AQX_ADMIN_EMAIL AQX_ADMIN_PASSWORD AQX_OWNER_EMAIL AQX_OWNER_PASSWORD AQX_TECHNICIAN_EMAIL AQX_TECHNICIAN_PASSWORD AQX_MANAGER_EMAIL AQX_MANAGER_PASSWORD" \
     "iOS app:AQX_IOS_APP AQX_IOS_BUNDLE_ID" \
     "Android app:AQX_ANDROID_APK" \
     "Test data (smoke / data-changing cases):AQX_DATA_FARM_NAME AQX_DATA_POND_NAME AQX_DATA_POND_NO_CROP AQX_DATA_ASSIGNED_INCIDENT"; do
@@ -196,10 +205,31 @@ case "${1:-new}" in
     info "done. Tell the agent: \"accounts are in\" (it checks with ./tools/make-env.sh missing)."
     next_build
     ;;
+  login)
+    # For the agent: the tester typed the logins in the chat. Read "CODE EMAIL PASSWORD" lines from stdin (not argv,
+    # so nothing shows in the process list); never print a value.
+    [[ -f "$ENV_FILE" ]] || die "no env file yet: ./tools/make-env.sh"
+    [[ -t 0 ]] && die "usage: ./tools/make-env.sh login <<'EOF'  (one line per account: CODE EMAIL PASSWORD)  EOF"
+    pairs=""; n=0
+    while IFS= read -r line || [[ -n "$line" ]]; do
+      line="${line%$'\r'}"
+      [[ -z "${line//[[:space:]]/}" || "$line" =~ ^[[:space:]]*# ]] && continue
+      read -r c e w <<<"$line"
+      [[ -n "${c:-}" && -n "${e:-}" && -n "${w:-}" ]] || die "line $((n + 1)): want CODE EMAIL PASSWORD (nothing saved)"
+      [[ "$e" == *@*.* ]] || die "line $((n + 1)) ($c): the second word is not an email address (nothing saved)"
+      p="$(role_of "$c")"
+      pairs+="AQX_${p}_EMAIL=$e"$'\n'"AQX_${p}_PASSWORD=$w"$'\n'
+      printf '  %s: saved\n' "$c"; n=$((n + 1))
+    done
+    [[ $n -gt 0 ]] || die "no account lines on stdin (nothing saved)"
+    MAKE_ENV_PAIRS="$pairs" write_pairs; unset line c e w pairs; sync_locked; lock_down
+    info "$n account(s) written. Do not repeat them in the chat; check with ./tools/make-env.sh missing."
+    next_build
+    ;;
   missing) sync_locked; missing ;;
   sync)
     [[ -f "$ENV_FILE" ]] || die "no env file yet: ./tools/make-env.sh"
     sync_locked; lock_down; info "locked values match .env.example"
     ;;
-  *) sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+  *) sed -n '2,23p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac

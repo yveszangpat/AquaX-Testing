@@ -62,6 +62,9 @@ Ask the AI agent "สร้างไฟล์ env" (create the env file), or run
 ./tools/make-env.sh                        # creates aquax-accounts.local.env from .env.example, lists empty keys
 ./tools/make-env.sh from <file>            # or start from the file the QA lead sent
 ./tools/make-env.sh accounts               # the ONLY thing a tester fills in: logins, typed in a terminal (hidden)
+./tools/make-env.sh login <<'EOF'          # or the agent writes the logins the tester typed in the chat
+Admin <email> <password>                   #   one line per account: CODE EMAIL PASSWORD (Dev/UAT test accounts only)
+EOF
 ./tools/make-env.sh missing                # what is still empty (names only)
 ./tools/make-env.sh sync                   # put the locked team values back (after a git pull)
 ./tools/setup.sh ios-app <file>            # Mac: then the iOS Simulator build from Dev (.app / .zip / .tar.gz, -sdk iphonesimulator)
@@ -72,7 +75,8 @@ Everything else is **locked**: every key with a value in `.env.example` (environ
 test data names) is the team value set by the QA lead in git. `make-env.sh` copies it into each tester's file and
 puts it back if it is changed; `set` refuses it. `set` is only for keys left empty in the template (e.g. the APK path).
 
-- Passwords: ask the team in private. Never post them in a group chat or commit them.
+- Passwords: ask the team in private. Never post them in a group chat or commit them. Typing the test-account
+  logins in your own chat with the AI agent is allowed (Dev/UAT only); the agent writes them with `make-env.sh login`.
 - `AQX_IOS_APP`: path to the Simulator build (`.app` or `.zip`) on your own machine. Get the build from Dev; it is not in git.
 - `AQX_ANDROID_APK` (Android only): path to the `.apk` from Dev (an `.aab` does not install on an emulator).
 - `AQX_API_BASE`, `AQX_BUILD`, `AQX_DATA_*`: same values as the rest of the team.

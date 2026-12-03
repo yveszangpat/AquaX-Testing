@@ -32,13 +32,24 @@ Nothing runs without `aquax-accounts.local.env`, so this comes before `start.sh`
    the build from Dev there), build number and test data names come from `.env.example`, set by the QA lead in git.
    `make-env.sh` writes them into your file and puts them back if they are changed; nobody fills them in by hand.
    After a `git pull` with new team values, tell the agent "sync the env file" (`./tools/make-env.sh sync`).
-3. **You** type only the test accounts (Admin, O1, T1, U1), in your own terminal (not in the chat):
-   ```bash
-   ./tools/make-env.sh accounts              # Admin, O1, T1, U1 — hidden input, Enter keeps the current value
-   ./tools/make-env.sh accounts O2 T2 U2     # extra accounts when the BA gives them (Q-19)
-   ```
-4. Tell the agent **"accounts are in"**. It checks with `./tools/make-env.sh missing` (names only) and tells you
-   what is still empty and who can give it.
+3. **You** give only the test accounts (Admin, O1, T1, U1). Two ways, pick one:
+   - **In the chat (easiest):** type one line per account, `CODE email password`, for example
+     ```text
+     Admin <admin email> <password>
+     O1 <owner email> <password>
+     T1 <technician email> <password>
+     U1 <assistant email> <password>
+     ```
+     The agent writes them into the env file with `./tools/make-env.sh login` and never shows them again.
+     Dev/UAT test accounts only. The chat is kept by the AI service and in your chat history, so never give a
+     production or personal password this way.
+   - **In your own terminal (more private, nothing in the chat):**
+     ```bash
+     ./tools/make-env.sh accounts              # Admin, O1, T1, U1 — hidden input, Enter keeps the current value
+     ./tools/make-env.sh accounts O2 T2 U2     # extra accounts when the BA gives them (Q-19)
+     ```
+4. Tell the agent **"accounts are in"** (not needed after the chat way). It checks with `./tools/make-env.sh
+   missing` (names only) and tells you what is still empty and who can give it.
 5. **Next, the iOS build:** give the agent the Simulator build from Dev — the `.app` made with
    `-sdk iphonesimulator` (or a `.zip` / `.tar.gz` holding it). Tell it the file path, e.g. "the build is
    `~/Downloads/AquaX-1.0.1.zip`", or run it yourself:
@@ -80,7 +91,8 @@ pushing, and adding bugs to the team Bugs List.
 ## Rules that matter for you
 
 - Dev/UAT only, never production. Never the App Store demo accounts.
-- Never paste a password, token or OTP into the chat; the agent reads the env file itself.
+- Test-account logins may be typed in the chat for the env file (step 0); nothing else: no production or personal
+  password, no token, no OTP. The agent never repeats a password.
 - Screenshots and videos never go into git (the repository is public): they go into the evidence pack.
 - One person runs the data-changing cases of a task at a time (they share the Dev data).
 
@@ -97,7 +109,9 @@ read `AGENTS.md`, which points to the same files: ask them to follow
 3. **ขั้นแรกสุด:** สั่ง AI ว่า "สร้างไฟล์ env" AI จะสร้างไฟล์จากแม่แบบ แล้วบอกว่ายังขาดช่องไหน
    ผู้เทสไม่ต้องกรอกค่าอื่น ค่าอื่นทั้งหมดถูกล็อกเป็นค่าของทีม (หัวหน้า QA แก้ใน `.env.example` เท่านั้น)
    ผู้เทส **พิมพ์แค่อีเมลและรหัสผ่านของบัญชีทดสอบ 4 บทบาท** ในเทอร์มินัลด้วย `./tools/make-env.sh accounts` (ตัวอักษรไม่โชว์บนจอ)
-   แล้วบอก AI ว่า "กรอกบัญชีแล้ว" ให้ AI เช็กว่าครบไหม ห้ามพิมพ์รหัสผ่านในแชต
+   แล้วบอก AI ว่า "กรอกบัญชีแล้ว" ให้ AI เช็กว่าครบไหม
+   **หรือพิมพ์บัญชีในแชตก็ได้** บรรทัดละบัญชี รูปแบบ `รหัส อีเมล รหัสผ่าน` เช่น `Admin <อีเมล> <รหัสผ่าน>` แล้ว AI จะเขียนลงไฟล์ env
+   ด้วย `./tools/make-env.sh login` และไม่พิมพ์รหัสผ่านซ้ำให้เห็น ใช้ได้เฉพาะบัญชีทดสอบ Dev/UAT ห้ามใช้รหัสผ่านจริงหรือ production
    **ต่อด้วยไฟล์แอป iOS:** ขอไฟล์ `.app` ที่ build ด้วย `-sdk iphonesimulator` จาก Dev (หรือ `.zip` / `.tar.gz` ที่มี `.app` อยู่ข้างใน)
    แล้วบอก AI ว่าไฟล์อยู่ไหน AI จะรัน `./tools/setup.sh ios-app <ไฟล์>` เพื่อเช็กว่าเป็นไฟล์สำหรับ Simulator และวางไว้ที่
    `~/Downloads/AquaX.app` ให้ ถ้าเป็น `.ipa` หรือ build สำหรับ iPhone จริง ระบบจะไม่รับ ต้องขอไฟล์ใหม่จาก Dev
@@ -106,4 +120,4 @@ read `AGENTS.md`, which points to the same files: ask them to follow
    และกรอก `AQX_ANDROID_APK` ให้ จากนั้นรัน `start.cmd` เพื่อเปิด emulator และติดตั้งแอป
 4. สั่ง AI: "ติดตั้งเครื่องมือ" → "เช็คเครื่อง" → "รันเทสทั้งรอบสำหรับ task ของฉัน" (ถ้าหลุด session ให้สั่ง "ทำรอบเดิมต่อ")
 5. อัปโหลดไฟล์ zip หลักฐานไปที่โฟลเดอร์ทีม ส่งลิงก์ให้ AI แล้วสั่งเปิด PR ผลเทส
-6. ห้ามส่งรหัสผ่านในแชต ห้ามเอาภาพ/วิดีโอเข้า git รันบน Dev/UAT เท่านั้น
+6. ในแชตพิมพ์ได้แค่บัญชีทดสอบ Dev/UAT ตอนสร้างไฟล์ env ห้ามส่งรหัสผ่านอื่น token หรือ OTP ห้ามเอาภาพ/วิดีโอเข้า git รันบน Dev/UAT เท่านั้น
