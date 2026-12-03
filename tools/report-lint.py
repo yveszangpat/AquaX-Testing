@@ -8,13 +8,13 @@ usage:
   python3 -I tools/report-lint.py --all --catalog --json  # JSON for the summary; tasks with no folder get verdict MISSING
   python3 -I tools/report-lint.py --android TT-SMOKE      # the Android emulator folder test-reports/android/TT-SMOKE
   python3 -I tools/report-lint.py --all --text-only        # after git pull: only the text results are in git, the
-                                                           # screenshots / videos are in an evidence pack (README §8)
+                                                           # screenshots / videos not in this checkout (README §8)
 
 Exit code 0 when no ERROR, 1 otherwise. Reads only; never changes a report. Secret values found are never printed.
 """
 from __future__ import annotations
 
-import argparse, glob, json, os, re, sys, zipfile
+import argparse, glob, json, os, re, shutil, subprocess, sys, zipfile
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.abspath(os.environ.get("AQX_ROOT") or (
@@ -29,7 +29,7 @@ TEXT_EXT = (".md", ".json", ".xml", ".log", ".txt", ".csv", ".yaml", ".yml", ".h
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)\)")
 JWT_RE = re.compile(r"eyJ[\w-]{8,}\.[\w-]{8,}\.[\w-]{8,}")
 BEARER_RE = re.compile(r"Bearer\s+(?!\*\*\*)[\w.-]{12,}")
-TEXT_ONLY = False  # --text-only: media are in an evidence pack, not in this checkout
+TEXT_ONLY = False  # --text-only: the media are not in this checkout
 MEDIA_DIRS = ("screenshots/", "video/", "attachments/", "maestro/", "test-data/")
 VAGUE = {"ok", "works", "as expected", "normal", "đúng", "pass", "passed", "fine", "same as expected"}
 
@@ -260,7 +260,7 @@ def check(task, platform="ios"):
     for s in shots:
         n = os.path.basename(s)
         if f"screenshots/{n}" not in text:
-            R.warn(f"screenshot not embedded in the report: screenshots/{n}")
+            R.warn(f"screenshot not linked in the report: screenshots/{n}")
         if named and n not in named and not re.match(r"\d{2}[a-z]-", n):
             R.warn(f"screenshot name not in the task's Cases table: {n} (extra shots: add a letter, e.g. 03b-…)")
 
@@ -270,6 +270,27 @@ def check(task, platform="ios"):
     if ran and not vids and not TEXT_ONLY:
         (R.err if info["video_required"] else R.warn)(
             "no video in video/" + (" (required: task has P0 / smoke / integration cases)" if info["video_required"] else ""))
+
+    # ---- videos not made small yet (tools/shrink-media.sh tags its output)
+    if not TEXT_ONLY and shutil.which("ffprobe"):
+        for v in glob.glob(os.path.join(folder, "video", "*")):
+            try:
+                tag = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format_tags=comment", "-of",
+                                      "default=nw=1:nk=1", v], capture_output=True, text=True, timeout=20).stdout
+            except (OSError, subprocess.SubprocessError):
+                continue
+            if "aquax-shrunk" not in tag:
+                R.warn(f"{R.rel(v)} is not made small yet: ./tools/shrink-media.sh {task} before the commit (README §8)")
+
+    # ---- size: GitHub refuses a file over 100 MB (the media go into git, README §8)
+    for dp, dn, fn in os.walk(folder):
+        for n in fn:
+            p = os.path.join(dp, n)
+            mb = os.path.getsize(p) / 1_000_000
+            if mb > 95:
+                R.err(f"{R.rel(p)} is {mb:.0f} MB: GitHub refuses files over 100 MB (split the video, README §8)")
+            elif mb > 50:
+                R.warn(f"{R.rel(p)} is {mb:.0f} MB: keep media under 50 MB (README §8)")
 
     # ---- residue and secrets
     for name in os.listdir(folder):
@@ -309,6 +330,8 @@ def check(task, platform="ios"):
                     R.err(f"agent-results.json: {c.get('case')} status {st} is not PASS/FAIL/BLOCKED/N/A")
                 if st in ("PASS", "FAIL") and not c.get("actual"):
                     R.err(f"agent-results.json: {c.get('case')} {st} without 'actual' (what was observed)")
+                if st in ("PASS", "FAIL") and not c.get("steps"):
+                    R.warn(f"agent-results.json: {c.get('case')} {st} without 'steps' (the report's step table stays 'not recorded')")
             for b in data.get("bugs", []):
                 if not b.get("bugs_list_id") and str(b.get("id", "")).startswith("BUG-"):
                     R.warn(f"bug {b.get('id')} is not in the team Bugs List yet (bugs_list_id empty)")
@@ -327,7 +350,7 @@ def check(task, platform="ios"):
             if len(r) == len(h) and any(r):
                 g = lambda n: plain(r[ci[n]]) if n in ci else ""
                 R.bugs.append(dict(id=g("Bug ID") or g("Bug ID (Bugs List)"), bugs_list_id=g("Bugs List"), case=g("Case"),
-                                   summary=g("Summary")[:200], severity=g("Severity")))
+                                   summary=(g("Description") or g("Summary"))[:200], severity=g("Severity")))
     return R
 
 
@@ -369,7 +392,7 @@ def main():
     ap.add_argument("--catalog", action="store_true", help="with --all: add tasks that have no folder yet (verdict MISSING)")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--text-only", action="store_true",
-                    help="skip the checks of screenshots / video / attachments (they are in an evidence pack, README §8)")
+                    help="skip the checks of screenshots / video / attachments (when they are not in this checkout)")
     a = ap.parse_args()
     global TEXT_ONLY
     TEXT_ONLY = a.text_only

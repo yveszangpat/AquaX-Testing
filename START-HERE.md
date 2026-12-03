@@ -11,12 +11,13 @@ case has a result. ภาษาไทย: ดูสรุปท้ายไฟ�
 | A tester code for your packs and branches, e.g. `tester-a` (not your name) | QA lead | — |
 | iOS Simulator build (`.app` / `.zip`) + a Mac with Xcode | Dev | iOS cases end BLOCKED |
 | Android `.apk` (not `.aab`) | Dev | Android cases end BLOCKED |
-| Access to the team's private evidence folder | QA lead | results cannot be handed back |
+| Access to this private GitHub repository (the QA lead invites your GitHub account) and `gh auth login` on your machine | QA lead | no clone, no pull request |
 | Which round and which tasks are yours | QA lead | two testers change the same Dev data |
 
 ## Steps — you give 2 things, the agent does the rest
 
 ```bash
+gh auth login                                       # once: the repository is private (you must be invited)
 git clone https://github.com/yveszangpat/AquaX-Testing.git && cd AquaX-Testing
 claude                                              # start Claude Code in this folder, then type anything, e.g. "start"
 ```
@@ -32,7 +33,7 @@ and follow `CLAUDE.md`".
 | 3 | **you** | Give the build file when asked: **Mac** → the iOS Simulator `.app` from Dev (made with `-sdk iphonesimulator`, or a `.zip` / `.tar.gz` with one; an `.ipa` is refused). **PC (Windows)** → the `.apk` (or a `.zip` with one; an `.aab` is refused). Just tell the agent the file path |
 | 4 | agent | `./tools/first-run.sh prepare`: installs what is missing (Homebrew, Java, Maestro, Playwright, Simulator / Android emulator), installs the build, checks the machine, saves the web logins. No questions |
 | 5 | agent | Runs the whole round (skill `test-round-run`): every case by hand until each has a result, over several sessions — in a new session type "continue" |
-| 6 | **you** | At the end: upload the evidence zip from `evidence-packs/` to the team folder and give the agent the link; say "yes" to push the results and open the pull request |
+| 6 | agent | At the end: pushes the results branch with the reports, screenshots and videos and opens the pull request; the QA lead reviews and merges |
 
 **The accounts (step 2), pick one way:**
 - **In the chat (easiest):** one line per account, `CODE email password`:
@@ -65,7 +66,8 @@ when you ask.
 - Dev/UAT only, never production. Never the App Store demo accounts.
 - Test-account logins may be typed in the chat for the env file (step 0); nothing else: no production or personal
   password, no token, no OTP. The agent never repeats a password.
-- Screenshots and videos never go into git (the repository is public): they go into the evidence pack.
+- The repository is private: reports, screenshots and videos go into git with the pull request. Still no password,
+  token, OTP or login email in any of them.
 - One person runs the data-changing cases of a task at a time (they share the Dev data).
 
 ## Other AI tools
@@ -77,7 +79,7 @@ Cursor, Gemini…) read `AGENTS.md`, which points to the same files: they run `.
 ## สรุปภาษาไทย
 
 1. ขอจากทีมก่อน: บัญชีทดสอบ 4 บทบาท (หรือไฟล์ `aquax-accounts.local.env` ที่กรอกแล้ว), ไฟล์แอปจาก Dev
-   (Mac: `.app` สำหรับ Simulator / PC: `.apk`) และสิทธิ์เข้าโฟลเดอร์เก็บหลักฐานของทีม
+   (Mac: `.app` สำหรับ Simulator / PC: `.apk`) และสิทธิ์เข้ารีโป GitHub (รีโปเป็น private หัวหน้า QA ต้องเชิญบัญชี GitHub ของผู้เทส แล้วล็อกอินด้วย `gh auth login`)
 2. `git clone` แล้วเปิด Claude Code ในโฟลเดอร์รีโป พิมพ์อะไรก็ได้ เช่น "เริ่ม" (ครั้งแรกกดยอมรับว่าเชื่อถือโฟลเดอร์นี้)
 3. จากนั้น AI ทำเองตามลำดับ ผู้เทสแค่ตอบเมื่อถูกถาม:
    - AI สร้างไฟล์ env ให้เอง ค่าอื่นถูกล็อกเป็นค่าของทีมหมดแล้ว
@@ -90,10 +92,10 @@ Cursor, Gemini…) read `AGENTS.md`, which points to the same files: they run `.
      โดยไม่ถามระหว่างทาง ถ้าหลุด session ให้พิมพ์ "ทำต่อ"
 4. AI จะหยุดถามเฉพาะเมื่อเกิด error ที่ต้องใช้คน เช่น รหัสผ่านเครื่อง Mac, Apple ID / ติดตั้ง Xcode, สิทธิ์ admin ของ Windows
    หรือไฟล์แอปผิดชนิด
-5. ตอนจบรอบ: อัปโหลดไฟล์ zip หลักฐานจาก `evidence-packs/` ไปโฟลเดอร์ทีม ส่งลิงก์ให้ AI แล้วตอบ "ได้" เพื่อให้พุชผลและเปิด PR
-   (รีโปเป็นสาธารณะ จึงถามก่อนพุช 1 ครั้ง) ส่วน Bugs List ของทีม AI ใส่ให้เมื่อสั่งเท่านั้น
+5. ตอนจบรอบ: AI พุชผลเทส พร้อมรูปและวิดีโอขึ้น branch `qa/results-…` แล้วเปิด PR ให้เอง (รีโปเป็น private แล้ว)
+   หัวหน้า QA เป็นคนตรวจและ merge ส่วน Bugs List ของทีม AI ใส่ให้เมื่อสั่งเท่านั้น
 6. ค่าเริ่มต้นที่ AI ใช้: รันทุกอย่างที่เครื่องนี้รันได้, รันเคสที่เปลี่ยนข้อมูลด้วย (บน Dev ด้วยบัญชีทดสอบ), เคสที่ต้องใช้ iPhone จริง
    ปิดเป็น BLOCKED พร้อมเหตุผล ถ้าอยากเปลี่ยน สั่งได้ตลอด เช่น "เทสแค่เว็บ" หรือ "ไม่ต้องรันเคสที่เปลี่ยนข้อมูล"
 7. ไม่ใช้ AI ก็ได้: Mac ดับเบิลคลิก `start.command` (ถามบัญชีและให้ลากไฟล์แอปใส่หน้าต่าง แล้วติดตั้งและเช็กเครื่องให้)
    PC รัน `start.cmd apk <ไฟล์>` ครั้งเดียว แล้วดับเบิลคลิก `start.cmd` (ติดตั้ง Java, Node, Python, Playwright, Maestro, emulator และแอป)
-8. ห้ามส่งรหัสผ่านอื่น token หรือ OTP ในแชต ห้ามเอาภาพ/วิดีโอเข้า git รันบน Dev/UAT เท่านั้น
+8. ห้ามส่งรหัสผ่านอื่น token หรือ OTP ในแชต ภาพ/วิดีโอขึ้น git ได้ (รีโป private) แต่ต้องไม่เห็นรหัสผ่าน token หรืออีเมลล็อกอิน รันบน Dev/UAT เท่านั้น

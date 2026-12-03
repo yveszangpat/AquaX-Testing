@@ -105,7 +105,7 @@ Each case is split into numbered steps, like the example card ST-01. Every step 
 2. Record **one video of the run** (recommended): continuously from before the first case to the end, without cuts with the URL bar showing **https://dev-admin-portal.aquax.vn/dashboard**. web: Playwright `recordVideo` plus a headed-browser screen recording so the URL bar is visible; iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-NFR-PERF.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
 3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
 4. API steps: save request and response (status + body, token masked) as the `.json` named in section 4, in `attachments/`.
-5. Write `test-reports/TT-NFR-PERF/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
+5. Write `test-reports/TT-NFR-PERF/test-report.md` with `tools/write-reports.py` in the layout of section 9 (test-reports/README.md §5): header with the one-line verdict reason, deviations, results per case and per step with screenshot links, overall result, video, bug table, notes. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 6. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 7. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -127,7 +127,7 @@ Every file the task must produce (10 screenshots, 2 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
-| `test-report.md` | verdict, build, environment, 4 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
+| `test-report.md` | verdict with reason, build, environment, deviations, 4 case rows and their step results (expected vs actual vs PASS/FAIL/BLOCKED) with screenshot links, overall result, video, bug table, notes |
 | `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (10 files in total) |
 | `attachments/NN-<case>-<step>.json` | request + response of every API step, token masked |
 | `video/TT-NFR-PERF.mp4` | the whole run, every case, ending on the result summary |
@@ -141,7 +141,7 @@ Every file the task must produce (10 screenshots, 2 attachments, 1 video):
 The task is done when:
 
 - Every case has PASS, FAIL (with bug ID) or BLOCKED (with reason) in `test-reports/TT-NFR-PERF/test-report.md`.
-- Every screenshot listed above exists and is embedded in the report; the video exists.
+- Every screenshot listed above exists and is linked from its step in the report; the video exists.
 - P0 cases: 100 % PASS, or each FAIL accepted in writing by the PM (test plan §7.2).
 - The case results are copied into the RTM (test plan §17.4).
 
@@ -171,24 +171,59 @@ Story and AC text:
 
 Test plan: AQX-TP-001 v2.1, RTM §17 (results copied in §17.4).
 
-## 9. test-report.md template (filled into `test-reports/TT-NFR-PERF/test-report.md`)
+## 9. test-report.md layout (written by tools/write-reports.py into `test-reports/TT-NFR-PERF/test-report.md`)
 
 ```markdown
 # Test Report — TT-NFR-PERF: NFR – performance and delivery time
 
-- **Tester / agent:** … · **Date:** … · **Run:** …
-- **Build:** … · **Environment:** Dev / UAT · **Device / browser:** …
-- **URL tested:** Web (Dev): https://dev-admin-portal.aquax.vn/dashboard · API (Dev): https://dev-api.aquax.vn · iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · Android app: no URL (package `$AQX_ANDROID_PACKAGE` on the Android emulator) · on UAT: the value of `$AQX_WEB_URL` / `$AQX_API_BASE`
+- **Tester / agent:** … · **Date:** … (start–end, machine time) · **Run:** …
+- **Environment:** Dev / UAT · **Build:** … · **Device:** … · OS and tool versions
+- **App URL:** Web (Dev): https://dev-admin-portal.aquax.vn/dashboard · API (Dev): https://dev-api.aquax.vn · iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · Android app: no URL (package `$AQX_ANDROID_PACKAGE` on the Android emulator) · on UAT: the value of `$AQX_WEB_URL` / `$AQX_API_BASE`
 - **Accounts used:** data codes only (see the task file) — no credentials
-- **Verdict:** PASS / FAIL / BLOCKED (PASS … · FAIL … · BLOCKED … of 4)
-- **Video:** video/TT-NFR-PERF.mp4
+- **Verdict:** PASS / FAIL / BLOCKED — <one line: why> (PASS … · FAIL … · BLOCKED … of 4)
 
-| # | Case | Traces to | Expected | Actual | Result | Evidence | Bug ID |
-|---|---|---|---|---|---|---|---|
-| 1 | TC-NFR-01 | … | Dashboard ≤ 3 s (median of 5 runs).… | … | PASS | screenshots/01-nfr-01-open-devtools-network-enable-disable.png<br>attachments/02-nfr-01-record-the-time-from-navigation.json | |
+## Deviations from the preconditions / test data
 
-Bugs found:
+| Item | Required by the task | Actual |
+|---|---|---|
 
-| Bug ID | Case | Description | Severity | Evidence |
-|---|---|---|---|---|
+## Results per case
+
+| # | Case | Expected | Actual | Result | Evidence | Bug ID |
+|---|---|---|---|---|---|---|
+| 1 | TC-NFR-01 | Dashboard ≤ 3 s (median of 5 runs). | … | **PASS** / **FAIL** / **BLOCKED** | [01](screenshots/01-nfr-01-open-devtools-network-enable-disable.png) [02](attachments/02-nfr-01-record-the-time-from-navigation.json) | |
+
+## Step results
+
+### 1. TC-NFR-01 · Performance · P1 → …
+
+Traces to: US-NFR-003, US-WM-001 · AC-03 · NFR-01
+
+| # | Step | Expected | Actual | Result | Screenshot |
+|---|---|---|---|---|---|
+| 1 | Start logged out (app: `./maestro/step.sh launch` (fresh start, logged out); web: a new private window at the login page) for NFR – performance and delivery time. | The login screen shows with no error message. | … | … | [V01](screenshots/01a-V01-start.png) |
+| 2 | Open DevTools > Network, enable Disable cache, log in and open the Dashboard. | Done with no error message; the screen shows the result of this action. | … | … | [01](screenshots/01-nfr-01-open-devtools-network-enable-disable.png) |
+| 3 | Record the time from navigation until the last data request completes (Load/LCP); repeat 5 times. | Dashboard ≤ 3 s (median of 5 runs). | … | … | [02](attachments/02-nfr-01-record-the-time-from-navigation.json) |
+
+(one section per case)
+
+## Overall expected result (task file section 5)
+
+| Criterion | Result |
+|---|---|
+| Every case below meets its *Pass when*; P0 cases 100 % PASS (or each FAIL accepted in writing by the PM, test plan §7.2). | Met / Not met: … |
+| No data outside the account's scope is shown anywhere; no crash, raw error or untranslated text. | Met / Not met: … |
+| A complete `test-report.md` with every screenshot and the video in `test-reports/TT-NFR-PERF/`. | Met / Not met: … |
+
+- **Video:** [video/TT-NFR-PERF.mp4](video/TT-NFR-PERF.mp4) — duration, size, fps — what it covers
+
+## Bugs found
+
+| Bug ID | Case | Description | Severity | Screenshot | Bugs List |
+|---|---|---|---|---|---|
+
+## Notes
+
+- No application code or data was changed to make a case pass.
+- Test data left after the run: …
 ```

@@ -1,7 +1,7 @@
 *.local.env
 .env
-# Test results: the text goes into git (one PR per run), screenshots / video / attachments do not (the repo is
-# public; they go into an evidence pack, tools/pack-evidence.sh). test-reports/README.md §8.
+# Test results go into git with their screenshots, video and API attachments (one PR per run; the repository is
+# private since 2026-12-03, like the team's example report). test-reports/README.md §8. Local-only output stays out.
 test-reports/_*/
 test-reports/*/*
 test-reports/android/*/*
@@ -10,9 +10,16 @@ test-reports/android/*/*
 !test-reports/*/test-report.md
 !test-reports/*/results.json
 !test-reports/*/agent-results.json
+!test-reports/*/screenshots/
+!test-reports/*/video/
+!test-reports/*/attachments/
 !test-reports/android/*/test-report.md
 !test-reports/android/*/results.json
 !test-reports/android/*/agent-results.json
+!test-reports/android/*/screenshots/
+!test-reports/android/*/video/
+!test-reports/android/*/attachments/
+test-reports/**/trace*.zip
 !test-reports/README.md
 !test-reports/EVIDENCE-PACKS.md
 evidence-packs/

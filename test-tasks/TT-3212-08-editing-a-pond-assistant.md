@@ -155,7 +155,7 @@ Each case is split into numbered steps, like the example card ST-01. Every step 
 2. Record a **video of the whole run**: continuously from before the first case to the end, without cuts. iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-3212-08.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
 3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
 4. API steps: save request and response (status + body, token masked) as the `.json` named in section 4, in `attachments/`.
-5. Write `test-reports/TT-3212-08/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
+5. Write `test-reports/TT-3212-08/test-report.md` with `tools/write-reports.py` in the layout of section 9 (test-reports/README.md §5): header with the one-line verdict reason, deviations, results per case and per step with screenshot links, overall result, video, bug table, notes. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 6. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 7. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -176,7 +176,7 @@ Every file the task must produce (22 screenshots, 1 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
-| `test-report.md` | verdict, build, environment, 10 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
+| `test-report.md` | verdict with reason, build, environment, deviations, 10 case rows and their step results (expected vs actual vs PASS/FAIL/BLOCKED) with screenshot links, overall result, video, bug table, notes |
 | `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (22 files in total) |
 | `attachments/NN-<case>-<step>.json` | request + response of every API step, token masked |
 | `video/TT-3212-08.mp4` | the whole run, every case, ending on the result summary |
@@ -190,7 +190,7 @@ Every file the task must produce (22 screenshots, 1 attachments, 1 video):
 The task is done when:
 
 - Every case has PASS, FAIL (with bug ID) or BLOCKED (with reason) in `test-reports/TT-3212-08/test-report.md`.
-- Every screenshot listed above exists and is embedded in the report; the video exists.
+- Every screenshot listed above exists and is linked from its step in the report; the video exists.
 - P0 cases: 100 % PASS, or each FAIL accepted in writing by the PM (test plan §7.2).
 - The case results are copied into the RTM (test plan §17.4).
 
@@ -216,24 +216,58 @@ Story and AC text:
 
 Test plan: AQX-TP-001 v2.1, RTM §17 (results copied in §17.4).
 
-## 9. test-report.md template (filled into `test-reports/TT-3212-08/test-report.md`)
+## 9. test-report.md layout (written by tools/write-reports.py into `test-reports/TT-3212-08/test-report.md`)
 
 ```markdown
 # Test Report — TT-3212-08: #3212 §4.8 Editing a pond assistant
 
-- **Tester / agent:** … · **Date:** … · **Run:** …
-- **Build:** … · **Environment:** Dev / UAT · **Device / browser:** …
-- **URL tested:** iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · Android app: no URL (package `$AQX_ANDROID_PACKAGE` on the Android emulator)
+- **Tester / agent:** … · **Date:** … (start–end, machine time) · **Run:** …
+- **Environment:** Dev / UAT · **Build:** … · **Device:** … · OS and tool versions
+- **App URL:** iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · Android app: no URL (package `$AQX_ANDROID_PACKAGE` on the Android emulator)
 - **Accounts used:** data codes only (see the task file) — no credentials
-- **Verdict:** PASS / FAIL / BLOCKED (PASS … · FAIL … · BLOCKED … of 10)
-- **Video:** video/TT-3212-08.mp4
+- **Verdict:** PASS / FAIL / BLOCKED — <one line: why> (PASS … · FAIL … · BLOCKED … of 10)
 
-| # | Case | Traces to | Expected | Actual | Result | Evidence | Bug ID |
-|---|---|---|---|---|---|---|---|
-| 1 | TC-3212-EDIT-01 | … | Personal info, email, notes, assignments and resend-capable channels are preload… | … | PASS | screenshots/01-edit-01-open-the-edit-form-of.png | |
+## Deviations from the preconditions / test data
 
-Bugs found:
+| Item | Required by the task | Actual |
+|---|---|---|
 
-| Bug ID | Case | Description | Severity | Evidence |
-|---|---|---|---|---|
+## Results per case
+
+| # | Case | Expected | Actual | Result | Evidence | Bug ID |
+|---|---|---|---|---|---|---|
+| 1 | TC-3212-EDIT-01 | Personal info, email, notes, assignments and resend-capable channels are preloaded correctly. | … | **PASS** / **FAIL** / **BLOCKED** | [01](screenshots/01-edit-01-open-the-edit-form-of.png) | |
+
+## Step results
+
+### 1. TC-3212-EDIT-01 · Happy · P1 → …
+
+Traces to: US-AU-004 · AC-02 · FR-01-004
+
+| # | Step | Expected | Actual | Result | Screenshot |
+|---|---|---|---|---|---|
+| 1 | Log in as **S1** (`./tools/agent-login.sh app S1`; skip if already logged in as S1) and go to the screen of #3212 §4.8 Editing a pond assistant. | The screen opens with no error message. | … | … | [V01](screenshots/01a-V01-start.png) |
+| 2 | Open the Edit form of S1. | Personal info, email, notes, assignments and resend-capable channels are preloaded correctly. | … | … | [01](screenshots/01-edit-01-open-the-edit-form-of.png) |
+
+(one section per case)
+
+## Overall expected result (task file section 5)
+
+| Criterion | Result |
+|---|---|
+| Every case below meets its *Pass when*; P0 cases 100 % PASS (or each FAIL accepted in writing by the PM, test plan §7.2). | Met / Not met: … |
+| No data outside the account's scope is shown anywhere; no crash, raw error or untranslated text. | Met / Not met: … |
+| A complete `test-report.md` with every screenshot and the video in `test-reports/TT-3212-08/`. | Met / Not met: … |
+
+- **Video:** [video/TT-3212-08.mp4](video/TT-3212-08.mp4) — duration, size, fps — what it covers
+
+## Bugs found
+
+| Bug ID | Case | Description | Severity | Screenshot | Bugs List |
+|---|---|---|---|---|---|
+
+## Notes
+
+- No application code or data was changed to make a case pass.
+- Test data left after the run: …
 ```

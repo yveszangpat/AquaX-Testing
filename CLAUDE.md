@@ -94,9 +94,9 @@ Answer the tester in their language; keep each question to what is needed.
    (a tester with an iPhone may re-run them later); reusable steps written when many cases repeat them. It keeps
    going over sessions; a new session continues from Step 0.
 
-**The only stops at the end (outside the machine, the tester's call):** uploading the evidence zip to the team's
-private folder (only the tester has access: ask for the link) and one "yes" before pushing the results branch and
-opening the pull request (the repository is public). New rows in the team Bugs List only when the user asks.
+**The end needs no stop:** the repository is private (since 2026-12-03), so the agent pushes the results branch
+`qa/results-<label>` with the reports, screenshots and videos and opens the pull request itself; it never merges
+(the QA lead does). New rows in the team Bugs List only when the user asks.
 
 ## Which skill
 
@@ -124,10 +124,11 @@ Usual order for a task: `test-report-run` → `test-report-check` → at the end
 | `TODO-READY.md` | Checklist (Thai) to make the repo clone-and-run ready, with who does what |
 | `START-HERE.md`, `AGENTS.md` | Entry for a tester who cloned the repo; pointer for non-Claude agents |
 | `start.command`, `start.cmd` | Double-click start without the agent: Mac (env, accounts, build, prepare) / Windows (all tools incl. web, emulator, APK) |
+| `tools/shrink-media.sh` | Make screenshots (≤ 1600 px, 256 colours) and videos (H.264, 15 fps) small before git; `setup.sh media` installs ffmpeg + pngquant |
 | `tools/first-run.sh` | Automatic start after clone: `status` (session-start hook, NEXT step), `prepare` (tools, device, build, preflight, web sessions) |
 | `tools/setup.sh` | Install tools on a new Mac: `web`, `android`, `apk <file>`, `ios-app <file>`, `all` |
-| `tools/pack-evidence.sh`, `test-reports/EVIDENCE-PACKS.md` | Zip screenshots / videos / attachments for the team's private folder (not git) |
+| `tools/pack-evidence.sh`, `test-reports/EVIDENCE-PACKS.md` | Optional: zip a run's media for someone without access to the repository |
 | `tools/preflight.sh`, `tools/results-to-csv.py` | Pre-run check, CSV for the sheet |
 | `SCRIPT-INDEX.md` | Every case → `agent` or `manual (real iPhone)` |
 | `manual/REAL-IPHONE-CASES.md` | Cases that need a real iPhone (push, camera, offline) |
-| `test-reports/<Task-ID>/`, `test-reports/android/<Task-ID>/` | Results per task: text in git, media in evidence packs (`test-reports/README.md` §8) |
+| `test-reports/<Task-ID>/`, `test-reports/android/<Task-ID>/` | Results per task: report, screenshots, video, attachments, all in git (`test-reports/README.md` §8) |

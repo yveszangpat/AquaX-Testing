@@ -20,7 +20,7 @@ It checks, against the task file and test-reports/README.md:
 - every case of the task has one row and no unknown case has one; each result is a known value;
 - PASS has every evidence file the task names; BLOCKED / N/A has a reason; FAIL has a Bug ID in the
   `BUG-/OBS-<TASK>-NN` form; bugs not yet in the team Bugs List are listed;
-- every link and embedded image resolves; screenshots are embedded and named as in the task;
+- every link resolves; every screenshot is linked from its step and named as in the task;
 - a video exists (ERROR when the task says required, WARN otherwise), build and environment are recorded;
 - no env-file password / token value, JWT or unmasked `Bearer` token in any text file (values are never printed),
   no login email, no `.env` or `.auth` file, no residue;
@@ -30,7 +30,8 @@ It checks, against the task file and test-reports/README.md:
 
 Read `test-report.md` next to the task file:
 
-1. **Coverage**: every numbered step of each case was done; no case was merged or skipped silently.
+1. **Coverage**: every numbered step of each case was done and has its own Actual and Result in "Step results"
+   (none "not recorded"); no case was merged or skipped silently.
 2. **Actual is observed**: quoted screen text, values, IDs, status codes — not a copy of Expected, not
    "as expected". (Reports from before 2026-12-03 may still hold script rows; there are no per-case scripts now.)
 3. **Pictures match words**: open (Read) the screenshots of every FAIL and BLOCKED case and at least two PASS
@@ -42,7 +43,7 @@ Read `test-report.md` next to the task file:
 6. **Duplicates**: the same problem in several tasks uses one bug ID ("(repeat)"), and one Bugs List row. When checking many tasks,
    group similar FAIL summaries to find them.
 7. **Deviations declared**: simulated gestures, URL badge, tester-assisted login, non-empty data, different
-   account — all listed under Notes and deviations.
+   account — all listed under "Deviations from the preconditions / test data".
 8. **Secrets in pictures**: no password field with visible text, token, OTP or real personal data in screenshots
    or video frames you looked at.
 9. **7. Pass / Fail criteria** → *Done when* (task file): which conditions are met and which are not.

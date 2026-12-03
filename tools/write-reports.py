@@ -92,7 +92,22 @@ def parse_task(task):
         c = [x.strip() for x in l.strip().strip("|").split(" | ")]
         if len(c) != 7:
             continue
-        cases.append(dict(n=int(c[0]), id=c[1], prio=c[3], expected=c[5], evidence=re.findall(r"`([^`]+)`", c[6])))
+        cases.append(dict(n=int(c[0]), id=c[1], prio=c[3], steps_text=c[4], expected=c[5],
+                          evidence=re.findall(r"`([^`]+)`", c[6]), title="", steps=[]))
+    # "#### 4.N TC-… — <title> · P0" + table | # | Step | Expected | Evidence (Vxx `path`) |
+    by_id = {c["id"]: c for c in cases}
+    body = task_section(t, "Cases")
+    for m in re.finditer(r"^#### [\d.]+ (TC-[\w-]+) — ([^\n]*)\n(.*?)(?=^#### |\Z)", body, re.M | re.S):
+        c = by_id.get(m.group(1))
+        if not c:
+            continue
+        c["title"] = re.sub(r" · P\d$", "", m.group(2).strip())
+        for l in m.group(3).splitlines():
+            x = [y.strip() for y in l.strip().strip("|").split(" | ")]
+            if len(x) == 4 and x[0].isdigit():
+                v = re.match(r"(V\d+)", x[3])
+                c["steps"].append(dict(n=int(x[0]), step=x[1], expected=x[2], v=v.group(1) if v else "",
+                                       evidence=re.findall(r"`([^`]+)`", x[3])))
     return title, cases, trace
 
 
@@ -122,10 +137,18 @@ def from_agent(task):
         status = str(c.get("status", "")).upper()
         if status not in AGENT_STATUSES and status != "":
             sys.exit(f"{path}: case {c.get('case')}: status must be one of {', '.join(AGENT_STATUSES)}, not {status}")
+        steps = []
+        for st in c.get("steps") or []:
+            ss = str(st.get("status", "")).upper()
+            if ss and ss not in AGENT_STATUSES:
+                sys.exit(f"{path}: case {c.get('case')} step {st.get('n')}: status must be one of {', '.join(AGENT_STATUSES)}, not {ss}")
+            steps.append(dict(n=st.get("n"), status=ss, actual=clean(st.get("actual", ""), 400), note=clean(st.get("note", ""), 120)))
         out.append(dict(case=c.get("case", ""), tool="agent", status=status or "NOTE",
                         detail=clean(c.get("actual") or c.get("note") or "", 600), title=c.get("note", ""),
-                        bug=c.get("bug", ""), supersedes=c.get("supersedes", "")))
-    meta = {k: data.get(k) for k in ("tester", "device", "deviations", "bugs", "data_left") if data.get(k)}
+                        bug=c.get("bug", ""), supersedes=c.get("supersedes", ""), steps=steps,
+                        result_note=clean(c.get("result_note", ""), 120)))
+    meta = {k: data.get(k) for k in ("tester", "device", "environment", "started", "ended", "summary", "deviations",
+                                     "overall", "video_note", "bugs", "data_left", "rerun", "notes") if data.get(k)}
     return out, meta
 
 
@@ -201,60 +224,162 @@ def write_report(task, store, run=None, device=None):
     shots = sorted(glob.glob(os.path.join(folder, "screenshots", "*.png")))
     videos = [os.path.relpath(v, folder) for v in sorted(glob.glob(os.path.join(folder, "video", "*")))]
 
+    # Layout (test-reports/README.md §5): header → deviations → results per case → step results (V-codes) →
+    # overall expected result (task §5) → video → bugs → notes.
+    agent_of = {r["case"]: r for r in store.get("agent", []) if r["status"] != "NOTE"}
+
+    def link(path):
+        """[V01](screenshots/…) style link; a missing file is named, not linked (no broken links)."""
+        n = os.path.basename(path)
+        label = (re.match(r"\d+[a-z]?-(V\d+)-", n) or re.match(r"(\d+[a-z]?)-", n) or re.match(r"(.*)", n)).group(1)
+        if not path.lower().endswith(".png"):
+            label += " " + path.rsplit(".", 1)[-1]
+        return f"[{label}]({path})" if os.path.exists(os.path.join(folder, path)) else f"`{path}` (missing)"
+
+    when = f"{datetime.datetime.now():%Y-%m-%d}"
+    if meta.get("started") or meta.get("ended"):
+        when += f" ({clean(meta.get('started', '?'), 20)}–{clean(meta.get('ended', '?'), 20)}, machine time)"
+    counts = " · ".join(f"{k} {count[k]}" for k in
+                        ["PASS", "FAIL", "BLOCKED", "N/A", "AGENT RUN", "NOT AUTOMATED", "MANUAL", "NOT RUN"] if count.get(k))
+    if meta.get("summary"):
+        why = clean(meta["summary"], 400)
+    else:
+        bad = [c["id"] for c, v, _, _ in rows if v == "FAIL"]
+        blk = [c["id"] for c, v, _, _ in rows if v == "BLOCKED"]
+        why = "; ".join(x for x in (("failed: " + ", ".join(bad)) if bad else "", ("blocked: " + ", ".join(blk)) if blk else "") if x) \
+            or ("every case as expected" if verdict == "PASS" else "cases still without a result")
+    env_line = (f"- **Environment:** {env.get('AQX_ENV') or '?'} · **Build:** {env.get('AQX_BUILD') or 'not recorded'}"
+                + (f" · **Device:** {device}" if device else "")
+                + (f" · {clean(meta['environment'], 400)}" if meta.get("environment") else ""))
+
     L = [f"# Test Report — {task}: {title}", "",
-         f"- **Tester / agent:** {' + '.join(who) or 'none'} · **Date:** {datetime.datetime.now():%Y-%m-%d %H:%M} · **Run:** {run}",
-         f"- **Build:** {env.get('AQX_BUILD') or 'not recorded'} · **Environment:** {env.get('AQX_ENV') or '?'}"
-         + (f" · **Device:** {device}" if device else ""),
-         f"- **URL tested:** {task_url(task)}",
+         f"- **Tester / agent:** {' + '.join(who) or 'none'} · **Date:** {when} · **Run:** {run}",
+         env_line,
+         f"- **App URL:** {task_url(task)}",
          "- **Accounts used:** data codes only (see the task file) — no credentials",
-         f"- **Verdict:** {verdict}  (" + " · ".join(f"{k} {count[k]}" for k in
-                                                   ["PASS", "FAIL", "BLOCKED", "N/A", "AGENT RUN", "NOT AUTOMATED", "MANUAL", "NOT RUN"] if count.get(k)) + ")",
-         ("- **Video:** " + " · ".join(f"[{v}]({v})" for v in videos)) if videos else "- **Video:** none in this folder",
-         "- **Set by script** (tools/write-reports.py) from " + " + ".join(
-             x for x in ("Maestro" if store.get("maestro") else "", "Playwright" if store.get("playwright") else "",
-                         "agent-results.json" if store.get("agent") else "") if x)
-         + ". Tester: check every FAIL and log real bugs; clear every BLOCKED.",
-         "", "| # | Case | Traces to | Expected | Actual | Result | Evidence | Bug ID |", "|---|---|---|---|---|---|---|---|"]
+         f"- **Verdict:** {verdict} — {why} ({counts})", ""]
+
+    L += ["## Deviations from the preconditions / test data", ""]
+    if meta.get("deviations"):
+        L += ["| Item | Required by the task | Actual |", "|---|---|---|"]
+        for d in meta["deviations"]:
+            L.append(f"| {clean(d.get('item', ''), 120)} | {clean(d.get('required', ''), 300)} | {clean(d.get('actual', ''), 400)} |")
+    else:
+        L += ["None: every precondition and test data item was as the task file says."]
+    L += [""]
+
+    L += ["## Results per case", "", "| # | Case | Expected | Actual | Result | Evidence | Bug ID |", "|---|---|---|---|---|---|---|"]
     for c, v, actual, _ in rows:
-        ev = "<br>".join(e if os.path.exists(os.path.join(folder, e)) else f"{e} (missing)" for e in c["evidence"])
-        L.append(f"| {c['n']} | {c['id']} | {trace.get(c['id'], '')} | {clean(c['expected'], 300, mask=False)} | {actual} | **{v}** | {ev} | {', '.join(bug_of.get(c['id'], []))} |")
-    L += ["", "## Evidence", ""]
-    for p in shots:
-        n = os.path.basename(p)
-        case = next((c["id"] for c in cases if any(e.endswith(n) for e in c["evidence"])), "")
-        L += [f"![{case} — {n[:-4]}](screenshots/{n})", ""]
-    if not shots:
-        L += ["No screenshots in this folder.", ""]
-    L += ["## Bugs found", "", "Every FAIL: confirm it is an app bug (not a test-data or set-up problem). Bug ID = this report's ID (BUG-/OBS-<TASK>-NN); "
-          "Bugs List = the row ID once it is in the team sheet.", "",
-          "| Bug ID | Bugs List | Case | Summary | Severity | Evidence |", "|---|---|---|---|---|---|"]
+        note = (agent_of.get(c["id"]) or {}).get("result_note", "")
+        shots_of = [e for e in c["evidence"]]
+        nn = [re.match(r"(\d+)-", os.path.basename(e)) for e in c["evidence"]]
+        for m in nn:   # the case's step shots (NNa-V01-…) as well
+            if m:
+                shots_of += [os.path.relpath(p, folder) for p in sorted(glob.glob(os.path.join(folder, "screenshots", m.group(1) + "[a-z]-*")))]
+        ev = " ".join(link(e) for e in dict.fromkeys(shots_of))
+        L.append(f"| {c['n']} | {c['id']} | {clean(c['expected'], 300, mask=False)} | {actual} | **{v}**"
+                 + (f" ({note})" if note else "") + f" | {ev} | {', '.join(bug_of.get(c['id'], []))} |")
+    L += [""]
+
+    L += ["## Step results", ""]
+    for c, v, actual, _ in rows:
+        a = agent_of.get(c["id"]) or {}
+        done = {s.get("n"): s for s in a.get("steps") or []}
+        L += [f"### {c['n']}. {c['id']} · " + (f"{c['title']} · " if c["title"] else "") + f"{c['prio']} → **{v}**", ""]
+        if trace.get(c["id"]):
+            L += [f"Traces to: {trace[c['id']]}", ""]
+        if v in ("AGENT RUN", "MANUAL", "NOT RUN", "NOT AUTOMATED"):
+            L += [f"Not run yet ({actual}).", ""]
+            continue
+        if not c["steps"]:
+            L += [f"Step: {clean(c['steps_text'], 400, mask=False)}", ""]
+            continue
+        L += ["| # | Step | Expected | Actual | Result | Screenshot |", "|---|---|---|---|---|---|"]
+        for s in c["steps"]:
+            d = done.get(s["n"]) or {}
+            res = d.get("status") or "not recorded"
+            res = f"**{res}**" + (f" ({d['note']})" if d.get("note") else "") if d.get("status") else res
+            ev = " ".join(link(e) for e in s["evidence"]) or s["v"]
+            L.append(f"| {s['n']} | {clean(s['step'], 300, mask=False)} | {clean(s['expected'], 300, mask=False)} | "
+                     f"{d.get('actual') or '—'} | {res} | {ev} |")
+        L += [""]
+
+    L += ["## Overall expected result (task file section 5)", "", "| Criterion | Result |", "|---|---|"]
+    tf = open(task_file(task), encoding="utf-8").read()
+    crit = [l[2:].strip() for l in task_section(tf, "Overall expected result").split("\n\n|")[0].splitlines() if l.startswith("- ")]
+    given = meta.get("overall") or []
+    missing_ev = [e for c in cases for e in c["evidence"] if not os.path.exists(os.path.join(folder, e))]
+    for i, cr in enumerate(crit, 1):
+        g = next((x for x in given if isinstance(x, dict) and (x.get("n") == i or x.get("criterion") == cr)), None)
+        if g is None and i <= len(given) and isinstance(given[i - 1], str):
+            g = {"result": given[i - 1]}
+        if g:
+            res = clean(g.get("result", ""), 400)
+        elif i == 1:
+            p0 = [c["id"] for c, v, _, _ in rows if c["prio"] == "P0" and v != "PASS"]
+            res = "**Met**" if verdict == "PASS" else ("**Not met**: " + why + (f"; P0 not PASS: {', '.join(p0)}" if p0 else ""))
+        elif "test-report.md" in cr or "screenshot" in cr:
+            res = "**Met**" if not missing_ev and videos else "**Not met**: " + "; ".join(
+                x for x in (f"{len(missing_ev)} evidence file(s) missing" if missing_ev else "", "no video" if not videos else "") if x)
+        else:
+            res = "not assessed (agent-results.json → overall)"
+        L.append(f"| {clean(cr, 300, mask=False)} | {res} |")
+    L += [""]
+
+    if videos:
+        info = []
+        for v in videos:
+            extra = ""
+            try:
+                import subprocess
+                out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                                      "stream=width,height,avg_frame_rate:format=duration", "-of", "json",
+                                      os.path.join(folder, v)], capture_output=True, text=True, timeout=20).stdout
+                j = json.loads(out or "{}")
+                st = (j.get("streams") or [{}])[0]
+                dur = float((j.get("format") or {}).get("duration") or 0)
+                num, _, den = str(st.get("avg_frame_rate", "0/1")).partition("/")
+                fps = round(float(num) / float(den or 1)) if float(den or 1) else 0
+                extra = f" — {dur:.1f} s, {st.get('width')}×{st.get('height')}, {fps} fps" if dur else ""
+            except (OSError, ValueError, subprocess.SubprocessError):
+                pass
+            info.append(f"[{v}]({v}){extra}")
+        L += ["- **Video:** " + " · ".join(info) + (f" — {clean(meta['video_note'], 400)}" if meta.get("video_note") else "")]
+    else:
+        L += ["- **Video:** none in this folder"]
+    L += [""]
+
+    L += ["## Bugs found", "", "Bug ID = this report's ID (BUG-/OBS-<TASK>-NN); Bugs List = the row ID once it is in the team sheet.", "",
+          "| Bug ID | Case | Description | Severity | Screenshot | Bugs List |", "|---|---|---|---|---|---|"]
     listed = set()
     for b in meta.get("bugs") or []:
         listed.add(b.get("case", ""))
-        L.append(f"| {clean(b.get('id', ''), 40)} | {clean(b.get('bugs_list_id', ''), 40) or 'not logged'} | {clean(b.get('case', ''), 40)} | {clean(b.get('summary', ''), 400)} | "
-                 f"{clean(b.get('severity', ''), 20)} | {clean(b.get('evidence', ''), 200)} |")
+        ev = clean(b.get("evidence", ""), 200)
+        ev = link(ev) if ev and not ev.startswith("[") else ev
+        L.append(f"| {clean(b.get('id', ''), 40)} | {clean(b.get('case', ''), 40)} | {clean(b.get('summary', ''), 600)} | "
+                 f"{clean(b.get('severity', ''), 20)} | {ev} | {clean(b.get('bugs_list_id', ''), 40) or 'not logged'} |")
     for c, v, actual, _ in rows:
         if v == "FAIL" and c["id"] not in listed:
-            L.append(f"| {', '.join(bug_of.get(c['id'], []))} | | {c['id']} | {actual} | | {', '.join(c['evidence'][:1])} |")
-    L += ["", "## Blocked cases", "", "| Case | Reason | Waiting for (OQ / bug / data) |", "|---|---|---|"]
-    for c, v, actual, _ in rows:
-        if v == "BLOCKED":
-            L.append(f"| {c['id']} | {actual} | {'BA (Q-19)' if 'account' in actual else 'tester / Dev'} |")
-    L += ["", "## Results by source", "", "| Case | Source | Result | Detail |", "|---|---|---|---|"]
-    for r in results:
-        L.append(f"| {r['case'] or '?'} | {r['tool']} | {r['status']} | {clean(r['detail'] or r['title'], 160)} |")
+            L.append(f"| {', '.join(bug_of.get(c['id'], []))} | {c['id']} | {actual} | | {link(c['evidence'][0]) if c['evidence'] else ''} | not logged |")
+    if not (meta.get("bugs") or count.get("FAIL")):
+        L += ["| — | — | No bug found in this run. | — | — | — |"]
+    L += [""]
+
     log = [p for p in ("maestro/console.log", "junit.xml", "agent-results.json") if os.path.exists(os.path.join(folder, p))]
-    L += ["", "## Notes and deviations", ""]
-    if meta.get("deviations"):
-        L += ["| Item | Required by the task | What happened |", "|---|---|---|"]
-        for d in meta["deviations"]:
-            L.append(f"| {clean(d.get('item', ''), 120)} | {clean(d.get('required', ''), 300)} | {clean(d.get('actual', ''), 400)} |")
-        L += [""]
+    L += ["## Notes", "", "- No application code or data was changed to make a case pass."]
     if meta.get("data_left"):
-        L += [f"Test data left after the run: {clean(meta['data_left'], 400)}", ""]
-    L += [
-          ("Logs: " + " · ".join(f"[{p}]({p})" for p in log) + ". " if log else "")
-          , ""]
+        L += [f"- Test data left after the run: {clean(meta['data_left'], 400)}"]
+    for n in meta.get("notes") or []:
+        L += [f"- {clean(n, 400)}"]
+    if meta.get("rerun"):
+        L += [f"- To run again: {clean(meta['rerun'], 400)}"]
+    old = [r for r in results if r["tool"] != "agent"]
+    if old:
+        L += ["- Older script results (before 2026-12-03) are still counted: "
+              + "; ".join(f"{r['case']} {r['tool']} {r['status']}" for r in old[:20])]
+    L += ["- Written by tools/write-reports.py from agent-results.json"
+          + (" · logs: " + " · ".join(f"[{p}]({p})" for p in log) if log else "")
+          + ". Tester: check every FAIL against the screenshots and video, log real bugs, clear every BLOCKED.", ""]
     open(report, "w", encoding="utf-8").write("\n".join(L))
     return verdict, count, report
 

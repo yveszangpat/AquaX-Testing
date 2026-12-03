@@ -572,7 +572,7 @@ Resume when:
 | Test tasks (116) and index | Markdown | Before testing starts | `test-tasks/` |
 | Evidence standard and report template | Markdown | Before testing starts | `test-reports/README.md` |
 | Checklist review of this plan | Excel (human reading) | With this plan | `AQX-TP-001_Checklist-Review_v2.1.xlsx` |
-| Test reports with screenshots and videos | Markdown + PNG/JSON + MP4 | Per task run | Text in `test-reports/<Task-ID>/` (git); screenshots and videos in an evidence pack (`tools/pack-evidence.sh`) in the team's private folder |
+| Test reports with screenshots and videos | Markdown + PNG/JSON + MP4 | Per task run | Text, screenshots and videos in `test-reports/<Task-ID>/` (git, private repository since 2026-12-03); formerly in an evidence pack (`tools/pack-evidence.sh`) in the team's private folder |
 | Bugs List | Team sheet | Whenever a bug is found | Drive: TESTING / ENHANCEMENT FEEDBACK |
 | Helper scripts for repeated steps (no script per case) | Code | Phase 0, maintained after | `maestro/`, `playwright/`, `tools/` |
 | Test Summary Report with metrics (§9.1) | Markdown | End of round | `test-reports/_summary/`, final copy `TEST_REPORT.md` |

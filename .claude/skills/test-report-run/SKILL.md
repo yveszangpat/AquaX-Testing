@@ -100,7 +100,10 @@ For each case (only the selected ones), follow its **Steps per case** table:
 4. Check what the case is about, not only that "nothing crashed": role and data scope (an O1 account must not see
    another farm), Vietnamese wording, numbers and units, status colours, timestamps.
 5. Write the case into `agent-results.json` **at once** (format: [references/agent-results.md](references/agent-results.md)):
-   status, actual, bug draft. Do not keep results in memory until the end.
+   status, actual, **one `steps` entry per numbered step** (what each step showed, its result), bug draft.
+   Do not keep results in memory until the end. At the end of the task also fill `environment`, `started` /
+   `ended`, `summary`, `overall` (section 5 bullets) and `video_note`: the report follows the team's example layout
+   (test-reports/README.md §5).
 
 ### 5. Finish the report
 
@@ -110,7 +113,8 @@ For each case (only the selected ones), follow its **Steps per case** table:
    python3 -I tools/write-reports.py agent <Task-ID>                                   # iOS / web folder
    AQX_REPORTS="$PWD/test-reports/android" python3 -I tools/write-reports.py agent <Task-ID>   # Android folder
    ```
-   It rewrites `test-report.md` from `agent-results.json`.
+   It rewrites `test-report.md` from `agent-results.json`. Before it, make the media small for git:
+   `./tools/shrink-media.sh <Task-ID>` (screenshots and video keep their names; a `.webm` becomes `.mp4`).
 3. Check it:
    ```bash
    python3 -I tools/report-lint.py <Task-ID>          # add --android for the Android folder

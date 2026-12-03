@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Pack the screenshots, videos and attachments of a test run into one zip for the team's private storage.
-# They stay out of git (the repository is public); the text results (test-report.md, results.json,
+# OPTIONAL since 2026-12-03: the repository is private and screenshots / videos go into git with the report
+# (test-reports/README.md §8). Use this only to send a run to someone without access to the repository.
+# Pack the screenshots, videos and attachments of a test run into one zip; the text results (test-report.md, results.json,
 # agent-results.json) go into git with a pull request. test-reports/README.md §8.
 #
 #   ./tools/pack-evidence.sh <label> [Task-ID ...]     e.g. ./tools/pack-evidence.sh round1-tester-a TT-SMOKE TT-3188-01

@@ -12,7 +12,7 @@ A test task is `done` only when its folder exists, is complete, and holds eviden
 
 ```text
 test-reports/TT-3197-01/
-├── test-report.md                          # required — the report (template in §5)
+├── test-report.md                          # required — the report (layout in §5)
 ├── screenshots/
 │   ├── 01-access-01-t1-opens-p1-s-detail.png   # required — one per step listed in the task's Cases table
 │   └── ...
@@ -38,7 +38,7 @@ Rules:
 - Web: the browser URL bar must be visible (headed browser), or the report row states the URL.
 - iOS Simulator: `xcrun simctl io booted screenshot test-reports/<Task-ID>/screenshots/<name>.png`
 - Web (Playwright): `await page.screenshot({ path: 'test-reports/<Task-ID>/screenshots/<name>.png', fullPage: true })`
-- **Every screenshot is embedded in `test-report.md`** with a caption naming the case and step it proves.
+- **Every screenshot is linked in `test-report.md`** from the row of the case and step it proves (`[V01](screenshots/…)`).
 
 ## 3. Video
 
@@ -52,36 +52,59 @@ Rules:
 - Every API step saves `{ "request": {method, url, headers (masked), body}, "response": {status, body} }` as the `.json` named in the task.
 - Use attachments only for evidence that is not a screen (API payloads, exported files, audit-log extracts).
 
-## 5. `test-report.md` template
+## 5. `test-report.md` layout
+
+Written by `tools/write-reports.py` from `agent-results.json`; never by hand. Same structure as the team's example
+report (one test case = header, deviations, step results, overall result, video, bugs, notes), with one section per
+case because a task holds several cases.
 
 ```markdown
 # Test Report — <Task-ID>: <title>
 
-- **Tester / agent:** … · **Date:** … · **Run:** 1
-- **Build:** … · **Environment:** Dev / UAT · **Device / browser:** iPhone … (iOS …) / Chrome …
+- **Tester / agent:** Claude Code (<model>), run for <tester code> · **Date:** 2026-12-03 (10:02–10:41, machine time) · **Run:** 1
+- **Environment:** Dev · **Build:** 1.0.0 (…) · **Device:** iPhone 17 Pro Simulator (iOS 26.5) · macOS …, Xcode …, Maestro …
+- **App URL:** https://… (web) / bundle `vn.aquax.app` (app)
 - **Accounts used:** data codes only (e.g. U1, T2) — no credentials
-- **Verdict:** PASS / FAIL / BLOCKED  (PASS n · FAIL n · BLOCKED n)
-- **Video:** [video/<Task-ID>.mp4](video/<Task-ID>.mp4)
+- **Verdict:** FAIL — <one line: why> (PASS n · FAIL n · BLOCKED n)
 
-| # | Case | Traces to | Expected | Actual | Result | Evidence | Bug ID |
-|---|---|---|---|---|---|---|---|
-| 1 | TC-… | US-… · AC-… · FR-… | … | … | PASS | screenshots/01-… | |
+## Deviations from the preconditions / test data
 
-## Evidence
+| Item | Required by the task | Actual |
+|---|---|---|
 
-![01 — TC-… step 1: <what it proves>](screenshots/01-….png)
+## Results per case
+
+| # | Case | Expected | Actual | Result | Evidence | Bug ID |
+|---|---|---|---|---|---|---|
+| 1 | TC-… | … | what the screen showed | **PASS** | [01](screenshots/01-….png) [V01](screenshots/01a-V01-….png) | |
+
+## Step results
+
+### 1. TC-… · Happy · P1 → **PASS**
+
+Traces to: US-… · AC-… · FR-…
+
+| # | Step | Expected | Actual | Result | Screenshot |
+|---|---|---|---|---|---|
+| 1 | … | … | … | **PASS** | [V01](screenshots/01a-V01-….png) |
+
+## Overall expected result (task file section 5)
+
+| Criterion | Result |
+|---|---|
+
+- **Video:** [video/<Task-ID>.mp4](video/<Task-ID>.mp4) — 4 min 12 s, 1170×2532, 30 fps — what it covers
 
 ## Bugs found
 
-| Bug ID (Bugs List) | Case | Summary | Severity | Evidence |
-|---|---|---|---|---|
+| Bug ID | Case | Description | Severity | Screenshot | Bugs List |
+|---|---|---|---|---|---|
 
-## Blocked cases
+## Notes
 
-| Case | Reason | Waiting for (OQ / bug / data) |
-|---|---|---|
-
-## Notes and deviations
+- No application code or data was changed to make a case pass.
+- Test data left after the run: …
+- To run again: …
 ```
 
 ## 6. Verdict rules
@@ -116,34 +139,42 @@ clears each BLOCKED, and runs the MANUAL cases on a real iPhone.
 ## 7. Per-run checklist
 
 - [ ] Build number and environment recorded
-- [ ] Every case row has a result; every FAIL has a Bug ID; every BLOCKED has a reason
-- [ ] Every screenshot named in the task exists and is embedded
+- [ ] Every case row has a result; every step has Actual and Result; every FAIL has a Bug ID; every BLOCKED has a reason
+- [ ] Every screenshot named in the task exists and is linked from its step
 - [ ] Video exists and covers the whole run
 - [ ] No credentials, tokens or real personal data anywhere in the folder
 - [ ] Results copied into the RTM (test plan §17.4)
 
 ## 8. Handing results back to the team
 
-The repository is public, so only the **text results** go into git; screenshots, videos and attachments go into an
-**evidence pack** in the team's private storage.
+The repository is **private** (since 2026-12-03), so the whole task folder goes into git, as in the team's example
+report: the report with its screenshots, video and API attachments. A reviewer opens `test-report.md` on GitHub and
+clicks `[V01](screenshots/…)` or the video link.
 
 | File | Where |
 |---|---|
-| `test-report.md`, `results.json`, `agent-results.json` (per task, also `android/<Task-ID>/`) | git, one pull request per run |
-| `screenshots/`, `video/`, `attachments/`, `maestro/`, `junit.xml`, `test-data/` | evidence pack (zip), never git |
-| `_playwright-html/`, `_results/`, traces, `playwright/.auth/`, env file | nowhere: local only |
+| `test-report.md`, `results.json`, `agent-results.json`, `screenshots/`, `video/`, `attachments/` (per task, also `android/<Task-ID>/`) | git, one pull request per run |
+| `maestro/`, `junit.xml`, `test-data/` | local only (logs) |
+| `_playwright-html/`, `_results/`, traces, `playwright/.auth/`, env file | nowhere: local only, never git |
+
+Size: **every screenshot and video is made small before the commit** with `./tools/shrink-media.sh` (video:
+H.264, at most 15 fps and 1600 px on the long edge, no sound, a few MB per minute; screenshot: at most 1600 px,
+256-colour PNG, same file name). It runs again safely; `report-lint.py` warns about a video it has not done yet.
+GitHub refuses a file over 100 MB. `report-lint.py` stops (ERROR) at 95 MB and warns at 50 MB: record the app
+window only, at a normal resolution, and split a very long run into parts (`video/<Task-ID>-1.mp4`, `-2.mp4`).
 
 After a run:
 
 ```bash
-python3 -I tools/report-lint.py <Task-ID> ...            # full check, with the media, before packing
-./tools/pack-evidence.sh round1-tester-a <Task-ID> ...   # evidence-packs/<date>-<label>.zip + row in EVIDENCE-PACKS.md
-# upload the zip to the team's private folder, paste its link into test-reports/EVIDENCE-PACKS.md
+./tools/shrink-media.sh <Task-ID> ...                     # make screenshots and videos small (ffmpeg + pngquant)
+python3 -I tools/write-reports.py agent <Task-ID>        # report again: video links with the new size
+python3 -I tools/report-lint.py <Task-ID> ...            # no ERROR: evidence complete, no secret, no file too big
 git switch -c qa/results-round1-tester-a
-git add test-reports && git commit -m "Results round 1: <tasks>" && git push -u origin HEAD   # then open a pull request
+git add test-reports && git commit -m "Results round 1: <tasks>" && git push -u origin HEAD
+gh pr create --fill                                       # one pull request per run
 ```
 
-The label names the round and a tester code, never a person's name. A reviewer who only pulled git checks the text
-with `python3 -I tools/report-lint.py --all --catalog --text-only` (no media checks) and opens the evidence pack for
-the screenshots. Reports name data codes only (O1, U1), never farm owners' real names or login e-mails: the text is
-public.
+The label names the round and a tester code, never a person's name. Even in a private repository: no password,
+token, OTP or login email in a screenshot, video or text; reports name data codes only (O1, U1). Look at the
+screenshots before committing them: once pushed, a picture stays in the git history.
+`tools/pack-evidence.sh` (zip of the media) is only for sending a run to someone without access to the repository.

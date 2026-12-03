@@ -8,6 +8,7 @@
 #   ./tools/setup.sh ios-app [file]      check the iOS Simulator build from Dev (.app, .zip or .tar.gz with one) and
 #                                        put it at AQX_IOS_APP (locked, ~/Downloads/AquaX.app); no file: check the one there
 #   ./tools/setup.sh maestro             Java 17 + Maestro only (start.sh uses it before the iOS Simulator)
+#   ./tools/setup.sh media               ffmpeg + pngquant (tools/shrink-media.sh makes screenshots / videos small)
 #   ./tools/setup.sh all                 web + android
 #
 # Android goes to ~/Library/Android/sdk (where maestro/step.sh looks). Needs about 6 GB of free disk.
@@ -49,6 +50,15 @@ java17_home() {
   [[ -z "$h" && -d /opt/homebrew/opt/openjdk@17 ]] && h=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home
   [[ -z "$h" && -d /usr/local/opt/openjdk@17 ]] && h=/usr/local/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home
   printf '%s' "$h"
+}
+
+setup_media() {   # ffmpeg (video) + pngquant (screenshots) for tools/shrink-media.sh
+  info "Media tools: ffmpeg and pngquant (shrink screenshots and videos before git)"
+  if command -v ffmpeg >/dev/null && command -v pngquant >/dev/null; then ok "ffmpeg + pngquant"; return; fi
+  need_brew
+  command -v ffmpeg >/dev/null || brew install ffmpeg
+  command -v pngquant >/dev/null || brew install pngquant
+  ok "ffmpeg + pngquant"
 }
 
 setup_web() {
@@ -225,6 +235,7 @@ case "${1:-}" in
   apk) setup_apk "${2:-}" ;;
   ios-app) setup_ios_app "${2:-}" ;;
   maestro) setup_java; setup_maestro ;;
-  all) setup_web; setup_android ;;
+  media) setup_media ;;
+  all) setup_web; setup_media; setup_android ;;
   *) sed -n '2,14p' "$0"; exit 1 ;;
 esac

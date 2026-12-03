@@ -8,7 +8,7 @@ description: Run a whole AquaX test round end to end — set up, run every case 
 Input (all optional; do not ask for them, use the defaults of CLAUDE.md "New machine" step 5): scope (`web`, `api`,
 `ios`, `android`, a list of Task IDs; default = everything the machine can run), pack label (default
 `round1-<yyyymmdd>`, never a person's name), data-changing cases (default allowed, dedicated test accounts).
-Output: `test-reports/<Task-ID>/` for every task in scope, an evidence pack, a pull request with the text results,
+Output: `test-reports/<Task-ID>/` for every task in scope, a pull request with the reports, screenshots and videos,
 and a short hand-over. A round is far bigger than one session: **the report folders are the progress**, so a new
 session continues from them instead of starting again.
 
@@ -76,13 +76,13 @@ Done when Step 0 shows **no** MISSING / NOT RUN / NOT AUTOMATED / AGENT RUN / MA
 ## Step 5 — hand back (test-reports/README.md §8)
 
 ```bash
-python3 -I tools/report-lint.py --all                   # no ERROR (fix the report, never the result)
-./tools/pack-evidence.sh <label>                        # media zip + row in test-reports/EVIDENCE-PACKS.md
+./tools/shrink-media.sh                                 # screenshots + videos not in git yet: made small
+python3 -I tools/report-lint.py --all                   # no ERROR (fix the report, never the result; no file over 95 MB)
 ```
-The two stops of the round (CLAUDE.md "New machine"): tell the user to upload `evidence-packs/<zip>` to the team's private folder and give you the link; write it into
-`test-reports/EVIDENCE-PACKS.md`. Then, with the user's yes: branch `qa/results-<label>`, commit `test-reports/`
-(git takes only the text files), push, open a pull request. New bugs go into the team Bugs List only when the user
-asks.
+Without asking (the repository is private): branch `qa/results-<label>`, commit `test-reports/` (reports,
+screenshots, videos, attachments; git leaves out the logs), push, open a pull request with `gh pr create`. Never
+merge it: the QA lead reviews and merges. Before the commit, look at a sample of the screenshots for a visible
+password, token or login email. New bugs go into the team Bugs List only when the user asks.
 
 ## Step 6 — summary
 

@@ -10,7 +10,7 @@ the test cases until every case has a result.
 **Applies to:** branch `qa/helpers-only` and later (no script per test case; the agent runs every case)
 **Inputs:** [`aquax-accounts.local.env` from the QA lead, iOS Simulator build and/or Android `.apk` from Dev, tester code, task list for the round]
 **Purpose:** Take a fresh clone to a machine that passes `./tools/preflight.sh`, then run a test round and hand the results back.
-**Output:** [a ready device (iOS Simulator or Android emulator), Playwright with saved login sessions, `test-reports/<Task-ID>/` per task, an evidence zip in `evidence-packs/`, a pull request on `qa/results-<label>`]
+**Output:** [a ready device (iOS Simulator or Android emulator), Playwright with saved login sessions, `test-reports/<Task-ID>/` per task with screenshots and video, a pull request on `qa/results-<label>`]
 
 ### Your Primary Responsibilities:
 
@@ -18,7 +18,7 @@ the test cases until every case has a result.
 2. **Install** the tools for the platforms in scope (§3), only when the tester asks
 3. **Verify** the machine with `./tools/preflight.sh` until it reports no blocking problems
 4. **Run** each case by hand, using the helper scripts (§6) only for steps that repeat
-5. **Hand back** text results through a pull request and the evidence zip through the team's private folder
+5. **Hand back** the reports, screenshots and videos through a pull request (the repository is private)
 
 ### Key Principles:
 
@@ -37,12 +37,12 @@ the test cases until every case has a result.
 | ID | Item | From | Needed for | Without it |
 |----|------|------|------------|------------|
 | PRE-001 | `aquax-accounts.local.env` (accounts O1, Admin, MANAGER, TECHNICIAN…) | QA lead, privately (never chat / git) | everything | nothing runs |
-| PRE-002 | Tester code, e.g. `tester-a` (not your name) | QA lead | evidence pack label, results branch | — |
+| PRE-002 | Tester code, e.g. `tester-a` (not your name) | QA lead | results branch label | — |
 | PRE-003 | iOS Simulator build (`.app` / `.zip`, built with `-sdk iphonesimulator`, not `.ipa`) | Dev | iOS cases | iOS cases end BLOCKED |
 | PRE-004 | Android `.apk` (not `.aab`) | Dev | Android cases | Android cases end BLOCKED |
 | PRE-005 | API base URL (`AQX_API_BASE`) and build number (`AQX_BUILD`) | Dev | `[API]` cases, every report | `[API]` cases BLOCKED; preflight fails |
 | PRE-006 | Extra accounts O2, T2, T3, U2–U5, S2–S4 | BA (Q-19) | the cases that name them | those cases stay BLOCKED |
-| PRE-007 | Access to the team's private evidence folder | QA lead | handing back screenshots / videos | results cannot be handed back |
+| PRE-007 | Access to this private GitHub repository (invited by the QA lead) + `gh auth login` | QA lead | clone and pull request | no clone, results cannot be handed back |
 | PRE-008 | The round and the tasks that are yours | QA lead | data-changing cases | two testers change the same Dev data |
 
 ### 2.2 Machine Requirements
@@ -187,7 +187,7 @@ the test cases until every case has a result.
 | HLP-011 | `python3 -I tools/write-reports.py agent <Task-ID>` | write `test-report.md` from `agent-results.json` | No |
 | HLP-012 | `python3 -I tools/report-lint.py` | check report folders (also fails on traces with secrets) | No |
 | HLP-013 | `python3 -I tools/results-to-csv.py` | one CSV row per case for the team sheet | No |
-| HLP-014 | `./tools/pack-evidence.sh <label> [Task-ID …]` | zip screenshots / videos into `evidence-packs/` | No |
+| HLP-014 | `./tools/pack-evidence.sh <label> [Task-ID …]` | optional: zip a run's media for someone without repository access | No |
 | HLP-015 | Mac: `./tools/net-fault.sh on "[METHOD ]PATH=500\|delay:8\|timeout\|drop"` · `rule` · `hits` · `off` | fake API error / slow / timeout on the iOS Simulator (only the `AQX_API_BASE` host; auto-off 30 min) | No (changes the Mac proxy until `off`) |
 | HLP-016 | Windows: `tools\net-fault.cmd on "…"` (`-Target android` default · `web` · `both`), `ca` once | the same for the Android emulator / browsers on Windows | No (changes the emulator / Windows proxy until `off`) |
 
@@ -207,7 +207,7 @@ Android: put `PLATFORM=android` in front of any `step.sh` call. Pick a device wi
 | RUN-002 | "Check the machine" | §3.4, lists what is missing | — |
 | RUN-003 | "Run the whole round for <tasks>, data-changing cases allowed / not allowed, pack label round1-tester-a" | every case by hand, `TT-SMOKE` first | `test-round-run` |
 | RUN-004 | "Continue the round" (new session) | picks up where it stopped | `test-round-run` |
-| RUN-005 | upload the zip from `evidence-packs/` to the team folder, give the agent the link | records the link | — |
+| RUN-005 | — (media go into git with the pull request) | pushes `qa/results-<label>`, opens the pull request | — |
 | RUN-006 | "Open the pull request with the results" | branch `qa/results-<label>`, text results only | — |
 
 ### 7.2 The Agent Asks First Before
@@ -217,7 +217,6 @@ Android: put `PLATFORM=android` in front of any `step.sh` call. Pick a device wi
 | Installing tools | changes the machine |
 | Running data-changing cases | shared Dev data |
 | Closing real-iPhone cases as BLOCKED | a tester may run them (`manual/REAL-IPHONE-CASES.md`) |
-| Pushing a branch | public repository |
 | Adding rows to the team Bugs List | shared sheet |
 
 ### 7.3 Result Files per Task
@@ -226,7 +225,7 @@ Android: put `PLATFORM=android` in front of any `step.sh` call. Pick a device wi
 |------|---------|--------|
 | `test-reports/<Task-ID>/agent-results.json` | results, notes, `deviations`, selectors used | Yes |
 | `test-reports/<Task-ID>/test-report.md` | written by HLP-011 | Yes |
-| screenshots, videos, attachments | `evidence-packs/<label>.zip` → team private folder | **No** |
+| screenshots, videos, attachments | `test-reports/<Task-ID>/`, with the report | Yes (private repository; no file over 95 MB) |
 | `playwright/.auth/`, traces | stay local, delete traces after debugging | **No** |
 
 ---
@@ -252,7 +251,7 @@ Android: put `PLATFORM=android` in front of any `step.sh` call. Pick a device wi
 |----|------|
 | RUL-001 | Dev/UAT only, never production; never the App Store demo accounts |
 | RUL-002 | Never paste a password, token or OTP into the chat; the agent reads the env file itself |
-| RUL-003 | Never commit `aquax-accounts.local.env`, `playwright/.auth/`, screenshots or videos (the repository is public) |
+| RUL-003 | Never commit `aquax-accounts.local.env` or `playwright/.auth/`; screenshots and videos may be committed (private repository) but must show no password, token or login email |
 | RUL-004 | Never change app code or data to make a case pass; never invent a result |
 | RUL-005 | One session edits the repository at a time, on its own `qa/<topic>` branch; never commit to `main` |
 | RUL-006 | Other agents (Codex, Cursor, Gemini…) read `AGENTS.md` and follow `.claude/skills/test-round-run/SKILL.md` |
@@ -267,5 +266,5 @@ Android: put `PLATFORM=android` in front of any `step.sh` call. Pick a device wi
 4. **เว็บ/API (§3.3):** `./tools/setup.sh web`
 5. **เช็คเครื่อง (§3.4):** `./tools/preflight.sh` จนขึ้น `Ready`
 6. **เปิด Claude Code แล้วสั่ง (§7):** "รันเทสทั้งรอบสำหรับ task ของฉัน" (บอกด้วยว่าให้รันเคสที่แก้ข้อมูลได้ไหม) ถ้าหลุด session ให้สั่ง "ทำรอบเดิมต่อ"
-7. **ส่งผล:** อัปโหลด zip จาก `evidence-packs/` ไปโฟลเดอร์ทีม ส่งลิงก์ให้ AI แล้วสั่งเปิด PR ผลเทส
+7. **ส่งผล:** AI พุชรายงาน ภาพ และวิดีโอ แล้วเปิด PR ผลเทสให้เอง
 8. **กฎ (§9):** รันบน Dev/UAT เท่านั้น ห้ามส่งรหัสผ่านในแชต ห้ามเอาภาพ/วิดีโอเข้า git สคริปต์มีแค่ขั้นตอนที่ใช้ซ้ำ AI รันทุกเคสเอง ถ้าสคริปต์พังให้ทำขั้นนั้นด้วยมือต่อเลย

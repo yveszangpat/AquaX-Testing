@@ -97,6 +97,7 @@ prepare() {
     part "Android emulator on the Mac (APK given)" ./start.sh android
   fi
   part "web + API tools (setup.sh web)" ./tools/setup.sh web
+  is_pc || part "media tools (setup.sh media)" ./tools/setup.sh media
   part "preflight" ./tools/preflight.sh
   local code
   for code in Admin O1 U1 T1; do

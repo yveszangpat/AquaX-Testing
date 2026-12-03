@@ -137,7 +137,7 @@ that says what it does) or a helper in `playwright/support/` / `pages/`. Never a
 | `tools/write-reports.py agent <Task-ID>` | Builds `test-report.md` from `agent-results.json` |
 | `tools/report-lint.py` | Checks a report folder: every case has a row, verdict matches the rows, evidence and video exist, no password / token. `--all --catalog --json` feeds the round summary |
 | `tools/results-to-csv.py` | Collects the agent results into `test-reports/_results/results-<date>.csv` for the test-case sheet |
-| `tools/pack-evidence.sh`, `tools/setup.sh` | Zip the evidence for the team folder; install tools on a new Mac |
+| `tools/pack-evidence.sh`, `tools/setup.sh` | Optional zip of a run's media for someone without repo access; install tools on a new Mac |
 | `tools/TESTID-REQUEST.md` | `testID` names to ask Dev for (make the reusable steps sturdier) |
 | `.claude/skills/test-report-run` | Agent runs one task case by case and writes the report |
 | `.claude/skills/test-round-run` | Agent runs a whole round, resumable across sessions |

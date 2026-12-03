@@ -173,6 +173,16 @@ if (-not (Test-Path (Join-Path $pw "node_modules\@playwright\test"))) {
 }
 Ok "playwright packages + Chromium"
 
+# ffmpeg: tools/shrink-media.sh makes screenshots and videos small before git (pngquant is optional on Windows)
+if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) {
+  if (Get-Command winget -ErrorAction SilentlyContinue) {
+    Info "ffmpeg (shrinks test videos and screenshots)"
+    winget install --id Gyan.FFmpeg -e --accept-source-agreements --accept-package-agreements
+    Update-SessionPath
+  }
+}
+if (Get-Command ffmpeg -ErrorAction SilentlyContinue) { Ok "ffmpeg" } else { Note "ffmpeg not on PATH yet: close this window and run start.cmd again (needed by tools/shrink-media.sh)." }
+
 # ---------- 2. Maestro ----------
 if (-not (Get-Command maestro -ErrorAction SilentlyContinue)) {
   $bat = Get-ChildItem "$HOME\.maestro" -Recurse -Filter "maestro.bat" -ErrorAction SilentlyContinue | Select-Object -First 1
