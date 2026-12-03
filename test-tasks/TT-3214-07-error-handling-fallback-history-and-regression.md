@@ -4,7 +4,7 @@
 |---|---|
 | Test task | **TT-3214-07** · 10 cases |
 | Source | Ticket #3214 – Rename roles Manager → "Hỗ trợ viên" (pond assistant), Technician → "Kỹ thuật tại hồ" (on-site technician) · §4.7 Error handling, fallback, history and regression output · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
-| Surface | Web – Playwright; iOS app – Maestro on iOS Simulator |
+| Surface | Web – browser, run by the agent (helpers: `playwright/`); iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`) |
 | Phase | Phase 2 |
 | Priority | P0 (cases: P0 4 · P1 6 · P2 0) |
 | URL | Web (Dev): **https://dev-admin-portal.aquax.vn/users** · iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · on UAT: the value of `$AQX_WEB_URL` |
@@ -22,11 +22,13 @@ Prove that **error handling, fallback, history and regression output** in ticket
 
 1. TT-SMOKE has passed on the same build (smoke gate).
 2. Web: `$AQX_WEB_URL` = https://dev-admin-portal.aquax.vn on Dev (Admin portal / Dashboard), Chrome via Playwright, viewport 1366×768 and 1920×1080.
-3. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+3. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
 4. The web opens without error at **https://dev-admin-portal.aquax.vn/users**.
 5. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 6. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 7. Dev / UAT only, never production; never the App Store demo accounts.
+8. Log in **before** the recording starts: `./tools/agent-login.sh app <code>` / `./tools/agent-login.sh web <code>` (saved web session). The password goes from the env file straight to the app or browser and is never shown.
+9. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
@@ -49,6 +51,81 @@ One row per case. Run them in order; each row names the account (data code), the
 | 8 | TC-3214-ERR-08 | Negative | P0 | 1. Search UI-facing content after the release for raw strings Manager/Technician/role key. | Raw enums/keys are not shown where a friendly label should be. | `screenshots/08-err-08-search-ui-facing-content-after.png` |
 | 9 | TC-3214-ERR-09 | Edge | P1 | 1. The API responds slowly or errors while the role mapping is loading. | The UI does not crash, does not randomly show the old label, and handles loading/error per design. | `attachments/09-err-09-the-api-responds-slowly-or.json` |
 | 10 | TC-3214-ERR-10 | Happy | P1 | 1. Run regression of the user, role, assignment, permission, farm, pond, ticket and report flows. | Flows complete as before; only the display label changes and no functional errors occur. | `screenshots/10-err-10-run-regression-of-the-user.png` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-3214-ERR-01 — Edge · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3214 §4.7 Error handling, fallback, history and regression output. | The screen opens with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | The API returns the unknown role value `Supervisor`. | The UI uses the defined fallback label and logs/monitors it; it does not show raw technical values unless the product allows it. | V02 `attachments/01-err-01-the-api-returns-the-unknown.json` |
+
+#### 4.2 TC-3214-ERR-02 — Edge · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3214 §4.7 Error handling, fallback, history and regression output. | The screen opens with no error message. | V01 `screenshots/02a-V01-start.png` |
+| 2 | The API returns a null or empty role, or the role field is missing. | The UI uses the fallback/empty state per policy, does not crash and does not take another row's label. | V02 `attachments/02-err-02-the-api-returns-a-null.json` |
+
+#### 4.3 TC-3214-ERR-03 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3214 §4.7 Error handling, fallback, history and regression output. | The screen opens with no error message. | V01 `screenshots/03a-V01-start.png` |
+| 2 | The API returns legacy `Manager`/`Technician` with the old display label. | The UI maps by internal key first and shows the new label. | V02 `attachments/03-err-03-the-api-returns-legacy-manager.json` |
+
+#### 4.4 TC-3214-ERR-04 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3214 §4.7 Error handling, fallback, history and regression output. | The screen opens with no error message. | V01 `screenshots/04a-V01-start.png` |
+| 2 | Mock a runtime mapping config with one role missing. | There is clear detection/logging; the UI does not silently show "Quản lý"/"KTV"/"Kỹ thuật viên" where in scope. | V02 `screenshots/04-err-04-mock-a-runtime-mapping-config.png` |
+
+#### 4.5 TC-3214-ERR-05 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3214 §4.7 Error handling, fallback, history and regression output. | The screen opens with no error message. | V01 `screenshots/05a-V01-start.png` |
+| 2 | The new label is longer than the component limit in a table/badge/button. | The component wraps/ellipsises per design; actions stay visible and usable. | V02 `screenshots/05-err-05-the-new-label-is-longer.png` |
+
+#### 4.6 TC-3214-ERR-06 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3214 §4.7 Error handling, fallback, history and regression output. | The screen opens with no error message. | V01 `screenshots/06a-V01-start.png` |
+| 2 | The export/report uses its own template instead of a UI component. | The template has the new labels, correct Vietnamese encoding, and the file opens. | V02 `screenshots/06-err-06-the-export-report-uses-its.png` |
+
+#### 4.7 TC-3214-ERR-07 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3214 §4.7 Error handling, fallback, history and regression output. | The screen opens with no error message. | V01 `screenshots/07a-V01-start.png` |
+| 2 | Open a historical audit record with role key Manager/Technician whose label is rendered dynamically. | If rendered from the key, the new label is used; if an exempt text snapshot, it is kept and audit history is not altered. | V02 `screenshots/07-err-07-open-a-historical-audit-record.png` |
+| 3 | Reload the screen (app: pull down or reopen it; web: F5) and look again. | The state after reload still matches the expected result above. | V03 `screenshots/07b-V03-after-reload.png` |
+
+#### 4.8 TC-3214-ERR-08 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3214 §4.7 Error handling, fallback, history and regression output. | The screen opens with no error message. | V01 `screenshots/08a-V01-start.png` |
+| 2 | Search UI-facing content after the release for raw strings Manager/Technician/role key. | Raw enums/keys are not shown where a friendly label should be. | V02 `screenshots/08-err-08-search-ui-facing-content-after.png` |
+
+#### 4.9 TC-3214-ERR-09 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3214 §4.7 Error handling, fallback, history and regression output. | The screen opens with no error message. | V01 `screenshots/09a-V01-start.png` |
+| 2 | The API responds slowly or errors while the role mapping is loading. | The UI does not crash, does not randomly show the old label, and handles loading/error per design. | V02 `attachments/09-err-09-the-api-responds-slowly-or.json` |
+
+#### 4.10 TC-3214-ERR-10 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3214 §4.7 Error handling, fallback, history and regression output. | The screen opens with no error message. | V01 `screenshots/10a-V01-start.png` |
+| 2 | Run regression of the user, role, assignment, permission, farm, pond, ticket and report flows. | Flows complete as before; only the display label changes and no functional errors occur. | V02 `screenshots/10-err-10-run-regression-of-the-user.png` |
 
 ## 5. Overall expected result
 
@@ -73,9 +150,9 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-3214-07/` with `screenshots/`, `video/`, `attachments/` right before starting. Every artifact of this task goes into this folder only.
 2. Record a **video of the whole run**: continuously from before the first case to the end, without cuts with the URL bar showing **https://dev-admin-portal.aquax.vn/users**. web: Playwright `recordVideo` plus a headed-browser screen recording so the URL bar is visible; iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-3214-07.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen (web: URL bar visible).
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
 4. API steps: save request and response (status + body, token masked) as the `.json` named in section 4, in `attachments/`.
-5. Write `test-reports/TT-3214-07/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+5. Write `test-reports/TT-3214-07/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 6. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 7. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -95,12 +172,12 @@ test-reports/TT-3214-07/
     └── ...
 ```
 
-Every file the task must produce (6 screenshots, 4 attachments, 1 video):
+Every file the task must produce (17 screenshots, 4 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 10 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (10 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (17 files in total) |
 | `attachments/NN-<case>-<step>.json` | request + response of every API step, token masked |
 | `video/TT-3214-07.mp4` | the whole run, every case, ending on the result summary |
 

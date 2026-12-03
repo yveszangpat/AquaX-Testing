@@ -4,7 +4,7 @@
 |---|---|
 | Test task | **TT-3211-02** · 12 cases |
 | Source | Ticket #3211 – Pond assistant & technician list · §4.2 Layout, header, navigation and tabs · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
-| Surface | iOS app – Maestro on iOS Simulator |
+| Surface | iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`) |
 | Phase | Phase 2 (cases also in Phase 3) |
 | Priority | P1 (cases: P0 0 · P1 10 · P2 2) |
 | URL | iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) |
@@ -21,17 +21,19 @@ Prove that **layout, header, navigation and tabs** in ticket #3211 behaves as th
 ## 2. Preconditions
 
 1. TT-SMOKE has passed on the same build (smoke gate).
-2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
 3. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 4. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 5. Dev / UAT only, never production; never the App Store demo accounts.
+6. Log in **before** the recording starts: `./tools/agent-login.sh app <code>`. The password goes from the env file straight to the app or browser and is never shown.
+7. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
-- O1: defined by ticket #3211 test data (Test plan Q-19)
-- O2: defined by ticket #3211 test data (Test plan Q-19)
-- T1: defined by ticket #3211 test data (Test plan Q-19)
-- T2: defined by ticket #3211 test data (Test plan Q-19)
+- **O1**: farm owner · account `AQX_OWNER_EMAIL` / `AQX_OWNER_PASSWORD`, role OWNER (Chủ hộ tôm).
+- **O2**: second farm owner: another farm, no permission on O1's farm · account `AQX_O2_EMAIL` / `AQX_O2_PASSWORD`, role OWNER · not in every env file yet (BA, Q-19): cases that need it are BLOCKED until it exists.
+- **T1**: pond technician · account `AQX_TECHNICIAN_EMAIL` / `AQX_TECHNICIAN_PASSWORD`, role TECHNICIAN (Kỹ thuật tại hồ).
+- **T2**: another pond technician · account `AQX_T2_EMAIL` / `AQX_T2_PASSWORD`, role TECHNICIAN · not in every env file yet (BA, Q-19): cases that need it are BLOCKED until it exists.
 - No real personal data; synthetic names, phones and emails only.
 
 ## 4. Test steps (Cases)
@@ -52,6 +54,96 @@ One row per case. Run them in order; each row names the account (data code), the
 | 10 | TC-3211-LAYOUT-10 | Happy | P1 | 1. Switch from the "Hỗ trợ viên" tab to "Kỹ thuật viên". | List, count, active state and cards update to the T1/T2 role. | `screenshots/10-layout-10-switch-from-the-ho-tro.png` |
 | 11 | TC-3211-LAYOUT-11 | Edge | P2 | 1. Switch tabs while a search keyword is entered. | The keyword is kept and re-applied on the new tab; results from the old tab are not shown. | `screenshots/11-layout-11-switch-tabs-while-a-search.png` |
 | 12 | TC-3211-LAYOUT-12 | Happy | P2 | 1. Check the bottom navigation and the Farm/management area tab. | Current navigation is kept; the active item matches the current flow. | `screenshots/12-layout-12-check-the-bottom-navigation-and.png` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-3211-LAYOUT-01 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **O1** (`./tools/agent-login.sh app O1`; skip if already logged in as O1) and go to the screen of #3211 §4.2 Layout, header, navigation and tabs. | The screen opens with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | Open the "Hỗ trợ & Kỹ thuật" screen. | The AquaX header, notification icon and navigation match the current design. | V02 `screenshots/01-layout-01-open-the-ho-tro-ky.png` |
+
+#### 4.2 TC-3211-LAYOUT-02 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **O1** (`./tools/agent-login.sh app O1`; skip if already logged in as O1) and go to the screen of #3211 §4.2 Layout, header, navigation and tabs. | The screen opens with no error message. | V01 `screenshots/02a-V01-start.png` |
+| 2 | Check the screen title and description. | Shows "Hỗ trợ & Kỹ thuật" and the description "Quản lý đội ngũ hỗ trợ viên" (manage the assistant team) or equivalent. | V02 `screenshots/02-layout-02-check-the-screen-title-and.png` |
+
+#### 4.3 TC-3211-LAYOUT-03 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **O1** (`./tools/agent-login.sh app O1`; skip if already logged in as O1) and go to the screen of #3211 §4.2 Layout, header, navigation and tabs. | The screen opens with no error message. | V01 `screenshots/03a-V01-start.png` |
+| 2 | Check the "Thêm mới" (Add new) button. | The button is in the right position/style; it shows only when O1 has permission to add members. | V02 `screenshots/03-layout-03-check-the-them-moi-add.png` |
+
+#### 4.4 TC-3211-LAYOUT-04 — Negative · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **O2** (`./tools/agent-login.sh app O2`; skip if already logged in as O2) and go to the screen of #3211 §4.2 Layout, header, navigation and tabs. | The screen opens with no error message. | V01 `screenshots/04a-V01-start.png` |
+| 2 | Open the screen as O2 or a user without add permission. | The "Thêm mới" button is hidden/disabled or the click is blocked by the backend. | V02 `screenshots/04-layout-04-open-the-screen-as-o2.png` |
+
+#### 4.5 TC-3211-LAYOUT-05 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **O1** (`./tools/agent-login.sh app O1`; skip if already logged in as O1) and go to the screen of #3211 §4.2 Layout, header, navigation and tabs. | The screen opens with no error message. | V01 `screenshots/05a-V01-start.png` |
+| 2 | Check the two role tabs. | There are exactly the tabs "Hỗ trợ viên" and "Kỹ thuật viên"; members of the two roles are not mixed in one tab. | V02 `screenshots/05-layout-05-check-the-two-role-tabs.png` |
+
+#### 4.6 TC-3211-LAYOUT-06 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **O1** (`./tools/agent-login.sh app O1`; skip if already logged in as O1) and go to the screen of #3211 §4.2 Layout, header, navigation and tabs. | The screen opens with no error message. | V01 `screenshots/06a-V01-start.png` |
+| 2 | Open the screen for the first time with the product default. | The default tab follows the confirmed decision (proposed: "Hỗ trợ viên"). | V02 `screenshots/06-layout-06-open-the-screen-for-the.png` |
+
+#### 4.7 TC-3211-LAYOUT-07 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **O1** (`./tools/agent-login.sh app O1`; skip if already logged in as O1) and go to the screen of #3211 §4.2 Layout, header, navigation and tabs. | The screen opens with no error message. | V01 `screenshots/07a-V01-start.png` |
+| 2 | Check the visual state of the selected tab. | The active tab has a clear style; inactive tabs do not look active. | V02 `screenshots/07-layout-07-check-the-visual-state-of.png` |
+
+#### 4.8 TC-3211-LAYOUT-08 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **O1** (`./tools/agent-login.sh app O1`; skip if already logged in as O1) and go to the screen of #3211 §4.2 Layout, header, navigation and tabs. | The screen opens with no error message. | V01 `screenshots/08a-V01-start.png` |
+| 2 | Check the counts on both tabs with O1's dataset. | Each tab shows the number of members of that role within O1's scope, not the system-wide total. | V02 `screenshots/08-layout-08-check-the-counts-on-both.png` |
+
+#### 4.9 TC-3211-LAYOUT-09 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **O1** (`./tools/agent-login.sh app O1`; skip if already logged in as O1) and go to the screen of #3211 §4.2 Layout, header, navigation and tabs. | The screen opens with no error message. | V01 `screenshots/09a-V01-start.png` |
+| 2 | Use a dataset with Active and "Không HĐ" (inactive) members. | The count follows the confirmed policy; no member is counted twice. | V02 `screenshots/09-layout-09-use-a-dataset-with-active.png` |
+
+#### 4.10 TC-3211-LAYOUT-10 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **O1** (`./tools/agent-login.sh app O1`; skip if already logged in as O1) and go to the screen of #3211 §4.2 Layout, header, navigation and tabs. | The screen opens with no error message. | V01 `screenshots/10a-V01-start.png` |
+| 2 | Switch from the "Hỗ trợ viên" tab to "Kỹ thuật viên". | List, count, active state and cards update to the T1/T2 role. | V02 `screenshots/10-layout-10-switch-from-the-ho-tro.png` |
+
+#### 4.11 TC-3211-LAYOUT-11 — Edge · P2
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **O1** (`./tools/agent-login.sh app O1`; skip if already logged in as O1) and go to the screen of #3211 §4.2 Layout, header, navigation and tabs. | The screen opens with no error message. | V01 `screenshots/11a-V01-start.png` |
+| 2 | Switch tabs while a search keyword is entered. | The keyword is kept and re-applied on the new tab; results from the old tab are not shown. | V02 `screenshots/11-layout-11-switch-tabs-while-a-search.png` |
+| 3 | Reload the screen (app: pull down or reopen it; web: F5) and look again. | The state after reload still matches the expected result above. | V03 `screenshots/11b-V03-after-reload.png` |
+
+#### 4.12 TC-3211-LAYOUT-12 — Happy · P2
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **O1** (`./tools/agent-login.sh app O1`; skip if already logged in as O1) and go to the screen of #3211 §4.2 Layout, header, navigation and tabs. | The screen opens with no error message. | V01 `screenshots/12a-V01-start.png` |
+| 2 | Check the bottom navigation and the Farm/management area tab. | Current navigation is kept; the active item matches the current flow. | V02 `screenshots/12-layout-12-check-the-bottom-navigation-and.png` |
+| 3 | Reload the screen (app: pull down or reopen it; web: F5) and look again. | The state after reload still matches the expected result above. | V03 `screenshots/12b-V03-after-reload.png` |
 
 ## 5. Overall expected result
 
@@ -78,8 +170,8 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-3211-02/` with `screenshots/`, `video/` right before starting. Every artifact of this task goes into this folder only.
 2. Record **one video of the run** (recommended): continuously from before the first case to the end, without cuts. iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-3211-02.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen.
-4. Write `test-reports/TT-3211-02/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
+4. Write `test-reports/TT-3211-02/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 5. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 6. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -94,12 +186,12 @@ test-reports/TT-3211-02/
     └── ...
 ```
 
-Every file the task must produce (12 screenshots, 0 attachments, 1 video):
+Every file the task must produce (26 screenshots, 0 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 12 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (12 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (26 files in total) |
 | `video/TT-3211-02.mp4` | the whole run, every case, ending on the result summary |
 
 ## 7. Pass / Fail criteria

@@ -4,7 +4,7 @@
 |---|---|
 | Test task | **TT-3197-04** · 6 cases |
 | Source | Ticket #3197 – Manual / automatic device control, sensor calibration · §4.4 Auto mode and manual override · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
-| Surface | iOS app – Maestro on iOS Simulator |
+| Surface | iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`) |
 | Phase | Phase 2 |
 | Priority | P0 (cases: P0 2 · P1 4 · P2 0) |
 | URL | iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) |
@@ -21,14 +21,16 @@ Prove that **auto mode and manual override** in ticket #3197 behaves as the tick
 ## 2. Preconditions
 
 1. TT-SMOKE has passed on the same build (smoke gate).
-2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
 3. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 4. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 5. Dev / UAT only, never production; never the App Store demo accounts.
+6. Log in **before** the recording starts: `./tools/agent-login.sh app <code>`. The password goes from the env file straight to the app or browser and is never shown.
+7. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
-- D4: defined by ticket #3197 test data (Test plan Q-19)
+- **D4**: not defined yet: the ticket's own test data (BA, test plan Q-19). Read its meaning from the case steps; a case that cannot run without it is BLOCKED with the reason.
 - No real personal data; synthetic names, phones and emails only.
 
 ## 4. Test steps (Cases)
@@ -43,6 +45,52 @@ One row per case. Run them in order; each row names the account (data code), the
 | 4 | TC-3197-AUTO-04 | Negative | P0 | 1. D4 is in Auto mode and policy does not allow manual control. | The app blocks before opening the modal or after the permission check; a clear reason is shown and no command is sent. | `screenshots/04-auto-04-d4-is-in-auto-mode.png` |
 | 5 | TC-3197-AUTO-05 | Edge | P1 | 1. Automation tries to override a manual command within the priority window. | Automation does not override the command within Y minutes if policy allows manual override. | `screenshots/05-auto-05-automation-tries-to-override-a.png` |
 | 6 | TC-3197-AUTO-06 | Negative | P1 | 1. The user taps the switch to change Manual/Auto. | No mode-change flow outside the task; only on/off per current permission/policy. | `screenshots/06-auto-06-the-user-taps-the-switch.png` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-3197-AUTO-01 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3197 §4.4 Auto mode and manual override. | The screen opens with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | Open D4 in Auto mode. | The UI clearly shows Auto mode if the backend provides it. | V02 `screenshots/01-auto-01-open-d4-in-auto-mode.png` |
+
+#### 4.2 TC-3197-AUTO-02 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3197 §4.4 Auto mode and manual override. | The screen opens with no error message. | V01 `screenshots/02a-V01-start.png` |
+| 2 | D4 is in Auto mode and policy allows manual commands. | The manual command is handled per policy; it is sent to the right target and automation does not override it for the configured Y minutes. | V02 `screenshots/02-auto-02-d4-is-in-auto-mode.png` |
+
+#### 4.3 TC-3197-AUTO-03 — Edge · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3197 §4.4 Auto mode and manual override. | The screen opens with no error message. | V01 `screenshots/03a-V01-start.png` |
+| 2 | Check the value of Y from System Configuration and the mobile bundle. | Mobile reads Y from configuration; Y is not hard-coded in the app. | V02 `screenshots/03-auto-03-check-the-value-of-y.png` |
+
+#### 4.4 TC-3197-AUTO-04 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3197 §4.4 Auto mode and manual override. | The screen opens with no error message. | V01 `screenshots/04a-V01-start.png` |
+| 2 | D4 is in Auto mode and policy does not allow manual control. | The app blocks before opening the modal or after the permission check; a clear reason is shown and no command is sent. | V02 `screenshots/04-auto-04-d4-is-in-auto-mode.png` |
+
+#### 4.5 TC-3197-AUTO-05 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3197 §4.4 Auto mode and manual override. | The screen opens with no error message. | V01 `screenshots/05a-V01-start.png` |
+| 2 | Automation tries to override a manual command within the priority window. | Automation does not override the command within Y minutes if policy allows manual override. | V02 `screenshots/05-auto-05-automation-tries-to-override-a.png` |
+
+#### 4.6 TC-3197-AUTO-06 — Negative · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3197 §4.4 Auto mode and manual override. | The screen opens with no error message. | V01 `screenshots/06a-V01-start.png` |
+| 2 | The user taps the switch to change Manual/Auto. | No mode-change flow outside the task; only on/off per current permission/policy. | V02 `screenshots/06-auto-06-the-user-taps-the-switch.png` |
 
 ## 5. Overall expected result
 
@@ -63,8 +111,8 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-3197-04/` with `screenshots/`, `video/` right before starting. Every artifact of this task goes into this folder only.
 2. Record a **video of the whole run**: continuously from before the first case to the end, without cuts. iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-3197-04.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen.
-4. Write `test-reports/TT-3197-04/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
+4. Write `test-reports/TT-3197-04/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 5. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 6. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -79,12 +127,12 @@ test-reports/TT-3197-04/
     └── ...
 ```
 
-Every file the task must produce (6 screenshots, 0 attachments, 1 video):
+Every file the task must produce (12 screenshots, 0 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 6 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (6 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (12 files in total) |
 | `video/TT-3197-04.mp4` | the whole run, every case, ending on the result summary |
 
 ## 7. Pass / Fail criteria

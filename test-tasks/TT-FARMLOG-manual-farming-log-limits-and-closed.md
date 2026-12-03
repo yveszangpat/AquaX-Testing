@@ -5,7 +5,7 @@
 | Test task | **TT-FARMLOG** · 3 cases |
 | Source | cross-ticket group (see Group) · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
 | Group | Farming log (cross-ticket, added in test plan v2.0) |
-| Surface | Web – Playwright; iOS app – Maestro on iOS Simulator; API – Playwright `request` / curl |
+| Surface | Web – browser, run by the agent (helpers: `playwright/`); iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`); API – curl / Playwright `request`, run by the agent |
 | Phase | Phase 2 |
 | Priority | P0 (cases: P0 3 · P1 0 · P2 0) |
 | URL | Web (Dev): **https://dev-admin-portal.aquax.vn/ponds** (pages taken from the case steps; check on the first run) · API (Dev): **https://dev-api.aquax.vn** · iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · on UAT: the value of `$AQX_WEB_URL` / `$AQX_API_BASE` |
@@ -24,11 +24,13 @@ Prove the flow or rule in the title for every case below. Added in test plan v2.
 1. TT-SMOKE has passed on the same build (smoke gate).
 2. Web: `$AQX_WEB_URL` = https://dev-admin-portal.aquax.vn on Dev (Admin portal / Dashboard), Chrome via Playwright, viewport 1366×768 and 1920×1080.
 3. API: `$AQX_API_BASE` = https://dev-api.aquax.vn on Dev, with the bearer token of the account named in the case; tokens are masked in every saved file.
-4. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+4. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
 5. The web opens without error at **https://dev-admin-portal.aquax.vn/ponds**.
 6. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 7. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 8. Dev / UAT only, never production; never the App Store demo accounts.
+9. Log in **before** the recording starts: `./tools/agent-login.sh app <code>` / `./tools/agent-login.sh web <code>` (saved web session). The password goes from the env file straight to the app or browser and is never shown.
+10. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
@@ -47,6 +49,35 @@ One row per case. Run them in order; each row names the account (data code), the
 | 2 | TC-LOG-02 | Negative | P0 | 1. With U1's token, call the API to create an environment record for P3.<br>2. Open P2 (closed crop) and try to enter an environment record. | Logs cannot be written out of scope or into a closed crop. | `attachments/03-log-02-with-u1-s-token-call.json`<br>`screenshots/04-log-02-open-p2-closed-crop-and.png` |
 | 3 | TC-LOG-03 | Boundary | P0 | 1. U1 edits today's record while the crop is active.<br>2. Close P1's crop.<br>3. U1 edits the same record again (UI and API). | Closed-crop data is protected from the moment of closing. | `screenshots/05-log-03-u1-edits-today-s-record.png`<br>`screenshots/06-log-03-close-p1-s-crop.png`<br>`attachments/07-log-03-u1-edits-the-same-record.json` |
 
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-LOG-01 — Boundary · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1` (app) or `web U1` (web), as the step needs; skip if already logged in as U1) and go to the screen of Manual farming log: limits and closed-crop protection. | The screen opens with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | Enter pH = min − 0.01, min, max, max + 0.01 (one record each). | Done with no error message; the screen shows the result of this action. | V02 `screenshots/01-log-01-enter-ph-min-0-01.png` |
+| 3 | Enter a note exactly at the character limit and at limit + 1. | Field boundaries are enforced correctly. | V03 `screenshots/02-log-01-enter-a-note-exactly-at.png` |
+
+#### 4.2 TC-LOG-02 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Get a bearer token for **U1** (login API, or the session saved by `./tools/agent-login.sh web U1`). Never print the token. | Token received; nothing secret shown on screen or in logs. | — |
+| 2 | With U1's token, call the API to create an environment record for P3. | Request done; request and response saved (status + body, token masked). | V01 `attachments/03-log-02-with-u1-s-token-call.json` |
+| 3 | Open P2 (closed crop) and try to enter an environment record. | Logs cannot be written out of scope or into a closed crop. | V02 `screenshots/04-log-02-open-p2-closed-crop-and.png` |
+
+#### 4.3 TC-LOG-03 — Boundary · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1` (app) or `web U1` (web), as the step needs; skip if already logged in as U1) and go to the screen of Manual farming log: limits and closed-crop protection. | The screen opens with no error message. | V01 `screenshots/05a-V01-start.png` |
+| 2 | U1 edits today's record while the crop is active. | Done with no error message; the screen shows the result of this action. | V02 `screenshots/05-log-03-u1-edits-today-s-record.png` |
+| 3 | Close P1's crop. | Done with no error message; the screen shows the result of this action. | V03 `screenshots/06-log-03-close-p1-s-crop.png` |
+| 4 | U1 edits the same record again (UI and API). | Closed-crop data is protected from the moment of closing. | V04 `attachments/07-log-03-u1-edits-the-same-record.json` |
+
 ## 5. Overall expected result
 
 - Every case below meets its *Pass when*; P0 cases 100 % PASS (or each FAIL accepted in writing by the PM, test plan §7.2).
@@ -63,9 +94,9 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-FARMLOG/` with `screenshots/`, `video/`, `attachments/` right before starting. Every artifact of this task goes into this folder only.
 2. Record a **video of the whole run**: continuously from before the first case to the end, without cuts with the URL bar showing **https://dev-admin-portal.aquax.vn/ponds**. web: Playwright `recordVideo` plus a headed-browser screen recording so the URL bar is visible; iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-FARMLOG.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen (web: URL bar visible).
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
 4. API steps: save request and response (status + body, token masked) as the `.json` named in section 4, in `attachments/`.
-5. Write `test-reports/TT-FARMLOG/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+5. Write `test-reports/TT-FARMLOG/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 6. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 7. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -83,12 +114,12 @@ test-reports/TT-FARMLOG/
     └── ...
 ```
 
-Every file the task must produce (5 screenshots, 2 attachments, 1 video):
+Every file the task must produce (7 screenshots, 2 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 3 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (7 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (7 files in total) |
 | `attachments/NN-<case>-<step>.json` | request + response of every API step, token masked |
 | `video/TT-FARMLOG.mp4` | the whole run, every case, ending on the result summary |
 

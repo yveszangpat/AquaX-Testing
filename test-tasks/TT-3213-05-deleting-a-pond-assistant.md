@@ -4,7 +4,7 @@
 |---|---|
 | Test task | **TT-3213-05** · 12 cases |
 | Source | Ticket #3213 – Assign ponds, suspend, activate, delete pond assistant · §4.5 Deleting a pond assistant · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
-| Surface | iOS app – Maestro on iOS Simulator; API – Playwright `request` / curl |
+| Surface | iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`); API – curl / Playwright `request`, run by the agent |
 | Phase | Phase 2 (cases also in Phase 1) |
 | Priority | P0 (cases: P0 6 · P1 6 · P2 0) |
 | URL | API (Dev): **https://dev-api.aquax.vn** · iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · on UAT: the value of `$AQX_API_BASE` |
@@ -22,17 +22,19 @@ Prove that **deleting a pond assistant** in ticket #3213 behaves as the ticket, 
 
 1. TT-SMOKE has passed on the same build (smoke gate).
 2. API: `$AQX_API_BASE` = https://dev-api.aquax.vn on Dev, with the bearer token of the account named in the case; tokens are masked in every saved file.
-3. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+3. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
 4. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 5. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 6. Dev / UAT only, never production; never the App Store demo accounts.
+7. Log in **before** the recording starts: `./tools/agent-login.sh app <code>`. The password goes from the env file straight to the app or browser and is never shown.
+8. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
-- S1: defined by ticket #3213 test data (Test plan Q-19)
-- S3: defined by ticket #3213 test data (Test plan Q-19)
-- C1: defined by ticket #3213 test data (Test plan Q-19)
-- O1: defined by ticket #3213 test data (Test plan Q-19)
+- **S1**: pond assistant (same base account as U1) · account `AQX_MANAGER_EMAIL` / `AQX_MANAGER_PASSWORD`, role MANAGER (Hỗ trợ viên).
+- **S3**: another pond assistant · account `AQX_S3_EMAIL` / `AQX_S3_PASSWORD`, role MANAGER · not in every env file yet (BA, Q-19): cases that need it are BLOCKED until it exists.
+- **C1**: not defined yet: the ticket's own test data (BA, test plan Q-19). Read its meaning from the case steps; a case that cannot run without it is BLOCKED with the reason.
+- **O1**: farm owner · account `AQX_OWNER_EMAIL` / `AQX_OWNER_PASSWORD`, role OWNER (Chủ hộ tôm).
 - No real personal data; synthetic names, phones and emails only.
 
 ## 4. Test steps (Cases)
@@ -53,6 +55,98 @@ One row per case. Run them in order; each row names the account (data code), the
 | 10 | TC-3213-DELETE-10 | Edge | P0 | 1. Double-tap "Xóa" or retry after a response timeout. | The delete button shows loading/disabled; only one delete is processed (idempotent). No undefined state. | `screenshots/11-delete-10-double-tap-xoa-or-retry.png` |
 | 11 | TC-3213-DELETE-11 | Happy/Audit | P1 | 1. After a successful delete, check account, assignments, credentials and audit/history.<br>2. Open the audit/activity log and find the record of the action just performed. | Credentials/access are handled per policy. Audit/history/tickets are not hard-deleted if retention requires them. | `screenshots/12-delete-11-after-a-successful-delete-check.png`<br>`screenshots/13-delete-11-audit-log.png` |
 | 12 | TC-3213-DELETE-12 | Negative | P0 | 1. Try to reopen the card, a deep link, or use a cached token of the deleted member. | The member is no longer in the active list; login/data APIs are rejected; no actions remain on the card. | `screenshots/14-delete-12-try-to-reopen-the-card.png` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-3213-DELETE-01 — Negative/UI · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **S1** (`./tools/agent-login.sh app S1`; skip if already logged in as S1) and go to the screen of #3213 §4.5 Deleting a pond assistant. | The screen opens with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | Open Active card S1. | No delete icon is shown and there is no delete action in the menu/tab order. | V02 `screenshots/01-delete-01-open-active-card-s1.png` |
+
+#### 4.2 TC-3213-DELETE-02 — Negative/API · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **S1** (`./tools/agent-login.sh app S1`; skip if already logged in as S1) and go to the screen of #3213 §4.5 Deleting a pond assistant. | The screen opens with no error message. | V01 `screenshots/02a-V01-start.png` |
+| 2 | Send a delete request directly for Active S1. | Request done; request and response saved (status + body, token masked). | V02 `attachments/02-delete-02-send-a-delete-request-directly.json` |
+| 3 | Repeat the action at the API layer: send the request directly (Postman) with the test account's token to the same endpoint the client calls; save the request/response. | The backend rejects it. S1 stays Active with its assignments and is not deleted. | V03 `attachments/03-delete-02-api-response.json` |
+
+#### 4.3 TC-3213-DELETE-03 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **S1** (`./tools/agent-login.sh app S1`; skip if already logged in as S1) and go to the screen of #3213 §4.5 Deleting a pond assistant. | The screen opens with no error message. | V01 `screenshots/04a-V01-start.png` |
+| 2 | Deactivate S1 successfully, then return to the card. | The delete icon appears only after the backend confirms Deactivated. | V02 `screenshots/04-delete-03-deactivate-s1-successfully-then-return.png` |
+
+#### 4.4 TC-3213-DELETE-04 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **S3** (`./tools/agent-login.sh app S3`; skip if already logged in as S3) and go to the screen of #3213 §4.5 Deleting a pond assistant. | The screen opens with no error message. | V01 `screenshots/05a-V01-start.png` |
+| 2 | Tap the delete icon on Deactivated S3. | The backend rechecks the status; if still Deactivated, the pop-up opens for the correct member. | V02 `screenshots/05-delete-04-tap-the-delete-icon-on.png` |
+
+#### 4.5 TC-3213-DELETE-05 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **S1** (`./tools/agent-login.sh app S1`; skip if already logged in as S1) and go to the screen of #3213 §4.5 Deleting a pond assistant. | The screen opens with no error message. | V01 `screenshots/06a-V01-start.png` |
+| 2 | Check the delete pop-up. | Shows the correct name, phone and a warning that the action cannot be undone; has "Hủy" and "Xóa" buttons. | V02 `screenshots/06-delete-05-check-the-delete-pop-up.png` |
+
+#### 4.6 TC-3213-DELETE-06 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **S1** (`./tools/agent-login.sh app S1`; skip if already logged in as S1) and go to the screen of #3213 §4.5 Deleting a pond assistant. | The screen opens with no error message. | V01 `screenshots/07a-V01-start.png` |
+| 2 | Tap "Hủy" in the delete pop-up. | The pop-up closes. The member still exists as Deactivated; assignments/history unchanged. | V02 `screenshots/07-delete-06-tap-huy-in-the-delete.png` |
+| 3 | Reload the screen (app: pull down or reopen it; web: F5) and look again. | The state after reload still matches the expected result above. | V03 `screenshots/07b-V03-after-reload.png` |
+
+#### 4.7 TC-3213-DELETE-07 — Happy · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **S1** (`./tools/agent-login.sh app S1`; skip if already logged in as S1) and go to the screen of #3213 §4.5 Deleting a pond assistant. | The screen opens with no error message. | V01 `screenshots/08a-V01-start.png` |
+| 2 | Tap "Xóa" and the backend confirms success. | The member is removed from the list per policy, cannot log in/access data, and the list count refreshes correctly. | V02 `screenshots/08-delete-07-tap-xoa-and-the-backend.png` |
+
+#### 4.8 TC-3213-DELETE-08 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **O1** (`./tools/agent-login.sh app O1`; skip if already logged in as O1) and go to the screen of #3213 §4.5 Deleting a pond assistant. | The screen opens with no error message. | V01 `screenshots/09a-V01-start.png` |
+| 2 | While the delete pop-up is open, C1 changes the member from Deactivated to Active; O1 taps "Xóa". | The backend rejects the delete. The app shows an error/refreshes and never deletes an Active member. | V02 `screenshots/09-delete-08-while-the-delete-pop-up.png` |
+
+#### 4.9 TC-3213-DELETE-09 — Negative · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Get a bearer token for **S1** (login API, or the session saved by `./tools/agent-login.sh web S1`). Never print the token. | Token received; nothing secret shown on screen or in logs. | — |
+| 2 | The delete API returns an error/timeout. | The member stays Deactivated; the delete icon may remain for retry; the member is not falsely removed from the list. | V01 `attachments/10-delete-09-the-delete-api-returns-an.json` |
+| 3 | Send the matching read (GET) request again. | The response still matches the expected result above. | V02 `attachments/10a-V02-read-again.json` |
+
+#### 4.10 TC-3213-DELETE-10 — Edge · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **S1** (`./tools/agent-login.sh app S1`; skip if already logged in as S1) and go to the screen of #3213 §4.5 Deleting a pond assistant. | The screen opens with no error message. | V01 `screenshots/11a-V01-start.png` |
+| 2 | Double-tap "Xóa" or retry after a response timeout. | The delete button shows loading/disabled; only one delete is processed (idempotent). No undefined state. | V02 `screenshots/11-delete-10-double-tap-xoa-or-retry.png` |
+
+#### 4.11 TC-3213-DELETE-11 — Happy/Audit · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **S1** (`./tools/agent-login.sh app S1`; skip if already logged in as S1) and go to the screen of #3213 §4.5 Deleting a pond assistant. | The screen opens with no error message. | V01 `screenshots/12a-V01-start.png` |
+| 2 | After a successful delete, check account, assignments, credentials and audit/history. | Done with no error message; the screen shows the result of this action. | V02 `screenshots/12-delete-11-after-a-successful-delete-check.png` |
+| 3 | Open the audit/activity log and find the record of the action just performed. | Credentials/access are handled per policy. Audit/history/tickets are not hard-deleted if retention requires them. | V03 `screenshots/13-delete-11-audit-log.png` |
+
+#### 4.12 TC-3213-DELETE-12 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Get a bearer token for **S1** (login API, or the session saved by `./tools/agent-login.sh web S1`). Never print the token. | Token received; nothing secret shown on screen or in logs. | — |
+| 2 | Try to reopen the card, a deep link, or use a cached token of the deleted member. | The member is no longer in the active list; login/data APIs are rejected; no actions remain on the card. | V01 `screenshots/14-delete-12-try-to-reopen-the-card.png` |
 
 ## 5. Overall expected result
 
@@ -79,9 +173,9 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-3213-05/` with `screenshots/`, `video/`, `attachments/` right before starting. Every artifact of this task goes into this folder only.
 2. Record a **video of the whole run**: continuously from before the first case to the end, without cuts. iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-3213-05.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen.
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
 4. API steps: save request and response (status + body, token masked) as the `.json` named in section 4, in `attachments/`.
-5. Write `test-reports/TT-3213-05/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+5. Write `test-reports/TT-3213-05/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 6. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 7. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -100,12 +194,12 @@ test-reports/TT-3213-05/
     └── ...
 ```
 
-Every file the task must produce (11 screenshots, 3 attachments, 1 video):
+Every file the task must produce (22 screenshots, 4 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 12 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (14 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (22 files in total) |
 | `attachments/NN-<case>-<step>.json` | request + response of every API step, token masked |
 | `video/TT-3213-05.mp4` | the whole run, every case, ending on the result summary |
 

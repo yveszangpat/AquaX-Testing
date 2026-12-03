@@ -4,7 +4,7 @@
 |---|---|
 | Test task | **TT-3212-04** · 10 cases |
 | Source | Ticket #3212 – Add / edit pond assistant, send login details · §4.4 Choosing the channel to send login details · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
-| Surface | iOS app – Maestro on iOS Simulator |
+| Surface | iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`) |
 | Phase | Phase 2 |
 | Priority | P0 (cases: P0 1 · P1 9 · P2 0) |
 | URL | iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) |
@@ -21,16 +21,18 @@ Prove that **choosing the channel to send login details** in ticket #3212 behave
 ## 2. Preconditions
 
 1. TT-SMOKE has passed on the same build (smoke gate).
-2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
 3. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 4. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 5. Dev / UAT only, never production; never the App Store demo accounts.
+6. Log in **before** the recording starts: `./tools/agent-login.sh app <code>`. The password goes from the env file straight to the app or browser and is never shown.
+7. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
-- C1: defined by ticket #3212 test data (Test plan Q-19)
-- C2: defined by ticket #3212 test data (Test plan Q-19)
-- C4: defined by ticket #3212 test data (Test plan Q-19)
+- **C1**: not defined yet: the ticket's own test data (BA, test plan Q-19). Read its meaning from the case steps; a case that cannot run without it is BLOCKED with the reason.
+- **C2**: not defined yet: the ticket's own test data (BA, test plan Q-19). Read its meaning from the case steps; a case that cannot run without it is BLOCKED with the reason.
+- **C4**: not defined yet: the ticket's own test data (BA, test plan Q-19). Read its meaning from the case steps; a case that cannot run without it is BLOCKED with the reason.
 - No real personal data; synthetic names, phones and emails only.
 
 ## 4. Test steps (Cases)
@@ -49,6 +51,80 @@ One row per case. Run them in order; each row names the account (data code), the
 | 8 | TC-3212-CHANNEL-08 | Edge | P1 | 1. Switch the channel from phone to Email while the email is empty/invalid. | Email validation appears immediately or on submit per design; submit is blocked until valid. | `screenshots/08-channel-08-switch-the-channel-from-phone.png` |
 | 9 | TC-3212-CHANNEL-09 | Edge | P1 | 1. Switch back and forth between the two channels several times before submitting. | Only the last channel is sent; no two delivery requests and no stale validation state. | `screenshots/09-channel-09-switch-back-and-forth-between.png` |
 | 10 | TC-3212-CHANNEL-10 | Negative | P0 | 1. Modify the request to send both phone and email channels as active. | Backend/client enforce a single channel; credentials are not sent to both unless the user chose so. | `attachments/10-channel-10-modify-the-request-to-send.json` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-3212-CHANNEL-01 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3212 §4.4 Choosing the channel to send login details. | The screen opens with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | Open the Add form with valid phone number C1. | The phone channel is selected by default per design. | V02 `screenshots/01-channel-01-open-the-add-form-with.png` |
+
+#### 4.2 TC-3212-CHANNEL-02 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3212 §4.4 Choosing the channel to send login details. | The screen opens with no error message. | V01 `screenshots/02a-V01-start.png` |
+| 2 | Check the two channels, phone and Email. | Both options display correctly; only one channel is active at a time. | V02 `screenshots/02-channel-02-check-the-two-channels-phone.png` |
+
+#### 4.3 TC-3212-CHANNEL-03 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3212 §4.4 Choosing the channel to send login details. | The screen opens with no error message. | V01 `screenshots/03a-V01-start.png` |
+| 2 | Choose phone and leave Email empty. | Email is not required; phone is still required and the delivery target is C1's Zalo. | V02 `screenshots/03-channel-03-choose-phone-and-leave-email.png` |
+
+#### 4.4 TC-3212-CHANNEL-04 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3212 §4.4 Choosing the channel to send login details. | The screen opens with no error message. | V01 `screenshots/04a-V01-start.png` |
+| 2 | Choose Email and enter C2. | Email becomes required, is validated, and the delivery target is C2. | V02 `screenshots/04-channel-04-choose-email-and-enter-c2.png` |
+
+#### 4.5 TC-3212-CHANNEL-05 — Negative · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3212 §4.4 Choosing the channel to send login details. | The screen opens with no error message. | V01 `screenshots/05a-V01-start.png` |
+| 2 | Choose Email but leave the email empty. | Submit is blocked; an error shows at Email with a suitable message, e.g. "Email không hợp lệ" (invalid email). | V02 `screenshots/05-channel-05-choose-email-but-leave-the.png` |
+
+#### 4.6 TC-3212-CHANNEL-06 — Negative · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3212 §4.4 Choosing the channel to send login details. | The screen opens with no error message. | V01 `screenshots/06a-V01-start.png` |
+| 2 | Choose Email and enter C4 in the wrong format. | Submit is blocked; no account is created and the delivery provider is not called. | V02 `screenshots/06-channel-06-choose-email-and-enter-c4.png` |
+
+#### 4.7 TC-3212-CHANNEL-07 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3212 §4.4 Choosing the channel to send login details. | The screen opens with no error message. | V01 `screenshots/07a-V01-start.png` |
+| 2 | Switch the channel from Email to phone while the email is empty/invalid. | Email is no longer required for this submit; the phone must be valid. | V02 `screenshots/07-channel-07-switch-the-channel-from-email.png` |
+
+#### 4.8 TC-3212-CHANNEL-08 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3212 §4.4 Choosing the channel to send login details. | The screen opens with no error message. | V01 `screenshots/08a-V01-start.png` |
+| 2 | Switch the channel from phone to Email while the email is empty/invalid. | Email validation appears immediately or on submit per design; submit is blocked until valid. | V02 `screenshots/08-channel-08-switch-the-channel-from-phone.png` |
+
+#### 4.9 TC-3212-CHANNEL-09 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3212 §4.4 Choosing the channel to send login details. | The screen opens with no error message. | V01 `screenshots/09a-V01-start.png` |
+| 2 | Switch back and forth between the two channels several times before submitting. | Only the last channel is sent; no two delivery requests and no stale validation state. | V02 `screenshots/09-channel-09-switch-back-and-forth-between.png` |
+
+#### 4.10 TC-3212-CHANNEL-10 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3212 §4.4 Choosing the channel to send login details. | The screen opens with no error message. | V01 `screenshots/10a-V01-start.png` |
+| 2 | Modify the request to send both phone and email channels as active. | Backend/client enforce a single channel; credentials are not sent to both unless the user chose so. | V02 `attachments/10-channel-10-modify-the-request-to-send.json` |
 
 ## 5. Overall expected result
 
@@ -73,9 +149,9 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-3212-04/` with `screenshots/`, `video/`, `attachments/` right before starting. Every artifact of this task goes into this folder only.
 2. Record a **video of the whole run**: continuously from before the first case to the end, without cuts. iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-3212-04.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen.
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
 4. API steps: save request and response (status + body, token masked) as the `.json` named in section 4, in `attachments/`.
-5. Write `test-reports/TT-3212-04/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+5. Write `test-reports/TT-3212-04/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 6. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 7. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -92,12 +168,12 @@ test-reports/TT-3212-04/
     └── ...
 ```
 
-Every file the task must produce (9 screenshots, 1 attachments, 1 video):
+Every file the task must produce (19 screenshots, 1 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 10 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (10 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (19 files in total) |
 | `attachments/NN-<case>-<step>.json` | request + response of every API step, token masked |
 | `video/TT-3212-04.mp4` | the whole run, every case, ending on the result summary |
 

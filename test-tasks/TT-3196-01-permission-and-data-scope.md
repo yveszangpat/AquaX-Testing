@@ -4,7 +4,7 @@
 |---|---|
 | Test task | **TT-3196-01** · 8 cases |
 | Source | Ticket #3196 – Pond detail for on-site technicians, data scope · §4.1 Permission and data scope · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
-| Surface | iOS app – Maestro on iOS Simulator |
+| Surface | iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`) |
 | Phase | Phase 1 |
 | Priority | P0 (cases: P0 8 · P1 0 · P2 0) |
 | URL | iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) |
@@ -21,17 +21,19 @@ Prove that **permission and data scope** in ticket #3196 behaves as the ticket, 
 ## 2. Preconditions
 
 1. TT-SMOKE has passed on the same build (smoke gate).
-2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
 3. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 4. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 5. Dev / UAT only, never production; never the App Store demo accounts.
+6. Log in **before** the recording starts: `./tools/agent-login.sh app <code>`. The password goes from the env file straight to the app or browser and is never shown.
+7. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
-- P1: defined by ticket #3196 test data (Test plan Q-19)
-- T1: defined by ticket #3196 test data (Test plan Q-19)
-- T2: defined by ticket #3196 test data (Test plan Q-19)
-- P2: defined by ticket #3196 test data (Test plan Q-19)
+- **P1**: pond of F1 assigned to U1.
+- **T1**: pond technician · account `AQX_TECHNICIAN_EMAIL` / `AQX_TECHNICIAN_PASSWORD`, role TECHNICIAN (Kỹ thuật tại hồ).
+- **T2**: another pond technician · account `AQX_T2_EMAIL` / `AQX_T2_PASSWORD`, role TECHNICIAN · not in every env file yet (BA, Q-19): cases that need it are BLOCKED until it exists.
+- **P2**: pond of F1 assigned to U1.
 - No real personal data; synthetic names, phones and emails only.
 
 ## 4. Test steps (Cases)
@@ -48,6 +50,66 @@ One row per case. Run them in order; each row names the account (data code), the
 | 6 | TC-3196-ACCESS-06 | Edge | P0 | 1. T1 is on P1's detail, the assignment is revoked, then refresh/resume. | The app updates to the new scope, blocks the detail data and shows that the pond is no longer in scope. | `screenshots/06-access-06-t1-is-on-p1-s.png` |
 | 7 | TC-3196-ACCESS-07 | Edge | P0 | 1. P1's assignment changes while some section APIs are pending. | Old responses are not rendered if the scope is no longer valid; P1/P2 data are not mixed. | `screenshots/07-access-07-p1-s-assignment-changes-while.png` |
 | 8 | TC-3196-ACCESS-08 | Negative | P0 | 1. T1's session expires on the detail screen. | The app asks to log in again; the old token or another user's cache is not used. | `screenshots/08-access-08-t1-s-session-expires-on.png` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-3196-ACCESS-01 — Happy · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **T1** (`./tools/agent-login.sh app T1`; skip if already logged in as T1) and go to the screen of #3196 §4.1 Permission and data scope. | The screen opens with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | T1 opens P1's detail from "Ao nuôi của tôi" (my ponds). | Loads the correct P1 data within T1's scope. | V02 `screenshots/01-access-01-t1-opens-p1-s-detail.png` |
+
+#### 4.2 TC-3196-ACCESS-02 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **T2** (`./tools/agent-login.sh app T2`; skip if already logged in as T2) and go to the screen of #3196 §4.1 Permission and data scope. | The screen opens with no error message. | V01 `screenshots/02a-V01-start.png` |
+| 2 | T2 uses navigation/deep link to open P1. | The app blocks access or shows a permission error; P1 data is not rendered. | V02 `screenshots/02-access-02-t2-uses-navigation-deep-link.png` |
+
+#### 4.3 TC-3196-ACCESS-03 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **T1** (`./tools/agent-login.sh app T1`; skip if already logged in as T1) and go to the screen of #3196 §4.1 Permission and data scope. | The screen opens with no error message. | V01 `screenshots/03a-V01-start.png` |
+| 2 | T1 edits the route/deep link from P1 to P2. | Backend/client block it; P2's header, crop, water, devices, alerts or incidents are not returned/rendered. | V02 `screenshots/03-access-03-t1-edits-the-route-deep.png` |
+
+#### 4.4 TC-3196-ACCESS-04 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **T1** (`./tools/agent-login.sh app T1`; skip if already logged in as T1) and go to the screen of #3196 §4.1 Permission and data scope. | The screen opens with no error message. | V01 `screenshots/04a-V01-start.png` |
+| 2 | T1 calls P2's detail API directly or changes pondId in the request. | The backend enforces the assignment and returns an error/not found per policy. | V02 `attachments/04-access-04-t1-calls-p2-s-detail.json` |
+
+#### 4.5 TC-3196-ACCESS-05 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3196 §4.1 Permission and data scope. | The screen opens with no error message. | V01 `screenshots/05a-V01-start.png` |
+| 2 | Use cache/preload/back stack to view P2 after the assignment was revoked. | Cache does not bypass permission; P2 data is not shown. | V02 `screenshots/05-access-05-use-cache-preload-back-stack.png` |
+
+#### 4.6 TC-3196-ACCESS-06 — Edge · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **T1** (`./tools/agent-login.sh app T1`; skip if already logged in as T1) and go to the screen of #3196 §4.1 Permission and data scope. | The screen opens with no error message. | V01 `screenshots/06a-V01-start.png` |
+| 2 | T1 is on P1's detail, the assignment is revoked, then refresh/resume. | The app updates to the new scope, blocks the detail data and shows that the pond is no longer in scope. | V02 `screenshots/06-access-06-t1-is-on-p1-s.png` |
+
+#### 4.7 TC-3196-ACCESS-07 — Edge · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3196 §4.1 Permission and data scope. | The screen opens with no error message. | V01 `screenshots/07a-V01-start.png` |
+| 2 | P1's assignment changes while some section APIs are pending. | Old responses are not rendered if the scope is no longer valid; P1/P2 data are not mixed. | V02 `screenshots/07-access-07-p1-s-assignment-changes-while.png` |
+
+#### 4.8 TC-3196-ACCESS-08 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **T1** (`./tools/agent-login.sh app T1`; skip if already logged in as T1) and go to the screen of #3196 §4.1 Permission and data scope. | The screen opens with no error message. | V01 `screenshots/08a-V01-start.png` |
+| 2 | T1's session expires on the detail screen. | The app asks to log in again; the old token or another user's cache is not used. | V02 `screenshots/08-access-08-t1-s-session-expires-on.png` |
 
 ## 5. Overall expected result
 
@@ -70,9 +132,9 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-3196-01/` with `screenshots/`, `video/`, `attachments/` right before starting. Every artifact of this task goes into this folder only.
 2. Record a **video of the whole run**: continuously from before the first case to the end, without cuts. iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-3196-01.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen.
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
 4. API steps: save request and response (status + body, token masked) as the `.json` named in section 4, in `attachments/`.
-5. Write `test-reports/TT-3196-01/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+5. Write `test-reports/TT-3196-01/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 6. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 7. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -89,12 +151,12 @@ test-reports/TT-3196-01/
     └── ...
 ```
 
-Every file the task must produce (7 screenshots, 1 attachments, 1 video):
+Every file the task must produce (15 screenshots, 1 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 8 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (8 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (15 files in total) |
 | `attachments/NN-<case>-<step>.json` | request + response of every API step, token masked |
 | `video/TT-3196-01.mp4` | the whole run, every case, ending on the result summary |
 

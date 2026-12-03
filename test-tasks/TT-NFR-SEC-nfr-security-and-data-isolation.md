@@ -5,7 +5,7 @@
 | Test task | **TT-NFR-SEC** · 4 cases |
 | Source | cross-ticket group (see Group) · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
 | Group | NFR (cross-ticket, added in test plan v2.0) |
-| Surface | Web – Playwright; API – Playwright `request` / curl |
+| Surface | Web – browser, run by the agent (helpers: `playwright/`); API – curl / Playwright `request`, run by the agent |
 | Phase | Phase 5 |
 | Priority | P0 (cases: P0 4 · P1 0 · P2 0) |
 | URL | Web (Dev): **https://dev-admin-portal.aquax.vn/** (http:// and https://), **https://dev-admin-portal.aquax.vn/dashboard**, **https://dev-admin-portal.aquax.vn/reports**, **https://dev-admin-portal.aquax.vn/tickets** (pages taken from the case steps; check on the first run) · API (Dev): **https://dev-api.aquax.vn** · on UAT: the value of `$AQX_WEB_URL` / `$AQX_API_BASE` |
@@ -28,6 +28,8 @@ Prove the flow or rule in the title for every case below. Added in test plan v2.
 5. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 6. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 7. Dev / UAT only, never production; never the App Store demo accounts.
+8. Log in **before** the recording starts: `./tools/agent-login.sh web <code>` (saved web session). The password goes from the env file straight to the app or browser and is never shown.
+9. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
@@ -44,6 +46,43 @@ One row per case. Run them in order; each row names the account (data code), the
 | 2 | TC-NFR-05 | Security | P0 | 1. Call the assistant list and detail APIs.<br>2. Search the bodies for password, passwordHash, token, refreshToken fields. | 0 sensitive fields in responses. | `attachments/03-nfr-05-call-the-assistant-list-and.json`<br>`screenshots/04-nfr-05-search-the-bodies-for-password.png` |
 | 3 | TC-NFR-06 | Security | P0 | 1. Open the photo URL without a token (private browser window).<br>2. Open the photo URL with the token of a user outside P1's scope.<br>3. Open the photo URL with an in-scope user's token. | Photos are accessible only with authentication and correct scope. | `screenshots/05-nfr-06-open-the-photo-url-without.png`<br>`screenshots/06-nfr-06-open-the-photo-url-with.png`<br>`screenshots/07-nfr-06-open-the-photo-url-with.png` |
 | 4 | TC-NFR-10 | Security | P0 | 1. With OA's token call the FB farm detail API, FB's pond list, and the dashboard with farmId=FB.<br>2. With OA's token export a report with farmId=FB. | 0 data-isolation violations. | `attachments/08-nfr-10-with-oa-s-token-call.json`<br>`screenshots/09-nfr-10-with-oa-s-token-export.png` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-NFR-04 — Security · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **Admin** (`./tools/agent-login.sh web Admin`; skip if already logged in as Admin) and go to the screen of NFR – security and data isolation. | The screen opens with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | Open the website with http://. | Done with no error message; the screen shows the result of this action. | V02 `screenshots/01-nfr-04-open-the-website-with-http.png` |
+| 3 | Call an API with http://. | No data is served over HTTP. | V03 `attachments/02-nfr-04-call-an-api-with-http.json` |
+
+#### 4.2 TC-NFR-05 — Security · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **Admin** (`./tools/agent-login.sh web Admin`; skip if already logged in as Admin) and go to the screen of NFR – security and data isolation. | The screen opens with no error message. | V01 `screenshots/03a-V01-start.png` |
+| 2 | Call the assistant list and detail APIs. | Request done; request and response saved (status + body, token masked). | V02 `attachments/03-nfr-05-call-the-assistant-list-and.json` |
+| 3 | Search the bodies for password, passwordHash, token, refreshToken fields. | 0 sensitive fields in responses. | V03 `screenshots/04-nfr-05-search-the-bodies-for-password.png` |
+
+#### 4.3 TC-NFR-06 — Security · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Get a bearer token for **Admin** (login API, or the session saved by `./tools/agent-login.sh web Admin`). Never print the token. | Token received; nothing secret shown on screen or in logs. | — |
+| 2 | Open the photo URL without a token (private browser window). | Request done; request and response saved (status + body, token masked). | V01 `screenshots/05-nfr-06-open-the-photo-url-without.png` |
+| 3 | Open the photo URL with the token of a user outside P1's scope. | Request done; request and response saved (status + body, token masked). | V02 `screenshots/06-nfr-06-open-the-photo-url-with.png` |
+| 4 | Open the photo URL with an in-scope user's token. | Photos are accessible only with authentication and correct scope. | V03 `screenshots/07-nfr-06-open-the-photo-url-with.png` |
+
+#### 4.4 TC-NFR-10 — Security · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Get a bearer token for **Admin** (login API, or the session saved by `./tools/agent-login.sh web Admin`). Never print the token. | Token received; nothing secret shown on screen or in logs. | — |
+| 2 | With OA's token call the FB farm detail API, FB's pond list, and the dashboard with farmId=FB. | Request done; request and response saved (status + body, token masked). | V01 `attachments/08-nfr-10-with-oa-s-token-call.json` |
+| 3 | With OA's token export a report with farmId=FB. | 0 data-isolation violations. | V02 `screenshots/09-nfr-10-with-oa-s-token-export.png` |
 
 ## 5. Overall expected result
 
@@ -62,9 +101,9 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-NFR-SEC/` with `screenshots/`, `video/`, `attachments/` right before starting. Every artifact of this task goes into this folder only.
 2. Record a **video of the whole run**: continuously from before the first case to the end, without cuts with the URL bar showing **https://dev-admin-portal.aquax.vn/**, **https://dev-admin-portal.aquax.vn/dashboard**, **https://dev-admin-portal.aquax.vn/reports**, **https://dev-admin-portal.aquax.vn/tickets**. web: Playwright `recordVideo` plus a headed-browser screen recording so the URL bar (the URL above) is visible. Save it as `video/TT-NFR-SEC.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen (web: URL bar visible).
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
 4. API steps: save request and response (status + body, token masked) as the `.json` named in section 4, in `attachments/`.
-5. Write `test-reports/TT-NFR-SEC/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+5. Write `test-reports/TT-NFR-SEC/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 6. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 7. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -83,12 +122,12 @@ test-reports/TT-NFR-SEC/
     └── ...
 ```
 
-Every file the task must produce (6 screenshots, 3 attachments, 1 video):
+Every file the task must produce (8 screenshots, 3 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 4 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (9 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (8 files in total) |
 | `attachments/NN-<case>-<step>.json` | request + response of every API step, token masked |
 | `video/TT-NFR-SEC.mp4` | the whole run, every case, ending on the result summary |
 

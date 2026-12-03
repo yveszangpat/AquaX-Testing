@@ -5,7 +5,7 @@
 | Test task | **TT-NFR-PERF** · 4 cases |
 | Source | cross-ticket group (see Group) · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
 | Group | NFR (cross-ticket, added in test plan v2.0) |
-| Surface | Web – Playwright; iOS app – Maestro on iOS Simulator (+ real iPhone for push/offline/camera); API – Playwright `request` / curl |
+| Surface | Web – browser, run by the agent (helpers: `playwright/`); iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`) (+ real iPhone for push/offline/camera); API – curl / Playwright `request`, run by the agent |
 | Phase | Phase 5 |
 | Priority | P1 (cases: P0 0 · P1 4 · P2 0) |
 | URL | Web (Dev): **https://dev-admin-portal.aquax.vn/dashboard** · API (Dev): **https://dev-api.aquax.vn** · iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · on UAT: the value of `$AQX_WEB_URL` / `$AQX_API_BASE` |
@@ -24,11 +24,13 @@ Prove the flow or rule in the title for every case below. Added in test plan v2.
 1. screens stable (Phase 2 done) has passed on the same build (smoke gate).
 2. Web: `$AQX_WEB_URL` = https://dev-admin-portal.aquax.vn on Dev (Admin portal / Dashboard), Chrome via Playwright, viewport 1366×768 and 1920×1080.
 3. API: `$AQX_API_BASE` = https://dev-api.aquax.vn on Dev, with the bearer token of the account named in the case; tokens are masked in every saved file.
-4. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+4. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
 5. The web opens without error at **https://dev-admin-portal.aquax.vn/dashboard**.
 6. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 7. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 8. Dev / UAT only, never production; never the App Store demo accounts.
+9. Log in **before** the recording starts: `./tools/agent-login.sh app <code>` / `./tools/agent-login.sh web <code>` (saved web session). The password goes from the env file straight to the app or browser and is never shown.
+10. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
@@ -45,6 +47,43 @@ One row per case. Run them in order; each row names the account (data code), the
 | 2 | TC-NFR-02 | Performance | P1 | 1. Call the sensor history API for P1, 24-hour range; repeat 10 times.<br>2. Call again with a 30-day range; repeat 10 times.<br>3. Calculate the p95 response time for each batch. | p95 ≤ 1 s. | `attachments/03-nfr-02-call-the-sensor-history-api.json`<br>`screenshots/04-nfr-02-call-again-with-a-30.png`<br>`screenshots/05-nfr-02-calculate-the-p95-response-time.png` |
 | 3 | TC-NFR-03 | Performance | P1 | 1. Choose a report for 1 pond, 12-month range, click Export Excel; time it.<br>2. Open the file and check the ponds/farms in it. | ≤ 30 s; no out-of-scope data. | `screenshots/06-nfr-03-choose-a-report-for-1.png`<br>`screenshots/07-nfr-03-open-the-file-and-check.png` |
 | 4 | TC-NFR-07 | Performance | P1 | 1. Create an event that notifies U1 (e.g. create an incident for P1); note time t0.<br>2. Note when the push appears on the iPhone (t1) and the in-app item (t2); repeat 5 times. | Push and in-app ≤ 30 s. | `screenshots/08-nfr-07-create-an-event-that-notifies.png`<br>`screenshots/09-nfr-07-note-when-the-push-appears.png` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-NFR-01 — Performance · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Start logged out (app: `./maestro/step.sh launch` (fresh start, logged out); web: a new private window at the login page) for NFR – performance and delivery time. | The login screen shows with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | Open DevTools > Network, enable Disable cache, log in and open the Dashboard. | Done with no error message; the screen shows the result of this action. | V02 `screenshots/01-nfr-01-open-devtools-network-enable-disable.png` |
+| 3 | Record the time from navigation until the last data request completes (Load/LCP); repeat 5 times. | Dashboard ≤ 3 s (median of 5 runs). | V03 `attachments/02-nfr-01-record-the-time-from-navigation.json` |
+
+#### 4.2 TC-NFR-02 — Performance · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Get a bearer token for the account the case names (section 3) (login API, or the session saved by `./tools/agent-login.sh web <code>`). Never print the token. | Token received; nothing secret shown on screen or in logs. | — |
+| 2 | Call the sensor history API for P1, 24-hour range; repeat 10 times. | Request done; request and response saved (status + body, token masked). | V01 `attachments/03-nfr-02-call-the-sensor-history-api.json` |
+| 3 | Call again with a 30-day range; repeat 10 times. | Done with no error message; the screen shows the result of this action. | V02 `screenshots/04-nfr-02-call-again-with-a-30.png` |
+| 4 | Calculate the p95 response time for each batch. | p95 ≤ 1 s. | V03 `screenshots/05-nfr-02-calculate-the-p95-response-time.png` |
+
+#### 4.3 TC-NFR-03 — Performance · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of NFR – performance and delivery time. | The screen opens with no error message. | V01 `screenshots/06a-V01-start.png` |
+| 2 | Choose a report for 1 pond, 12-month range, click Export Excel; time it. | Done with no error message; the screen shows the result of this action. | V02 `screenshots/06-nfr-03-choose-a-report-for-1.png` |
+| 3 | Open the file and check the ponds/farms in it. | ≤ 30 s; no out-of-scope data. | V03 `screenshots/07-nfr-03-open-the-file-and-check.png` |
+
+#### 4.4 TC-NFR-07 — Performance · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1` (app) or `web U1` (web), as the step needs; skip if already logged in as U1) and go to the screen of NFR – performance and delivery time. | The screen opens with no error message. | V01 `screenshots/08a-V01-start.png` |
+| 2 | Create an event that notifies U1 (e.g. create an incident for P1); note time t0. | Done with no error message; the screen shows the result of this action. | V02 `screenshots/08-nfr-07-create-an-event-that-notifies.png` |
+| 3 | Note when the push appears on the iPhone (t1) and the in-app item (t2); repeat 5 times. | Push and in-app ≤ 30 s. | V03 `screenshots/09-nfr-07-note-when-the-push-appears.png` |
 
 ## 5. Overall expected result
 
@@ -63,9 +102,9 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-NFR-PERF/` with `screenshots/`, `video/`, `attachments/` right before starting. Every artifact of this task goes into this folder only.
 2. Record **one video of the run** (recommended): continuously from before the first case to the end, without cuts with the URL bar showing **https://dev-admin-portal.aquax.vn/dashboard**. web: Playwright `recordVideo` plus a headed-browser screen recording so the URL bar is visible; iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-NFR-PERF.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen (web: URL bar visible).
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
 4. API steps: save request and response (status + body, token masked) as the `.json` named in section 4, in `attachments/`.
-5. Write `test-reports/TT-NFR-PERF/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+5. Write `test-reports/TT-NFR-PERF/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 6. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 7. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -83,12 +122,12 @@ test-reports/TT-NFR-PERF/
     └── ...
 ```
 
-Every file the task must produce (7 screenshots, 2 attachments, 1 video):
+Every file the task must produce (10 screenshots, 2 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 4 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (9 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (10 files in total) |
 | `attachments/NN-<case>-<step>.json` | request + response of every API step, token masked |
 | `video/TT-NFR-PERF.mp4` | the whole run, every case, ending on the result summary |
 

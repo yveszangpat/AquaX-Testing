@@ -4,7 +4,7 @@
 |---|---|
 | Test task | **TT-3188-02** · 8 cases |
 | Source | Ticket #3188 – Farm-owner Dashboard: metrics and filters · §4.2 Layout, header and sections · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
-| Surface | Web – Playwright |
+| Surface | Web – browser, run by the agent (helpers: `playwright/`) |
 | Phase | Phase 2 (cases also in Phase 3) |
 | Priority | P1 (cases: P0 0 · P1 6 · P2 2) |
 | URL | Web (Dev): **https://dev-admin-portal.aquax.vn/dashboard** · on UAT: the value of `$AQX_WEB_URL` |
@@ -26,6 +26,8 @@ Prove that **layout, header and sections** in ticket #3188 behaves as the ticket
 4. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 5. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 6. Dev / UAT only, never production; never the App Store demo accounts.
+7. Log in **before** the recording starts: `./tools/agent-login.sh web <code>` (saved web session). The password goes from the env file straight to the app or browser and is never shown.
+8. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
@@ -46,6 +48,67 @@ One row per case. Run them in order; each row names the account (data code), the
 | 6 | TC-3188-LAYOUT-06 | Happy | P1 | 1. Open the Dashboard for the first time. | Default filter values are "Tất cả trang trại" (all farms), "Hôm nay" (today), "Tất cả tình trạng" (all statuses) per design. | `screenshots/06-layout-06-open-the-dashboard-for-the.png` |
 | 7 | TC-3188-LAYOUT-07 | Edge | P2 | 1. Refresh the browser or reopen the tab. | Filters are kept or reset per policy; no out-of-scope data is shown. | `screenshots/07-layout-07-refresh-the-browser-or-reopen.png` |
 | 8 | TC-3188-LAYOUT-08 | Negative | P1 | 1. The backend omits a section/config. | The UI degrades gracefully; the missing section shows a suitable placeholder/error and the Dashboard does not crash. | `screenshots/08-layout-08-the-backend-omits-a-section.png` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-3188-LAYOUT-01 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **Admin** (`./tools/agent-login.sh web Admin`; skip if already logged in as Admin) and go to the screen of #3188 §4.2 Layout, header and sections. | The screen opens with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | Open the Dashboard. | The AquaX logo, the title "Tổng quan giám sát" (monitoring overview) and description display per design. | V02 `screenshots/01-layout-01-open-the-dashboard.png` |
+
+#### 4.2 TC-3188-LAYOUT-02 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **Admin** (`./tools/agent-login.sh web Admin`; skip if already logged in as Admin) and go to the screen of #3188 §4.2 Layout, header and sections. | The screen opens with no error message. | V01 `screenshots/02a-V01-start.png` |
+| 2 | Check the account header. | Shows the farm owner's account info and profile/logout actions per design. | V02 `screenshots/02-layout-02-check-the-account-header.png` |
+
+#### 4.3 TC-3188-LAYOUT-03 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **Admin** (`./tools/agent-login.sh web Admin`; skip if already logged in as Admin) and go to the screen of #3188 §4.2 Layout, header and sections. | The screen opens with no error message. | V01 `screenshots/03a-V01-start.png` |
+| 2 | Check the filter area. | The Farm, Time and Status filters are in the right positions. | V02 `screenshots/03-layout-03-check-the-filter-area.png` |
+
+#### 4.4 TC-3188-LAYOUT-04 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **Admin** (`./tools/agent-login.sh web Admin`; skip if already logged in as Admin) and go to the screen of #3188 §4.2 Layout, header and sections. | The screen opens with no error message. | V01 `screenshots/04a-V01-start.png` |
+| 2 | Check the main sections. | Overview metrics, farm health, ponds needing action, alerts, device status and recent activity are present. | V02 `screenshots/04-layout-04-check-the-main-sections.png` |
+
+#### 4.5 TC-3188-LAYOUT-05 — Edge · P2
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **Admin** (`./tools/agent-login.sh web Admin`; skip if already logged in as Admin) and go to the screen of #3188 §4.2 Layout, header and sections. | The screen opens with no error message. | V01 `screenshots/05a-V01-start.png` |
+| 2 | Resize to desktop/tablet or zoom the browser. | The layout does not break, cards do not overlap, and filters remain usable. | V02 `screenshots/05-layout-05-resize-to-desktop-tablet-or.png` |
+| 3 | Reload the screen (app: pull down or reopen it; web: F5) and look again. | The state after reload still matches the expected result above. | V03 `screenshots/05b-V03-after-reload.png` |
+
+#### 4.6 TC-3188-LAYOUT-06 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **Admin** (`./tools/agent-login.sh web Admin`; skip if already logged in as Admin) and go to the screen of #3188 §4.2 Layout, header and sections. | The screen opens with no error message. | V01 `screenshots/06a-V01-start.png` |
+| 2 | Open the Dashboard for the first time. | Default filter values are "Tất cả trang trại" (all farms), "Hôm nay" (today), "Tất cả tình trạng" (all statuses) per design. | V02 `screenshots/06-layout-06-open-the-dashboard-for-the.png` |
+
+#### 4.7 TC-3188-LAYOUT-07 — Edge · P2
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **Admin** (`./tools/agent-login.sh web Admin`; skip if already logged in as Admin) and go to the screen of #3188 §4.2 Layout, header and sections. | The screen opens with no error message. | V01 `screenshots/07a-V01-start.png` |
+| 2 | Refresh the browser or reopen the tab. | Filters are kept or reset per policy; no out-of-scope data is shown. | V02 `screenshots/07-layout-07-refresh-the-browser-or-reopen.png` |
+
+#### 4.8 TC-3188-LAYOUT-08 — Negative · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **Admin** (`./tools/agent-login.sh web Admin`; skip if already logged in as Admin) and go to the screen of #3188 §4.2 Layout, header and sections. | The screen opens with no error message. | V01 `screenshots/08a-V01-start.png` |
+| 2 | The backend omits a section/config. | The UI degrades gracefully; the missing section shows a suitable placeholder/error and the Dashboard does not crash. | V02 `screenshots/08-layout-08-the-backend-omits-a-section.png` |
 
 ## 5. Overall expected result
 
@@ -68,8 +131,8 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-3188-02/` with `screenshots/`, `video/` right before starting. Every artifact of this task goes into this folder only.
 2. Record **one video of the run** (recommended): continuously from before the first case to the end, without cuts with the URL bar showing **https://dev-admin-portal.aquax.vn/dashboard**. web: Playwright `recordVideo` plus a headed-browser screen recording so the URL bar (the URL above) is visible. Save it as `video/TT-3188-02.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen (web: URL bar visible).
-4. Write `test-reports/TT-3188-02/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
+4. Write `test-reports/TT-3188-02/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 5. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 6. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -84,12 +147,12 @@ test-reports/TT-3188-02/
     └── ...
 ```
 
-Every file the task must produce (8 screenshots, 0 attachments, 1 video):
+Every file the task must produce (17 screenshots, 0 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 8 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (8 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (17 files in total) |
 | `video/TT-3188-02.mp4` | the whole run, every case, ending on the result summary |
 
 ## 7. Pass / Fail criteria

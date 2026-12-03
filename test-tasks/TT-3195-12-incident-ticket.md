@@ -4,7 +4,7 @@
 |---|---|
 | Test task | **TT-3195-12** · 7 cases |
 | Source | Ticket #3195 – Pond detail: info, crop, water quality, devices · §4.12 Incident / ticket · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
-| Surface | iOS app – Maestro on iOS Simulator |
+| Surface | iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`) |
 | Phase | Phase 2 (cases also in Phase 3) |
 | Priority | P0 (cases: P0 1 · P1 5 · P2 1) |
 | URL | iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) |
@@ -21,15 +21,17 @@ Prove that **incident / ticket** in ticket #3195 behaves as the ticket, the user
 ## 2. Preconditions
 
 1. TT-SMOKE has passed on the same build (smoke gate).
-2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
 3. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 4. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 5. Dev / UAT only, never production; never the App Store demo accounts.
+6. Log in **before** the recording starts: `./tools/agent-login.sh app <code>`. The password goes from the env file straight to the app or browser and is never shown.
+7. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
-- P1: defined by ticket #3195 test data (Test plan Q-19)
-- P2: defined by ticket #3195 test data (Test plan Q-19)
+- **P1**: pond of F1 assigned to U1.
+- **P2**: pond of F1 assigned to U1.
 - P1 with N−1, N and N+1 incidents.
 - No real personal data; synthetic names, phones and emails only.
 
@@ -46,6 +48,61 @@ One row per case. Run them in order; each row names the account (data code), the
 | 5 | TC-3195-INCIDENT-05 | Happy | P1 | 1. Tap an incident item. | Opens the correct incident/ticket detail if the module exists. | `screenshots/05-incident-05-tap-an-incident-item.png` |
 | 6 | TC-3195-INCIDENT-06 | Happy | P2 | 1. P1 has no incidents. | An empty state shows; the section is not left blank. | `screenshots/06-incident-06-p1-has-no-incidents.png` |
 | 7 | TC-3195-INCIDENT-07 | Boundary | P1 | 1. Prepare P1 with N−1 incidents and open P1's detail.<br>2. Add an incident so P1 has exactly N, then refresh.<br>3. Add an incident so P1 has N+1, then refresh. | Count and the 'View all' link are correct at N−1, N and N+1. | `screenshots/07-incident-07-prepare-p1-with-n1-incidents.png`<br>`screenshots/08-incident-07-add-an-incident-so-p1.png`<br>`screenshots/09-incident-07-add-an-incident-so-p1.png` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-3195-INCIDENT-01 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.12 Incident / ticket. | The screen opens with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | Open P1 with incidents in progress/overdue. | The section shows the count and items for the correct pond/device/issue. | V02 `screenshots/01-incident-01-open-p1-with-incidents-in.png` |
+
+#### 4.2 TC-3195-INCIDENT-02 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.12 Incident / ticket. | The screen opens with no error message. | V01 `screenshots/02a-V01-start.png` |
+| 2 | Check an incident item. | Shows code, severity, status, content and time. | V02 `screenshots/02-incident-02-check-an-incident-item.png` |
+
+#### 4.3 TC-3195-INCIDENT-03 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.12 Incident / ticket. | The screen opens with no error message. | V01 `screenshots/03a-V01-start.png` |
+| 2 | There are more incidents than visible items. | A "Xem tất cả" (view all) link shows and opens the permitted list. | V02 `screenshots/03-incident-03-there-are-more-incidents-than.png` |
+
+#### 4.4 TC-3195-INCIDENT-04 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.12 Incident / ticket. | The screen opens with no error message. | V01 `screenshots/04a-V01-start.png` |
+| 2 | Incidents of P2/out-of-scope devices are returned. | Not rendered/counted/opened. | V02 `screenshots/04-incident-04-incidents-of-p2-out-of.png` |
+
+#### 4.5 TC-3195-INCIDENT-05 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.12 Incident / ticket. | The screen opens with no error message. | V01 `screenshots/05a-V01-start.png` |
+| 2 | Tap an incident item. | Opens the correct incident/ticket detail if the module exists. | V02 `screenshots/05-incident-05-tap-an-incident-item.png` |
+
+#### 4.6 TC-3195-INCIDENT-06 — Happy · P2
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.12 Incident / ticket. | The screen opens with no error message. | V01 `screenshots/06a-V01-start.png` |
+| 2 | P1 has no incidents. | An empty state shows; the section is not left blank. | V02 `screenshots/06-incident-06-p1-has-no-incidents.png` |
+
+#### 4.7 TC-3195-INCIDENT-07 — Boundary · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.12 Incident / ticket. | The screen opens with no error message. | V01 `screenshots/07a-V01-start.png` |
+| 2 | Prepare P1 with N−1 incidents and open P1's detail. | Done with no error message; the screen shows the result of this action. | V02 `screenshots/07-incident-07-prepare-p1-with-n1-incidents.png` |
+| 3 | Add an incident so P1 has exactly N, then refresh. | Done with no error message; the screen shows the result of this action. | V03 `screenshots/08-incident-07-add-an-incident-so-p1.png` |
+| 4 | Add an incident so P1 has N+1, then refresh. | Count and the 'View all' link are correct at N−1, N and N+1. | V04 `screenshots/09-incident-07-add-an-incident-so-p1.png` |
 
 ## 5. Overall expected result
 
@@ -67,8 +124,8 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-3195-12/` with `screenshots/`, `video/` right before starting. Every artifact of this task goes into this folder only.
 2. Record a **video of the whole run**: continuously from before the first case to the end, without cuts. iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-3195-12.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen.
-4. Write `test-reports/TT-3195-12/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
+4. Write `test-reports/TT-3195-12/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 5. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 6. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -83,12 +140,12 @@ test-reports/TT-3195-12/
     └── ...
 ```
 
-Every file the task must produce (9 screenshots, 0 attachments, 1 video):
+Every file the task must produce (16 screenshots, 0 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 7 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (9 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (16 files in total) |
 | `video/TT-3195-12.mp4` | the whole run, every case, ending on the result summary |
 
 ## 7. Pass / Fail criteria

@@ -5,7 +5,7 @@
 | Test task | **TT-INT-02** · 1 cases |
 | Source | cross-ticket group (see Group) · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
 | Group | Integration (cross-ticket, added in test plan v2.0) |
-| Surface | Web – Playwright; iOS app – Maestro on iOS Simulator (+ real iPhone for push/offline/camera); API – Playwright `request` / curl |
+| Surface | Web – browser, run by the agent (helpers: `playwright/`); iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`) (+ real iPhone for push/offline/camera); API – curl / Playwright `request`, run by the agent |
 | Phase | Phase 2 |
 | Priority | P0 (cases: P0 1 · P1 0 · P2 0) |
 | URL | Web (Dev): **https://dev-admin-portal.aquax.vn/iot-devices**, **https://dev-admin-portal.aquax.vn/alerts**, **https://dev-admin-portal.aquax.vn/notifications** (pages taken from the case steps; check on the first run) · API (Dev): **https://dev-api.aquax.vn** · iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · on UAT: the value of `$AQX_WEB_URL` / `$AQX_API_BASE` |
@@ -24,11 +24,13 @@ Prove the flow or rule in the title for every case below. Added in test plan v2.
 1. TT-3196-06, TT-3197-08 (related screens passed) has passed on the same build (smoke gate).
 2. Web: `$AQX_WEB_URL` = https://dev-admin-portal.aquax.vn on Dev (Admin portal / Dashboard), Chrome via Playwright, viewport 1366×768 and 1920×1080.
 3. API: `$AQX_API_BASE` = https://dev-api.aquax.vn on Dev, with the bearer token of the account named in the case; tokens are masked in every saved file.
-4. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+4. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
 5. The web opens without error at **https://dev-admin-portal.aquax.vn/iot-devices**, **https://dev-admin-portal.aquax.vn/alerts**, **https://dev-admin-portal.aquax.vn/notifications**.
 6. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 7. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 8. Dev / UAT only, never production; never the App Store demo accounts.
+9. Log in **before** the recording starts: `./tools/agent-login.sh app <code>` / `./tools/agent-login.sh web <code>` (saved web session). The password goes from the env file straight to the app or browser and is never shown.
+10. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
@@ -42,6 +44,18 @@ One row per case. Run them in order; each row names the account (data code), the
 | # | Case | Type | Priority | Steps | Expected result | Evidence |
 |---|---|---|---|---|---|---|
 | 1 | TC-INT-02 | Integration | P0 | 1. Stop a P1 device's data beyond the offline time.<br>2. Do not handle it within T2 minutes. | The cross-module flow completes with consistent data at every step. | `screenshots/01-int-02-stop-a-p1-device-s.png`<br>`screenshots/02-int-02-do-not-handle-it-within.png` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-INT-02 — Integration · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **T2** (`./tools/agent-login.sh app T2` (app) or `web T2` (web), as the step needs; skip if already logged in as T2) and go to the screen of Device offline → notification → escalation after T2. | The screen opens with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | Stop a P1 device's data beyond the offline time. | Done with no error message; the screen shows the result of this action. | V02 `screenshots/01-int-02-stop-a-p1-device-s.png` |
+| 3 | Do not handle it within T2 minutes. | The cross-module flow completes with consistent data at every step. | V03 `screenshots/02-int-02-do-not-handle-it-within.png` |
 
 ## 5. Overall expected result
 
@@ -57,9 +71,9 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-INT-02/` with `screenshots/`, `video/`, `attachments/` right before starting. Every artifact of this task goes into this folder only.
 2. Record a **video of the whole run**: continuously from before the first case to the end, without cuts with the URL bar showing **https://dev-admin-portal.aquax.vn/iot-devices**, **https://dev-admin-portal.aquax.vn/alerts**, **https://dev-admin-portal.aquax.vn/notifications**. web: Playwright `recordVideo` plus a headed-browser screen recording so the URL bar is visible; iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-INT-02.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen (web: URL bar visible).
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
 4. API steps: save request and response (status + body, token masked) as the `.json` named in section 4, in `attachments/`.
-5. Write `test-reports/TT-INT-02/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+5. Write `test-reports/TT-INT-02/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 6. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 7. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -72,12 +86,12 @@ test-reports/TT-INT-02/
     ├── 02-int-02-do-not-handle-it-within.png
 ```
 
-Every file the task must produce (2 screenshots, 0 attachments, 1 video):
+Every file the task must produce (3 screenshots, 0 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 1 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (2 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (3 files in total) |
 | `video/TT-INT-02.mp4` | the whole run, every case, ending on the result summary |
 
 ## 7. Pass / Fail criteria

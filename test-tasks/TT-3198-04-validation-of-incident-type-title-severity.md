@@ -4,7 +4,7 @@
 |---|---|
 | Test task | **TT-3198-04** · 14 cases |
 | Source | Ticket #3198 – Fault report from a device, photo attachments · §4.4 Validation of incident type, title, severity and description · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
-| Surface | iOS app – Maestro on iOS Simulator |
+| Surface | iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`) |
 | Phase | Phase 2 |
 | Priority | P0 (cases: P0 1 · P1 13 · P2 0) |
 | URL | iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) |
@@ -21,14 +21,16 @@ Prove that **validation of incident type, title, severity and description** in t
 ## 2. Preconditions
 
 1. TT-SMOKE has passed on the same build (smoke gate).
-2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
 3. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 4. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 5. Dev / UAT only, never production; never the App Store demo accounts.
+6. Log in **before** the recording starts: `./tools/agent-login.sh app <code>`. The password goes from the env file straight to the app or browser and is never shown.
+7. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
-- I1: defined by ticket #3198 test data (Test plan Q-19)
+- **I1**: not defined yet: the ticket's own test data (BA, test plan Q-19). Read its meaning from the case steps; a case that cannot run without it is BLOCKED with the reason.
 - No real personal data; synthetic names, phones and emails only.
 
 ## 4. Test steps (Cases)
@@ -51,6 +53,110 @@ One row per case. Run them in order; each row names the account (data code), the
 | 12 | TC-3198-FORM-12 | Edge | P1 | 1. Enter a description at min/max length and over the limit. | The system validates/limits per configuration, without crashing or silently submitting truncated data. | `screenshots/12-form-12-enter-a-description-at-min.png` |
 | 13 | TC-3198-FORM-13 | Happy | P1 | 1. Fill in issue type, title, severity and description. | The "Gửi phiếu" button becomes enabled per design. | `screenshots/13-form-13-fill-in-issue-type-title.png` |
 | 14 | TC-3198-FORM-14 | Negative | P0 | 1. One or more required fields are missing. | The "Gửi phiếu" button is disabled or submit shows errors at each field; no partial ticket is created. | `screenshots/14-form-14-one-or-more-required-fields.png` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-3198-FORM-01 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3198 §4.4 Validation of incident type, title, severity and description. | The screen opens with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | Open the incident type dropdown. | The dropdown/select opens; the list comes from configuration/data contract, not a wrongly hard-coded list. | V02 `screenshots/01-form-01-open-the-incident-type-dropdown.png` |
+
+#### 4.2 TC-3198-FORM-02 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3198 §4.4 Validation of incident type, title, severity and description. | The screen opens with no error message. | V01 `screenshots/02a-V01-start.png` |
+| 2 | Choose I1 "Thiết bị mất kết nối" (device disconnected). | The value is highlighted/shown correctly and ready to be saved to the ticket. | V02 `screenshots/02-form-02-choose-i1-thiet-bi-mat.png` |
+
+#### 4.3 TC-3198-FORM-03 — Negative · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3198 §4.4 Validation of incident type, title, severity and description. | The screen opens with no error message. | V01 `screenshots/03a-V01-start.png` |
+| 2 | Do not choose an incident type and tap "Gửi phiếu". | The field shows validation; the button is disabled or submit is blocked; no ticket is created. | V02 `screenshots/03-form-03-do-not-choose-an-incident.png` |
+
+#### 4.4 TC-3198-FORM-04 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3198 §4.4 Validation of incident type, title, severity and description. | The screen opens with no error message. | V01 `screenshots/04a-V01-start.png` |
+| 2 | The issue category API returns empty/invalid. | The UI shows a suitable configuration error; tickets with an invalid issue key cannot be created. | V02 `attachments/04-form-04-the-issue-category-api-returns.json` |
+
+#### 4.5 TC-3198-FORM-05 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3198 §4.4 Validation of incident type, title, severity and description. | The screen opens with no error message. | V01 `screenshots/05a-V01-start.png` |
+| 2 | Enter a valid title. | The placeholder disappears, the value shows correctly and is kept in the request. | V02 `screenshots/05-form-05-enter-a-valid-title.png` |
+| 3 | Reload the screen (app: pull down or reopen it; web: F5) and look again. | The state after reload still matches the expected result above. | V03 `screenshots/05b-V03-after-reload.png` |
+
+#### 4.6 TC-3198-FORM-06 — Negative · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3198 §4.4 Validation of incident type, title, severity and description. | The screen opens with no error message. | V01 `screenshots/06a-V01-start.png` |
+| 2 | Leave the title empty or enter only spaces. | Validation fails after trimming; submit is blocked. | V02 `screenshots/06-form-06-leave-the-title-empty-or.png` |
+
+#### 4.7 TC-3198-FORM-07 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3198 §4.4 Validation of incident type, title, severity and description. | The screen opens with no error message. | V01 `screenshots/07a-V01-start.png` |
+| 2 | Enter a title at min/max length and over max if there is one. | Values within the limit are accepted; over the limit is blocked/reported per the rule. | V02 `screenshots/07-form-07-enter-a-title-at-min.png` |
+
+#### 4.8 TC-3198-FORM-08 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3198 §4.4 Validation of incident type, title, severity and description. | The screen opens with no error message. | V01 `screenshots/08a-V01-start.png` |
+| 2 | Choose "Nguy cấp" (critical), "Ưu tiên cao" (high), "Bình thường" (normal), "Thấp" (low) in turn. | Only one severity is active at a time; the current choice is clearly highlighted. | V02 `screenshots/08-form-08-choose-nguy-cap-critical-uu.png` |
+
+#### 4.9 TC-3198-FORM-09 — Negative · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3198 §4.4 Validation of incident type, title, severity and description. | The screen opens with no error message. | V01 `screenshots/09a-V01-start.png` |
+| 2 | Submit without choosing a severity. | Validation shows and no ticket is created. | V02 `screenshots/09-form-09-submit-without-choosing-a-severity.png` |
+
+#### 4.10 TC-3198-FORM-10 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3198 §4.4 Validation of incident type, title, severity and description. | The screen opens with no error message. | V01 `screenshots/10a-V01-start.png` |
+| 2 | Enter a valid description with symptoms and time of detection. | The textarea displays correctly and the data is kept in the request. | V02 `screenshots/10-form-10-enter-a-valid-description-with.png` |
+| 3 | Reload the screen (app: pull down or reopen it; web: F5) and look again. | The state after reload still matches the expected result above. | V03 `screenshots/10b-V03-after-reload.png` |
+
+#### 4.11 TC-3198-FORM-11 — Negative · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3198 §4.4 Validation of incident type, title, severity and description. | The screen opens with no error message. | V01 `screenshots/11a-V01-start.png` |
+| 2 | Leave the description empty or enter only spaces. | Validation fails after trimming; submit is blocked. | V02 `screenshots/11-form-11-leave-the-description-empty-or.png` |
+
+#### 4.12 TC-3198-FORM-12 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3198 §4.4 Validation of incident type, title, severity and description. | The screen opens with no error message. | V01 `screenshots/12a-V01-start.png` |
+| 2 | Enter a description at min/max length and over the limit. | The system validates/limits per configuration, without crashing or silently submitting truncated data. | V02 `screenshots/12-form-12-enter-a-description-at-min.png` |
+
+#### 4.13 TC-3198-FORM-13 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3198 §4.4 Validation of incident type, title, severity and description. | The screen opens with no error message. | V01 `screenshots/13a-V01-start.png` |
+| 2 | Fill in issue type, title, severity and description. | The "Gửi phiếu" button becomes enabled per design. | V02 `screenshots/13-form-13-fill-in-issue-type-title.png` |
+
+#### 4.14 TC-3198-FORM-14 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3198 §4.4 Validation of incident type, title, severity and description. | The screen opens with no error message. | V01 `screenshots/14a-V01-start.png` |
+| 2 | One or more required fields are missing. | The "Gửi phiếu" button is disabled or submit shows errors at each field; no partial ticket is created. | V02 `screenshots/14-form-14-one-or-more-required-fields.png` |
 
 ## 5. Overall expected result
 
@@ -79,9 +185,9 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-3198-04/` with `screenshots/`, `video/`, `attachments/` right before starting. Every artifact of this task goes into this folder only.
 2. Record a **video of the whole run**: continuously from before the first case to the end, without cuts. iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-3198-04.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen.
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
 4. API steps: save request and response (status + body, token masked) as the `.json` named in section 4, in `attachments/`.
-5. Write `test-reports/TT-3198-04/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+5. Write `test-reports/TT-3198-04/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 6. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 7. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -98,12 +204,12 @@ test-reports/TT-3198-04/
     └── ...
 ```
 
-Every file the task must produce (13 screenshots, 1 attachments, 1 video):
+Every file the task must produce (29 screenshots, 1 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 14 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (14 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (29 files in total) |
 | `attachments/NN-<case>-<step>.json` | request + response of every API step, token masked |
 | `video/TT-3198-04.mp4` | the whole run, every case, ending on the result summary |
 

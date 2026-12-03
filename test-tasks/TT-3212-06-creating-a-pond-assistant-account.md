@@ -4,7 +4,7 @@
 |---|---|
 | Test task | **TT-3212-06** · 12 cases |
 | Source | Ticket #3212 – Add / edit pond assistant, send login details · §4.6 Creating a pond assistant account · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
-| Surface | iOS app – Maestro on iOS Simulator; API – Playwright `request` / curl |
+| Surface | iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`); API – curl / Playwright `request`, run by the agent |
 | Phase | Phase 2 (cases also in Phase 1) |
 | Priority | P0 (cases: P0 7 · P1 5 · P2 0) |
 | URL | API (Dev): **https://dev-api.aquax.vn** · iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · on UAT: the value of `$AQX_API_BASE` |
@@ -22,15 +22,17 @@ Prove that **creating a pond assistant account** in ticket #3212 behaves as the 
 
 1. TT-SMOKE has passed on the same build (smoke gate).
 2. API: `$AQX_API_BASE` = https://dev-api.aquax.vn on Dev, with the bearer token of the account named in the case; tokens are masked in every saved file.
-3. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+3. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
 4. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 5. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 6. Dev / UAT only, never production; never the App Store demo accounts.
+7. Log in **before** the recording starts: `./tools/agent-login.sh app <code>`. The password goes from the env file straight to the app or browser and is never shown.
+8. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
-- C1: defined by ticket #3212 test data (Test plan Q-19)
-- C2: defined by ticket #3212 test data (Test plan Q-19)
+- **C1**: not defined yet: the ticket's own test data (BA, test plan Q-19). Read its meaning from the case steps; a case that cannot run without it is BLOCKED with the reason.
+- **C2**: not defined yet: the ticket's own test data (BA, test plan Q-19). Read its meaning from the case steps; a case that cannot run without it is BLOCKED with the reason.
 - No real personal data; synthetic names, phones and emails only.
 
 ## 4. Test steps (Cases)
@@ -51,6 +53,96 @@ One row per case. Run them in order; each row names the account (data code), the
 | 10 | TC-3212-CREATE-10 | Edge | P1 | 1. The account is created but Zalo/email delivery fails. | The UI distinguishes account-created from delivery-failed; retrying delivery does not create a second account. | `screenshots/11-create-10-the-account-is-created-but.png` |
 | 11 | TC-3212-CREATE-11 | Happy | P1 | 1. Check the message sent via Zalo/email. | It contains the AquaX account notice, login identifier, new temporary password, an "Đăng nhập ngay" (log in now) link and password-change instructions. | `screenshots/12-create-11-check-the-message-sent-via.png` |
 | 12 | TC-3212-CREATE-12 | Negative/Security | P0 | 1. Check responses, logs, analytics and the farm owner's UI after create. | The plaintext password is not exposed outside the permitted delivery channel and is not written to logs/DB. | `screenshots/13-create-12-check-responses-logs-analytics-and.png` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-3212-CREATE-01 — Happy · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3212 §4.6 Creating a pond assistant account. | The screen opens with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | Enter name and phone C1, choose phone, select no pond, then tap Create. | An assistant-role account is created even without assignments. | V02 `screenshots/01-create-01-enter-name-and-phone-c1.png` |
+
+#### 4.2 TC-3212-CREATE-02 — Happy · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3212 §4.6 Creating a pond assistant account. | The screen opens with no error message. | V01 `screenshots/02a-V01-start.png` |
+| 2 | Enter valid data, select some ponds and the phone channel, then create. | The account is created with the right role and ponds, and a Zalo delivery status is returned. | V02 `screenshots/02-create-02-enter-valid-data-select-some.png` |
+
+#### 4.3 TC-3212-CREATE-03 — Happy · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3212 §4.6 Creating a pond assistant account. | The screen opens with no error message. | V01 `screenshots/03a-V01-start.png` |
+| 2 | Enter valid data, choose C2 as Email, then create. | The account is created with the right role and credentials are sent to C2. | V02 `screenshots/03-create-03-enter-valid-data-choose-c2.png` |
+
+#### 4.4 TC-3212-CREATE-04 — Happy/API · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3212 §4.6 Creating a pond assistant account. | The screen opens with no error message. | V01 `screenshots/04a-V01-start.png` |
+| 2 | Check the request/database after creation. | Request done; request and response saved (status + body, token masked). | V02 `attachments/04-create-04-check-the-request-database-after.json` |
+| 3 | Repeat the action at the API layer: send the request directly (Postman) with the test account's token to the same endpoint the client calls; save the request/response. | Profile, assistant role, assignments, channel and delivery status are saved; no plaintext password in DB/logs. | V03 `attachments/05-create-04-api-response.json` |
+| 4 | Reload the screen (app: pull down or reopen it; web: F5) and look again. | The state after reload still matches the expected result above. | V04 `screenshots/04b-V04-after-reload.png` |
+
+#### 4.5 TC-3212-CREATE-05 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Get a bearer token for the account the case names (section 3) (login API, or the session saved by `./tools/agent-login.sh web <code>`). Never print the token. | Token received; nothing secret shown on screen or in logs. | — |
+| 2 | Check the button state while the create API is pending. | The Create button shows loading/disabled to prevent double submit. | V01 `attachments/06-create-05-check-the-button-state-while.json` |
+
+#### 4.6 TC-3212-CREATE-06 — Edge · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3212 §4.6 Creating a pond assistant account. | The screen opens with no error message. | V01 `screenshots/07a-V01-start.png` |
+| 2 | Double-tap Create, or retry after a timeout when the first request already succeeded. | Only one account is created; no duplicate credentials/assignments and no extra credential messages outside policy. | V02 `attachments/07-create-06-double-tap-create-or-retry.json` |
+
+#### 4.7 TC-3212-CREATE-07 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3212 §4.6 Creating a pond assistant account. | The screen opens with no error message. | V01 `screenshots/08a-V01-start.png` |
+| 2 | The phone/email already belongs to another AquaX account per policy. | Create is blocked or handled by a clear policy; no duplicate account is created. | V02 `screenshots/08-create-07-the-phone-email-already-belongs.png` |
+
+#### 4.8 TC-3212-CREATE-08 — Negative · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Get a bearer token for the account the case names (section 3) (login API, or the session saved by `./tools/agent-login.sh web <code>`). Never print the token. | Token received; nothing secret shown on screen or in logs. | — |
+| 2 | The create API returns a validation/permission/server error. | The form keeps the user's input, shows a suitable error and creates no fake account/card. | V01 `attachments/09-create-08-the-create-api-returns-a.json` |
+
+#### 4.9 TC-3212-CREATE-09 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3212 §4.6 Creating a pond assistant account. | The screen opens with no error message. | V01 `screenshots/10a-V01-start.png` |
+| 2 | After a successful create, check the member card/list. | The card shows "Hỗ trợ viên", account status, contact and pond count. With 0 ponds it shows "Chưa được phân công hồ nào". | V02 `screenshots/10-create-09-after-a-successful-create-check.png` |
+
+#### 4.10 TC-3212-CREATE-10 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3212 §4.6 Creating a pond assistant account. | The screen opens with no error message. | V01 `screenshots/11a-V01-start.png` |
+| 2 | The account is created but Zalo/email delivery fails. | The UI distinguishes account-created from delivery-failed; retrying delivery does not create a second account. | V02 `screenshots/11-create-10-the-account-is-created-but.png` |
+
+#### 4.11 TC-3212-CREATE-11 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3212 §4.6 Creating a pond assistant account. | The screen opens with no error message. | V01 `screenshots/12a-V01-start.png` |
+| 2 | Check the message sent via Zalo/email. | It contains the AquaX account notice, login identifier, new temporary password, an "Đăng nhập ngay" (log in now) link and password-change instructions. | V02 `screenshots/12-create-11-check-the-message-sent-via.png` |
+
+#### 4.12 TC-3212-CREATE-12 — Negative/Security · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3212 §4.6 Creating a pond assistant account. | The screen opens with no error message. | V01 `screenshots/13a-V01-start.png` |
+| 2 | Check responses, logs, analytics and the farm owner's UI after create. | The plaintext password is not exposed outside the permitted delivery channel and is not written to logs/DB. | V02 `screenshots/13-create-12-check-responses-logs-analytics-and.png` |
 
 ## 5. Overall expected result
 
@@ -77,9 +169,9 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-3212-06/` with `screenshots/`, `video/`, `attachments/` right before starting. Every artifact of this task goes into this folder only.
 2. Record a **video of the whole run**: continuously from before the first case to the end, without cuts. iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-3212-06.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen.
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
 4. API steps: save request and response (status + body, token masked) as the `.json` named in section 4, in `attachments/`.
-5. Write `test-reports/TT-3212-06/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+5. Write `test-reports/TT-3212-06/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 6. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 7. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -99,12 +191,12 @@ test-reports/TT-3212-06/
     └── ...
 ```
 
-Every file the task must produce (8 screenshots, 5 attachments, 1 video):
+Every file the task must produce (19 screenshots, 5 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 12 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (13 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (19 files in total) |
 | `attachments/NN-<case>-<step>.json` | request + response of every API step, token masked |
 | `video/TT-3212-06.mp4` | the whole run, every case, ending on the result summary |
 

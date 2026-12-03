@@ -4,7 +4,7 @@
 |---|---|
 | Test task | **TT-3187-03** · 12 cases |
 | Source | Ticket #3187 – Notification settings, do-not-disturb, push · §4.3 Settings per notification category · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
-| Surface | iOS app – Maestro on iOS Simulator |
+| Surface | iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`) |
 | Phase | Phase 2 (cases also in Phase 3) |
 | Priority | P0 (cases: P0 3 · P1 8 · P2 1) |
 | URL | iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) |
@@ -21,18 +21,20 @@ Prove that **settings per notification category** in ticket #3187 behaves as the
 ## 2. Preconditions
 
 1. TT-SMOKE has passed on the same build (smoke gate).
-2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
 3. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 4. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 5. Dev / UAT only, never production; never the App Store demo accounts.
+6. Log in **before** the recording starts: `./tools/agent-login.sh app <code>`. The password goes from the env file straight to the app or browser and is never shown.
+7. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
-- C1: defined by ticket #3187 test data (Test plan Q-19)
-- C6: defined by ticket #3187 test data (Test plan Q-19)
-- C2: defined by ticket #3187 test data (Test plan Q-19)
-- U4: defined by ticket #3187 test data (Test plan Q-19)
-- E2: defined by ticket #3187 test data (Test plan Q-19)
+- **C1**: not defined yet: the ticket's own test data (BA, test plan Q-19). Read its meaning from the case steps; a case that cannot run without it is BLOCKED with the reason.
+- **C6**: not defined yet: the ticket's own test data (BA, test plan Q-19). Read its meaning from the case steps; a case that cannot run without it is BLOCKED with the reason.
+- **C2**: not defined yet: the ticket's own test data (BA, test plan Q-19). Read its meaning from the case steps; a case that cannot run without it is BLOCKED with the reason.
+- **U4**: user who is not a pond assistant or has no matching permission · account `AQX_U4_EMAIL` / `AQX_U4_PASSWORD` · not in every env file yet (BA, Q-19): cases that need it are BLOCKED until it exists.
+- **E2**: not defined yet: the ticket's own test data (BA, test plan Q-19). Read its meaning from the case steps; a case that cannot run without it is BLOCKED with the reason.
 - No real personal data; synthetic names, phones and emails only.
 
 ## 4. Test steps (Cases)
@@ -53,6 +55,95 @@ One row per case. Run them in order; each row names the account (data code), the
 | 10 | TC-3187-CATEGORY-10 | Edge | P1 | 1. The backend category code differs from the localised label. | Mapping uses a stable category code; label translation does not break the toggle. | `screenshots/10-category-10-the-backend-category-code-differs.png` |
 | 11 | TC-3187-CATEGORY-11 | Happy | P1 | 1. Turn a category off, then reopen the modal. | The saved category state is shown correctly. | `screenshots/11-category-11-turn-a-category-off-then.png` |
 | 12 | TC-3187-CATEGORY-12 | Edge | P2 | 1. A category toggle is changed at the same time on two devices. | Conflict/sync is handled per policy; no silent overwrite outside the confirmed mechanism. | `screenshots/12-category-12-a-category-toggle-is-changed.png` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-3187-CATEGORY-01 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U4** (`./tools/agent-login.sh app U4`; skip if already logged in as U4) and go to the screen of #3187 §4.3 Settings per notification category. | The screen opens with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | Open the categories section. | Shows all of C1–C6 per the design/data contract. | V02 `screenshots/01-category-01-open-the-categories-section.png` |
+
+#### 4.2 TC-3187-CATEGORY-02 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U4** (`./tools/agent-login.sh app U4`; skip if already logged in as U4) and go to the screen of #3187 §4.3 Settings per notification category. | The screen opens with no error message. | V01 `screenshots/02a-V01-start.png` |
+| 2 | Turn off the "Cảnh báo môi trường" (environment alerts) category. | Only C1's toggle turns off; other categories keep their states. | V02 `screenshots/02-category-02-turn-off-the-canh-bao.png` |
+
+#### 4.3 TC-3187-CATEGORY-03 — Happy · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U4** (`./tools/agent-login.sh app U4`; skip if already logged in as U4) and go to the screen of #3187 §4.3 Settings per notification category. | The screen opens with no error message. | V01 `screenshots/03a-V01-start.png` |
+| 2 | C1 off, global on, DND off; a C1 event occurs. | No push; the C1 notification is still saved and shown in-app. | V02 `screenshots/03-category-03-c1-off-global-on-dnd.png` |
+
+#### 4.4 TC-3187-CATEGORY-04 — Happy · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U4** (`./tools/agent-login.sh app U4`; skip if already logged in as U4) and go to the screen of #3187 §4.3 Settings per notification category. | The screen opens with no error message. | V01 `screenshots/04a-V01-start.png` |
+| 2 | C1 off; a C2 event occurs with global on, outside DND. | C2 may still send push; C1 does not affect other categories. | V02 `screenshots/04-category-04-c1-off-a-c2-event.png` |
+
+#### 4.5 TC-3187-CATEGORY-05 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U4** (`./tools/agent-login.sh app U4`; skip if already logged in as U4) and go to the screen of #3187 §4.3 Settings per notification category. | The screen opens with no error message. | V01 `screenshots/05a-V01-start.png` |
+| 2 | Turn C1 back on and save. | A new C1 event outside DND may send push if the recipient is valid. | V02 `screenshots/05-category-05-turn-c1-back-on-and.png` |
+
+#### 4.6 TC-3187-CATEGORY-06 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U4** (`./tools/agent-login.sh app U4`; skip if already logged in as U4) and go to the screen of #3187 §4.3 Settings per notification category. | The screen opens with no error message. | V01 `screenshots/06a-V01-start.png` |
+| 2 | Turn off C1–C6 in turn. | Each toggle works independently and does not reset other categories. | V02 `screenshots/06-category-06-turn-off-c1c6-in-turn.png` |
+
+#### 4.7 TC-3187-CATEGORY-07 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U4** (`./tools/agent-login.sh app U4`; skip if already logged in as U4) and go to the screen of #3187 §4.3 Settings per notification category. | The screen opens with no error message. | V01 `screenshots/07a-V01-start.png` |
+| 2 | Toggle "Cho ăn" (feeding), "Báo cáo" (reports), "Trợ lý AI" (AI assistant). | Each category has the right key and label and its state is saved separately. | V02 `screenshots/07-category-07-toggle-cho-an-feeding-bao.png` |
+| 3 | Reload the screen (app: pull down or reopen it; web: F5) and look again. | The state after reload still matches the expected result above. | V03 `screenshots/07b-V03-after-reload.png` |
+
+#### 4.8 TC-3187-CATEGORY-08 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U4** (`./tools/agent-login.sh app U4`; skip if already logged in as U4) and go to the screen of #3187 §4.3 Settings per notification category. | The screen opens with no error message. | V01 `screenshots/08a-V01-start.png` |
+| 2 | A C1 event for a user without recipient permission. | No notification is created/sent to U4, even though C1 and global are on. | V02 `screenshots/08-category-08-a-c1-event-for-a.png` |
+
+#### 4.9 TC-3187-CATEGORY-09 — Negative · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U4** (`./tools/agent-login.sh app U4`; skip if already logged in as U4) and go to the screen of #3187 §4.3 Settings per notification category. | The screen opens with no error message. | V01 `screenshots/09a-V01-start.png` |
+| 2 | Event E2 has no category mapping. | No push is sent automatically; fallback/log per the backend rule, and the notification list does not crash. | V02 `screenshots/09-category-09-event-e2-has-no-category.png` |
+
+#### 4.10 TC-3187-CATEGORY-10 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U4** (`./tools/agent-login.sh app U4`; skip if already logged in as U4) and go to the screen of #3187 §4.3 Settings per notification category. | The screen opens with no error message. | V01 `screenshots/10a-V01-start.png` |
+| 2 | The backend category code differs from the localised label. | Mapping uses a stable category code; label translation does not break the toggle. | V02 `screenshots/10-category-10-the-backend-category-code-differs.png` |
+
+#### 4.11 TC-3187-CATEGORY-11 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U4** (`./tools/agent-login.sh app U4`; skip if already logged in as U4) and go to the screen of #3187 §4.3 Settings per notification category. | The screen opens with no error message. | V01 `screenshots/11a-V01-start.png` |
+| 2 | Turn a category off, then reopen the modal. | The saved category state is shown correctly. | V02 `screenshots/11-category-11-turn-a-category-off-then.png` |
+
+#### 4.12 TC-3187-CATEGORY-12 — Edge · P2
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U4** (`./tools/agent-login.sh app U4`; skip if already logged in as U4) and go to the screen of #3187 §4.3 Settings per notification category. | The screen opens with no error message. | V01 `screenshots/12a-V01-start.png` |
+| 2 | A category toggle is changed at the same time on two devices. | Conflict/sync is handled per policy; no silent overwrite outside the confirmed mechanism. | V02 `screenshots/12-category-12-a-category-toggle-is-changed.png` |
 
 ## 5. Overall expected result
 
@@ -79,8 +170,8 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-3187-03/` with `screenshots/`, `video/` right before starting. Every artifact of this task goes into this folder only.
 2. Record a **video of the whole run**: continuously from before the first case to the end, without cuts. iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-3187-03.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen.
-4. Write `test-reports/TT-3187-03/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
+4. Write `test-reports/TT-3187-03/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 5. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 6. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -95,12 +186,12 @@ test-reports/TT-3187-03/
     └── ...
 ```
 
-Every file the task must produce (12 screenshots, 0 attachments, 1 video):
+Every file the task must produce (25 screenshots, 0 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 12 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (12 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (25 files in total) |
 | `video/TT-3187-03.mp4` | the whole run, every case, ending on the result summary |
 
 ## 7. Pass / Fail criteria

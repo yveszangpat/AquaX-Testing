@@ -4,7 +4,7 @@
 |---|---|
 | Test task | **TT-3196-09** · 10 cases |
 | Source | Ticket #3196 – Pond detail for on-site technicians, data scope · §4.9 Loading, refresh and faulty data · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
-| Surface | iOS app – Maestro on iOS Simulator |
+| Surface | iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`) |
 | Phase | Phase 2 (cases also in Phase 3) |
 | Priority | P0 (cases: P0 2 · P1 5 · P2 3) |
 | URL | iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) |
@@ -21,14 +21,16 @@ Prove that **loading, refresh and faulty data** in ticket #3196 behaves as the t
 ## 2. Preconditions
 
 1. TT-SMOKE has passed on the same build (smoke gate).
-2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
 3. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 4. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 5. Dev / UAT only, never production; never the App Store demo accounts.
+6. Log in **before** the recording starts: `./tools/agent-login.sh app <code>`. The password goes from the env file straight to the app or browser and is never shown.
+7. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
-- P1: defined by ticket #3196 test data (Test plan Q-19)
+- **P1**: pond of F1 assigned to U1.
 - No real personal data; synthetic names, phones and emails only.
 
 ## 4. Test steps (Cases)
@@ -47,6 +49,82 @@ One row per case. Run them in order; each row names the account (data code), the
 | 8 | TC-3196-COMMON-08 | Edge | P2 | 1. Scroll for a long time, go back, then reopen the same P1. | No section is lost, no card/item is duplicated and no other pond's response is rendered. | `screenshots/08-common-08-scroll-for-a-long-time.png` |
 | 9 | TC-3196-COMMON-09 | Edge | P1 | 1. New sensor/device/alert/incident data arrives out of order. | The UI uses the latest response/version; new data is not overwritten by an old response. | `screenshots/09-common-09-new-sensor-device-alert-incident.png` |
 | 10 | TC-3196-COMMON-10 | Negative | P1 | 1. Navigation to a section detail fails or the backend returns not found. | The current screen stays, a local error shows, and retry/back is allowed. | `screenshots/10-common-10-navigation-to-a-section-detail.png` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-3196-COMMON-01 — Happy · P2
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3196 §4.9 Loading, refresh and faulty data. | The screen opens with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | Open P1's detail while APIs are pending. | Shows a loading state; undetermined data is not rendered as current values. | V02 `screenshots/01-common-01-open-p1-s-detail-while.png` |
+
+#### 4.2 TC-3196-COMMON-02 — Happy · P2
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3196 §4.9 Loading, refresh and faulty data. | The screen opens with no error message. | V01 `screenshots/02a-V01-start.png` |
+| 2 | One group of APIs succeeds before the others. | Loaded groups display independently; the screen does not go fully blank. | V02 `screenshots/02-common-02-one-group-of-apis-succeeds.png` |
+
+#### 4.3 TC-3196-COMMON-03 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3196 §4.9 Loading, refresh and faulty data. | The screen opens with no error message. | V01 `screenshots/03a-V01-start.png` |
+| 2 | All detail APIs fail. | Shows an overall error state with Retry; no fallback to mock data/another pond. | V02 `screenshots/03-common-03-all-detail-apis-fail.png` |
+
+#### 4.4 TC-3196-COMMON-04 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3196 §4.9 Loading, refresh and faulty data. | The screen opens with no error message. | V01 `screenshots/04a-V01-start.png` |
+| 2 | The water API fails but crop/device/alert/incident succeed. | Only the water section reports an error; other sections remain usable. | V02 `attachments/04-common-04-the-water-api-fails-but.json` |
+| 3 | Reload the screen (app: pull down or reopen it; web: F5) and look again. | The state after reload still matches the expected result above. | V03 `screenshots/04b-V03-after-reload.png` |
+
+#### 4.5 TC-3196-COMMON-05 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3196 §4.9 Loading, refresh and faulty data. | The screen opens with no error message. | V01 `screenshots/05a-V01-start.png` |
+| 2 | Refresh the detail when data has different timestamps. | Shows each group's timestamp or the matching backend timestamp, not merged incorrectly. | V02 `screenshots/05-common-05-refresh-the-detail-when-data.png` |
+
+#### 4.6 TC-3196-COMMON-06 — Edge · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3196 §4.9 Loading, refresh and faulty data. | The screen opens with no error message. | V01 `screenshots/06a-V01-start.png` |
+| 2 | The app resumes after an assignment/session change. | Permission/scope are rechecked and data no longer permitted is removed. | V02 `screenshots/06-common-06-the-app-resumes-after-an.png` |
+
+#### 4.7 TC-3196-COMMON-07 — Negative · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3196 §4.9 Loading, refresh and faulty data. | The screen opens with no error message. | V01 `screenshots/07a-V01-start.png` |
+| 2 | Retry several times after API errors. | No duplicate requests/results outside policy; on success the data is in the correct scope. | V02 `attachments/07-common-07-retry-several-times-after-api.json` |
+
+#### 4.8 TC-3196-COMMON-08 — Edge · P2
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3196 §4.9 Loading, refresh and faulty data. | The screen opens with no error message. | V01 `screenshots/08a-V01-start.png` |
+| 2 | Scroll for a long time, go back, then reopen the same P1. | No section is lost, no card/item is duplicated and no other pond's response is rendered. | V02 `screenshots/08-common-08-scroll-for-a-long-time.png` |
+
+#### 4.9 TC-3196-COMMON-09 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3196 §4.9 Loading, refresh and faulty data. | The screen opens with no error message. | V01 `screenshots/09a-V01-start.png` |
+| 2 | New sensor/device/alert/incident data arrives out of order. | The UI uses the latest response/version; new data is not overwritten by an old response. | V02 `screenshots/09-common-09-new-sensor-device-alert-incident.png` |
+| 3 | Reload the screen (app: pull down or reopen it; web: F5) and look again. | The state after reload still matches the expected result above. | V03 `screenshots/09b-V03-after-reload.png` |
+
+#### 4.10 TC-3196-COMMON-10 — Negative · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3196 §4.9 Loading, refresh and faulty data. | The screen opens with no error message. | V01 `screenshots/10a-V01-start.png` |
+| 2 | Navigation to a section detail fails or the backend returns not found. | The current screen stays, a local error shows, and retry/back is allowed. | V02 `screenshots/10-common-10-navigation-to-a-section-detail.png` |
 
 ## 5. Overall expected result
 
@@ -71,9 +149,9 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-3196-09/` with `screenshots/`, `video/`, `attachments/` right before starting. Every artifact of this task goes into this folder only.
 2. Record a **video of the whole run**: continuously from before the first case to the end, without cuts. iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-3196-09.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen.
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
 4. API steps: save request and response (status + body, token masked) as the `.json` named in section 4, in `attachments/`.
-5. Write `test-reports/TT-3196-09/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+5. Write `test-reports/TT-3196-09/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 6. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 7. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -91,12 +169,12 @@ test-reports/TT-3196-09/
     └── ...
 ```
 
-Every file the task must produce (8 screenshots, 2 attachments, 1 video):
+Every file the task must produce (20 screenshots, 2 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 10 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (10 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (20 files in total) |
 | `attachments/NN-<case>-<step>.json` | request + response of every API step, token masked |
 | `video/TT-3196-09.mp4` | the whole run, every case, ending on the result summary |
 

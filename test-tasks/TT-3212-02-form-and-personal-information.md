@@ -4,7 +4,7 @@
 |---|---|
 | Test task | **TT-3212-02** · 7 cases |
 | Source | Ticket #3212 – Add / edit pond assistant, send login details · §4.2 Form and personal information · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
-| Surface | iOS app – Maestro on iOS Simulator |
+| Surface | iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`) |
 | Phase | Phase 2 |
 | Priority | P0 (cases: P0 2 · P1 5 · P2 0) |
 | URL | iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) |
@@ -21,14 +21,16 @@ Prove that **form and personal information** in ticket #3212 behaves as the tick
 ## 2. Preconditions
 
 1. TT-SMOKE has passed on the same build (smoke gate).
-2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
 3. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 4. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 5. Dev / UAT only, never production; never the App Store demo accounts.
+6. Log in **before** the recording starts: `./tools/agent-login.sh app <code>`. The password goes from the env file straight to the app or browser and is never shown.
+7. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
-- S1: defined by ticket #3212 test data (Test plan Q-19)
+- **S1**: pond assistant (same base account as U1) · account `AQX_MANAGER_EMAIL` / `AQX_MANAGER_PASSWORD`, role MANAGER (Hỗ trợ viên).
 - No real personal data; synthetic names, phones and emails only.
 
 ## 4. Test steps (Cases)
@@ -44,6 +46,61 @@ One row per case. Run them in order; each row names the account (data code), the
 | 5 | TC-3212-FORM-05 | Edge | P1 | 1. Enter leading/trailing spaces, Unicode characters and long strings in the personal fields. | The system trims/validates per the rule. Layout is not broken and no out-of-policy value is saved. | `screenshots/05-form-05-enter-leading-trailing-spaces-unicode.png` |
 | 6 | TC-3212-FORM-06 | Edge | P1 | 1. Leave the form after unsaved changes. | A discard confirmation per the design system appears; "Hủy" keeps the form, "Bỏ thay đổi" leaves without saving. | `screenshots/06-form-06-leave-the-form-after-unsaved.png` |
 | 7 | TC-3212-FORM-07 | Negative | P0 | 1. Mock preload data with missing/null fields or a failing preload API. | The form shows loading/error, does not take another member's data, and allows retry if supported. | `attachments/07-form-07-mock-preload-data-with-missing.json` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-3212-FORM-01 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **S1** (`./tools/agent-login.sh app S1`; skip if already logged in as S1) and go to the screen of #3212 §4.2 Form and personal information. | The screen opens with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | Open the Add form. | No pond selected by default; the form shows the fixed role, the default channel per design and the "Tạo hỗ trợ viên" (create assistant) button. | V02 `screenshots/01-form-01-open-the-add-form.png` |
+
+#### 4.2 TC-3212-FORM-02 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **S1** (`./tools/agent-login.sh app S1`; skip if already logged in as S1) and go to the screen of #3212 §4.2 Form and personal information. | The screen opens with no error message. | V01 `screenshots/02a-V01-start.png` |
+| 2 | Open the Edit form of S1. | Name, phone, email, notes, assignments and the resend-login section are preloaded correctly. | V02 `screenshots/02-form-02-open-the-edit-form-of.png` |
+
+#### 4.3 TC-3212-FORM-03 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **S1** (`./tools/agent-login.sh app S1`; skip if already logged in as S1) and go to the screen of #3212 §4.2 Form and personal information. | The screen opens with no error message. | V01 `screenshots/03a-V01-start.png` |
+| 2 | Look for the current password on the Edit form, in the DOM, responses or UI logs. | The current password is not shown in plaintext anywhere. | V02 `screenshots/03-form-03-look-for-the-current-password.png` |
+
+#### 4.4 TC-3212-FORM-04 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **S1** (`./tools/agent-login.sh app S1`; skip if already logged in as S1) and go to the screen of #3212 §4.2 Form and personal information. | The screen opens with no error message. | V01 `screenshots/04a-V01-start.png` |
+| 2 | Enter a valid note, and leave the note empty. | Both are valid; the note is saved when given and does not block submit when empty. | V02 `screenshots/04-form-04-enter-a-valid-note-and.png` |
+| 3 | Reload the screen (app: pull down or reopen it; web: F5) and look again. | The state after reload still matches the expected result above. | V03 `screenshots/04b-V03-after-reload.png` |
+
+#### 4.5 TC-3212-FORM-05 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **S1** (`./tools/agent-login.sh app S1`; skip if already logged in as S1) and go to the screen of #3212 §4.2 Form and personal information. | The screen opens with no error message. | V01 `screenshots/05a-V01-start.png` |
+| 2 | Enter leading/trailing spaces, Unicode characters and long strings in the personal fields. | The system trims/validates per the rule. Layout is not broken and no out-of-policy value is saved. | V02 `screenshots/05-form-05-enter-leading-trailing-spaces-unicode.png` |
+| 3 | Reload the screen (app: pull down or reopen it; web: F5) and look again. | The state after reload still matches the expected result above. | V03 `screenshots/05b-V03-after-reload.png` |
+
+#### 4.6 TC-3212-FORM-06 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **S1** (`./tools/agent-login.sh app S1`; skip if already logged in as S1) and go to the screen of #3212 §4.2 Form and personal information. | The screen opens with no error message. | V01 `screenshots/06a-V01-start.png` |
+| 2 | Leave the form after unsaved changes. | A discard confirmation per the design system appears; "Hủy" keeps the form, "Bỏ thay đổi" leaves without saving. | V02 `screenshots/06-form-06-leave-the-form-after-unsaved.png` |
+
+#### 4.7 TC-3212-FORM-07 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **S1** (`./tools/agent-login.sh app S1`; skip if already logged in as S1) and go to the screen of #3212 §4.2 Form and personal information. | The screen opens with no error message. | V01 `screenshots/07a-V01-start.png` |
+| 2 | Mock preload data with missing/null fields or a failing preload API. | The form shows loading/error, does not take another member's data, and allows retry if supported. | V02 `attachments/07-form-07-mock-preload-data-with-missing.json` |
 
 ## 5. Overall expected result
 
@@ -65,9 +122,9 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-3212-02/` with `screenshots/`, `video/`, `attachments/` right before starting. Every artifact of this task goes into this folder only.
 2. Record a **video of the whole run**: continuously from before the first case to the end, without cuts. iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-3212-02.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen.
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
 4. API steps: save request and response (status + body, token masked) as the `.json` named in section 4, in `attachments/`.
-5. Write `test-reports/TT-3212-02/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+5. Write `test-reports/TT-3212-02/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 6. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 7. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -84,12 +141,12 @@ test-reports/TT-3212-02/
     └── ...
 ```
 
-Every file the task must produce (6 screenshots, 1 attachments, 1 video):
+Every file the task must produce (15 screenshots, 1 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 7 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (7 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (15 files in total) |
 | `attachments/NN-<case>-<step>.json` | request + response of every API step, token masked |
 | `video/TT-3212-02.mp4` | the whole run, every case, ending on the result summary |
 

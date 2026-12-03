@@ -4,7 +4,7 @@
 |---|---|
 | Test task | **TT-3187-02** · 8 cases |
 | Source | Ticket #3187 – Notification settings, do-not-disturb, push · §4.2 Global notifications switch · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
-| Surface | iOS app – Maestro on iOS Simulator (+ real iPhone for push/offline/camera) |
+| Surface | iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`) (+ real iPhone for push/offline/camera) |
 | Phase | Phase 2 |
 | Priority | P0 (cases: P0 3 · P1 5 · P2 0) |
 | URL | iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) |
@@ -21,16 +21,18 @@ Prove that **global notifications switch** in ticket #3187 behaves as the ticket
 ## 2. Preconditions
 
 1. TT-SMOKE has passed on the same build (smoke gate).
-2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
 3. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 4. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 5. Dev / UAT only, never production; never the App Store demo accounts.
+6. Log in **before** the recording starts: `./tools/agent-login.sh app <code>`. The password goes from the env file straight to the app or browser and is never shown.
+7. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
-- C1: defined by ticket #3187 test data (Test plan Q-19)
-- E1: defined by ticket #3187 test data (Test plan Q-19)
-- C6: defined by ticket #3187 test data (Test plan Q-19)
+- **C1**: not defined yet: the ticket's own test data (BA, test plan Q-19). Read its meaning from the case steps; a case that cannot run without it is BLOCKED with the reason.
+- **E1**: not defined yet: the ticket's own test data (BA, test plan Q-19). Read its meaning from the case steps; a case that cannot run without it is BLOCKED with the reason.
+- **C6**: not defined yet: the ticket's own test data (BA, test plan Q-19). Read its meaning from the case steps; a case that cannot run without it is BLOCKED with the reason.
 - No real personal data; synthetic names, phones and emails only.
 
 ## 4. Test steps (Cases)
@@ -47,6 +49,67 @@ One row per case. Run them in order; each row names the account (data code), the
 | 6 | TC-3187-GLOBAL-06 | Negative | P0 | 1. Global off, then reload/reopen the modal. | Global is still off; category states are not lost. | `screenshots/06-global-06-global-off-then-reload-reopen.png` |
 | 7 | TC-3187-GLOBAL-07 | Happy | P1 | 1. Global off, open the notification list. | Notification history, unread count, view detail, read all and delete keep working. | `screenshots/07-global-07-global-off-open-the-notification.png` |
 | 8 | TC-3187-GLOBAL-08 | Edge | P1 | 1. Change the global toggle and a category toggle in the same submit. | One consistent request saves the whole state, with no partial state saved. | `screenshots/08-global-08-change-the-global-toggle-and.png` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-3187-GLOBAL-01 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3187 §4.2 Global notifications switch. | The screen opens with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | Global push is on; tap to turn it off. | The toggle turns off and the modal shows push is disabled for all categories. | V02 `screenshots/01-global-01-global-push-is-on-tap.png` |
+
+#### 4.2 TC-3187-GLOBAL-02 — Happy · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3187 §4.2 Global notifications switch. | The screen opens with no error message. | V01 `screenshots/02a-V01-start.png` |
+| 2 | Global is off; E1 of C1 occurs. | No push is sent, but the notification is still created/saved and shown in-app to the recipient. | V02 `screenshots/02-global-02-global-is-off-e1-of.png` |
+
+#### 4.3 TC-3187-GLOBAL-03 — Happy · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3187 §4.2 Global notifications switch. | The screen opens with no error message. | V01 `screenshots/03a-V01-start.png` |
+| 2 | Global is off; E1 events of C1–C6 occur in turn. | No category sends push; every valid notification is still saved in-app. | V02 `screenshots/03-global-03-global-is-off-e1-events.png` |
+
+#### 4.4 TC-3187-GLOBAL-04 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3187 §4.2 Global notifications switch. | The screen opens with no error message. | V01 `screenshots/04a-V01-start.png` |
+| 2 | Global is off but category toggles have different states. | Category toggles keep their own saved states and are not reset to defaults. | V02 `screenshots/04-global-04-global-is-off-but-category.png` |
+
+#### 4.5 TC-3187-GLOBAL-05 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3187 §4.2 Global notifications switch. | The screen opens with no error message. | V01 `screenshots/05a-V01-start.png` |
+| 2 | Turn global back on after it was off. | The previously saved category states apply again. | V02 `screenshots/05-global-05-turn-global-back-on-after.png` |
+
+#### 4.6 TC-3187-GLOBAL-06 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3187 §4.2 Global notifications switch. | The screen opens with no error message. | V01 `screenshots/06a-V01-start.png` |
+| 2 | Global off, then reload/reopen the modal. | Global is still off; category states are not lost. | V02 `screenshots/06-global-06-global-off-then-reload-reopen.png` |
+
+#### 4.7 TC-3187-GLOBAL-07 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3187 §4.2 Global notifications switch. | The screen opens with no error message. | V01 `screenshots/07a-V01-start.png` |
+| 2 | Global off, open the notification list. | Notification history, unread count, view detail, read all and delete keep working. | V02 `screenshots/07-global-07-global-off-open-the-notification.png` |
+
+#### 4.8 TC-3187-GLOBAL-08 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3187 §4.2 Global notifications switch. | The screen opens with no error message. | V01 `screenshots/08a-V01-start.png` |
+| 2 | Change the global toggle and a category toggle in the same submit. | One consistent request saves the whole state, with no partial state saved. | V02 `screenshots/08-global-08-change-the-global-toggle-and.png` |
+| 3 | Reload the screen (app: pull down or reopen it; web: F5) and look again. | The state after reload still matches the expected result above. | V03 `screenshots/08b-V03-after-reload.png` |
 
 ## 5. Overall expected result
 
@@ -69,8 +132,8 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-3187-02/` with `screenshots/`, `video/` right before starting. Every artifact of this task goes into this folder only.
 2. Record a **video of the whole run**: continuously from before the first case to the end, without cuts. iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-3187-02.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen.
-4. Write `test-reports/TT-3187-02/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
+4. Write `test-reports/TT-3187-02/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 5. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 6. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -85,12 +148,12 @@ test-reports/TT-3187-02/
     └── ...
 ```
 
-Every file the task must produce (8 screenshots, 0 attachments, 1 video):
+Every file the task must produce (17 screenshots, 0 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 8 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (8 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (17 files in total) |
 | `video/TT-3187-02.mp4` | the whole run, every case, ending on the result summary |
 
 ## 7. Pass / Fail criteria

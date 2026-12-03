@@ -4,7 +4,7 @@
 |---|---|
 | Test task | **TT-3197-07** · 12 cases |
 | Source | Ticket #3197 – Manual / automatic device control, sensor calibration · §4.7 Running calibration and refreshing data · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
-| Surface | iOS app – Maestro on iOS Simulator (+ real iPhone for push/offline/camera) |
+| Surface | iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`) (+ real iPhone for push/offline/camera) |
 | Phase | Phase 2 (cases also in Phase 3) |
 | Priority | P0 (cases: P0 4 · P1 7 · P2 1) |
 | URL | iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) |
@@ -21,17 +21,19 @@ Prove that **running calibration and refreshing data** in ticket #3197 behaves a
 ## 2. Preconditions
 
 1. TT-SMOKE has passed on the same build (smoke gate).
-2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
 3. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 4. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 5. Dev / UAT only, never production; never the App Store demo accounts.
+6. Log in **before** the recording starts: `./tools/agent-login.sh app <code>`. The password goes from the env file straight to the app or browser and is never shown.
+7. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
-- P1: defined by ticket #3197 test data (Test plan Q-19)
-- S1: defined by ticket #3197 test data (Test plan Q-19)
-- T1: defined by ticket #3197 test data (Test plan Q-19)
-- S2: defined by ticket #3197 test data (Test plan Q-19)
+- **P1**: pond of F1 assigned to U1.
+- **S1**: pond assistant (same base account as U1) · account `AQX_MANAGER_EMAIL` / `AQX_MANAGER_PASSWORD`, role MANAGER (Hỗ trợ viên).
+- **T1**: pond technician · account `AQX_TECHNICIAN_EMAIL` / `AQX_TECHNICIAN_PASSWORD`, role TECHNICIAN (Kỹ thuật tại hồ).
+- **S2**: another pond assistant · account `AQX_S2_EMAIL` / `AQX_S2_PASSWORD`, role MANAGER · not in every env file yet (BA, Q-19): cases that need it are BLOCKED until it exists.
 - No real personal data; synthetic names, phones and emails only.
 
 ## 4. Test steps (Cases)
@@ -52,6 +54,97 @@ One row per case. Run them in order; each row names the account (data code), the
 | 10 | TC-3197-CAL-10 | Negative | P0 | 1. The client sends a parameter outside the fields/data contract or changes sensorId to S2. | The backend rejects it; calibration is not applied to the wrong sensor/field. | `screenshots/10-cal-10-the-client-sends-a-parameter.png` |
 | 11 | TC-3197-CAL-11 | Edge | P1 | 1. The network drops after the backend received the request but before the response. | The app shows pending/unknown or a needs-check state; it does not blindly retry and create duplicates. | `attachments/11-cal-11-the-network-drops-after-the.json` |
 | 12 | TC-3197-CAL-12 | Happy | P2 | 1. Refresh/reopen the detail after calibration success. | Sensor data, calibration timestamp and status reload from the backend; old measurement history is not overwritten. | `screenshots/12-cal-12-refresh-reopen-the-detail-after.png` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-3197-CAL-01 — Happy · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3197 §4.7 Running calibration and refreshing data. | The screen opens with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | Enter one or more valid values and tap "Xác nhận". | The request contains pondId P1, sensorId S1, the changed parameters/values, requester T1 and request time. | V02 `screenshots/01-cal-01-enter-one-or-more-valid.png` |
+
+#### 4.2 TC-3197-CAL-02 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3197 §4.7 Running calibration and refreshing data. | The screen opens with no error message. | V01 `screenshots/02a-V01-start.png` |
+| 2 | Watch the UI right after submitting calibration. | Shows Pending/"Đang xử lý" and blocks repeat submits. | V02 `screenshots/02-cal-02-watch-the-ui-right-after.png` |
+
+#### 4.3 TC-3197-CAL-03 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3197 §4.7 Running calibration and refreshing data. | The screen opens with no error message. | V01 `screenshots/03a-V01-start.png` |
+| 2 | Double-tap "Xác nhận" or retry while the request is pending. | Only one calibration request is processed; no duplicate calibration event. | V02 `attachments/03-cal-03-double-tap-xac-nhan-or.json` |
+
+#### 4.4 TC-3197-CAL-04 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3197 §4.7 Running calibration and refreshing data. | The screen opens with no error message. | V01 `screenshots/04a-V01-start.png` |
+| 2 | The backend/device returns calibration Success. | Shows success, updates the calibration value/timestamp and refreshes the sensor after backend confirmation. | V02 `screenshots/04-cal-04-the-backend-device-returns-calibration.png` |
+
+#### 4.5 TC-3197-CAL-05 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3197 §4.7 Running calibration and refreshing data. | The screen opens with no error message. | V01 `screenshots/05a-V01-start.png` |
+| 2 | Calibration succeeds but the new sensor value is not yet available. | The UI shows applied/last refresh time; it does not show an assumed new value. | V02 `screenshots/05-cal-05-calibration-succeeds-but-the-new.png` |
+
+#### 4.6 TC-3197-CAL-06 — Negative · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3197 §4.7 Running calibration and refreshing data. | The screen opens with no error message. | V01 `screenshots/06a-V01-start.png` |
+| 2 | The backend returns Failed because the sensor is Offline/Error. | The user's input is kept, the sensor shows unavailable/error, and nothing is updated as success. | V02 `screenshots/06-cal-06-the-backend-returns-failed-because.png` |
+| 3 | Reload the screen (app: pull down or reopen it; web: F5) and look again. | The state after reload still matches the expected result above. | V03 `screenshots/06b-V03-after-reload.png` |
+
+#### 4.7 TC-3197-CAL-07 — Negative · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3197 §4.7 Running calibration and refreshing data. | The screen opens with no error message. | V01 `screenshots/07a-V01-start.png` |
+| 2 | The backend returns a permission/mapping/version-conflict error. | The modal keeps the input, shows a suitable reason and does not fake a calibration update. | V02 `screenshots/07-cal-07-the-backend-returns-a-permission.png` |
+
+#### 4.8 TC-3197-CAL-08 — Edge · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3197 §4.7 Running calibration and refreshing data. | The screen opens with no error message. | V01 `screenshots/08a-V01-start.png` |
+| 2 | The sensor version changes on another device before submit. | The backend detects the stale version/conflict; a newer calibration is not overwritten. | V02 `screenshots/08-cal-08-the-sensor-version-changes-on.png` |
+| 3 | Reload the screen (app: pull down or reopen it; web: F5) and look again. | The state after reload still matches the expected result above. | V03 `screenshots/08b-V03-after-reload.png` |
+
+#### 4.9 TC-3197-CAL-09 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3197 §4.7 Running calibration and refreshing data. | The screen opens with no error message. | V01 `screenshots/09a-V01-start.png` |
+| 2 | Check the calibration history/audit after success. | Records actor, time, pond, sensor, before/after values and result if the backend supports it. | V02 `screenshots/09-cal-09-check-the-calibration-history-audit.png` |
+
+#### 4.10 TC-3197-CAL-10 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **S2** (`./tools/agent-login.sh app S2`; skip if already logged in as S2) and go to the screen of #3197 §4.7 Running calibration and refreshing data. | The screen opens with no error message. | V01 `screenshots/10a-V01-start.png` |
+| 2 | The client sends a parameter outside the fields/data contract or changes sensorId to S2. | The backend rejects it; calibration is not applied to the wrong sensor/field. | V02 `screenshots/10-cal-10-the-client-sends-a-parameter.png` |
+| 3 | Reload the screen (app: pull down or reopen it; web: F5) and look again. | The state after reload still matches the expected result above. | V03 `screenshots/10b-V03-after-reload.png` |
+
+#### 4.11 TC-3197-CAL-11 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3197 §4.7 Running calibration and refreshing data. | The screen opens with no error message. | V01 `screenshots/11a-V01-start.png` |
+| 2 | The network drops after the backend received the request but before the response. | The app shows pending/unknown or a needs-check state; it does not blindly retry and create duplicates. | V02 `attachments/11-cal-11-the-network-drops-after-the.json` |
+
+#### 4.12 TC-3197-CAL-12 — Happy · P2
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3197 §4.7 Running calibration and refreshing data. | The screen opens with no error message. | V01 `screenshots/12a-V01-start.png` |
+| 2 | Refresh/reopen the detail after calibration success. | Sensor data, calibration timestamp and status reload from the backend; old measurement history is not overwritten. | V02 `screenshots/12-cal-12-refresh-reopen-the-detail-after.png` |
 
 ## 5. Overall expected result
 
@@ -78,9 +171,9 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-3197-07/` with `screenshots/`, `video/`, `attachments/` right before starting. Every artifact of this task goes into this folder only.
 2. Record a **video of the whole run**: continuously from before the first case to the end, without cuts. iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-3197-07.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen.
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
 4. API steps: save request and response (status + body, token masked) as the `.json` named in section 4, in `attachments/`.
-5. Write `test-reports/TT-3197-07/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+5. Write `test-reports/TT-3197-07/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 6. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 7. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -98,12 +191,12 @@ test-reports/TT-3197-07/
     └── ...
 ```
 
-Every file the task must produce (10 screenshots, 2 attachments, 1 video):
+Every file the task must produce (25 screenshots, 2 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 12 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (12 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (25 files in total) |
 | `attachments/NN-<case>-<step>.json` | request + response of every API step, token masked |
 | `video/TT-3197-07.mp4` | the whole run, every case, ending on the result summary |
 

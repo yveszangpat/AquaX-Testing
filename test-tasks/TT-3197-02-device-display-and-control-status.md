@@ -4,7 +4,7 @@
 |---|---|
 | Test task | **TT-3197-02** · 16 cases |
 | Source | Ticket #3197 – Manual / automatic device control, sensor calibration · §4.2 Device display and control status · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
-| Surface | iOS app – Maestro on iOS Simulator (+ real iPhone for push/offline/camera) |
+| Surface | iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`) (+ real iPhone for push/offline/camera) |
 | Phase | Phase 2 (cases also in Phase 3) |
 | Priority | P0 (cases: P0 4 · P1 8 · P2 4) |
 | URL | iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) |
@@ -21,18 +21,20 @@ Prove that **device display and control status** in ticket #3197 behaves as the 
 ## 2. Preconditions
 
 1. TT-SMOKE has passed on the same build (smoke gate).
-2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
 3. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 4. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 5. Dev / UAT only, never production; never the App Store demo accounts.
+6. Log in **before** the recording starts: `./tools/agent-login.sh app <code>`. The password goes from the env file straight to the app or browser and is never shown.
+7. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
-- P1: defined by ticket #3197 test data (Test plan Q-19)
-- D1: defined by ticket #3197 test data (Test plan Q-19)
-- D2: defined by ticket #3197 test data (Test plan Q-19)
-- D3: defined by ticket #3197 test data (Test plan Q-19)
-- P2: defined by ticket #3197 test data (Test plan Q-19)
+- **P1**: pond of F1 assigned to U1.
+- **D1**: farm card with name, status, area, size and pond count per the data contract.
+- **D2**: farm detail with the farm info and the pond list P1 / P2.
+- **D3**: not defined yet: the ticket's own test data (BA, test plan Q-19). Read its meaning from the case steps; a case that cannot run without it is BLOCKED with the reason.
+- **P2**: pond of F1 assigned to U1.
 - No real personal data; synthetic names, phones and emails only.
 
 ## 4. Test steps (Cases)
@@ -57,6 +59,122 @@ One row per case. Run them in order; each row names the account (data code), the
 | 14 | TC-3197-DEVICE-14 | Negative | P1 | 1. The device list API fails. | An error state is shown; devices without context cannot be controlled; retry is allowed. | `attachments/14-device-14-the-device-list-api-fails.json` |
 | 15 | TC-3197-DEVICE-15 | Happy | P2 | 1. Retry of the device list succeeds. | List and controls load correctly, with no duplicate items or listeners. | `screenshots/15-device-15-retry-of-the-device-list.png` |
 | 16 | TC-3197-DEVICE-16 | Negative | P0 | 1. The client tries to change the device identifier, pondId or target state in the request. | The backend validates mapping/scope/target state and rejects invalid requests. | `attachments/16-device-16-the-client-tries-to-change.json` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-3197-DEVICE-01 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3197 §4.2 Device display and control status. | The screen opens with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | Open P1's devices section. | Each device shows name, current status, last update time and a switch per design. | V02 `screenshots/01-device-01-open-p1-s-devices-section.png` |
+
+#### 4.2 TC-3197-DEVICE-02 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3197 §4.2 Device display and control status. | The screen opens with no error message. | V01 `screenshots/02a-V01-start.png` |
+| 2 | Check D1 Online and D2 Offline/Error. | Each device's status matches the backend; devices and connection statuses are not confused. | V02 `screenshots/02-device-02-check-d1-online-and-d2.png` |
+
+#### 4.3 TC-3197-DEVICE-03 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3197 §4.2 Device display and control status. | The screen opens with no error message. | V01 `screenshots/03a-V01-start.png` |
+| 2 | Check power/operating status, connection status, mode and command status if present. | Statuses are distinguished; Power ON is not merged into connection Online, nor Pending into Success. | V02 `screenshots/03-device-03-check-power-operating-status-connection.png` |
+
+#### 4.4 TC-3197-DEVICE-04 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3197 §4.2 Device display and control status. | The screen opens with no error message. | V01 `screenshots/04a-V01-start.png` |
+| 2 | D1's switch is on. | The switch shows on; turning it off opens the "Xác nhận tắt thiết bị" (confirm turn off) modal. | V02 `screenshots/04-device-04-d1-s-switch-is-on.png` |
+
+#### 4.5 TC-3197-DEVICE-05 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3197 §4.2 Device display and control status. | The screen opens with no error message. | V01 `screenshots/05a-V01-start.png` |
+| 2 | A device's switch is off. | Turning it on opens the "Xác nhận bật thiết bị" (confirm turn on) modal. | V02 `screenshots/05-device-05-a-device-s-switch-is.png` |
+
+#### 4.6 TC-3197-DEVICE-06 — Edge · P2
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3197 §4.2 Device display and control status. | The screen opens with no error message. | V01 `screenshots/06a-V01-start.png` |
+| 2 | A device has an old/stale timestamp. | The UI shows the stale timestamp/state per policy; it is not treated as current until refreshed. | V02 `screenshots/06-device-06-a-device-has-an-old.png` |
+
+#### 4.7 TC-3197-DEVICE-07 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3197 §4.2 Device display and control status. | The screen opens with no error message. | V01 `screenshots/07a-V01-start.png` |
+| 2 | D3 has a Pending command. | The switch/control is locked or new actions are blocked; no second command is sent for the same device. | V02 `screenshots/07-device-07-d3-has-a-pending-command.png` |
+
+#### 4.8 TC-3197-DEVICE-08 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3197 §4.2 Device display and control status. | The screen opens with no error message. | V01 `screenshots/08a-V01-start.png` |
+| 2 | D2 is Offline/Error and the user taps the switch. | The command flow does not open or is blocked before submit; a clear reason is shown. | V02 `screenshots/08-device-08-d2-is-offline-error-and.png` |
+
+#### 4.9 TC-3197-DEVICE-09 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3197 §4.2 Device display and control status. | The screen opens with no error message. | V01 `screenshots/09a-V01-start.png` |
+| 2 | The device goes Offline after the UI loaded but before confirming. | The backend rechecks; no command is sent if the device is no longer eligible. | V02 `screenshots/09-device-09-the-device-goes-offline-after.png` |
+
+#### 4.10 TC-3197-DEVICE-10 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3197 §4.2 Device display and control status. | The screen opens with no error message. | V01 `screenshots/10a-V01-start.png` |
+| 2 | The device comes back Online after Offline and the user tries again. | Control reopens per the new response; the old error state is not used after a successful refresh. | V02 `screenshots/10-device-10-the-device-comes-back-online.png` |
+
+#### 4.11 TC-3197-DEVICE-11 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3197 §4.2 Device display and control status. | The screen opens with no error message. | V01 `screenshots/11a-V01-start.png` |
+| 2 | The API returns a P2 device in P1's response. | The client removes the wrong-scope device and does not allow opening/control/calibration. | V02 `attachments/11-device-11-the-api-returns-a-p2.json` |
+
+#### 4.12 TC-3197-DEVICE-12 — Happy · P2
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3197 §4.2 Device display and control status. | The screen opens with no error message. | V01 `screenshots/12a-V01-start.png` |
+| 2 | Refresh P1's detail after the device state changed in the backend. | Switch, status and timestamp update per the backend; old local state is not kept. | V02 `screenshots/12-device-12-refresh-p1-s-detail-after.png` |
+
+#### 4.13 TC-3197-DEVICE-13 — Edge · P2
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3197 §4.2 Device display and control status. | The screen opens with no error message. | V01 `screenshots/13a-V01-start.png` |
+| 2 | Switch tabs/back/resume while the device list is loading. | The response is tied to the correct pond context; the previous pond's devices are not rendered. | V02 `screenshots/13-device-13-switch-tabs-back-resume-while.png` |
+
+#### 4.14 TC-3197-DEVICE-14 — Negative · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3197 §4.2 Device display and control status. | The screen opens with no error message. | V01 `screenshots/14a-V01-start.png` |
+| 2 | The device list API fails. | An error state is shown; devices without context cannot be controlled; retry is allowed. | V02 `attachments/14-device-14-the-device-list-api-fails.json` |
+
+#### 4.15 TC-3197-DEVICE-15 — Happy · P2
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3197 §4.2 Device display and control status. | The screen opens with no error message. | V01 `screenshots/15a-V01-start.png` |
+| 2 | Retry of the device list succeeds. | List and controls load correctly, with no duplicate items or listeners. | V02 `screenshots/15-device-15-retry-of-the-device-list.png` |
+
+#### 4.16 TC-3197-DEVICE-16 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3197 §4.2 Device display and control status. | The screen opens with no error message. | V01 `screenshots/16a-V01-start.png` |
+| 2 | The client tries to change the device identifier, pondId or target state in the request. | The backend validates mapping/scope/target state and rejects invalid requests. | V02 `attachments/16-device-16-the-client-tries-to-change.json` |
 
 ## 5. Overall expected result
 
@@ -87,9 +205,9 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-3197-02/` with `screenshots/`, `video/`, `attachments/` right before starting. Every artifact of this task goes into this folder only.
 2. Record a **video of the whole run**: continuously from before the first case to the end, without cuts. iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-3197-02.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen.
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
 4. API steps: save request and response (status + body, token masked) as the `.json` named in section 4, in `attachments/`.
-5. Write `test-reports/TT-3197-02/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+5. Write `test-reports/TT-3197-02/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 6. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 7. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -108,12 +226,12 @@ test-reports/TT-3197-02/
     └── ...
 ```
 
-Every file the task must produce (13 screenshots, 3 attachments, 1 video):
+Every file the task must produce (29 screenshots, 3 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 16 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (16 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (29 files in total) |
 | `attachments/NN-<case>-<step>.json` | request + response of every API step, token masked |
 | `video/TT-3197-02.mp4` | the whole run, every case, ending on the result summary |
 

@@ -4,7 +4,7 @@
 |---|---|
 | Test task | **TT-3214-01** · 10 cases |
 | Source | Ticket #3214 – Rename roles Manager → "Hỗ trợ viên" (pond assistant), Technician → "Kỹ thuật tại hồ" (on-site technician) · §4.1 Role mapping and internal data · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
-| Surface | Web – Playwright; iOS app – Maestro on iOS Simulator; API – Playwright `request` / curl |
+| Surface | Web – browser, run by the agent (helpers: `playwright/`); iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`); API – curl / Playwright `request`, run by the agent |
 | Phase | Phase 2 (cases also in Phase 1) |
 | Priority | P0 (cases: P0 7 · P1 3 · P2 0) |
 | URL | Web (Dev): **https://dev-admin-portal.aquax.vn/users** · API (Dev): **https://dev-api.aquax.vn** · iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · on UAT: the value of `$AQX_WEB_URL` / `$AQX_API_BASE` |
@@ -23,17 +23,19 @@ Prove that **role mapping and internal data** in ticket #3214 behaves as the tic
 1. TT-SMOKE has passed on the same build (smoke gate).
 2. Web: `$AQX_WEB_URL` = https://dev-admin-portal.aquax.vn on Dev (Admin portal / Dashboard), Chrome via Playwright, viewport 1366×768 and 1920×1080.
 3. API: `$AQX_API_BASE` = https://dev-api.aquax.vn on Dev, with the bearer token of the account named in the case; tokens are masked in every saved file.
-4. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+4. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
 5. The web opens without error at **https://dev-admin-portal.aquax.vn/users**.
 6. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 7. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 8. Dev / UAT only, never production; never the App Store demo accounts.
+9. Log in **before** the recording starts: `./tools/agent-login.sh app <code>` / `./tools/agent-login.sh web <code>` (saved web session). The password goes from the env file straight to the app or browser and is never shown.
+10. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
-- H1: defined by ticket #3214 test data (Test plan Q-19)
-- P1: defined by ticket #3214 test data (Test plan Q-19)
-- P2: defined by ticket #3214 test data (Test plan Q-19)
+- **H1**: Home data (overview, metrics, status, alerts) of P1 / P2.
+- **P1**: pond of F1 assigned to U1.
+- **P2**: pond of F1 assigned to U1.
 - No real personal data; synthetic names, phones and emails only.
 
 ## 4. Test steps (Cases)
@@ -52,6 +54,83 @@ One row per case. Run them in order; each row names the account (data code), the
 | 8 | TC-3214-MAP-08 | Happy | P1 | 1. Check the label mapping in the i18n/role-label configuration and the screens that use it. | There is a single source of truth. Screens do not hard-code different versions of the label. | `screenshots/08-map-08-check-the-label-mapping-in.png` |
 | 9 | TC-3214-MAP-09 | Edge | P1 | 1. The API returns raw values Manager and Technician from several endpoints. | The UI maps to the new label for every endpoint and never shows the raw enum. | `attachments/09-map-09-the-api-returns-raw-values.json` |
 | 10 | TC-3214-MAP-10 | Edge | P1 | 1. The API returns legacy values compatible with Manager/Technician, including data with the old display text. | The UI maps to the new label by internal role key; "Quản lý", "KTV" or "Kỹ thuật viên" are not shown anywhere in scope. | `attachments/10-map-10-the-api-returns-legacy-values.json` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-3214-MAP-01 — Happy · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1` (app) or `web U1` (web), as the step needs; skip if already logged in as U1) and go to the screen of #3214 §4.1 Role mapping and internal data. | The screen opens with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | Render a user/role with internal key Manager in the UI. | The label reads exactly **Hỗ trợ viên**. | V02 `screenshots/01-map-01-render-a-user-role-with.png` |
+
+#### 4.2 TC-3214-MAP-02 — Happy · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1` (app) or `web U1` (web), as the step needs; skip if already logged in as U1) and go to the screen of #3214 §4.1 Role mapping and internal data. | The screen opens with no error message. | V01 `screenshots/02a-V01-start.png` |
+| 2 | Render a user/role with internal key Technician in the UI. | The label reads exactly **Kỹ thuật tại hồ**. | V02 `screenshots/02-map-02-render-a-user-role-with.png` |
+
+#### 4.3 TC-3214-MAP-03 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1` (app) or `web U1` (web), as the step needs; skip if already logged in as U1) and go to the screen of #3214 §4.1 Role mapping and internal data. | The screen opens with no error message. | V01 `screenshots/03a-V01-start.png` |
+| 2 | Search the H1 screens for the old Manager label "Quản lý". | "Quản lý" no longer appears as a current role label, except in clearly marked history/changelog content. | V02 `screenshots/03-map-03-search-the-h1-screens-for.png` |
+
+#### 4.4 TC-3214-MAP-04 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1` (app) or `web U1` (web), as the step needs; skip if already logged in as U1) and go to the screen of #3214 §4.1 Role mapping and internal data. | The screen opens with no error message. | V01 `screenshots/04a-V01-start.png` |
+| 2 | Search H1 for the Technician variants "KTV" and "Kỹ thuật viên". | Neither old label appears in the current UI/output, except history/changelog exempted by policy. | V02 `screenshots/04-map-04-search-h1-for-the-technician.png` |
+
+#### 4.5 TC-3214-MAP-05 — Happy/API · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Get a bearer token for **U1** (login API, or the session saved by `./tools/agent-login.sh web U1`). Never print the token. | Token received; nothing secret shown on screen or in logs. | — |
+| 2 | Call the API before and after the release and check P1's role key. | The internal role key is still Manager. The API contract and query values are unchanged. | V01 `attachments/05-map-05-call-the-api-before-and.json` |
+| 3 | Send the matching read (GET) request again. | The response still matches the expected result above. | V02 `attachments/05a-V02-read-again.json` |
+
+#### 4.6 TC-3214-MAP-06 — Happy/API · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Get a bearer token for **U1** (login API, or the session saved by `./tools/agent-login.sh web U1`). Never print the token. | Token received; nothing secret shown on screen or in logs. | — |
+| 2 | Call the API before and after the release and check P2's role key. | The internal role key is still Technician. The API contract and query values are unchanged. | V01 `attachments/06-map-06-call-the-api-before-and.json` |
+| 3 | Send the matching read (GET) request again. | The response still matches the expected result above. | V02 `attachments/06a-V02-read-again.json` |
+
+#### 4.7 TC-3214-MAP-07 — Happy/DB · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1` (app) or `web U1` (web), as the step needs; skip if already logged in as U1) and go to the screen of #3214 §4.1 Role mapping and internal data. | The screen opens with no error message. | V01 `screenshots/07a-V01-start.png` |
+| 2 | Check the database enum, role records, permission keys and assignments of P1/P2. | No migration changes a key or enum just because the display label changed. Stored data is not rewritten outside scope. | V02 `screenshots/07-map-07-check-the-database-enum-role.png` |
+| 3 | Reload the screen (app: pull down or reopen it; web: F5) and look again. | The state after reload still matches the expected result above. | V03 `screenshots/07b-V03-after-reload.png` |
+
+#### 4.8 TC-3214-MAP-08 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1` (app) or `web U1` (web), as the step needs; skip if already logged in as U1) and go to the screen of #3214 §4.1 Role mapping and internal data. | The screen opens with no error message. | V01 `screenshots/08a-V01-start.png` |
+| 2 | Check the label mapping in the i18n/role-label configuration and the screens that use it. | There is a single source of truth. Screens do not hard-code different versions of the label. | V02 `screenshots/08-map-08-check-the-label-mapping-in.png` |
+
+#### 4.9 TC-3214-MAP-09 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Get a bearer token for **U1** (login API, or the session saved by `./tools/agent-login.sh web U1`). Never print the token. | Token received; nothing secret shown on screen or in logs. | — |
+| 2 | The API returns raw values Manager and Technician from several endpoints. | The UI maps to the new label for every endpoint and never shows the raw enum. | V01 `attachments/09-map-09-the-api-returns-raw-values.json` |
+
+#### 4.10 TC-3214-MAP-10 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Get a bearer token for **U1** (login API, or the session saved by `./tools/agent-login.sh web U1`). Never print the token. | Token received; nothing secret shown on screen or in logs. | — |
+| 2 | The API returns legacy values compatible with Manager/Technician, including data with the old display text. | The UI maps to the new label by internal role key; "Quản lý", "KTV" or "Kỹ thuật viên" are not shown anywhere in scope. | V01 `attachments/10-map-10-the-api-returns-legacy-values.json` |
 
 ## 5. Overall expected result
 
@@ -76,9 +155,9 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-3214-01/` with `screenshots/`, `video/`, `attachments/` right before starting. Every artifact of this task goes into this folder only.
 2. Record a **video of the whole run**: continuously from before the first case to the end, without cuts with the URL bar showing **https://dev-admin-portal.aquax.vn/users**. web: Playwright `recordVideo` plus a headed-browser screen recording so the URL bar is visible; iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-3214-01.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen (web: URL bar visible).
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
 4. API steps: save request and response (status + body, token masked) as the `.json` named in section 4, in `attachments/`.
-5. Write `test-reports/TT-3214-01/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+5. Write `test-reports/TT-3214-01/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 6. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 7. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -98,12 +177,12 @@ test-reports/TT-3214-01/
     └── ...
 ```
 
-Every file the task must produce (6 screenshots, 4 attachments, 1 video):
+Every file the task must produce (13 screenshots, 6 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 10 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (10 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (13 files in total) |
 | `attachments/NN-<case>-<step>.json` | request + response of every API step, token masked |
 | `video/TT-3214-01.mp4` | the whole run, every case, ending on the result summary |
 

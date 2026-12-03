@@ -4,7 +4,7 @@
 |---|---|
 | Test task | **TT-3216-05** · 6 cases |
 | Source | Ticket #3216 – Alerts tab, Feeding tab, incident lifecycle, Profile · §4.5 Profile screen · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
-| Surface | iOS app – Maestro on iOS Simulator |
+| Surface | iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`) |
 | Phase | Phase 2 (cases also in Phase 3) |
 | Priority | P1 (cases: P0 0 · P1 4 · P2 2) |
 | URL | iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) |
@@ -21,14 +21,16 @@ Prove that **profile screen** in ticket #3216 behaves as the ticket, the user st
 ## 2. Preconditions
 
 1. TT-SMOKE has passed on the same build (smoke gate).
-2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
 3. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 4. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 5. Dev / UAT only, never production; never the App Store demo accounts.
+6. Log in **before** the recording starts: `./tools/agent-login.sh app <code>`. The password goes from the env file straight to the app or browser and is never shown.
+7. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
-- U1: defined by ticket #3216 test data (Test plan Q-19)
+- **U1**: active pond assistant who can view the screens and is assigned P1, P2 of F1 · account `AQX_MANAGER_EMAIL` / `AQX_MANAGER_PASSWORD`, role MANAGER (Hỗ trợ viên).
 - No real personal data; synthetic names, phones and emails only.
 
 ## 4. Test steps (Cases)
@@ -43,6 +45,52 @@ One row per case. Run them in order; each row names the account (data code), the
 | 4 | TC-3216-PROF-04 | Happy/UI | P2 | 1. Try change password, notification settings, help and logout per the current behaviour. | Actions work per the current design and follow the permission/session policy. Logout ends the session correctly. | `screenshots/04-prof-04-try-change-password-notification-settings.png` |
 | 5 | TC-3216-PROF-05 | Happy/UI | P2 | 1. Check the role label from other profile entry points in the task scope, if any. | The "Hỗ trợ viên" label is consistent; nowhere shows "Chủ trang trại" or the old label. | `screenshots/05-prof-05-check-the-role-label-from.png` |
 | 6 | TC-3216-PROF-06 | Edge/E2E | P1 | 1. On the profile screen, deactivate the account or expire the session, then perform the next action. | The action is blocked and the app asks to refresh/log in again per the session policy. | `screenshots/06-prof-06-on-the-profile-screen-deactivate.png` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-3216-PROF-01 — Happy/UI · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Start logged out (app: `./maestro/step.sh launch` (fresh start, logged out)) for #3216 §4.5 Profile screen. | The login screen shows with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | Log in as U1 and open "Cá nhân" (profile). | The role label reads exactly **Hỗ trợ viên**. | V02 `screenshots/01-prof-01-log-in-as-u1-and.png` |
+
+#### 4.2 TC-3216-PROF-02 — Negative/UI · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3216 §4.5 Profile screen. | The screen opens with no error message. | V01 `screenshots/02a-V01-start.png` |
+| 2 | Look for the label across the whole profile screen and the in-scope profile areas. | The label **Chủ trang trại** (farm owner) is not shown for U1. | V02 `screenshots/02-prof-02-look-for-the-label-across.png` |
+
+#### 4.3 TC-3216-PROF-03 — Happy/UI · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3216 §4.5 Profile screen. | The screen opens with no error message. | V01 `screenshots/03a-V01-start.png` |
+| 2 | Compare name, email, phone and account info with U1's account. | The info belongs to the current account, not mixed with another user's data. | V02 `screenshots/03-prof-03-compare-name-email-phone-and.png` |
+
+#### 4.4 TC-3216-PROF-04 — Happy/UI · P2
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Start logged out (app: `./maestro/step.sh launch` (fresh start, logged out)) for #3216 §4.5 Profile screen. | The login screen shows with no error message. | V01 `screenshots/04a-V01-start.png` |
+| 2 | Try change password, notification settings, help and logout per the current behaviour. | Actions work per the current design and follow the permission/session policy. Logout ends the session correctly. | V02 `screenshots/04-prof-04-try-change-password-notification-settings.png` |
+
+#### 4.5 TC-3216-PROF-05 — Happy/UI · P2
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3216 §4.5 Profile screen. | The screen opens with no error message. | V01 `screenshots/05a-V01-start.png` |
+| 2 | Check the role label from other profile entry points in the task scope, if any. | The "Hỗ trợ viên" label is consistent; nowhere shows "Chủ trang trại" or the old label. | V02 `screenshots/05-prof-05-check-the-role-label-from.png` |
+
+#### 4.6 TC-3216-PROF-06 — Edge/E2E · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3216 §4.5 Profile screen. | The screen opens with no error message. | V01 `screenshots/06a-V01-start.png` |
+| 2 | On the profile screen, deactivate the account or expire the session, then perform the next action. | The action is blocked and the app asks to refresh/log in again per the session policy. | V02 `screenshots/06-prof-06-on-the-profile-screen-deactivate.png` |
 
 ## 5. Overall expected result
 
@@ -63,8 +111,8 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-3216-05/` with `screenshots/`, `video/` right before starting. Every artifact of this task goes into this folder only.
 2. Record **one video of the run** (recommended): continuously from before the first case to the end, without cuts. iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-3216-05.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen.
-4. Write `test-reports/TT-3216-05/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
+4. Write `test-reports/TT-3216-05/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 5. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 6. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -79,12 +127,12 @@ test-reports/TT-3216-05/
     └── ...
 ```
 
-Every file the task must produce (6 screenshots, 0 attachments, 1 video):
+Every file the task must produce (12 screenshots, 0 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 6 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (6 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (12 files in total) |
 | `video/TT-3216-05.mp4` | the whole run, every case, ending on the result summary |
 
 ## 7. Pass / Fail criteria

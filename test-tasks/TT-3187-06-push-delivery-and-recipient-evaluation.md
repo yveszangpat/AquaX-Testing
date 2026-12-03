@@ -4,7 +4,7 @@
 |---|---|
 | Test task | **TT-3187-06** · 16 cases |
 | Source | Ticket #3187 – Notification settings, do-not-disturb, push · §4.6 Push delivery and recipient evaluation · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
-| Surface | iOS app – Maestro on iOS Simulator (+ real iPhone for push/offline/camera) |
+| Surface | iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`) (+ real iPhone for push/offline/camera) |
 | Phase | Phase 2 (cases also in Phase 3) |
 | Priority | P0 (cases: P0 6 · P1 9 · P2 1) |
 | URL | iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) |
@@ -21,16 +21,18 @@ Prove that **push delivery and recipient evaluation** in ticket #3187 behaves as
 ## 2. Preconditions
 
 1. TT-SMOKE has passed on the same build (smoke gate).
-2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
 3. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 4. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 5. Dev / UAT only, never production; never the App Store demo accounts.
+6. Log in **before** the recording starts: `./tools/agent-login.sh app <code>`. The password goes from the env file straight to the app or browser and is never shown.
+7. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
-- C1: defined by ticket #3187 test data (Test plan Q-19)
-- C2: defined by ticket #3187 test data (Test plan Q-19)
-- E2: defined by ticket #3187 test data (Test plan Q-19)
+- **C1**: not defined yet: the ticket's own test data (BA, test plan Q-19). Read its meaning from the case steps; a case that cannot run without it is BLOCKED with the reason.
+- **C2**: not defined yet: the ticket's own test data (BA, test plan Q-19). Read its meaning from the case steps; a case that cannot run without it is BLOCKED with the reason.
+- **E2**: not defined yet: the ticket's own test data (BA, test plan Q-19). Read its meaning from the case steps; a case that cannot run without it is BLOCKED with the reason.
 - No real personal data; synthetic names, phones and emails only.
 
 ## 4. Test steps (Cases)
@@ -55,6 +57,124 @@ One row per case. Run them in order; each row names the account (data code), the
 | 14 | TC-3187-DELIVERY-14 | Negative | P0 | 1. Try to edit userId/category/toggle in the request to push to another recipient. | The backend ignores/rejects it; nothing is sent to the wrong recipient. | `attachments/14-delivery-14-try-to-edit-userid-category.json` |
 | 15 | TC-3187-DELIVERY-15 | Edge | P1 | 1. An overnight DND window with events on both days. | Delivery evaluates the timezone and overnight range correctly. | `screenshots/15-delivery-15-an-overnight-dnd-window-with.png` |
 | 16 | TC-3187-DELIVERY-16 | Happy | P1 | 1. Category/global/DND config all correctly on, with a recipient. | Push is sent only when all conditions are valid. | `screenshots/16-delivery-16-category-global-dnd-config-all.png` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-3187-DELIVERY-01 — Happy · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3187 §4.6 Push delivery and recipient evaluation. | The screen opens with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | Valid recipient, global on, category on, outside DND. | The notification is saved in-app and push is sent to the correct device/user. | V02 `screenshots/01-delivery-01-valid-recipient-global-on-category.png` |
+| 3 | Reload the screen (app: pull down or reopen it; web: F5) and look again. | The state after reload still matches the expected result above. | V03 `screenshots/01b-V03-after-reload.png` |
+
+#### 4.2 TC-3187-DELIVERY-02 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3187 §4.6 Push delivery and recipient evaluation. | The screen opens with no error message. | V01 `screenshots/02a-V01-start.png` |
+| 2 | Invalid recipient, all toggles on. | No notification is created/sent for a user outside scope. | V02 `screenshots/02-delivery-02-invalid-recipient-all-toggles-on.png` |
+
+#### 4.3 TC-3187-DELIVERY-03 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3187 §4.6 Push delivery and recipient evaluation. | The screen opens with no error message. | V01 `screenshots/03a-V01-start.png` |
+| 2 | Global off, all categories on, outside DND. | No push; valid notifications are still saved in-app. | V02 `screenshots/03-delivery-03-global-off-all-categories-on.png` |
+
+#### 4.4 TC-3187-DELIVERY-04 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3187 §4.6 Push delivery and recipient evaluation. | The screen opens with no error message. | V01 `screenshots/04a-V01-start.png` |
+| 2 | Global on, the matching category off, outside DND. | No push for that category; still saved in-app. | V02 `screenshots/04-delivery-04-global-on-the-matching-category.png` |
+
+#### 4.5 TC-3187-DELIVERY-05 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3187 §4.6 Push delivery and recipient evaluation. | The screen opens with no error message. | V01 `screenshots/05a-V01-start.png` |
+| 2 | Global on, category on, inside DND. | No push; still saved in-app. | V02 `screenshots/05-delivery-05-global-on-category-on-inside.png` |
+
+#### 4.6 TC-3187-DELIVERY-06 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3187 §4.6 Push delivery and recipient evaluation. | The screen opens with no error message. | V01 `screenshots/06a-V01-start.png` |
+| 2 | Global on, C1 off, C2 on, outside DND. | C1 is blocked; C2 is evaluated and pushed if eligible. | V02 `screenshots/06-delivery-06-global-on-c1-off-c2.png` |
+
+#### 4.7 TC-3187-DELIVERY-07 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3187 §4.6 Push delivery and recipient evaluation. | The screen opens with no error message. | V01 `screenshots/07a-V01-start.png` |
+| 2 | A C1 event occurs exactly when a global/category toggle was just saved. | Delivery is based on a consistent config version/time; nothing is sent against policy. | V02 `screenshots/07-delivery-07-a-c1-event-occurs-exactly.png` |
+
+#### 4.8 TC-3187-DELIVERY-08 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3187 §4.6 Push delivery and recipient evaluation. | The screen opens with no error message. | V01 `screenshots/08a-V01-start.png` |
+| 2 | An event has several recipients with different settings. | Each recipient is evaluated by their own permission and settings. | V02 `screenshots/08-delivery-08-an-event-has-several-recipients.png` |
+
+#### 4.9 TC-3187-DELIVERY-09 — Negative · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3187 §4.6 Push delivery and recipient evaluation. | The screen opens with no error message. | V01 `screenshots/09a-V01-start.png` |
+| 2 | The push token is invalid/no permission on the device. | The delivery error is handled separately; the in-app notification is not deleted and read status is unchanged. | V02 `screenshots/09-delivery-09-the-push-token-is-invalid.png` |
+| 3 | Reload the screen (app: pull down or reopen it; web: F5) and look again. | The state after reload still matches the expected result above. | V03 `screenshots/09b-V03-after-reload.png` |
+
+#### 4.10 TC-3187-DELIVERY-10 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3187 §4.6 Push delivery and recipient evaluation. | The screen opens with no error message. | V01 `screenshots/10a-V01-start.png` |
+| 2 | A push is blocked; open the app afterwards. | The notification still appears in the list with the correct category/time/content. | V02 `screenshots/10-delivery-10-a-push-is-blocked-open.png` |
+
+#### 4.11 TC-3187-DELIVERY-11 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3187 §4.6 Push delivery and recipient evaluation. | The screen opens with no error message. | V01 `screenshots/11a-V01-start.png` |
+| 2 | An unmapped category event E2. | No push outside the fallback policy; clear log/error and no crash. | V02 `screenshots/11-delivery-11-an-unmapped-category-event-e2.png` |
+
+#### 4.12 TC-3187-DELIVERY-12 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3187 §4.6 Push delivery and recipient evaluation. | The screen opens with no error message. | V01 `screenshots/12a-V01-start.png` |
+| 2 | Alert/device/incident/feeding/report/AI events occur for each category. | Category mapping is correct and delivery evaluates the matching toggle. | V02 `screenshots/12-delivery-12-alert-device-incident-feeding-report.png` |
+
+#### 4.13 TC-3187-DELIVERY-13 — Edge · P2
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3187 §4.6 Push delivery and recipient evaluation. | The screen opens with no error message. | V01 `screenshots/13a-V01-start.png` |
+| 2 | The push service is temporarily unavailable. | The notification is still saved in-app; the delivery error does not lose the event. | V02 `screenshots/13-delivery-13-the-push-service-is-temporarily.png` |
+
+#### 4.14 TC-3187-DELIVERY-14 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3187 §4.6 Push delivery and recipient evaluation. | The screen opens with no error message. | V01 `screenshots/14a-V01-start.png` |
+| 2 | Try to edit userId/category/toggle in the request to push to another recipient. | The backend ignores/rejects it; nothing is sent to the wrong recipient. | V02 `attachments/14-delivery-14-try-to-edit-userid-category.json` |
+
+#### 4.15 TC-3187-DELIVERY-15 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3187 §4.6 Push delivery and recipient evaluation. | The screen opens with no error message. | V01 `screenshots/15a-V01-start.png` |
+| 2 | An overnight DND window with events on both days. | Delivery evaluates the timezone and overnight range correctly. | V02 `screenshots/15-delivery-15-an-overnight-dnd-window-with.png` |
+
+#### 4.16 TC-3187-DELIVERY-16 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3187 §4.6 Push delivery and recipient evaluation. | The screen opens with no error message. | V01 `screenshots/16a-V01-start.png` |
+| 2 | Category/global/DND config all correctly on, with a recipient. | Push is sent only when all conditions are valid. | V02 `screenshots/16-delivery-16-category-global-dnd-config-all.png` |
 
 ## 5. Overall expected result
 
@@ -85,9 +205,9 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-3187-06/` with `screenshots/`, `video/`, `attachments/` right before starting. Every artifact of this task goes into this folder only.
 2. Record a **video of the whole run**: continuously from before the first case to the end, without cuts. iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-3187-06.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen.
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
 4. API steps: save request and response (status + body, token masked) as the `.json` named in section 4, in `attachments/`.
-5. Write `test-reports/TT-3187-06/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+5. Write `test-reports/TT-3187-06/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 6. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 7. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -104,12 +224,12 @@ test-reports/TT-3187-06/
     └── ...
 ```
 
-Every file the task must produce (15 screenshots, 1 attachments, 1 video):
+Every file the task must produce (33 screenshots, 1 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 16 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (16 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (33 files in total) |
 | `attachments/NN-<case>-<step>.json` | request + response of every API step, token masked |
 | `video/TT-3187-06.mp4` | the whole run, every case, ending on the result summary |
 

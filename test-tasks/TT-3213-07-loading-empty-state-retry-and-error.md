@@ -4,7 +4,7 @@
 |---|---|
 | Test task | **TT-3213-07** · 9 cases |
 | Source | Ticket #3213 – Assign ponds, suspend, activate, delete pond assistant · §4.7 Loading, empty state, retry and error handling · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
-| Surface | iOS app – Maestro on iOS Simulator |
+| Surface | iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`) |
 | Phase | Phase 2 (cases also in Phase 3) |
 | Priority | P0 (cases: P0 1 · P1 4 · P2 4) |
 | URL | iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) |
@@ -21,10 +21,12 @@ Prove that **loading, empty state, retry and error handling** in ticket #3213 be
 ## 2. Preconditions
 
 1. TT-SMOKE has passed on the same build (smoke gate).
-2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
 3. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 4. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 5. Dev / UAT only, never production; never the App Store demo accounts.
+6. Log in **before** the recording starts: `./tools/agent-login.sh app <code>`. The password goes from the env file straight to the app or browser and is never shown.
+7. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
@@ -46,6 +48,74 @@ One row per case. Run them in order; each row names the account (data code), the
 | 7 | TC-3213-COM-07 | Edge | P1 | 1. The member's status changes while a pop-up is open. | On submit, the app/backend checks the latest state and blocks transitions that are no longer valid. | `screenshots/07-com-07-the-member-s-status-changes.png` |
 | 8 | TC-3213-COM-08 | Negative | P0 | 1. The API returns partial success for deactivate or reactivate, e.g. status changed but access not synced. | The UI shows a needs-action/partial-failure state; it does not report full success while authorization is wrong. | `attachments/08-com-08-the-api-returns-partial-success.json` |
 | 9 | TC-3213-COM-09 | Edge | P2 | 1. Tap back/close the modal, switch tabs or resume the app while a mutation is pending. | The action is handled safely; error/result is not lost, the mutation is not resent, and the UI ends in sync with the backend. | `screenshots/09-com-09-tap-back-close-the-modal.png` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-3213-COM-01 — Happy · P2
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3213 §4.7 Loading, empty state, retry and error handling. | The screen opens with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | Open the assign-pond modal while farm/pond data is loading. | Shows a loading state; saving is blocked until the list and scope are ready. | V02 `screenshots/01-com-01-open-the-assign-pond-modal.png` |
+
+#### 4.2 TC-3213-COM-02 — Happy · P2
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3213 §4.7 Loading, empty state, retry and error handling. | The screen opens with no error message. | V01 `screenshots/02a-V01-start.png` |
+| 2 | Open the modal with a farm that has no valid pond in scope. | Shows a suitable empty state; out-of-scope ponds are not shown to fill it. | V02 `screenshots/02-com-02-open-the-modal-with-a.png` |
+
+#### 4.3 TC-3213-COM-03 — Negative · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3213 §4.7 Loading, empty state, retry and error handling. | The screen opens with no error message. | V01 `screenshots/03a-V01-start.png` |
+| 2 | The farm/pond API returns timeout/5xx. | Shows an error state with Retry; no old data of unknown freshness is rendered. | V02 `attachments/03-com-03-the-farm-pond-api-returns.json` |
+
+#### 4.4 TC-3213-COM-04 — Edge · P2
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3213 §4.7 Loading, empty state, retry and error handling. | The screen opens with no error message. | V01 `screenshots/04a-V01-start.png` |
+| 2 | The API returns duplicate ponds or ponds with a mismatched farmId. | The client removes/logs abnormal data per policy; no duplicate checkboxes or assignments to the wrong farm. | V02 `attachments/04-com-04-the-api-returns-duplicate-ponds.json` |
+
+#### 4.5 TC-3213-COM-05 — Negative · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3213 §4.7 Loading, empty state, retry and error handling. | The screen opens with no error message. | V01 `screenshots/05a-V01-start.png` |
+| 2 | The network drops while saving an assignment, deactivating, reactivating or deleting. | An error is shown. The mutation is not retried repeatedly without checking request status/idempotency. | V02 `screenshots/05-com-05-the-network-drops-while-saving.png` |
+
+#### 4.6 TC-3213-COM-06 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3213 §4.7 Loading, empty state, retry and error handling. | The screen opens with no error message. | V01 `screenshots/06a-V01-start.png` |
+| 2 | The backend returns a conflict because the member/assignment changed on another device. | The conflict is shown clearly, the latest data is refreshed, and the other device's change is not overwritten. | V02 `screenshots/06-com-06-the-backend-returns-a-conflict.png` |
+| 3 | Reload the screen (app: pull down or reopen it; web: F5) and look again. | The state after reload still matches the expected result above. | V03 `screenshots/06b-V03-after-reload.png` |
+
+#### 4.7 TC-3213-COM-07 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3213 §4.7 Loading, empty state, retry and error handling. | The screen opens with no error message. | V01 `screenshots/07a-V01-start.png` |
+| 2 | The member's status changes while a pop-up is open. | On submit, the app/backend checks the latest state and blocks transitions that are no longer valid. | V02 `screenshots/07-com-07-the-member-s-status-changes.png` |
+
+#### 4.8 TC-3213-COM-08 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3213 §4.7 Loading, empty state, retry and error handling. | The screen opens with no error message. | V01 `screenshots/08a-V01-start.png` |
+| 2 | The API returns partial success for deactivate or reactivate, e.g. status changed but access not synced. | The UI shows a needs-action/partial-failure state; it does not report full success while authorization is wrong. | V02 `attachments/08-com-08-the-api-returns-partial-success.json` |
+
+#### 4.9 TC-3213-COM-09 — Edge · P2
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3213 §4.7 Loading, empty state, retry and error handling. | The screen opens with no error message. | V01 `screenshots/09a-V01-start.png` |
+| 2 | Tap back/close the modal, switch tabs or resume the app while a mutation is pending. | The action is handled safely; error/result is not lost, the mutation is not resent, and the UI ends in sync with the backend. | V02 `screenshots/09-com-09-tap-back-close-the-modal.png` |
 
 ## 5. Overall expected result
 
@@ -69,9 +139,9 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-3213-07/` with `screenshots/`, `video/`, `attachments/` right before starting. Every artifact of this task goes into this folder only.
 2. Record a **video of the whole run**: continuously from before the first case to the end, without cuts. iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-3213-07.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen.
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
 4. API steps: save request and response (status + body, token masked) as the `.json` named in section 4, in `attachments/`.
-5. Write `test-reports/TT-3213-07/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+5. Write `test-reports/TT-3213-07/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 6. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 7. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -90,12 +160,12 @@ test-reports/TT-3213-07/
     └── ...
 ```
 
-Every file the task must produce (6 screenshots, 3 attachments, 1 video):
+Every file the task must produce (16 screenshots, 3 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 9 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (9 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (16 files in total) |
 | `attachments/NN-<case>-<step>.json` | request + response of every API step, token masked |
 | `video/TT-3213-07.mp4` | the whole run, every case, ending on the result summary |
 

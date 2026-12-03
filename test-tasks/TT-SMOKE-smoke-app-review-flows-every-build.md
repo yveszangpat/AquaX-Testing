@@ -5,7 +5,7 @@
 | Test task | **TT-SMOKE** · 8 cases |
 | Source | cross-ticket group (see Group) · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
 | Group | Smoke (cross-ticket, added in test plan v2.0) |
-| Surface | iOS app – Maestro on iOS Simulator |
+| Surface | iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`) |
 | Phase | Phase 0 |
 | Priority | P0 (cases: P0 8 · P1 0 · P2 0) |
 | URL | iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) |
@@ -22,10 +22,12 @@ Prove the flow or rule in the title for every case below. Added in test plan v2.
 ## 2. Preconditions
 
 1. build available (entry criteria §7.3) has passed on the same build (smoke gate).
-2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
 3. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 4. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 5. Dev / UAT only, never production; never the App Store demo accounts.
+6. Log in **before** the recording starts: `./tools/agent-login.sh app <code>`. The password goes from the env file straight to the app or browser and is never shown.
+7. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
@@ -46,6 +48,74 @@ One row per case. Run them in order; each row names the account (data code), the
 | 6 | TC-SM-06 | Smoke | P0 | 1. Create a valid fault report for a pond.<br>2. Open the incident list. | The flow completes without errors on the build under test. | `screenshots/11-sm-06-create-a-valid-fault-report.png`<br>`screenshots/12-sm-06-open-the-incident-list.png` |
 | 7 | TC-SM-07 | Smoke | P0 | 1. Log in with the on-site technician test account.<br>2. Look at the screen after login. | The flow completes without errors on the build under test. | `screenshots/13-sm-07-log-in-with-the-on.png`<br>`screenshots/14-sm-07-look-at-the-screen-after.png` |
 | 8 | TC-SM-08 | Smoke | P0 | 1. Open an assigned incident and tap Accept.<br>2. Update the note and tap Complete. | The flow completes without errors on the build under test. | `screenshots/15-sm-08-open-an-assigned-incident-and.png`<br>`screenshots/16-sm-08-update-the-note-and-tap.png` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-SM-01 — Smoke · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of Smoke – App Review flows (every build). | The screen opens with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | Open the app and enter the farm-owner test account's email/password. | Done with no error message; the screen shows the result of this action. | V02 `screenshots/01-sm-01-open-the-app-and-enter.png` |
+| 3 | Look at the screen after login. | The flow completes without errors on the build under test. | V03 `screenshots/02-sm-01-look-at-the-screen-after.png` |
+
+#### 4.2 TC-SM-02 — Smoke · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of Smoke – App Review flows (every build). | The screen opens with no error message. | V01 `screenshots/03a-V01-start.png` |
+| 2 | Open the farm list. | Done with no error message; the screen shows the result of this action. | V02 `screenshots/03-sm-02-open-the-farm-list.png` |
+| 3 | Open a farm, then a pond. | The flow completes without errors on the build under test. | V03 `screenshots/04-sm-02-open-a-farm-then-a.png` |
+
+#### 4.3 TC-SM-03 — Smoke · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of Smoke – App Review flows (every build). | The screen opens with no error message. | V01 `screenshots/05a-V01-start.png` |
+| 2 | In a pond detail with no active crop, choose create crop and enter valid data. | Done with no error message; the screen shows the result of this action. | V02 `screenshots/05-sm-03-in-a-pond-detail-with.png` |
+| 3 | Save. | The flow completes without errors on the build under test. | V03 `screenshots/06-sm-03-save.png` |
+
+#### 4.4 TC-SM-04 — Smoke · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of Smoke – App Review flows (every build). | The screen opens with no error message. | V01 `screenshots/07a-V01-start.png` |
+| 2 | Open a pond and enter one feeding record and one manual environment record. | Done with no error message; the screen shows the result of this action. | V02 `screenshots/07-sm-04-open-a-pond-and-enter.png` |
+| 3 | Save and open the history. | The flow completes without errors on the build under test. | V03 `screenshots/08-sm-04-save-and-open-the-history.png` |
+
+#### 4.5 TC-SM-05 — Smoke · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of Smoke – App Review flows (every build). | The screen opens with no error message. | V01 `screenshots/09a-V01-start.png` |
+| 2 | Open a pond detail with sensor data. | Done with no error message; the screen shows the result of this action. | V02 `screenshots/09-sm-05-open-a-pond-detail-with.png` |
+| 3 | Open the devices section and the Alerts tab. | The flow completes without errors on the build under test. | V03 `screenshots/10-sm-05-open-the-devices-section-and.png` |
+
+#### 4.6 TC-SM-06 — Smoke · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of Smoke – App Review flows (every build). | The screen opens with no error message. | V01 `screenshots/11a-V01-start.png` |
+| 2 | Create a valid fault report for a pond. | Done with no error message; the screen shows the result of this action. | V02 `screenshots/11-sm-06-create-a-valid-fault-report.png` |
+| 3 | Open the incident list. | The flow completes without errors on the build under test. | V03 `screenshots/12-sm-06-open-the-incident-list.png` |
+
+#### 4.7 TC-SM-07 — Smoke · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Start logged out (app: `./maestro/step.sh launch` (fresh start, logged out)) for Smoke – App Review flows (every build). | The login screen shows with no error message. | V01 `screenshots/13a-V01-start.png` |
+| 2 | Log in with the on-site technician test account. | Done with no error message; the screen shows the result of this action. | V02 `screenshots/13-sm-07-log-in-with-the-on.png` |
+| 3 | Look at the screen after login. | The flow completes without errors on the build under test. | V03 `screenshots/14-sm-07-look-at-the-screen-after.png` |
+
+#### 4.8 TC-SM-08 — Smoke · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of Smoke – App Review flows (every build). | The screen opens with no error message. | V01 `screenshots/15a-V01-start.png` |
+| 2 | Open an assigned incident and tap Accept. | Done with no error message; the screen shows the result of this action. | V02 `screenshots/15-sm-08-open-an-assigned-incident-and.png` |
+| 3 | Update the note and tap Complete. | The flow completes without errors on the build under test. | V03 `screenshots/16-sm-08-update-the-note-and-tap.png` |
 
 ## 5. Overall expected result
 
@@ -68,8 +138,8 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-SMOKE/` with `screenshots/`, `video/` right before starting. Every artifact of this task goes into this folder only.
 2. Record a **video of the whole run**: continuously from before the first case to the end, without cuts. iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-SMOKE.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen.
-4. Write `test-reports/TT-SMOKE/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
+4. Write `test-reports/TT-SMOKE/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 5. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 6. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -84,12 +154,12 @@ test-reports/TT-SMOKE/
     └── ...
 ```
 
-Every file the task must produce (16 screenshots, 0 attachments, 1 video):
+Every file the task must produce (24 screenshots, 0 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 8 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (16 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (24 files in total) |
 | `video/TT-SMOKE.mp4` | the whole run, every case, ending on the result summary |
 
 ## 7. Pass / Fail criteria

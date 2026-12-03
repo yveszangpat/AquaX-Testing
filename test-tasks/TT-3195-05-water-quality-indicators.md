@@ -4,7 +4,7 @@
 |---|---|
 | Test task | **TT-3195-05** · 16 cases |
 | Source | Ticket #3195 – Pond detail: info, crop, water quality, devices · §4.5 Water quality indicators · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
-| Surface | iOS app – Maestro on iOS Simulator (+ real iPhone for push/offline/camera) |
+| Surface | iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`) (+ real iPhone for push/offline/camera) |
 | Phase | Phase 2 (cases also in Phase 3) |
 | Priority | P0 (cases: P0 1 · P1 12 · P2 3) |
 | URL | iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) |
@@ -21,15 +21,17 @@ Prove that **water quality indicators** in ticket #3195 behaves as the ticket, t
 ## 2. Preconditions
 
 1. TT-SMOKE has passed on the same build (smoke gate).
-2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
 3. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 4. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 5. Dev / UAT only, never production; never the App Store demo accounts.
+6. Log in **before** the recording starts: `./tools/agent-login.sh app <code>`. The password goes from the env file straight to the app or browser and is never shown.
+7. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
-- P1: defined by ticket #3195 test data (Test plan Q-19)
-- P2: defined by ticket #3195 test data (Test plan Q-19)
+- **P1**: pond of F1 assigned to U1.
+- **P2**: pond of F1 assigned to U1.
 - No real personal data; synthetic names, phones and emails only.
 
 ## 4. Test steps (Cases)
@@ -54,6 +56,122 @@ One row per case. Run them in order; each row names the account (data code), the
 | 14 | TC-3195-WATER-14 | Edge | P2 | 1. The water API fails but device/alert/crop succeed. | The water section shows error/retry; other sections still display. | `attachments/14-water-14-the-water-api-fails-but.json` |
 | 15 | TC-3195-WATER-15 | Happy | P2 | 1. Retry of the water API succeeds. | Water data is for P1, without duplicates or overwriting other sections. | `attachments/15-water-15-retry-of-the-water-api.json` |
 | 16 | TC-3195-WATER-16 | Edge | P2 | 1. Refresh repeatedly while sensors update. | The latest response wins; old out-of-order data is not rendered. | `screenshots/16-water-16-refresh-repeatedly-while-sensors-update.png` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-3195-WATER-01 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.5 Water quality indicators. | The screen opens with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | Open P1 with full sensor data. | Shows DO, pH, temperature, salinity, algae and alkalinity as supported by the data source. | V02 `screenshots/01-water-01-open-p1-with-full-sensor.png` |
+
+#### 4.2 TC-3195-WATER-02 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.5 Water quality indicators. | The screen opens with no error message. | V01 `screenshots/02a-V01-start.png` |
+| 2 | Check DO's value/unit/threshold/status. | Shows the correct value, unit, threshold, status and timestamp. | V02 `screenshots/02-water-02-check-do-s-value-unit.png` |
+
+#### 4.3 TC-3195-WATER-03 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.5 Water quality indicators. | The screen opens with no error message. | V01 `screenshots/03a-V01-start.png` |
+| 2 | Check pH, temperature and salinity. | Each metric maps value/unit/status correctly. | V02 `screenshots/03-water-03-check-ph-temperature-and-salinity.png` |
+
+#### 4.4 TC-3195-WATER-04 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.5 Water quality indicators. | The screen opens with no error message. | V01 `screenshots/04a-V01-start.png` |
+| 2 | Check algae and alkalinity when the source supports them. | Shown correctly, or a placeholder if the source does not support them. | V02 `screenshots/04-water-04-check-algae-and-alkalinity-when.png` |
+
+#### 4.5 TC-3195-WATER-05 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.5 Water quality indicators. | The screen opens with no error message. | V01 `screenshots/05a-V01-start.png` |
+| 2 | Use a value within the threshold. | Shows "Bình thường" (normal), with no false warning. | V02 `screenshots/05-water-05-use-a-value-within-the.png` |
+
+#### 4.6 TC-3195-WATER-06 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.5 Water quality indicators. | The screen opens with no error message. | V01 `screenshots/06a-V01-start.png` |
+| 2 | Use a value above the warning threshold. | Shows the correct warning visual treatment. | V02 `screenshots/06-water-06-use-a-value-above-the.png` |
+
+#### 4.7 TC-3195-WATER-07 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.5 Water quality indicators. | The screen opens with no error message. | V01 `screenshots/07a-V01-start.png` |
+| 2 | Use a value at the danger level. | Shows the danger visual treatment per the mapping. | V02 `screenshots/07-water-07-use-a-value-at-the.png` |
+
+#### 4.8 TC-3195-WATER-08 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.5 Water quality indicators. | The screen opens with no error message. | V01 `screenshots/08a-V01-start.png` |
+| 2 | The backend changes the threshold/unit config. | The app uses the new config and does not hard-code old values. | V02 `screenshots/08-water-08-the-backend-changes-the-threshold.png` |
+
+#### 4.9 TC-3195-WATER-09 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.5 Water quality indicators. | The screen opens with no error message. | V01 `screenshots/09a-V01-start.png` |
+| 2 | A sensor is offline/has no value. | Shows "Không có dữ liệu" (no data)/Offline, not a fake 0. | V02 `screenshots/09-water-09-a-sensor-is-offline-has.png` |
+
+#### 4.10 TC-3195-WATER-10 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.5 Water quality indicators. | The screen opens with no error message. | V01 `screenshots/10a-V01-start.png` |
+| 2 | Data is too old per the monitoring rule. | Shows "Dữ liệu cũ" (stale data) and the latest timestamp. | V02 `screenshots/10-water-10-data-is-too-old-per.png` |
+
+#### 4.11 TC-3195-WATER-11 — Negative · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.5 Water quality indicators. | The screen opens with no error message. | V01 `screenshots/11a-V01-start.png` |
+| 2 | The backend returns NaN/Infinity/wrong format/out-of-range values. | Marked invalid/unavailable and not used for new conclusions. | V02 `screenshots/11-water-11-the-backend-returns-nan-infinity.png` |
+
+#### 4.12 TC-3195-WATER-12 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.5 Water quality indicators. | The screen opens with no error message. | V01 `screenshots/12a-V01-start.png` |
+| 2 | Sensors update at different times. | Each metric's timestamp comes from its source, not merged into the page-load time. | V02 `screenshots/12-water-12-sensors-update-at-different-times.png` |
+
+#### 4.13 TC-3195-WATER-13 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.5 Water quality indicators. | The screen opens with no error message. | V01 `screenshots/13a-V01-start.png` |
+| 2 | P2's water data is returned in P1's response. | Data with the wrong pond/sensor mapping is not rendered. | V02 `screenshots/13-water-13-p2-s-water-data-is.png` |
+
+#### 4.14 TC-3195-WATER-14 — Edge · P2
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.5 Water quality indicators. | The screen opens with no error message. | V01 `screenshots/14a-V01-start.png` |
+| 2 | The water API fails but device/alert/crop succeed. | The water section shows error/retry; other sections still display. | V02 `attachments/14-water-14-the-water-api-fails-but.json` |
+
+#### 4.15 TC-3195-WATER-15 — Happy · P2
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.5 Water quality indicators. | The screen opens with no error message. | V01 `screenshots/15a-V01-start.png` |
+| 2 | Retry of the water API succeeds. | Water data is for P1, without duplicates or overwriting other sections. | V02 `attachments/15-water-15-retry-of-the-water-api.json` |
+
+#### 4.16 TC-3195-WATER-16 — Edge · P2
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.5 Water quality indicators. | The screen opens with no error message. | V01 `screenshots/16a-V01-start.png` |
+| 2 | Refresh repeatedly while sensors update. | The latest response wins; old out-of-order data is not rendered. | V02 `screenshots/16-water-16-refresh-repeatedly-while-sensors-update.png` |
 
 ## 5. Overall expected result
 
@@ -84,9 +202,9 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-3195-05/` with `screenshots/`, `video/`, `attachments/` right before starting. Every artifact of this task goes into this folder only.
 2. Record a **video of the whole run**: continuously from before the first case to the end, without cuts. iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-3195-05.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen.
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
 4. API steps: save request and response (status + body, token masked) as the `.json` named in section 4, in `attachments/`.
-5. Write `test-reports/TT-3195-05/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+5. Write `test-reports/TT-3195-05/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 6. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 7. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -104,12 +222,12 @@ test-reports/TT-3195-05/
     └── ...
 ```
 
-Every file the task must produce (14 screenshots, 2 attachments, 1 video):
+Every file the task must produce (30 screenshots, 2 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 16 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (16 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (30 files in total) |
 | `attachments/NN-<case>-<step>.json` | request + response of every API step, token masked |
 | `video/TT-3195-05.mp4` | the whole run, every case, ending on the result summary |
 

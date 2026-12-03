@@ -4,7 +4,7 @@
 |---|---|
 | Test task | **TT-3213-01** · 8 cases |
 | Source | Ticket #3213 – Assign ponds, suspend, activate, delete pond assistant · §4.1 Permission and data scope · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
-| Surface | iOS app – Maestro on iOS Simulator; API – Playwright `request` / curl |
+| Surface | iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`); API – curl / Playwright `request`, run by the agent |
 | Phase | Phase 1 |
 | Priority | P0 (cases: P0 7 · P1 1 · P2 0) |
 | URL | API (Dev): **https://dev-api.aquax.vn** · iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · on UAT: the value of `$AQX_API_BASE` |
@@ -22,17 +22,19 @@ Prove that **permission and data scope** in ticket #3213 behaves as the ticket, 
 
 1. TT-SMOKE has passed on the same build (smoke gate).
 2. API: `$AQX_API_BASE` = https://dev-api.aquax.vn on Dev, with the bearer token of the account named in the case; tokens are masked in every saved file.
-3. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+3. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
 4. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 5. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 6. Dev / UAT only, never production; never the App Store demo accounts.
+7. Log in **before** the recording starts: `./tools/agent-login.sh app <code>`. The password goes from the env file straight to the app or browser and is never shown.
+8. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
-- O1: defined by ticket #3213 test data (Test plan Q-19)
-- O2: defined by ticket #3213 test data (Test plan Q-19)
-- P3: defined by ticket #3213 test data (Test plan Q-19)
-- S1: defined by ticket #3213 test data (Test plan Q-19)
+- **O1**: farm owner · account `AQX_OWNER_EMAIL` / `AQX_OWNER_PASSWORD`, role OWNER (Chủ hộ tôm).
+- **O2**: second farm owner: another farm, no permission on O1's farm · account `AQX_O2_EMAIL` / `AQX_O2_PASSWORD`, role OWNER · not in every env file yet (BA, Q-19): cases that need it are BLOCKED until it exists.
+- **P3**: pond of F1 or another farm, not assigned to U1.
+- **S1**: pond assistant (same base account as U1) · account `AQX_MANAGER_EMAIL` / `AQX_MANAGER_PASSWORD`, role MANAGER (Hỗ trợ viên).
 - No real personal data; synthetic names, phones and emails only.
 
 ## 4. Test steps (Cases)
@@ -49,6 +51,68 @@ One row per case. Run them in order; each row names the account (data code), the
 | 6 | TC-3213-AUTH-06 | Edge | P0 | 1. Open the modal as O1, then change O1's management permission or farm scope before saving. | The backend checks the latest permission/scope. The request is rejected or only the still-valid part is saved per contract. | `screenshots/06-auth-06-open-the-modal-as-o1.png` |
 | 7 | TC-3213-AUTH-07 | Negative | P0 | 1. Use a deep link/cache to open an action for a member outside O1's scope. | The app blocks access. Cache or deep link do not bypass permission. | `screenshots/07-auth-07-use-a-deep-link-cache.png` |
 | 8 | TC-3213-AUTH-08 | Happy | P1 | 1. Check with O1 managing several farms and ponds. | The modal shows only the farms/ponds O1 may manage; assignments do not mix other farms' data. | `screenshots/08-auth-08-check-with-o1-managing-several.png` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-3213-AUTH-01 — Happy · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Start logged out (app: `./maestro/step.sh launch` (fresh start, logged out)) for #3213 §4.1 Permission and data scope. | The login screen shows with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | Log in as O1, open the assistant list and perform the permitted actions. | "Gán hồ", "Tạm dừng" (suspend), "Kích hoạt" (activate) and "Xóa" open the correct flow for the member's status. | V02 `screenshots/01-auth-01-log-in-as-o1-open.png` |
+
+#### 4.2 TC-3213-AUTH-02 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Start logged out (app: `./maestro/step.sh launch` (fresh start, logged out)) for #3213 §4.1 Permission and data scope. | The login screen shows with no error message. | V01 `screenshots/02a-V01-start.png` |
+| 2 | Log in as O2, open a member card and try the actions through the UI. | Actions are hidden/disabled or a permission error shows. Seeing the card does not imply permission. | V02 `screenshots/02-auth-02-log-in-as-o2-open.png` |
+
+#### 4.3 TC-3213-AUTH-03 — Negative/API · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Get a bearer token for **O2** (login API, or the session saved by `./tools/agent-login.sh web O2`). Never print the token. | Token received; nothing secret shown on screen or in logs. | — |
+| 2 | Use O2's token to call the assign, deactivate, activate and delete APIs. | The backend rejects every unpermitted request. Assignments and statuses are unchanged. | V01 `screenshots/03-auth-03-use-o2-s-token-to.png` |
+| 3 | Send the matching read (GET) request again. | The response still matches the expected result above. | V02 `attachments/03a-V02-read-again.json` |
+
+#### 4.4 TC-3213-AUTH-04 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **O1** (`./tools/agent-login.sh app O1`; skip if already logged in as O1) and go to the screen of #3213 §4.1 Permission and data scope. | The screen opens with no error message. | V01 `screenshots/04a-V01-start.png` |
+| 2 | O1 opens the assign-pond modal for a member but passes an out-of-scope farm/pond. | Out-of-scope ponds do not appear or cannot be selected. The backend also rejects a modified request. | V02 `screenshots/04-auth-04-o1-opens-the-assign-pond.png` |
+
+#### 4.5 TC-3213-AUTH-05 — Negative/API · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Get a bearer token for **S1** (login API, or the session saved by `./tools/agent-login.sh web S1`). Never print the token. | Token received; nothing secret shown on screen or in logs. | — |
+| 2 | Call the API to assign P3 to S1 by editing pondId/farmId in the request. | The backend returns a scope/permission error. No out-of-scope assignment is created and the card is not falsely updated. | V01 `attachments/05-auth-05-call-the-api-to-assign.json` |
+
+#### 4.6 TC-3213-AUTH-06 — Edge · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **O1** (`./tools/agent-login.sh app O1`; skip if already logged in as O1) and go to the screen of #3213 §4.1 Permission and data scope. | The screen opens with no error message. | V01 `screenshots/06a-V01-start.png` |
+| 2 | Open the modal as O1, then change O1's management permission or farm scope before saving. | The backend checks the latest permission/scope. The request is rejected or only the still-valid part is saved per contract. | V02 `screenshots/06-auth-06-open-the-modal-as-o1.png` |
+| 3 | Reload the screen (app: pull down or reopen it; web: F5) and look again. | The state after reload still matches the expected result above. | V03 `screenshots/06b-V03-after-reload.png` |
+
+#### 4.7 TC-3213-AUTH-07 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **O1** (`./tools/agent-login.sh app O1`; skip if already logged in as O1) and go to the screen of #3213 §4.1 Permission and data scope. | The screen opens with no error message. | V01 `screenshots/07a-V01-start.png` |
+| 2 | Use a deep link/cache to open an action for a member outside O1's scope. | The app blocks access. Cache or deep link do not bypass permission. | V02 `screenshots/07-auth-07-use-a-deep-link-cache.png` |
+
+#### 4.8 TC-3213-AUTH-08 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **O1** (`./tools/agent-login.sh app O1`; skip if already logged in as O1) and go to the screen of #3213 §4.1 Permission and data scope. | The screen opens with no error message. | V01 `screenshots/08a-V01-start.png` |
+| 2 | Check with O1 managing several farms and ponds. | The modal shows only the farms/ponds O1 may manage; assignments do not mix other farms' data. | V02 `screenshots/08-auth-08-check-with-o1-managing-several.png` |
 
 ## 5. Overall expected result
 
@@ -71,9 +135,9 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-3213-01/` with `screenshots/`, `video/`, `attachments/` right before starting. Every artifact of this task goes into this folder only.
 2. Record a **video of the whole run**: continuously from before the first case to the end, without cuts. iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-3213-01.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen.
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
 4. API steps: save request and response (status + body, token masked) as the `.json` named in section 4, in `attachments/`.
-5. Write `test-reports/TT-3213-01/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+5. Write `test-reports/TT-3213-01/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 6. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 7. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -90,12 +154,12 @@ test-reports/TT-3213-01/
     └── ...
 ```
 
-Every file the task must produce (7 screenshots, 1 attachments, 1 video):
+Every file the task must produce (14 screenshots, 2 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 8 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (8 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (14 files in total) |
 | `attachments/NN-<case>-<step>.json` | request + response of every API step, token masked |
 | `video/TT-3213-01.mp4` | the whole run, every case, ending on the result summary |
 

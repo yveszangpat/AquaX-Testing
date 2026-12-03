@@ -5,7 +5,7 @@
 | Test task | **TT-THRESHOLD** · 7 cases |
 | Source | cross-ticket group (see Group) · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
 | Group | Threshold (cross-ticket, added in test plan v2.0) |
-| Surface | Web – Playwright; iOS app – Maestro on iOS Simulator; API – Playwright `request` / curl |
+| Surface | Web – browser, run by the agent (helpers: `playwright/`); iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`); API – curl / Playwright `request`, run by the agent |
 | Phase | Phase 1 |
 | Priority | P0 (cases: P0 7 · P1 0 · P2 0) |
 | URL | Web (Dev): **https://dev-admin-portal.aquax.vn/dashboard**, **https://dev-admin-portal.aquax.vn/alerts** (pages taken from the case steps; check on the first run) · API (Dev): **https://dev-api.aquax.vn** · iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · on UAT: the value of `$AQX_WEB_URL` / `$AQX_API_BASE` |
@@ -24,15 +24,17 @@ Prove the flow or rule in the title for every case below. Added in test plan v2.
 1. sensor-data channel (Q-18) has passed on the same build (smoke gate).
 2. Web: `$AQX_WEB_URL` = https://dev-admin-portal.aquax.vn on Dev (Admin portal / Dashboard), Chrome via Playwright, viewport 1366×768 and 1920×1080.
 3. API: `$AQX_API_BASE` = https://dev-api.aquax.vn on Dev, with the bearer token of the account named in the case; tokens are masked in every saved file.
-4. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+4. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
 5. The web opens without error at **https://dev-admin-portal.aquax.vn/dashboard**, **https://dev-admin-portal.aquax.vn/alerts**.
 6. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 7. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 8. Dev / UAT only, never production; never the App Store demo accounts.
+9. Log in **before** the recording starts: `./tools/agent-login.sh app <code>` / `./tools/agent-login.sh web <code>` (saved web session). The password goes from the env file straight to the app or browser and is never shown.
+10. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
-- pH: 7.49 / 7.50 / 7.51 / 8.00 / 8.49 / 8.50 / 8.51.
+- **pH**: 7.49 / 7.50 / 7.51 / 8.00 / 8.49 / 8.50 / 8.51.
 - DO (mg/L): 3.99 / 4.00 / 4.01 / 6.00.
 - Salinity (‰): 4.9 / 5.0 / 5.1 / 29.9 / 30.0 / 30.1.
 - Temperature (°C): 22.9 / 23.0 / 23.1 / 31.9 / 32.0 / 32.1.
@@ -55,6 +57,69 @@ One row per case. Run them in order; each row names the account (data code), the
 | 6 | TC-THR-06 | Negative | P0 | 1. Send for P1: a reading with pH missing (null) and a reading with pH = 'abc'.<br>2. Send for P1: pH 2, DO 30 and an all-zero row.<br>3. Send pH 9.0 for P3 (outside U1's scope) and open the app as U1. | Bad data creates no false alerts and no out-of-scope alerts leak. | `screenshots/11-thr-06-send-for-p1-a-reading.png`<br>`screenshots/12-thr-06-send-for-p1-ph-2.png`<br>`screenshots/13-thr-06-send-ph-9-0-for.png` |
 | 7 | TC-THR-07 | Negative | P0 | 1. Enter pH min = 8.5, max = 7.5 and save.<br>2. Enter DO min = 'abc' and save.<br>3. With an assistant's token, call the update-threshold API. | Only valid configurations by authorised users are saved. | `screenshots/14-thr-07-enter-ph-min-8-5.png`<br>`screenshots/15-thr-07-enter-do-min-abc-and.png`<br>`attachments/16-thr-07-with-an-assistant-s-token.json` |
 
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-THR-01 — Boundary · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **Admin** (`./tools/agent-login.sh web Admin`; skip if already logged in as Admin) and go to the screen of Water-quality alert thresholds (boundary values). | The screen opens with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | Send these pH values for P1 one reading at a time: 7.49 / 7.50 / 7.51 / 8.00 / 8.49 / 8.50 / 8.51. | Done with no error message; the screen shows the result of this action. | V02 `screenshots/01-thr-01-send-these-ph-values-for.png` |
+| 3 | After each value, check the status colour and the Alerts tab. | 7.49 and 8.51 create an alert; 7.50, 7.51, 8.00, 8.49, 8.50 do not | V03 `screenshots/02-thr-01-after-each-value-check-the.png` |
+
+#### 4.2 TC-THR-02 — Boundary · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **Admin** (`./tools/agent-login.sh web Admin`; skip if already logged in as Admin) and go to the screen of Water-quality alert thresholds (boundary values). | The screen opens with no error message. | V01 `screenshots/03a-V01-start.png` |
+| 2 | Send these DO (mg/L) values for P1 one reading at a time: 3.99 / 4.00 / 4.01 / 6.00. | Done with no error message; the screen shows the result of this action. | V02 `screenshots/03-thr-02-send-these-do-mg-l.png` |
+| 3 | After each value, check the status colour and the Alerts tab. | 3.99 and 4.00 create an alert (threshold DO > 4); 4.01 and 6.00 do not | V03 `screenshots/04-thr-02-after-each-value-check-the.png` |
+
+#### 4.3 TC-THR-03 — Boundary · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **Admin** (`./tools/agent-login.sh web Admin`; skip if already logged in as Admin) and go to the screen of Water-quality alert thresholds (boundary values). | The screen opens with no error message. | V01 `screenshots/05a-V01-start.png` |
+| 2 | Send these Salinity (‰) values for P1 one reading at a time: 4.9 / 5.0 / 5.1 / 29.9 / 30.0 / 30.1. | Done with no error message; the screen shows the result of this action. | V02 `screenshots/05-thr-03-send-these-salinity-values-for.png` |
+| 3 | After each value, check the status colour and the Alerts tab. | 4.9 and 30.1 create an alert; the others do not | V03 `screenshots/06-thr-03-after-each-value-check-the.png` |
+
+#### 4.4 TC-THR-04 — Boundary · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **Admin** (`./tools/agent-login.sh web Admin`; skip if already logged in as Admin) and go to the screen of Water-quality alert thresholds (boundary values). | The screen opens with no error message. | V01 `screenshots/07a-V01-start.png` |
+| 2 | Send these Temperature (°C) values for P1 one reading at a time: 22.9 / 23.0 / 23.1 / 31.9 / 32.0 / 32.1. | Done with no error message; the screen shows the result of this action. | V02 `screenshots/07-thr-04-send-these-temperature-c-values.png` |
+| 3 | After each value, check the status colour and the Alerts tab. | 22.9 and 32.1 create an alert; the others do not | V03 `screenshots/08-thr-04-after-each-value-check-the.png` |
+
+#### 4.5 TC-THR-05 — Boundary · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **Admin** (`./tools/agent-login.sh web Admin`; skip if already logged in as Admin) and go to the screen of Water-quality alert thresholds (boundary values). | The screen opens with no error message. | V01 `screenshots/09a-V01-start.png` |
+| 2 | Send these Alkalinity (mg/L) values for P1 one reading at a time: 79 / 80 / 81 / 179 / 180 / 181. | Done with no error message; the screen shows the result of this action. | V02 `screenshots/09-thr-05-send-these-alkalinity-mg-l.png` |
+| 3 | After each value, check the status colour and the Alerts tab. | 79 and 181 create an alert; the others do not | V03 `screenshots/10-thr-05-after-each-value-check-the.png` |
+
+#### 4.6 TC-THR-06 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1` (app) or `web U1` (web), as the step needs; skip if already logged in as U1) and go to the screen of Water-quality alert thresholds (boundary values). | The screen opens with no error message. | V01 `screenshots/11a-V01-start.png` |
+| 2 | Send for P1: a reading with pH missing (null) and a reading with pH = 'abc'. | Done with no error message; the screen shows the result of this action. | V02 `screenshots/11-thr-06-send-for-p1-a-reading.png` |
+| 3 | Send for P1: pH 2, DO 30 and an all-zero row. | Done with no error message; the screen shows the result of this action. | V03 `screenshots/12-thr-06-send-for-p1-ph-2.png` |
+| 4 | Send pH 9.0 for P3 (outside U1's scope) and open the app as U1. | Bad data creates no false alerts and no out-of-scope alerts leak. | V04 `screenshots/13-thr-06-send-ph-9-0-for.png` |
+
+#### 4.7 TC-THR-07 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **Admin** (`./tools/agent-login.sh web Admin`; skip if already logged in as Admin) and go to the screen of Water-quality alert thresholds (boundary values). | The screen opens with no error message. | V01 `screenshots/14a-V01-start.png` |
+| 2 | Enter pH min = 8.5, max = 7.5 and save. | Done with no error message; the screen shows the result of this action. | V02 `screenshots/14-thr-07-enter-ph-min-8-5.png` |
+| 3 | Enter DO min = 'abc' and save. | Done with no error message; the screen shows the result of this action. | V03 `screenshots/15-thr-07-enter-do-min-abc-and.png` |
+| 4 | With an assistant's token, call the update-threshold API. | Only valid configurations by authorised users are saved. | V04 `attachments/16-thr-07-with-an-assistant-s-token.json` |
+| 5 | Reload the screen (app: pull down or reopen it; web: F5) and look again. | The state after reload still matches the expected result above. | V05 `screenshots/14b-V05-after-reload.png` |
+
 ## 5. Overall expected result
 
 - Every case below meets its *Pass when*; P0 cases 100 % PASS (or each FAIL accepted in writing by the PM, test plan §7.2).
@@ -75,9 +140,9 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-THRESHOLD/` with `screenshots/`, `video/`, `attachments/` right before starting. Every artifact of this task goes into this folder only.
 2. Record a **video of the whole run**: continuously from before the first case to the end, without cuts with the URL bar showing **https://dev-admin-portal.aquax.vn/dashboard**, **https://dev-admin-portal.aquax.vn/alerts**. web: Playwright `recordVideo` plus a headed-browser screen recording so the URL bar is visible; iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-THRESHOLD.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen (web: URL bar visible).
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
 4. API steps: save request and response (status + body, token masked) as the `.json` named in section 4, in `attachments/`.
-5. Write `test-reports/TT-THRESHOLD/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+5. Write `test-reports/TT-THRESHOLD/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 6. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 7. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -94,12 +159,12 @@ test-reports/TT-THRESHOLD/
     └── ...
 ```
 
-Every file the task must produce (15 screenshots, 1 attachments, 1 video):
+Every file the task must produce (23 screenshots, 1 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 7 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (16 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (23 files in total) |
 | `attachments/NN-<case>-<step>.json` | request + response of every API step, token masked |
 | `video/TT-THRESHOLD.mp4` | the whole run, every case, ending on the result summary |
 

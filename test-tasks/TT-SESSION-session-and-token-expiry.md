@@ -5,7 +5,7 @@
 | Test task | **TT-SESSION** · 1 cases |
 | Source | cross-ticket group (see Group) · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
 | Group | Security (cross-ticket, added in test plan v2.0) |
-| Surface | API – Playwright `request` / curl |
+| Surface | API – curl / Playwright `request`, run by the agent |
 | Phase | Phase 1 |
 | Priority | P0 (cases: P0 1 · P1 0 · P2 0) |
 | URL | API (Dev): **https://dev-api.aquax.vn** · on UAT: the value of `$AQX_API_BASE` |
@@ -26,6 +26,7 @@ Prove the flow or rule in the title for every case below. Added in test plan v2.
 3. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 4. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 5. Dev / UAT only, never production; never the App Store demo accounts.
+6. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
@@ -39,6 +40,19 @@ One row per case. Run them in order; each row names the account (data code), the
 | # | Case | Type | Priority | Steps | Expected result | Evidence |
 |---|---|---|---|---|---|---|
 | 1 | TC-SEC-01 | Boundary | P0 | 1. Call the pond list API with the access token at exp − 5 s.<br>2. Call the same API at exp + 5 s.<br>3. Use the refresh token to get a new token, then use the same old refresh token a second time. | Expired or reused tokens cannot access the API. | `attachments/01-sec-01-call-the-pond-list-api.json`<br>`attachments/02-sec-01-call-the-same-api-at.json`<br>`screenshots/03-sec-01-use-the-refresh-token-to.png` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-SEC-01 — Boundary · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Get a bearer token for **U1** (login API, or the session saved by `./tools/agent-login.sh web U1`). Never print the token. | Token received; nothing secret shown on screen or in logs. | — |
+| 2 | Call the pond list API with the access token at exp − 5 s. | Request done; request and response saved (status + body, token masked). | V01 `attachments/01-sec-01-call-the-pond-list-api.json` |
+| 3 | Call the same API at exp + 5 s. | Request done; request and response saved (status + body, token masked). | V02 `attachments/02-sec-01-call-the-same-api-at.json` |
+| 4 | Use the refresh token to get a new token, then use the same old refresh token a second time. | Expired or reused tokens cannot access the API. | V03 `screenshots/03-sec-01-use-the-refresh-token-to.png` |
 
 ## 5. Overall expected result
 
@@ -54,9 +68,9 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-SESSION/` with `screenshots/`, `video/`, `attachments/` right before starting. Every artifact of this task goes into this folder only.
 2. Record a **video of the whole run**: continuously from before the first case to the end, without cuts. screen recording of the terminal / API client. Save it as `video/TT-SESSION.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen.
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
 4. API steps: save request and response (status + body, token masked) as the `.json` named in section 4, in `attachments/`.
-5. Write `test-reports/TT-SESSION/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+5. Write `test-reports/TT-SESSION/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 6. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 7. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -76,7 +90,7 @@ Every file the task must produce (1 screenshots, 2 attachments, 1 video):
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 1 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (3 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (1 files in total) |
 | `attachments/NN-<case>-<step>.json` | request + response of every API step, token masked |
 | `video/TT-SESSION.mp4` | the whole run, every case, ending on the result summary |
 

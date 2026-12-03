@@ -7,7 +7,7 @@
 | Document ID | AQX-TP-001 |
 | Version | 2.1 (Draft – for review) |
 | Status | Draft – for review |
-| Issue date | 2026-12-01 |
+| Issue date | 2026-12-01 (revised 2026-12-03, see *Version history*) |
 | Classification | Internal |
 | Prepared by (owner) | Tester. Name TBD (owner: PM, due: 2026-12-02) |
 | Approvers | QA Lead, BA, PM. Names TBD (owner: PM, due: 2026-12-02) |
@@ -15,7 +15,7 @@
 | Tested build / environment | Recorded in every `test-reports/<Task-ID>/test-report.md` and in the Test Summary Report |
 | Standard | IEEE 829-2008, tailored (§2.5); ISO/IEC/IEEE 29119-3 for test tasks and RTM |
 | Templates used | SDLC-Prompt-Checklist `verification/TestPlan_IEEE 829-2008_prompt.md` v2.0, `verification/TestCase_RTM_IEEE_829_Prompt.md` v2.0, `verification/Test_Plan_IEEE_829_Checklist.xlsx` — adapted (§2.5) |
-| Previous versions | v1.0 (2026-11-30); v1.1–v1.5, v2.0 (2026-12-01, Excel deliverables) |
+| Previous versions | See *Version history* below |
 | Companion documents | [test-tasks/README.md](test-tasks/README.md) (116 test tasks); [test-reports/README.md](test-reports/README.md) (evidence standard); checklist review `AQX-TP-001_Checklist-Review_v2.1.xlsx` (the only Excel file) |
 
 **What changed from v2.0**
@@ -23,7 +23,48 @@
 1. All deliverables except the review checklist are **Markdown**, so an agent can execute them: this plan, `test-tasks/*.md`, `test-reports/README.md`. The v2.0 Excel workbooks (test cases, RTM, task breakdown) are superseded.
 2. The **RTM is part of this plan** (§17): requirement → user story / AC → test tasks, the backward check by user story and AC, and the per-task result table filled during execution.
 3. The 1,109 cases are grouped into **116 test tasks** (one per ticket section plus 16 cross-ticket tasks). Each task file holds its cases, steps, expected results, traceability and evidence names (§6.8).
-4. The execution pipeline is defined (§6.3): the agent runs each task with **Playwright** (web and API) or **Maestro on the iOS Simulator** (mobile app) and writes `test-report.md`, screenshots and a video per task.
+4. The execution pipeline is defined (§6.3): the AI agent runs every case by hand, step by step, in a browser (web), the iOS Simulator or Android emulator (app) and with curl (API), and writes `test-report.md`, screenshots and a video per task. Helper scripts cover only the steps that repeat (revision 2026-12-03).
+
+### Version history
+
+| Version | Date | Author | Change |
+|---|---|---|---|
+| 1.0 | 2026-11-30 | Tester | First plan (Markdown) |
+| 1.1–1.5 | 2026-11-30 – 12-01 | Tester | Review fixes; Excel deliverables |
+| 2.0 | 2026-12-01 | Tester | 43 cases added; Excel test cases, RTM and task breakdown |
+| 2.1 | 2026-12-01 | Tester | Markdown deliverables, RTM in the plan (§17), 116 test tasks |
+| 2.1 rev. 2026-12-03 | 2026-12-03 | Tester | No script per case: the agent runs every case, helpers only for repeated steps (§6.3); task files in the 1–9 layout with steps per case and V-code evidence (§6.8); input document analysis (§2.6); test artifacts (§3.3); feature × test type matrix and feature descriptions (§4.4, §4.5); test data and defect management (§6.9, §6.10); Appendices D and E |
+
+### Executive summary
+
+- **What is tested:** the 12 Enhancement Feedback tickets #3187–#3216 on the Admin web, the iOS app and the back-end API, plus 16 cross-ticket tasks (smoke, NFR, integration, thresholds, session, farming log).
+- **How much:** 116 test tasks, 1,109 cases (339 P0 / 638 P1 / 132 P2), split into numbered steps with about 2,376 evidence files and 106 videos.
+- **How:** an AI agent runs every case by hand from the task files (`test-tasks/TT-*.md`) on Dev / UAT; a tester supervises, runs real-iPhone cases and reviews every P0 report.
+- **Traceability:** every case traces to a user story, an acceptance criterion and a requirement; 57 of 116 user stories, 10 of 12 AC and 64 requirements are covered (§17).
+- **Exit:** P0 100 % PASS, P1 ≥ 95 %, no open Critical / High bug (§7). Test window 2026-12-01 to 2027-01-22 (§14).
+- **Main risks:** accounts and data codes not yet defined (Q-19), no permission or channel for API and sensor data (Q-18), open High bugs, push limited on the simulator (§15).
+
+### IEEE 829-2008 structure map
+
+| Section | IEEE 829 clause | Where in this plan |
+|---|---|---|
+| Test plan identifier | 5.1 | §1, Document control |
+| Introduction | 5.2 | §2 (purpose, scope, objectives, references, tailoring, input document analysis) |
+| Test items | 5.3 | §3 |
+| Features to be tested | 5.4 | §4 |
+| Features not to be tested | 5.5 | §5 |
+| Approach | 5.6 | §6 |
+| Item pass / fail criteria | 5.7 | §7, Appendix E |
+| Suspension and resumption criteria | 5.8 | §8 |
+| Test deliverables | 5.9 | §9 |
+| Testing tasks | 5.10 | §10 |
+| Environmental needs | 5.11 | §11 |
+| Responsibilities | 5.12 | §12 |
+| Staffing and training needs | 5.13 | §13 |
+| Schedule | 5.14 | §14 |
+| Risks and contingencies | 5.15 | §15 |
+| Approvals | 5.16 | §16 |
+| Traceability (ISO/IEC/IEEE 29119-3) | — | §17 RTM, Appendix A |
 
 ---
 
@@ -80,14 +121,134 @@ Out of scope: §5.
 
 | # | Decision | Why |
 |---|---|---|
-| TL-1 | The template's "project parameters" form, generic API/E2E example tables and feature × level grid are not copied; their content is in §3, §4, §6 and the task files | Repeating them adds length, not information |
+| TL-1 | The template's "project parameters" form and generic API/E2E example tables are not copied; their content is in §2.6, §3, §4, §6 and the task files. The feature × test type grid is kept short (§4.4) | Repeating them adds length, not information |
 | TL-2 | Deliverables are Markdown for agent execution; only the review checklist is Excel, for human reading. The team case file stays unchanged; its cases are translated into the task files | Agents read Markdown instructions; the team keeps its own file |
 | TL-3 | Every case traces case → user story → AC → FR / NFR → ticket section. 74 of 100 sections match the story text directly ("Direct"); 26 use the closest story ("Partial") and need BA confirmation (Q-19) | The plan requires every case to trace to a requirement or user story |
-| TL-4 | Cases are grouped into test tasks of one ticket section each (≈10 cases), plus cross-ticket tasks | One agent run, one video and one report per task is reviewable; 1,109 single-case files are not |
+| TL-4 | Cases are grouped into test tasks of one ticket section each (≈10 cases), plus cross-ticket tasks. Inside a task each case has its own numbered steps (*Steps per case*), as in the example card ST-01 | One agent run, one video and one report per task is reviewable; 1,109 single-case files are not |
 | TL-5 | The review checklist (Appendix B) has three parts: the team's 18 IEEE 829 items, 6 items from the test-case/RTM template, 10 AquaX-specific checks | The team checklist covers the plan only |
 | TL-6 | Source case text is translated, not rewritten. Compound cases are flagged for splitting at first run, not split here | Never weaken or renumber existing cases |
-| TL-7 | Video per task, mandatory for tasks containing P0, smoke or integration cases (106 of 116 tasks); one screenshot per listed step for all tasks | Same evidence pattern as the team example ST-01, at task level |
+| TL-7 | Video per task, mandatory for tasks containing P0, smoke or integration cases (106 of 116 tasks); one file per step with a V-code (V01, V02 …) for all tasks | Same evidence pattern as the team example ST-01, at task level |
 | TL-8 | Results already recorded for #3187 (9 PASS, 1 FAIL) are kept as "copied from team file, no evidence" until re-run | Real results are not dropped, but they are not counted as evidenced |
+
+### 2.6 Input document analysis
+
+#### 2.6.1 Input document inventory
+
+| Document type | Document | Version | Source | Key information used |
+|---|---|---|---|---|
+| PRD / BRD | 01_PRD, 02_BRD, [AquaX] BRD v1.0 | 1.0 / current | Product / BA | Goals, MVP phases, roles, business value |
+| SRS | 03_SRS, [AquaX] SRS v1.0 VN / EN | 1.0 | BA | 97 FR in 13 modules (MOD-01…13), 14 NFR, 17 business rules, 12 AC, default thresholds (§6.2) |
+| Architecture (SAD) | 04-architecture: system-architecture, security-architecture, integrations, IoT calibration contract | 0.1 | Architecture / Dev | Components, interfaces, device command and calibration flow |
+| API design | 08_API Specification (current-code baseline) | current | Dev | Routes under `/api`, auth (bearer, refresh), guards, known authorization gaps |
+| UI / UX | 03-design: screen-list, user-flow, UX-requirements; 07_Design System; [AquaX] User Flow | 0.1 | Design | 13 screen groups, flows per role, notification recipients |
+| Permission matrix | 05_Permission Matrix, role-permission-checklist-full | current | BA | Role and data-scope rules |
+| User stories | 06_User Stories — Product Backlog | current | Product | 116 stories (US-xx-nnn) with FR / AC references |
+| Test cases | [AquaX] Testcase - Feedback.xlsx (one sheet per ticket, "Quy ước") | — | QA team | 1,066 source cases, data codes |
+| Bugs | [AquaX] Bugs List | — | QA team | Open bugs to retest |
+| Gaps | DOCUMENTATION-GAPS.md | 0.1 | Product / QA | Known gaps that limit testing |
+| Development plan | 02-project: milestones, roadmap; tickets #3187–#3216, Sprint 5 #3030–#3035 | current | PM | Scope of this round, App Store date |
+
+#### 2.6.2 Requirements extracted from the SRS
+
+| Module | Requirements (FR) | Covered this round | Test tasks (main) |
+|---|---|---|---|
+| MOD-01 Authentication and user management | 8 | 8 | TT-3188-01, TT-3211-*, TT-3212-*, TT-3213-*, TT-3214-*, TT-SESSION |
+| MOD-02 Farm / pond / crop | 7 | 6 | TT-3215-*, TT-3195-*, TT-FARMLOG |
+| MOD-03 Water monitoring dashboard | 7 | 6 | TT-3188-*, TT-3195-05, TT-3196-05 |
+| MOD-04 Alert management | 7 | 6 | TT-3216-02, TT-THRESHOLD, TT-INT-01 |
+| MOD-05 IoT device control | 7 | 6 | TT-3197-*, TT-INT-02, TT-INT-07, TT-INT-08 |
+| MOD-06 Feeding and AI suggestion | 8 | 4 | TT-3216-03 (AI parts: NT-001) |
+| MOD-07 Productivity and farming logs | 7 | 2 | TT-FARMLOG |
+| MOD-08 Reports and Excel export | 9 | 1 | TT-NFR-PERF (export) |
+| MOD-09 Incident / ticket management | 7 | 7 | TT-3198-*, TT-3216-04, TT-INT-03, TT-INT-09 |
+| MOD-10 Farming handbook | 7 | 0 | Not in scope (NT-006) |
+| MOD-11 AI chatbot | 10 | 0 | Not in scope (NT-001) |
+| MOD-12 Notification system | 6 | 6 | TT-3187-* |
+| MOD-13 System configuration | 7 | 1 | TT-THRESHOLD |
+| **Total** | **97** | **53** | Full list in §17.1 |
+
+Non-functional requirements: 14 (NFR-01…14); 11 covered, NFR-07 skipped (NT-003), NFR-08 and NFR-14 undecided (NT-007) — §6.6.
+
+Business rules used by the cases:
+
+| Rule | Text (SRS §7, short) | Test tasks |
+|---|---|---|
+| BR-02, BR-03 | Every query and action is filtered by role and scope; no view / export / notification of unauthorized data | TT-*-01, TT-NFR-SEC, TT-3214-04 |
+| BR-04 | Disabled accounts cannot log in; history remains | TT-3213-03, TT-3213-04 |
+| BR-05, BR-06, BR-07, BR-08 | Device commands are logged; time-outs raise alerts; auto mode does not override a manual command for Y minutes; control follows role and scope | TT-3197-* |
+| BR-09, BR-10, BR-11 | Ticket states New → Accepted → In Progress → Closed; creation notifies technical recipients; SLA escalation | TT-3198-*, TT-3216-04, TT-INT-03 |
+| BR-12 | Alerts past T1 / T2 escalate per configuration | TT-INT-01, TT-INT-02 |
+| BR-13…BR-17 | AI rules | Not in scope (NT-001) |
+
+#### 2.6.3 Design elements (architecture)
+
+| Component (SRS §2.2) | Status in the source | Interfaces tested | Test focus | Test tasks |
+|---|---|---|---|---|
+| Web frontend (Admin portal) | Confirmed / partial | Browser → `/api` | Dashboard, role names, permissions | TT-3188-*, TT-3214-* |
+| Mobile app (Expo, `vn.aquax.app`) | Confirmed / partial | App → `/api`; push | Ticket screens, scope, offline | TT-3187-* … TT-3216-* |
+| Back-end API | Confirmed / partial | REST `/api/...`, JWT bearer, refresh token | 401 / 403 / 404, scope filters, no sensitive fields | API cases in TT-*-01, TT-SESSION, TT-NFR-SEC |
+| Database (PostgreSQL / TimescaleDB) | Confirmed | through the API only | Data shown matches stored data; no direct DB access | all |
+| IoT ingestion, device control | Partial | `/api/iot/v1/telemetry`, command ACK | Thresholds, device status, command history | TT-THRESHOLD, TT-3197-*, TT-INT-02 |
+| Notification service | Partial | In-app, push, email | Recipients, do-not-disturb, timing | TT-3187-*, TT-NFR-PERF |
+| Object storage | Partial | Ticket photo upload / download | Authorization on file URLs | TT-3198-05, TT-NFR-SEC |
+| AI service, reporting (scheduled) | Planned | — | Not in scope | NT-001, NT-006 |
+
+State machines checked: ticket (New → Accepted → In Progress → Closed), alert (new → acknowledged → processing → closed / reopened), support member (active ↔ inactive → deleted), device command (sent → ACK / time-out).
+
+#### 2.6.4 UI / UX elements
+
+| Screen group (screen list) | Platform | States checked | Test tasks |
+|---|---|---|---|
+| Authentication, profile, sessions | Web + app | login error, expired session, logout | TT-3188-01, TT-3216-05, TT-SESSION |
+| Dashboard (farm owner) | Web | loading, empty, filters, data scope | TT-3188-* |
+| Home, farm list, farm and pond detail | App | loading, empty, error, refresh, scope | TT-3215-*, TT-3195-*, TT-3196-* |
+| Support team (pond assistants) | App | search, empty, conflict (409), disabled actions | TT-3211-*, TT-3212-*, TT-3213-* |
+| Alerts, devices, calibration | App | online / offline, command result, validation | TT-3216-02, TT-3197-* |
+| Tickets (fault report) | App | form validation, photo limits, lifecycle | TT-3198-*, TT-3216-04 |
+| Notification center and settings | App | toggles, do-not-disturb window, push | TT-3187-* |
+| Every screen | Web + app | §4.2 checks: scope, loading / empty / error / denied, hidden buttons, Vietnamese text, audit log | all |
+
+Accessibility (WCAG) is not a requirement in the SRS; only the one-hand use of NFR-12 is checked (TT-3214-06).
+
+#### 2.6.5 API elements
+
+| Area | Main endpoints (all under `/api`) | Auth | Test focus |
+|---|---|---|---|
+| Auth | `POST /auth/login`, `/auth/refresh`, `/auth/logout`, `GET /auth/profile`, `/auth/sessions` | Public / JWT | Expiry, reuse of refresh token, revoked session (TT-SESSION) |
+| Support team | `GET/POST /users/owner/support-team`, `PUT …/:id`, `PUT …/:id/assignments`, `PATCH …/:id/status`, `DELETE …/:id`, `POST …/:id/resend-credentials` | Role OWNER | Scope, `409 Conflict` on stale `expectedUpdatedAt`, sessions invalidated (TT-3212-*, TT-3213-*) |
+| Farms, ponds, crops | `/farms`, `/ponds`, `/crops` | JWT / partial | Cross-scope access (known `TEMPORARY BYPASS`, §15.1) |
+| Alerts | `GET /alerts`, `/alerts/:id`, `POST …/acknowledge`, `/close`, `/reopen`, `/assign`, `PATCH …/mark-read` | JWT | Scope, lifecycle |
+| Devices, IoT | `GET /devices`, `POST /devices/:id/commands`, auto-rules, `/iot/v1/telemetry` | JWT / IoT token | Permission, command log, thresholds |
+| Tickets | `POST /tickets` (idempotency key), `GET /tickets`, `/tickets/:id`, `POST …/assign` | JWT | Duplicate submit, scope, attachments |
+| Notifications | notification list, mark read, delete, settings | JWT | Own notifications only (TT-3187-07) |
+
+Rules for direct API calls (Dev / UAT only, test accounts only, tokens masked): `playwright/API-TESTS.md`. Known code-review findings in the API specification §6.3 (`AdminGuard` always allows, missing `@Roles`, temporary bypasses) are covered by the P0 scope cases.
+
+#### 2.6.6 User stories and acceptance criteria
+
+| Epic (prefix) | Stories | In scope this round | AC |
+|---|---|---|---|
+| Authentication and users (US-AU) | 9 | yes | AC-01, AC-02, AC-12 |
+| Farm / pond (US-FP), water monitoring (US-WM) | 7 + 7 | partly | AC-02, AC-03 |
+| Alerts (US-AL), notifications (US-NO) | 7 + 5 | partly | AC-04, AC-11 |
+| IoT (US-IOT), sensors and configuration (US-SC) | 8 + 7 | partly | AC-05 |
+| Feeding (US-FD), farming logs (US-LOG) | 8 + 7 | partly | AC-06 |
+| Reports (US-RP) | 8 | export only | AC-07 |
+| Tickets (US-TK) | 7 | yes | AC-08 |
+| Handbook (US-HB), AI (US-AI, US-AIP) | 7 + 20 | no | AC-09, AC-10 |
+| NFR (US-NFR) | 9 | partly | — |
+| **Total** | **116** | **57 covered, 59 not in scope with a reason (§17.2)** | **10 of 12 covered (§17.3)** |
+
+#### 2.6.7 Risk assessment of the inputs
+
+| Risk ID | Input risk | L | I | Score | Mitigation |
+|---|---|---|---|---|---|
+| IRK-01 | Most SRS modules and rules are PARTIAL / PLANNED; behaviour may differ from the text | 4 | 3 | 12 | Test against the ticket and the story; record differences against §15.2 and mark BLOCKED instead of guessing |
+| IRK-02 | API specification is a current-code baseline with known authorization gaps | 4 | 4 | 16 | P0 scope cases on the API and the UI (OBJ-002) |
+| IRK-03 | 26 ticket sections fit a story only partly | 3 | 3 | 9 | Report Direct and Partial coverage apart; BA confirms (Q-19) |
+| IRK-04 | Data codes outside "Quy ước" are undefined; extra accounts do not exist yet | 3 | 3 | 9 | Glossary in `test-tasks/README.md`; cases that need them stay BLOCKED (Q-19) |
+| IRK-05 | Screen list and design are draft (v0.1); exact button permissions unconfirmed | 3 | 2 | 6 | §4.2 checks on every screen; BA confirms |
+| IRK-06 | NFR targets are "legacy" and not approved | 3 | 2 | 6 | Thresholds in §6.6 used as test targets until the PM approves others |
 
 ## 3. Test items (§5.3)
 
@@ -95,9 +256,9 @@ Out of scope: §5.
 
 | Item ID | Item | Platform | Main users | Executed with |
 |---|---|---|---|---|
-| SI-001 | AquaX Admin Portal | Web: Chrome, Safari, Edge | Admin; farm owner (Dashboard #3188) | Playwright |
-| SI-002 | AquaX mobile app | iOS, bundle `vn.aquax.app`; Android TBD (Q-14) | Farm owner, pond assistant, on-site technician, central technical team | Maestro on iOS Simulator; real iPhone for push / offline / camera |
-| SI-003 | Back-end REST API | Used by web and app | All roles | Playwright `request` / curl |
+| SI-001 | AquaX Admin Portal | Web: Chrome, Safari, Edge | Admin; farm owner (Dashboard #3188) | Agent in a browser (Playwright helpers for login and test data) |
+| SI-002 | AquaX mobile app | iOS, bundle `vn.aquax.app`; Android TBD (Q-14) | Farm owner, pond assistant, on-site technician, central technical team | Agent on the iOS Simulator / Android emulator (Maestro helpers for start, login, open pond); real iPhone for push / offline / camera |
+| SI-003 | Back-end REST API | Used by web and app | All roles | Agent with curl / Playwright `request` |
 
 ### 3.2 Roles
 
@@ -108,6 +269,19 @@ Out of scope: §5.
 | MANAGER | "Hỗ trợ viên" (pond assistant; renamed in #3214, internal key unchanged) | Assigned ponds |
 | TECHNICIAN | "Kỹ thuật tại hồ" (on-site technician) | Assigned ponds or tickets |
 | — | "KTV đội quản trị" (central technical team) | Assigned tickets and alerts |
+
+### 3.3 Test artifacts provided
+
+| Artifact ID | Artifact | Format | Location | Owner |
+|---|---|---|---|---|
+| TA-001 | Test tasks with cases and steps per case (116) | Markdown | `test-tasks/TT-*.md`, index `test-tasks/README.md` | Tester |
+| TA-002 | Evidence standard and report template | Markdown | `test-reports/README.md` | Tester |
+| TA-003 | Test data: data-code glossary, synthetic records `QA-…` | Markdown, Admin web | `test-tasks/README.md` (Data codes), `playwright/tests/data-reset.spec.ts`, `manual/TEST-DATA-RESET.md` | Tester, BA (Q-19) |
+| TA-004 | Helper scripts for repeated steps | Bash, YAML, TypeScript | `maestro/step.sh`, `maestro/subflows/`, `tools/agent-login.sh`, `playwright/support/`, `playwright/pages/` | Tester |
+| TA-005 | Machine set-up and checks | Bash, PowerShell | `start.sh`, `start.cmd`, `tools/setup.sh`, `tools/preflight.sh`, `docs/setup/setup_prompt.md` | Tester |
+| TA-006 | Report tools | Python | `tools/write-reports.py`, `tools/report-lint.py`, `tools/results-to-csv.py`, `tools/pack-evidence.sh` | Tester |
+| TA-007 | Agent skills | Markdown | `.claude/skills/test-report-run`, `test-report-check`, `test-report-summary`, `test-round-run` | Tester |
+| TA-008 | Environment template | env file | `.env.example` (no secrets); `aquax-accounts.local.env` is private | Tester, QA Lead |
 
 ## 4. Features to be tested (§5.4)
 
@@ -146,6 +320,42 @@ Out of scope: §5.
 - **TT-SMOKE, every build:** farm owner logs in and reaches Home; views farms and ponds and opens pond details; creates a farming cycle; records daily activities; views water quality, device status and alerts; reports a fault and sees status New; on-site technician logs in; on-site technician accepts, updates and closes a fault report.
 - **Web regression modules:** Authentication, User Management, Farm / Pond / Crop, Water Monitoring, Alerts, IoT Devices, Reports & Excel, Tickets, Handbook, System Configuration — module-level check only; stories the tickets do not change have no task this round (NT-006).
 
+### 4.4 Feature × test type matrix
+
+| Feature (ticket) | Functional | Permission / scope | API | Integration | Regression (smoke) | Performance | Security | Usability | Exploratory (P2) |
+|---|---|---|---|---|---|---|---|---|---|
+| Role names (#3214) | ✓ | ✓ | ✓ | - | - | - | - | ✓ | ✓ |
+| Pond assistant list (#3211) | ✓ | ✓ | ✓ | - | - | - | - | ✓ | ✓ |
+| Add / edit assistant (#3212) | ✓ | ✓ | ✓ | - | - | - | ✓ | - | ✓ |
+| Assign, suspend, delete assistant (#3213) | ✓ | ✓ | ✓ | ✓ | - | - | ✓ | - | ✓ |
+| Home, farm list, farm detail (#3215) | ✓ | ✓ | ✓ | - | ✓ | - | - | - | ✓ |
+| Dashboard (#3188) | ✓ | ✓ | - | ✓ | - | ✓ | - | - | ✓ |
+| Pond detail (#3195, #3196) | ✓ | ✓ | ✓ | - | ✓ | - | - | - | ✓ |
+| Device control, calibration (#3197) | ✓ | ✓ | ✓ | ✓ | - | - | - | - | ✓ |
+| Fault report (#3198) | ✓ | ✓ | ✓ | ✓ | ✓ | - | ✓ | - | ✓ |
+| Alerts, feeding, faults, profile (#3216) | ✓ | ✓ | - | ✓ | ✓ | - | - | - | ✓ |
+| Notifications (#3187) | ✓ | ✓ | ✓ | ✓ | - | ✓ | - | - | ✓ |
+| Thresholds, session, farming log (cross-ticket) | ✓ | ✓ | ✓ | ✓ | - | - | ✓ | - | - |
+
+Unit tests are Dev's (NT-005); acceptance testing is the client's (§6.1).
+
+### 4.5 Detailed feature description
+
+| Feature ID | Feature | Description | What is checked | Acceptance criteria |
+|---|---|---|---|---|
+| F-3214 | Role names | MANAGER shown as "Hỗ trợ viên", TECHNICIAN as "Kỹ thuật tại hồ" on web and app; internal keys unchanged | Labels, titles, tables, exports, fallbacks; permissions unchanged | AC-01, AC-02, AC-12 |
+| F-3211 | Pond assistant list | Farm owner sees their support team with search, cards and status | Scope, search, card data, empty / error states | AC-02 |
+| F-3212 | Add / edit pond assistant | Create or edit an assistant, assign ponds, send login details by phone / Zalo or email | Validation, channel, delivery, edit, password reset | AC-01, AC-02 |
+| F-3213 | Assign, suspend, activate, delete | Change pond assignment and account status | Scope, `409` conflict, session invalidation, audit | AC-01, AC-12 |
+| F-3215 | Home, farm list, farm detail | Owner and assistant overview screens | Data scope, metrics, refresh, session | AC-01, AC-03 |
+| F-3188 | Farm-owner dashboard (web) | Metrics, filters, farm health, ponds needing action, alerts, devices | Filters, numbers against the API, scope | AC-03, AC-04 |
+| F-3195 / F-3196 | Pond detail | Information, crop, water quality, devices, incidents, technician view | Values, thresholds, permissions per role | AC-03 |
+| F-3197 | Device control and calibration | Manual / automatic control, calibration values and run | Permission, command result, validation, log | AC-05, AC-12 |
+| F-3198 | Fault report | Report a fault from a device with photos | Form validation, photos, submit, link to device | AC-08 |
+| F-3216 | Alerts tab, feeding tab, fault lifecycle, profile | Pond-detail tabs and ticket lifecycle | Lists, states, transitions | AC-04, AC-06, AC-08 |
+| F-3187 | Notification settings | Global switch, categories, do-not-disturb, push | Delivery rules, time window, recipients | AC-11 |
+| F-X | Cross-ticket | Smoke, thresholds, session, integration flows, farming log, NFR | §4.3, §6.4, §6.6 | AC-01, AC-04, AC-06, AC-12 |
+
 ## 5. Features not to be tested (§5.5)
 
 | Feature ID | Feature | Reason | Risk | Future plan |
@@ -165,11 +375,11 @@ Out of scope: §5.
 | Level | Responsible | Tools | Entry criteria | Exit criteria | Focus | Cases |
 |---|---|---|---|---|---|---|
 | Unit | Dev | Dev's framework | Code complete | Dev reports results | Threshold checks, form validation | — |
-| Integration (API) | QA agent | Playwright `request` / curl | API docs and written permission (Q-18) | All P0 API cases pass | 401 / 403 / 404, scope filters, no sensitive fields | 39 |
-| Integration (flows) | QA agent | Maestro (2 simulators), Playwright | Related tasks passed | All flows pass | TT-INT-01…09, stubs for parts not ready | 28 |
-| System | QA agent | Maestro, Playwright | Entry criteria §7.3 | Exit criteria §7.4 | The 12 tickets, functional | 1,028 |
-| System (non-functional) | QA agent + tester | DevTools, Playwright, real iPhone | Screens stable | Thresholds §6.6 | NFRs | 6 + 4 in other levels |
-| Regression (smoke) | QA agent | Maestro | New build | 8 of 8 pass | TT-SMOKE | 8 |
+| Integration (API) | QA agent | curl / Playwright `request`, by hand | API docs and written permission (Q-18) | All P0 API cases pass | 401 / 403 / 404, scope filters, no sensitive fields | 39 |
+| Integration (flows) | QA agent | 2 simulators, browser | Related tasks passed | All flows pass | TT-INT-01…09, stubs for parts not ready | 28 |
+| System | QA agent | Simulator / emulator, browser, curl (helpers: `maestro/step.sh`, `tools/agent-login.sh`) | Entry criteria §7.3 | Exit criteria §7.4 | The 12 tickets, functional | 1,028 |
+| System (non-functional) | QA agent + tester | DevTools, browser, real iPhone | Screens stable | Thresholds §6.6 | NFRs | 6 + 4 in other levels |
+| Regression (smoke) | QA agent | iOS Simulator | New build | 8 of 8 pass | TT-SMOKE | 8 |
 | Acceptance (UAT) | Client, QA support | Manual | System testing complete | Client sign-off | End-to-end business flows | — |
 
 ### 6.2 Test design techniques
@@ -189,9 +399,10 @@ Out of scope: §5.
 AquaX docs (PRD, SRS, user stories, tickets)
   → TestPlan_AquaX.md (this plan, RTM in §17)
   → test-tasks/TT-*.md (116 tasks: cases, steps, expected results, trace, evidence names)
-  → agent executes each task
-       web pages and API calls → Playwright (browser + request context)
-       iOS app                  → Maestro on the iOS Simulator (Playwright cannot drive a native iOS app)
+  → the agent runs every case by hand, step by step (no script per case)
+       web pages                → browser (login session saved by tools/agent-login.sh web)
+       API calls                → curl / Playwright request, token masked
+       iOS / Android app        → iOS Simulator / Android emulator (maestro/step.sh prepare, launch, open-pond)
        push / offline / camera  → real iPhone, tester assisted
   → test-reports/<Task-ID>/: test-report.md + screenshots/ + video/ (+ attachments/)
   → §17.4 RTM results → Test Summary Report
@@ -199,14 +410,16 @@ AquaX docs (PRD, SRS, user stories, tickets)
 
 | Area | Tool | Who | Cases |
 |---|---|---|---|
-| Smoke (TT-SMOKE) | Maestro on the iOS Simulator, every build | Agent | 8 |
-| Permission and data-scope API checks | Playwright `request` / curl | Agent | 39 |
+| Smoke (TT-SMOKE) | iOS Simulator, every build | Agent | 8 |
+| Permission and data-scope API checks | curl / Playwright `request` | Agent | 39 |
 | Water thresholds (TT-THRESHOLD) | API / mock sensor data if Dev confirms a channel (Q-18); otherwise BLOCKED | Agent | 7 |
-| Web (Dashboard #3188, web part of #3214) | Playwright, headed browser | Agent | 196 |
-| App screens | Maestro + simulator screenshots | Agent | 834 |
+| Web (Dashboard #3188, web part of #3214) | Browser (headed, URL bar visible) | Agent | 196 |
+| App screens | iOS Simulator + screenshots | Agent | 834 |
 | Push, camera, offline, notification timing | Real iPhone | Tester (agent writes the report) | 32 |
 
 Simulator build: for every release, Dev provides a `.app` built with `-sdk iphonesimulator` for Apple Silicon, zipped, with the build number and environment. An `.ipa` cannot run on the simulator.
+
+Helper scripts cover only steps that repeat across cases: `./maestro/step.sh prepare | launch | open-pond | assert-no-error`, `./tools/agent-login.sh app|web <code>`, `cd playwright && npm run data-reset`. A helper that fails or cannot start is not a stop: the agent does that step by hand at once and notes it in `agent-results.json` → `deviations`.
 
 Environment variables used by every task: `AQX_WEB_URL`, `AQX_API_BASE`, `AQX_IOS_APP`; accounts in `aquax-accounts.local.env` (never committed, never printed).
 
@@ -260,24 +473,47 @@ The full RTM is §17. Summary:
 
 ### 6.8 Test tasks and evidence
 
-Each `test-tasks/TT-*.md` file follows the same structure, so an agent can execute it without asking questions:
+Each `test-tasks/TT-*.md` file follows the same layout as the team example card ST-01, so an agent can execute it without asking questions:
 
-| Section | Content |
+| Part | Content |
 |---|---|
-| Header | Ticket / section or group, user stories · AC · requirements verified, trace fit, surface (Playwright / Maestro / API), phase, priority, dependencies, case count, video rule, evidence folder, status |
-| Goal | What the task proves |
-| Traceability | One row per case: the user story, AC and requirement it was created to verify; story and AC text |
-| Test environment | URLs / app build / API base from env variables, accounts by data code, recording method |
-| Test data | Data-set codes and their definitions; synthetic data only |
-| Cases | One row per case: type, priority, numbered steps, expected result, evidence file names (`NN-<case>-<step>.png` / `.json`) |
-| How to test | Numbered steps for the run: folder, recording, per-case execution, evidence capture, BLOCKED rule, report, bug logging |
-| Expected results | Pass condition per case and what a failure means |
-| Test artifacts | Required contents of `test-reports/<Task-ID>/` |
-| Done when | Completion rule for the task |
+| Header table | Test task, source (ticket section or group), surface, phase, priority, URL, evidence folder, traceability, dependencies, video rule, status |
+| 1. Goal | What the task proves |
+| 2. Preconditions | Smoke gate, environment and build (`maestro/step.sh prepare`), accounts by data code, log in before recording (`tools/agent-login.sh`), what to do when a helper fails |
+| 3. Test data | Data codes with their meaning and account env keys (glossary in `test-tasks/README.md`) |
+| 4. Test steps (Cases) | One row per case (type, priority, steps, expected result, evidence), then **Steps per case**: numbered steps (start → actions → check, plus a reload check when the result must be stored), each with an expected result and a V-code evidence file (`screenshots/NNa-V01-….png`; the last step uses `NN-<case>-<step>.png` / `.json`) |
+| 5. Overall expected result | Task-level expectations; *Pass when* / *If it fails* per case |
+| 6. Agent's mandatory tasks | Evidence folder, continuous video, one file per V-code, API request / response files, report, FAIL / BLOCKED handling, folder tree |
+| 7. Pass / Fail criteria | PASS / FAIL / BLOCKED rules and *Done when* |
+| 8. Traceability | Case → user story / AC / requirement, with story and AC text |
+| 9. test-report.md template | The report the run fills in `test-reports/<Task-ID>/` |
 
-The evidence standard, naming, capture commands and the `test-report.md` template are in [test-reports/README.md](test-reports/README.md). Totals: 116 tasks, 1,109 cases, 1,207 evidence files named in the task files, 106 tasks with mandatory video.
+The evidence standard, naming, capture commands and the `test-report.md` template are in [test-reports/README.md](test-reports/README.md). Totals: 116 tasks, 1,109 cases, about 2,376 evidence files named in the task files (2,185 screenshots, 191 API attachments), 106 tasks with mandatory video.
 
 192 source cases combine two actors or alternatives in one step (for example "T2/U1 call the command or calibration API directly"). The rule is one behaviour per case, so the agent runs each actor separately and reports them as `-a` / `-b` rows under the original case ID.
+
+### 6.9 Test data
+
+| Item | Rule | Where |
+|---|---|---|
+| Accounts | One per data code, from `aquax-accounts.local.env`; reports name the code, never the email or password | §11.1, `test-tasks/README.md` → Data codes |
+| Data codes | "Quy ước" codes (U1–U5, F1–F3, P1–P3, H1, H2, D1, D2) and account codes (O1, S1, T1, Admin …); other codes are defined per ticket (Q-19) | Appendix C, section 3 of each task file |
+| Synthetic records | Created through the Admin web by `npm run data-reset`; every record starts with `QA-` so it can be found and removed | `playwright/tests/data-reset.spec.ts`, `manual/TEST-DATA-RESET.md` |
+| Test data names in the env file | `AQX_DATA_FARM_NAME`, `AQX_DATA_POND_NAME`, `AQX_DATA_POND_NO_CROP`, `AQX_DATA_ASSIGNED_INCIDENT` | `.env.example`, `maestro/README.md` |
+| Water metrics | Sample Data – Water Metrics as mock data; boundary values in TT-THRESHOLD | §6.2, TT-THRESHOLD |
+| Personal data | Synthetic names, phones and emails only; never real customer data | every task file |
+| Data-changing cases | Dedicated test accounts only (RSK-010); one tester per task at a time | §11.1 |
+
+### 6.10 Defect management
+
+| Step | Rule |
+|---|---|
+| Record | Each FAIL gets a report ID `BUG-<TASK>-NN` (or `OBS-<TASK>-NN` for an observation) in `test-report.md` and §17.4; a bug seen again is reused with "(repeat)" |
+| Content | Title, environment and build, role (data code), steps, expected, actual, evidence (screenshot / video time), severity |
+| Severity | Critical: data leak across scope, crash, data loss · High: main flow or P0 criterion broken · Medium: P1 behaviour wrong with a work-around · Low: P2, text, layout |
+| Team Bugs List | Rows are added to the shared sheet only when the tester asks; the row ID is written back as `bugs_list_id` |
+| Lifecycle | New → In progress (Dev) → Fixed → Retest (§6.5 step 5) → Closed, or Reopened with new evidence |
+| Not a bug | Test-data or set-up problems are fixed and the case re-run; disagreements between app, ticket and plan go to §15.2 and the case is BLOCKED |
 
 ## 7. Item pass / fail criteria (§5.7)
 
@@ -286,7 +522,7 @@ The evidence standard, naming, capture commands and the `test-report.md` templat
 | Status | Meaning |
 |---|---|
 | PASS | Every step's actual result matches its expected result, and its evidence exists |
-| FAIL | At least one step differs; a bug is logged in the Bugs List and its ID is in the report and §17.4 |
+| FAIL | At least one step differs; the bug has a report ID (`BUG-<TASK>-NN`) in the report and §17.4 (§6.10) |
 | BLOCKED | Cannot run because of another bug, missing data or an open BA question; reason recorded |
 | NOT RUN | Not run yet |
 | N/A | BA confirmed the case is out of scope; reason recorded |
@@ -332,14 +568,14 @@ Resume when:
 
 | Deliverable | Format | When | Location |
 |---|---|---|---|
-| Test plan AQX-TP-001 v2.1 (this document, includes the RTM) | Markdown | Before testing starts | `docs/06-testing/TestPlan_AquaX.md` |
-| Test tasks (116) and index | Markdown | Before testing starts | `docs/06-testing/test-tasks/` |
-| Evidence standard and report template | Markdown | Before testing starts | `docs/06-testing/test-reports/README.md` |
-| Checklist review of this plan | Excel (human reading) | With this plan | `docs/06-testing/AQX-TP-001_Checklist-Review_v2.1.xlsx` |
-| Test reports with screenshots and videos | Markdown + PNG/JSON + MP4 | Per task run | `docs/06-testing/test-reports/<Task-ID>/` |
+| Test plan AQX-TP-001 v2.1 (this document, includes the RTM) | Markdown | Before testing starts | `TestPlan_AquaX.md` |
+| Test tasks (116) and index | Markdown | Before testing starts | `test-tasks/` |
+| Evidence standard and report template | Markdown | Before testing starts | `test-reports/README.md` |
+| Checklist review of this plan | Excel (human reading) | With this plan | `AQX-TP-001_Checklist-Review_v2.1.xlsx` |
+| Test reports with screenshots and videos | Markdown + PNG/JSON + MP4 | Per task run | Text in `test-reports/<Task-ID>/` (git); screenshots and videos in an evidence pack (`tools/pack-evidence.sh`) in the team's private folder |
 | Bugs List | Team sheet | Whenever a bug is found | Drive: TESTING / ENHANCEMENT FEEDBACK |
-| Maestro flows, Playwright scripts | Code | Phase 0, maintained after | QA repository |
-| Test Summary Report with metrics (§9.1) | Markdown | End of round | `docs/06-testing/TEST_REPORT.md` |
+| Helper scripts for repeated steps (no script per case) | Code | Phase 0, maintained after | `maestro/`, `playwright/`, `tools/` |
+| Test Summary Report with metrics (§9.1) | Markdown | End of round | `test-reports/_summary/`, final copy `TEST_REPORT.md` |
 
 ### 9.1 Metrics in the Test Summary Report
 
@@ -359,7 +595,7 @@ Resume when:
 | T-01 | Confirm environment, builds (including simulator `.app`) and build numbers; set `AQX_*` env variables | Dev, Tester | — | Environment record |
 | T-02 | Prepare accounts and data sets; write the per-ticket data-code glossary (Q-19) | Tester | T-01 | Test data, glossary |
 | T-03 | Send BA questions (§15.2), including Q-19 story fit for the 26 Partial sections | Tester | — | Answers or ASM-xxx |
-| T-04 | Build the Maestro flows and Playwright scripts the task files need | Tester | T-01 | Automation assets |
+| T-04 | Set up and check the helper scripts for repeated steps (`tools/preflight.sh`, `npm run selectors`, `maestro/step.sh`) | Tester | T-01 | Ready machine |
 | T-05 | Run TT-SMOKE | Agent | T-01, T-04 | Report |
 | T-06 | Run Phase 1 tasks (permissions, session, thresholds) | Agent | T-02, T-05, Q-18 | Reports, bugs |
 | T-07 | Run Phase 2 ticket tasks, then TT-FARMLOG and TT-INT-* | Agent | T-06 | Reports, bugs |
@@ -380,8 +616,8 @@ Resume when:
 | Browsers | Chrome (Playwright), Safari, Edge at 1366×768 and 1920×1080 |
 | Accounts | Every role, plus two farm owners for the tenant test; App Store demo accounts are not used for data-changing cases |
 | Data | Data sets per ticket; Sample Data – Water Metrics as mock data; ≥ 12 months of data for NFR-03 |
-| Tools | Playwright, Maestro, Xcode command-line tools (`simctl`), screen recorder |
-| Storage | About 106 videos plus 1,207 screenshots / attachments per full round (RSK-013) |
+| Tools | Browser (Chrome via Playwright), iOS Simulator (Xcode, `simctl`), Android emulator, Maestro and Playwright for helper steps, curl, screen recorder; set up by `start.sh` / `start.cmd` and `tools/setup.sh` |
+| Storage | About 106 videos plus 2,376 screenshots / attachments per full round (RSK-013) |
 
 ### 11.1 Environment files and accounts
 
@@ -399,7 +635,7 @@ The agent loads `aquax-accounts.local.env` before each task and reads accounts o
 | MANAGER, Hỗ trợ viên (app) | `AQX_MANAGER_EMAIL`, `AQX_MANAGER_PASSWORD` | U1, S1 |
 | TECHNICIAN, Kỹ thuật tại hồ (app) | `AQX_TECHNICIAN_EMAIL`, `AQX_TECHNICIAN_PASSWORD` | T1 |
 
-App tasks are run by following the **How to test** steps in each task file (Maestro on the iOS Simulator). The automated scripts are in this folder (Maestro `maestro/run.sh`, Playwright `playwright/`, pre-run check `tools/preflight.sh`). As of 2026-12-01 only TC-SM-01 and TC-SM-07 are ready for a pilot run; every other script is a generated draft that fails with "NOT AUTOMATED YET" until written, so those cases are still run by hand. Cases that change data use dedicated test accounts only (RSK-010).
+Every task is run by the AI agent case by case, following section 4 (*Steps per case*) and section 6 of the task file (no script per case since 2026-12-03). Reusable steps are in `maestro/step.sh`, `tools/agent-login.sh` and `playwright/support/`; pre-run check `tools/preflight.sh`. Cases that change data use dedicated test accounts only (RSK-010).
 
 Open items before the first run (owner: PM / BA / Dev, due 2026-12-02):
 
@@ -412,7 +648,7 @@ Open items before the first run (owner: PM / BA / Dev, due 2026-12-02):
 | Role | Name | Responsibilities |
 |---|---|---|
 | Tester | TBD (owner: PM, due 2026-12-02) | Prepare data and automation; supervise agent runs; real-device cases; review reports; log and retest bugs; summary report |
-| QA agent | — | Execute test tasks with Playwright / Maestro; write reports and evidence exactly as the task files say; never change application code or data |
+| QA agent | — | Run every case by hand from the task files (browser, simulator / emulator, curl), using helper scripts for repeated steps; write reports and evidence exactly as the task files say; never change application code or data |
 | QA Lead / Mentor | TBD (owner: PM, due 2026-12-02) | Review the plan, tasks and RTM; decide unclear criteria and NT-006 / NT-007 scope; approve the end of the round |
 | BA | TBD (owner: PM, due 2026-12-02) | Answer §15.2 (including Q-19); classify the 17 bug rows; confirm expected results |
 | Dev | TBD (owner: PM, due 2026-12-02) | Builds, release notes, fixes, API documentation, token lifetime, unit test results |
@@ -422,7 +658,7 @@ Open items before the first run (owner: PM / BA / Dev, due 2026-12-02):
 ## 13. Staffing and training needs (§5.13)
 
 - Staffing: one tester supervising the agent; a second tester is recommended for real-device cases in Phase 2.
-- Training: Maestro and Playwright for this app; the task-file format (§6.8) and evidence standard; design techniques in §6.2; shrimp-farming basics (water parameters, moulting stage, FCR).
+- Training: the helper scripts (`maestro/step.sh`, `tools/agent-login.sh`, `npm run data-reset`) and the set-up guide `docs/setup/setup_prompt.md`; the task-file format (§6.8) and evidence standard; design techniques in §6.2; shrimp-farming basics (water parameters, moulting stage, FCR).
 
 ## 14. Schedule (§5.14)
 
@@ -458,7 +694,7 @@ Scale 1–5; score = likelihood × impact.
 | RSK-010 | Agent misreads a step or mis-captures evidence | 3 | 3 | 9 | Tester reviews every P0 report against its video before accepting |
 | RSK-011 | Year-end holidays | 3 | 2 | 6 | Confirm in Phase 0 and adjust §14 |
 | RSK-012 | Partial story fit (26 sections) leads to wrong coverage claims | 3 | 3 | 9 | Report coverage separately for Direct and Partial; BA confirms (Q-19) |
-| RSK-013 | Evidence volume (106 videos, 1,207 files) fills storage | 3 | 2 | 6 | Compress; upload daily; keep only the latest run per task |
+| RSK-013 | Evidence volume (106 videos, 2,376 files) fills storage | 3 | 2 | 6 | Compress; upload daily; keep only the latest run per task |
 | RSK-014 | 674 cases have no data-set code; codes outside "Quy ước" are undefined | 3 | 3 | 9 | Per-ticket data glossary (T-02, Q-19) before Phase 2 |
 
 ### 15.2 Open questions
@@ -892,4 +1128,40 @@ The v2.0 review finding "the test plan does not show the RTM" is closed by §17 
 
 From the team case file, sheet "Quy ước" (applies to #3215, ASM-003): U1 active pond assistant with P1, P2 of F1 · U2 partial assignment · U3 no assignment · U4 not a pond assistant or no permission · U5 deactivated or session expired · F1 farm in U1's scope · F2 farm with no pond assigned to U1 · F3 farm outside U1's scope · P1 / P2 assigned ponds of F1 · P3 pond not assigned to U1 · H1 Home data of P1 / P2 · H2 adds P3 data for leakage checks · D1 farm card data · D2 farm detail with P1 / P2.
 
-Codes used in other tickets (O1, O2, S1–S4, T1, T2, A1–A5, C1–C6, D3, D4, I1–I4, W1, W2, X1, E1, E2, P4) are defined per ticket and must be written into the data glossary (T-02, Q-19). Task files mark them "defined by ticket test data".
+Codes used in other tickets (O1, O2, S1–S4, T1, T2, A1–A5, C1–C6, D3, D4, I1–I4, W1, W2, X1, E1, E2, P4) are defined per ticket and must be written into the data glossary (T-02, Q-19). The glossary is in `test-tasks/README.md` (Data codes); section 3 of each task file gives the meaning and the account env keys, and marks codes still undefined.
+
+## Appendix D – Checklist before closing the round
+
+| # | Check | Done |
+|---|---|---|
+| D1 | Every task in §17.4 has a verdict; no case NOT RUN without a reason | ☐ |
+| D2 | P0 100 % PASS (or each FAIL accepted in writing by the PM); P1 ≥ 95 % (§7.2) | ☐ |
+| D3 | `python3 -I tools/report-lint.py --all` shows no error | ☐ |
+| D4 | Every FAIL has a bug ID; every BLOCKED has a reason and an owner | ☐ |
+| D5 | Fixed bugs retested; related BLOCKED cases re-run | ☐ |
+| D6 | TT-SMOKE PASS on the final build; build number in every report | ☐ |
+| D7 | Evidence packs uploaded to the team folder; no screenshot, video, trace or secret in git | ☐ |
+| D8 | The 17 unclassified Bugs List rows classified by the BA (Q-15) | ☐ |
+| D9 | Test Summary Report with §9.1 metrics sent to the PM and the BA | ☐ |
+| D10 | Test data `QA-…` removed or kept on purpose; temporary accounts disabled | ☐ |
+
+## Appendix E – Status definitions
+
+Case status (in `test-report.md` and §17.4):
+
+| Status | Meaning |
+|---|---|
+| PASS | Every step's actual result matches its expected result, and every V-code file exists |
+| FAIL | At least one step differs; bug ID recorded (§6.10) |
+| BLOCKED | Cannot run: missing account or data, open BA question, blocking bug, environment down; reason recorded. A failing helper script is not a reason (§6.3) |
+| N/A | BA confirmed the case is out of scope; reason recorded |
+| NOT RUN | Not run yet |
+
+Task status (task file header and `test-tasks/README.md`):
+
+| Status | Meaning |
+|---|---|
+| pending | Not started |
+| in_progress | Started; some cases have a verdict |
+| done | Every case has a verdict and `test-reports/<Task-ID>/` is complete |
+| blocked | The whole task cannot run; reason recorded |

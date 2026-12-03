@@ -4,7 +4,7 @@
 |---|---|
 | Test task | **TT-3216-03** · 16 cases |
 | Source | Ticket #3216 – Alerts tab, Feeding tab, incident lifecycle, Profile · §4.3 Pond detail – Feeding tab · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
-| Surface | iOS app – Maestro on iOS Simulator; API – Playwright `request` / curl |
+| Surface | iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`); API – curl / Playwright `request`, run by the agent |
 | Phase | Phase 2 (cases also in Phase 1, Phase 3) |
 | Priority | P0 (cases: P0 4 · P1 10 · P2 2) |
 | URL | API (Dev): **https://dev-api.aquax.vn** · iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · on UAT: the value of `$AQX_API_BASE` |
@@ -22,18 +22,20 @@ Prove that **pond detail – feeding tab** in ticket #3216 behaves as the ticket
 
 1. TT-SMOKE has passed on the same build (smoke gate).
 2. API: `$AQX_API_BASE` = https://dev-api.aquax.vn on Dev, with the bearer token of the account named in the case; tokens are masked in every saved file.
-3. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+3. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
 4. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 5. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 6. Dev / UAT only, never production; never the App Store demo accounts.
+7. Log in **before** the recording starts: `./tools/agent-login.sh app <code>`. The password goes from the env file straight to the app or browser and is never shown.
+8. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
-- P1: defined by ticket #3216 test data (Test plan Q-19)
-- D1: defined by ticket #3216 test data (Test plan Q-19)
-- U1: defined by ticket #3216 test data (Test plan Q-19)
-- P2: defined by ticket #3216 test data (Test plan Q-19)
-- P3: defined by ticket #3216 test data (Test plan Q-19)
+- **P1**: pond of F1 assigned to U1.
+- **D1**: farm card with name, status, area, size and pond count per the data contract.
+- **U1**: active pond assistant who can view the screens and is assigned P1, P2 of F1 · account `AQX_MANAGER_EMAIL` / `AQX_MANAGER_PASSWORD`, role MANAGER (Hỗ trợ viên).
+- **P2**: pond of F1 assigned to U1.
+- **P3**: pond of F1 or another farm, not assigned to U1.
 - No real personal data; synthetic names, phones and emails only.
 
 ## 4. Test steps (Cases)
@@ -58,6 +60,126 @@ One row per case. Run them in order; each row names the account (data code), the
 | 14 | TC-3216-FEED-14 | Negative/E2E | P1 | 1. Mock the create-feeding API returning 4xx/5xx after the user submits. | An error is shown. The failed record does not falsely appear on the timeline, summary or full history. The user can retry per design. | `attachments/16-feed-14-mock-the-create-feeding-api.json` |
 | 15 | TC-3216-FEED-15 | Edge/E2E | P0 | 1. Open the form for P1, revoke the assignment or deactivate the user before submitting. | The backend blocks the submit. No record is created and the UI shows a suitable reason/session state. | `screenshots/17-feed-15-open-the-form-for-p1.png` |
 | 16 | TC-3216-FEED-16 | Negative/API+UI | P0 | 1. Change pondId in the create-feeding request to P2/P3, or mock the API returning a record of an out-of-scope pond. | The backend rejects the mutation; the client does not render out-of-scope records; U1's summary/history are unchanged. | `attachments/18-feed-16-change-pondid-in-the-create.json` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-3216-FEED-01 — Happy/UI · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3216 §4.3 Pond detail – Feeding tab. | The screen opens with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | Open P1 → Feeding tab. | Shows the correct layout, overview, data by day/session, actual amount, recommendation and history per the design/data contract. Only P1's data. | V02 `screenshots/01-feed-01-open-p1-feeding-tab.png` |
+
+#### 4.2 TC-3216-FEED-02 — Happy/E2E · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3216 §4.3 Pond detail – Feeding tab. | The screen opens with no error message. | V01 `screenshots/02a-V01-start.png` |
+| 2 | Tap "Thêm mới cho ăn" (add feeding). | Done with no error message; the screen shows the result of this action. | V02 `screenshots/02-feed-02-tap-them-moi-cho-an.png` |
+| 3 | Enter all fields validly per D1 and submit. | One feeding record is created for P1. It appears in the matching timeline/day. | V03 `screenshots/03-feed-02-enter-all-fields-validly-per.png` |
+
+#### 4.3 TC-3216-FEED-03 — Happy/UI · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3216 §4.3 Pond detail – Feeding tab. | The screen opens with no error message. | V01 `screenshots/04a-V01-start.png` |
+| 2 | Open the form from P1 and check the pond context before submitting. | The pond context is preselected/locked to P1. The request sends the correct pondId and cannot be changed to an out-of-scope pond. | V02 `screenshots/04-feed-03-open-the-form-from-p1.png` |
+
+#### 4.4 TC-3216-FEED-04 — Negative/UI · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3216 §4.3 Pond detail – Feeding tab. | The screen opens with no error message. | V01 `screenshots/05a-V01-start.png` |
+| 2 | Leave each required field empty in turn and submit each time. | Submit is blocked. The error shows at the field. No record is created and no fake record appears on the timeline. | V02 `screenshots/05-feed-04-leave-each-required-field-empty.png` |
+
+#### 4.5 TC-3216-FEED-05 — Negative/UI · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3216 §4.3 Pond detail – Feeding tab. | The screen opens with no error message. | V01 `screenshots/06a-V01-start.png` |
+| 2 | Enter a negative amount, 0 if the rule forbids it, letters, spaces or a non-numeric format. | Validation fails per the feeding rule. A clear message is shown and no successful mutation is sent. | V02 `screenshots/06-feed-05-enter-a-negative-amount-0.png` |
+
+#### 4.6 TC-3216-FEED-06 — Edge/UI · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3216 §4.3 Pond detail – Feeding tab. | The screen opens with no error message. | V01 `screenshots/07a-V01-start.png` |
+| 2 | Enter the amount at the allowed min, max and precision; then below min, above max, or beyond precision. | Valid boundary values are accepted. Values outside the bounds are rejected at the field. | V02 `screenshots/07-feed-06-enter-the-amount-at-the.png` |
+
+#### 4.7 TC-3216-FEED-07 — Happy/E2E · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3216 §4.3 Pond detail – Feeding tab. | The screen opens with no error message. | V01 `screenshots/08a-V01-start.png` |
+| 2 | Enter a valid actual amount that differs from the recommendation and submit. | The user's actual amount is saved. The system does not replace it with the recommendation, which is shown for reference only. | V02 `screenshots/08-feed-07-enter-a-valid-actual-amount.png` |
+| 3 | Reload the screen (app: pull down or reopen it; web: F5) and look again. | The state after reload still matches the expected result above. | V03 `screenshots/08b-V03-after-reload.png` |
+
+#### 4.8 TC-3216-FEED-08 — Happy/E2E · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Get a bearer token for **U1** (login API, or the session saved by `./tools/agent-login.sh web U1`). Never print the token. | Token received; nothing secret shown on screen or in logs. | — |
+| 2 | After creating the record, check the API/database/audit or the UI detail. | Records actor U1, the time of action, pond context and the entered fields. | V01 `attachments/09-feed-08-after-creating-the-record-check.json` |
+
+#### 4.9 TC-3216-FEED-09 — Happy/UI · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3216 §4.3 Pond detail – Feeding tab. | The screen opens with no error message. | V01 `screenshots/10a-V01-start.png` |
+| 2 | Tap "Xem đầy đủ Nhật ký cho ăn" (view full feeding log). | The full history opens for the time range the system supports. Only records of currently assigned ponds are shown. | V02 `screenshots/10-feed-09-tap-xem-day-du-nhat.png` |
+
+#### 4.10 TC-3216-FEED-10 — Edge/UI · P2
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3216 §4.3 Pond detail – Feeding tab. | The screen opens with no error message. | V01 `screenshots/11a-V01-start.png` |
+| 2 | Filter the log with start date = end date, a different timezone, a very wide range and a range with no records. | Results follow the current boundary/timezone rule. No records are missed or doubled at the start/end of the range. | V02 `screenshots/11-feed-10-filter-the-log-with-start.png` |
+
+#### 4.11 TC-3216-FEED-11 — Happy/UI · P2
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3216 §4.3 Pond detail – Feeding tab. | The screen opens with no error message. | V01 `screenshots/12a-V01-start.png` |
+| 2 | Open the log when P1 has no feeding records in the chosen range. | Shows the module's empty state, without P2/P3 data to fill the gap. | V02 `screenshots/12-feed-11-open-the-log-when-p1.png` |
+
+#### 4.12 TC-3216-FEED-12 — Negative/UI · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3216 §4.3 Pond detail – Feeding tab. | The screen opens with no error message. | V01 `screenshots/13a-V01-start.png` |
+| 2 | Mock a failure loading the summary or full history. | Done with no error message; the screen shows the result of this action. | V02 `screenshots/13-feed-12-mock-a-failure-loading-the.png` |
+| 3 | Tap Retry. | An error state with Retry. Retry reloads the correct data, without duplicate appends, and the error is not turned into an empty state. | V03 `screenshots/14-feed-12-tap-retry.png` |
+
+#### 4.13 TC-3216-FEED-13 — Edge/E2E · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3216 §4.3 Pond detail – Feeding tab. | The screen opens with no error message. | V01 `screenshots/15a-V01-start.png` |
+| 2 | Tap Submit twice quickly, or retry after a timeout when the first request may have succeeded. | The Submit button shows loading/disabled. Only one record is created per idempotency/business key. | V02 `attachments/15-feed-13-tap-submit-twice-quickly-or.json` |
+
+#### 4.14 TC-3216-FEED-14 — Negative/E2E · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Get a bearer token for **U1** (login API, or the session saved by `./tools/agent-login.sh web U1`). Never print the token. | Token received; nothing secret shown on screen or in logs. | — |
+| 2 | Mock the create-feeding API returning 4xx/5xx after the user submits. | An error is shown. The failed record does not falsely appear on the timeline, summary or full history. The user can retry per design. | V01 `attachments/16-feed-14-mock-the-create-feeding-api.json` |
+
+#### 4.15 TC-3216-FEED-15 — Edge/E2E · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3216 §4.3 Pond detail – Feeding tab. | The screen opens with no error message. | V01 `screenshots/17a-V01-start.png` |
+| 2 | Open the form for P1, revoke the assignment or deactivate the user before submitting. | The backend blocks the submit. No record is created and the UI shows a suitable reason/session state. | V02 `screenshots/17-feed-15-open-the-form-for-p1.png` |
+
+#### 4.16 TC-3216-FEED-16 — Negative/API+UI · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Get a bearer token for **U1** (login API, or the session saved by `./tools/agent-login.sh web U1`). Never print the token. | Token received; nothing secret shown on screen or in logs. | — |
+| 2 | Change pondId in the create-feeding request to P2/P3, or mock the API returning a record of an out-of-scope pond. | The backend rejects the mutation; the client does not render out-of-scope records; U1's summary/history are unchanged. | V01 `attachments/18-feed-16-change-pondid-in-the-create.json` |
+| 3 | Send the matching read (GET) request again. | The response still matches the expected result above. | V02 `attachments/18a-V02-read-again.json` |
 
 ## 5. Overall expected result
 
@@ -88,9 +210,9 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-3216-03/` with `screenshots/`, `video/`, `attachments/` right before starting. Every artifact of this task goes into this folder only.
 2. Record a **video of the whole run**: continuously from before the first case to the end, without cuts. iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-3216-03.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen.
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
 4. API steps: save request and response (status + body, token masked) as the `.json` named in section 4, in `attachments/`.
-5. Write `test-reports/TT-3216-03/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+5. Write `test-reports/TT-3216-03/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 6. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 7. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -110,12 +232,12 @@ test-reports/TT-3216-03/
     └── ...
 ```
 
-Every file the task must produce (14 screenshots, 4 attachments, 1 video):
+Every file the task must produce (28 screenshots, 5 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 16 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (18 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (28 files in total) |
 | `attachments/NN-<case>-<step>.json` | request + response of every API step, token masked |
 | `video/TT-3216-03.mp4` | the whole run, every case, ending on the result summary |
 

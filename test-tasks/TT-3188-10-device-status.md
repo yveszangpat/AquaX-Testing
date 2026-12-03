@@ -4,7 +4,7 @@
 |---|---|
 | Test task | **TT-3188-10** · 8 cases |
 | Source | Ticket #3188 – Farm-owner Dashboard: metrics and filters · §4.10 Device status · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
-| Surface | Web – Playwright |
+| Surface | Web – browser, run by the agent (helpers: `playwright/`) |
 | Phase | Phase 2 (cases also in Phase 3) |
 | Priority | P0 (cases: P0 1 · P1 6 · P2 1) |
 | URL | Web (Dev): **https://dev-admin-portal.aquax.vn/dashboard** · on UAT: the value of `$AQX_WEB_URL` |
@@ -26,12 +26,14 @@ Prove that **device status** in ticket #3188 behaves as the ticket, the user sto
 4. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 5. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 6. Dev / UAT only, never production; never the App Store demo accounts.
+7. Log in **before** the recording starts: `./tools/agent-login.sh web <code>` (saved web session). The password goes from the env file straight to the app or browser and is never shown.
+8. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
-- D1: defined by ticket #3188 test data (Test plan Q-19)
-- D2: defined by ticket #3188 test data (Test plan Q-19)
-- P4: defined by ticket #3188 test data (Test plan Q-19)
+- **D1**: farm card with name, status, area, size and pond count per the data contract.
+- **D2**: farm detail with the farm info and the pond list P1 / P2.
+- **P4**: not defined yet: the ticket's own test data (BA, test plan Q-19). Read its meaning from the case steps; a case that cannot run without it is BLOCKED with the reason.
 - No real personal data; synthetic names, phones and emails only.
 
 ## 4. Test steps (Cases)
@@ -48,6 +50,66 @@ One row per case. Run them in order; each row names the account (data code), the
 | 6 | TC-3188-DEVICE-06 | Happy | P1 | 1. Check the D2 drawer. | Shows name, type, status, heartbeat, last data, latest error/incident and pond. | `screenshots/06-device-06-check-the-d2-drawer.png` |
 | 7 | TC-3188-DEVICE-07 | Edge | P2 | 1. No devices in scope. | The section shows 0 metrics/empty per design without breaking the Dashboard. | `screenshots/07-device-07-no-devices-in-scope.png` |
 | 8 | TC-3188-DEVICE-08 | Negative | P1 | 1. The device API fails but other sections succeed. | The device section shows error/retry; not fake zeros when real data is unknown. | `attachments/08-device-08-the-device-api-fails-but.json` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-3188-DEVICE-01 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **Admin** (`./tools/agent-login.sh web Admin`; skip if already logged in as Admin) and go to the screen of #3188 §4.10 Device status. | The screen opens with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | D1 Online and D2 Warning/Offline exist. | The three metrics Online/Warning/Offline ("Trực tuyến"/"Cảnh báo"/"Ngoại tuyến") with counts matching the backend. | V02 `screenshots/01-device-01-d1-online-and-d2-warning.png` |
+
+#### 4.2 TC-3188-DEVICE-02 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **Admin** (`./tools/agent-login.sh web Admin`; skip if already logged in as Admin) and go to the screen of #3188 §4.10 Device status. | The screen opens with no error message. | V01 `screenshots/02a-V01-start.png` |
+| 2 | The dataset has no Warning/Offline devices. | Still shows Online, 0 Warning, 0 Offline; zero metrics are not hidden. | V02 `screenshots/02-device-02-the-dataset-has-no-warning.png` |
+
+#### 4.3 TC-3188-DEVICE-03 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **Admin** (`./tools/agent-login.sh web Admin`; skip if already logged in as Admin) and go to the screen of #3188 §4.10 Device status. | The screen opens with no error message. | V01 `screenshots/03a-V01-start.png` |
+| 2 | Out-of-scope devices or devices of P4 are returned. | Not counted/rendered in the section. | V02 `screenshots/03-device-03-out-of-scope-devices-or.png` |
+
+#### 4.4 TC-3188-DEVICE-04 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **Admin** (`./tools/agent-login.sh web Admin`; skip if already logged in as Admin) and go to the screen of #3188 §4.10 Device status. | The screen opens with no error message. | V01 `screenshots/04a-V01-start.png` |
+| 2 | A device is powered OFF but its connection is Online, or the reverse. | Mapped by connection status; OFF is not assumed to mean Offline. | V02 `screenshots/04-device-04-a-device-is-powered-off.png` |
+
+#### 4.5 TC-3188-DEVICE-05 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **Admin** (`./tools/agent-login.sh web Admin`; skip if already logged in as Admin) and go to the screen of #3188 §4.10 Device status. | The screen opens with no error message. | V01 `screenshots/05a-V01-start.png` |
+| 2 | Click the metric/card or item D2. | Opens the device status drawer for D2. | V02 `screenshots/05-device-05-click-the-metric-card-or.png` |
+
+#### 4.6 TC-3188-DEVICE-06 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **Admin** (`./tools/agent-login.sh web Admin`; skip if already logged in as Admin) and go to the screen of #3188 §4.10 Device status. | The screen opens with no error message. | V01 `screenshots/06a-V01-start.png` |
+| 2 | Check the D2 drawer. | Shows name, type, status, heartbeat, last data, latest error/incident and pond. | V02 `screenshots/06-device-06-check-the-d2-drawer.png` |
+
+#### 4.7 TC-3188-DEVICE-07 — Edge · P2
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **Admin** (`./tools/agent-login.sh web Admin`; skip if already logged in as Admin) and go to the screen of #3188 §4.10 Device status. | The screen opens with no error message. | V01 `screenshots/07a-V01-start.png` |
+| 2 | No devices in scope. | The section shows 0 metrics/empty per design without breaking the Dashboard. | V02 `screenshots/07-device-07-no-devices-in-scope.png` |
+
+#### 4.8 TC-3188-DEVICE-08 — Negative · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **Admin** (`./tools/agent-login.sh web Admin`; skip if already logged in as Admin) and go to the screen of #3188 §4.10 Device status. | The screen opens with no error message. | V01 `screenshots/08a-V01-start.png` |
+| 2 | The device API fails but other sections succeed. | The device section shows error/retry; not fake zeros when real data is unknown. | V02 `attachments/08-device-08-the-device-api-fails-but.json` |
 
 ## 5. Overall expected result
 
@@ -70,9 +132,9 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-3188-10/` with `screenshots/`, `video/`, `attachments/` right before starting. Every artifact of this task goes into this folder only.
 2. Record a **video of the whole run**: continuously from before the first case to the end, without cuts with the URL bar showing **https://dev-admin-portal.aquax.vn/dashboard**. web: Playwright `recordVideo` plus a headed-browser screen recording so the URL bar (the URL above) is visible. Save it as `video/TT-3188-10.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen (web: URL bar visible).
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
 4. API steps: save request and response (status + body, token masked) as the `.json` named in section 4, in `attachments/`.
-5. Write `test-reports/TT-3188-10/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+5. Write `test-reports/TT-3188-10/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 6. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 7. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -89,12 +151,12 @@ test-reports/TT-3188-10/
     └── ...
 ```
 
-Every file the task must produce (7 screenshots, 1 attachments, 1 video):
+Every file the task must produce (15 screenshots, 1 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 8 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (8 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (15 files in total) |
 | `attachments/NN-<case>-<step>.json` | request + response of every API step, token masked |
 | `video/TT-3188-10.mp4` | the whole run, every case, ending on the result summary |
 

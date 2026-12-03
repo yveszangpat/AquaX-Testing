@@ -4,7 +4,7 @@
 |---|---|
 | Test task | **TT-3215-06** · 9 cases |
 | Source | Ticket #3215 – Home, farm list and farm detail · §4.6 Loading, empty state, error and data freshness · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
-| Surface | iOS app – Maestro on iOS Simulator |
+| Surface | iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`) |
 | Phase | Phase 2 (cases also in Phase 3) |
 | Priority | P0 (cases: P0 3 · P1 3 · P2 3) |
 | URL | iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) |
@@ -21,10 +21,12 @@ Prove that **loading, empty state, error and data freshness** in ticket #3215 be
 ## 2. Preconditions
 
 1. TT-SMOKE has passed on the same build (smoke gate).
-2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
 3. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 4. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 5. Dev / UAT only, never production; never the App Store demo accounts.
+6. Log in **before** the recording starts: `./tools/agent-login.sh app <code>`. The password goes from the env file straight to the app or browser and is never shown.
+7. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
@@ -46,6 +48,73 @@ One row per case. Run them in order; each row names the account (data code), the
 | 7 | TC-3215-COM-07 | Negative | P0 | 1. The API returns an out-of-scope object in a list, metric or cache. | The client does not render it, does not include it in counts/filters/navigation, and logs it if policy requires. | `attachments/07-com-07-the-api-returns-an-out.json` |
 | 8 | TC-3215-COM-08 | Edge | P0 | 1. The assignment is revoked while a request is pending; the old response arrives after the scope changed. | The old response is not rendered if no longer valid for the scope/version. The app uses the latest scope. | `attachments/08-com-08-the-assignment-is-revoked-while.json` |
 | 9 | TC-3215-COM-09 | Negative | P0 | 1. Try to navigate or request detail after the backend returned a permission failure. | The app stops the flow, does not retry endlessly and does not show the denied data. | `attachments/09-com-09-try-to-navigate-or-request.json` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-3215-COM-01 — Happy · P2
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3215 §4.6 Loading, empty state, error and data freshness. | The screen opens with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | Load Home, the farm list and the farm detail in turn. | Each screen shows a clear loading state before rendering data. | V02 `screenshots/01-com-01-load-home-the-farm-list.png` |
+
+#### 4.2 TC-3215-COM-02 — Happy · P2
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3215 §4.6 Loading, empty state, error and data freshness. | The screen opens with no error message. | V01 `screenshots/02a-V01-start.png` |
+| 2 | No farm/pond assignment on Home and the farm list. | The module's own empty state is clear and not confused with a permission error. | V02 `screenshots/02-com-02-no-farm-pond-assignment-on.png` |
+
+#### 4.3 TC-3215-COM-03 — Happy · P2
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3215 §4.6 Loading, empty state, error and data freshness. | The screen opens with no error message. | V01 `screenshots/03a-V01-start.png` |
+| 2 | A farm exists but has no pond in scope, on farm detail. | The empty state appears only in the pond list; farm info is shown if the user may still view the farm per policy. | V02 `screenshots/03-com-03-a-farm-exists-but-has.png` |
+
+#### 4.4 TC-3215-COM-04 — Negative · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3215 §4.6 Loading, empty state, error and data freshness. | The screen opens with no error message. | V01 `screenshots/04a-V01-start.png` |
+| 2 | Mock 401, 403, 404, timeout and 5xx for each API. | The app distinguishes session, permission, not-found and server errors per the error contract. | V02 `attachments/04-com-04-mock-401-403-404-timeout.json` |
+
+#### 4.5 TC-3215-COM-05 — Negative · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3215 §4.6 Loading, empty state, error and data freshness. | The screen opens with no error message. | V01 `screenshots/05a-V01-start.png` |
+| 2 | Mock a data-loading error, then tap Retry several times. | Retry works, with no duplicate appends, no fallback to other users' data, and continues once the network/API recovers. | V02 `screenshots/05-com-05-mock-a-data-loading-error.png` |
+
+#### 4.6 TC-3215-COM-06 — Edge · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3215 §4.6 Loading, empty state, error and data freshness. | The screen opens with no error message. | V01 `screenshots/06a-V01-start.png` |
+| 2 | The API returns data successfully but with a stale timestamp or stale flag. | The UI shows the stale state/timestamp or hides the metric per policy; it does not assume the data is current. | V02 `attachments/06-com-06-the-api-returns-data-successfully.json` |
+
+#### 4.7 TC-3215-COM-07 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3215 §4.6 Loading, empty state, error and data freshness. | The screen opens with no error message. | V01 `screenshots/07a-V01-start.png` |
+| 2 | The API returns an out-of-scope object in a list, metric or cache. | The client does not render it, does not include it in counts/filters/navigation, and logs it if policy requires. | V02 `attachments/07-com-07-the-api-returns-an-out.json` |
+
+#### 4.8 TC-3215-COM-08 — Edge · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3215 §4.6 Loading, empty state, error and data freshness. | The screen opens with no error message. | V01 `screenshots/08a-V01-start.png` |
+| 2 | The assignment is revoked while a request is pending; the old response arrives after the scope changed. | The old response is not rendered if no longer valid for the scope/version. The app uses the latest scope. | V02 `attachments/08-com-08-the-assignment-is-revoked-while.json` |
+
+#### 4.9 TC-3215-COM-09 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of #3215 §4.6 Loading, empty state, error and data freshness. | The screen opens with no error message. | V01 `screenshots/09a-V01-start.png` |
+| 2 | Try to navigate or request detail after the backend returned a permission failure. | The app stops the flow, does not retry endlessly and does not show the denied data. | V02 `attachments/09-com-09-try-to-navigate-or-request.json` |
 
 ## 5. Overall expected result
 
@@ -69,9 +138,9 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-3215-06/` with `screenshots/`, `video/`, `attachments/` right before starting. Every artifact of this task goes into this folder only.
 2. Record a **video of the whole run**: continuously from before the first case to the end, without cuts. iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-3215-06.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen.
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
 4. API steps: save request and response (status + body, token masked) as the `.json` named in section 4, in `attachments/`.
-5. Write `test-reports/TT-3215-06/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+5. Write `test-reports/TT-3215-06/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 6. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 7. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -91,12 +160,12 @@ test-reports/TT-3215-06/
     └── ...
 ```
 
-Every file the task must produce (4 screenshots, 5 attachments, 1 video):
+Every file the task must produce (13 screenshots, 5 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 9 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (9 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (13 files in total) |
 | `attachments/NN-<case>-<step>.json` | request + response of every API step, token masked |
 | `video/TT-3215-06.mp4` | the whole run, every case, ending on the result summary |
 

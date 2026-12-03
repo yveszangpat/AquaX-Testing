@@ -4,7 +4,7 @@
 |---|---|
 | Test task | **TT-3195-08** · 12 cases |
 | Source | Ticket #3195 – Pond detail: info, crop, water quality, devices · §4.8 Adding a device · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
-| Surface | iOS app – Maestro on iOS Simulator |
+| Surface | iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`) |
 | Phase | Phase 2 |
 | Priority | P0 (cases: P0 5 · P1 7 · P2 0) |
 | URL | iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) |
@@ -21,18 +21,20 @@ Prove that **adding a device** in ticket #3195 behaves as the ticket, the user s
 ## 2. Preconditions
 
 1. TT-SMOKE has passed on the same build (smoke gate).
-2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
 3. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 4. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 5. Dev / UAT only, never production; never the App Store demo accounts.
+6. Log in **before** the recording starts: `./tools/agent-login.sh app <code>`. The password goes from the env file straight to the app or browser and is never shown.
+7. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
-- T2: defined by ticket #3195 test data (Test plan Q-19)
-- D4: defined by ticket #3195 test data (Test plan Q-19)
-- P1: defined by ticket #3195 test data (Test plan Q-19)
-- P2: defined by ticket #3195 test data (Test plan Q-19)
-- C1: defined by ticket #3195 test data (Test plan Q-19)
+- **T2**: another pond technician · account `AQX_T2_EMAIL` / `AQX_T2_PASSWORD`, role TECHNICIAN · not in every env file yet (BA, Q-19): cases that need it are BLOCKED until it exists.
+- **D4**: not defined yet: the ticket's own test data (BA, test plan Q-19). Read its meaning from the case steps; a case that cannot run without it is BLOCKED with the reason.
+- **P1**: pond of F1 assigned to U1.
+- **P2**: pond of F1 assigned to U1.
+- **C1**: not defined yet: the ticket's own test data (BA, test plan Q-19). Read its meaning from the case steps; a case that cannot run without it is BLOCKED with the reason.
 - No real personal data; synthetic names, phones and emails only.
 
 ## 4. Test steps (Cases)
@@ -53,6 +55,94 @@ One row per case. Run them in order; each row names the account (data code), the
 | 10 | TC-3195-ADD-10 | Happy | P1 | 1. Tap "Hủy"/close the modal after entering data. | The modal closes and no device–pond mapping is created. | `screenshots/10-add-10-tap-huy-close-the-modal.png` |
 | 11 | TC-3195-ADD-11 | Negative | P1 | 1. The add-device API fails/times out. | The modal keeps the input and shows error/retry; the list has no fake item. | `attachments/11-add-11-the-add-device-api-fails.json` |
 | 12 | TC-3195-ADD-12 | Edge | P0 | 1. The device is assigned by C1 while the modal is open. | The backend returns conflict/duplicate; the app does not overwrite and asks to refresh. | `screenshots/12-add-12-the-device-is-assigned-by.png` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-3195-ADD-01 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **T2** (`./tools/agent-login.sh app T2`; skip if already logged in as T2) and go to the screen of #3195 §4.8 Adding a device. | The screen opens with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | Check the end of the device list. | The "Thêm thiết bị" (add device) button shows per design if the user has permission. | V02 `screenshots/01-add-01-check-the-end-of-the.png` |
+
+#### 4.2 TC-3195-ADD-02 — Negative · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **T2** (`./tools/agent-login.sh app T2`; skip if already logged in as T2) and go to the screen of #3195 §4.8 Adding a device. | The screen opens with no error message. | V01 `screenshots/02a-V01-start.png` |
+| 2 | T2 without permission opens the section. | The button is hidden/disabled or the backend blocks the request. | V02 `screenshots/02-add-02-t2-without-permission-opens-the.png` |
+
+#### 4.3 TC-3195-ADD-03 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **T2** (`./tools/agent-login.sh app T2`; skip if already logged in as T2) and go to the screen of #3195 §4.8 Adding a device. | The screen opens with no error message. | V01 `screenshots/03a-V01-start.png` |
+| 2 | Tap "Thêm thiết bị". | The add-device modal opens per the technical design. | V02 `screenshots/03-add-03-tap-them-thiet-bi.png` |
+
+#### 4.4 TC-3195-ADD-04 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **T2** (`./tools/agent-login.sh app T2`; skip if already logged in as T2) and go to the screen of #3195 §4.8 Adding a device. | The screen opens with no error message. | V01 `screenshots/04a-V01-start.png` |
+| 2 | Check the modal fields. | Has the minimum fields needed to identify deviceId and its identity/type per the contract. | V02 `screenshots/04-add-04-check-the-modal-fields.png` |
+
+#### 4.5 TC-3195-ADD-05 — Negative · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **T2** (`./tools/agent-login.sh app T2`; skip if already logged in as T2) and go to the screen of #3195 §4.8 Adding a device. | The screen opens with no error message. | V01 `screenshots/05a-V01-start.png` |
+| 2 | Leave the device identifier/required fields empty and confirm. | Validation at the field; no mapping is created. | V02 `screenshots/05-add-05-leave-the-device-identifier-required.png` |
+
+#### 4.6 TC-3195-ADD-06 — Happy · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **T2** (`./tools/agent-login.sh app T2`; skip if already logged in as T2) and go to the screen of #3195 §4.8 Adding a device. | The screen opens with no error message. | V01 `screenshots/06a-V01-start.png` |
+| 2 | Enter a valid, existing, not-yet-assigned D4 and confirm. | D4 is assigned to P1, appears with the latest backend status, and the count refreshes. | V02 `screenshots/06-add-06-enter-a-valid-existing-not.png` |
+
+#### 4.7 TC-3195-ADD-07 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **T2** (`./tools/agent-login.sh app T2`; skip if already logged in as T2) and go to the screen of #3195 §4.8 Adding a device. | The screen opens with no error message. | V01 `screenshots/07a-V01-start.png` |
+| 2 | Enter a device that does not exist, is locked or is not eligible. | The backend rejects it, an error shows, and no fake item is added. | V02 `screenshots/07-add-07-enter-a-device-that-does.png` |
+
+#### 4.8 TC-3195-ADD-08 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **T2** (`./tools/agent-login.sh app T2`; skip if already logged in as T2) and go to the screen of #3195 §4.8 Adding a device. | The screen opens with no error message. | V01 `screenshots/08a-V01-start.png` |
+| 2 | Enter a device already assigned to P1. | No duplicate mapping is created; a suitable error is shown. | V02 `screenshots/08-add-08-enter-a-device-already-assigned.png` |
+
+#### 4.9 TC-3195-ADD-09 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **T2** (`./tools/agent-login.sh app T2`; skip if already logged in as T2) and go to the screen of #3195 §4.8 Adding a device. | The screen opens with no error message. | V01 `screenshots/09a-V01-start.png` |
+| 2 | Enter a device belonging to P2/outside scope. | Backend/client block it; out-of-scope devices are not assigned. | V02 `screenshots/09-add-09-enter-a-device-belonging-to.png` |
+
+#### 4.10 TC-3195-ADD-10 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **T2** (`./tools/agent-login.sh app T2`; skip if already logged in as T2) and go to the screen of #3195 §4.8 Adding a device. | The screen opens with no error message. | V01 `screenshots/10a-V01-start.png` |
+| 2 | Tap "Hủy"/close the modal after entering data. | The modal closes and no device–pond mapping is created. | V02 `screenshots/10-add-10-tap-huy-close-the-modal.png` |
+
+#### 4.11 TC-3195-ADD-11 — Negative · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **T2** (`./tools/agent-login.sh app T2`; skip if already logged in as T2) and go to the screen of #3195 §4.8 Adding a device. | The screen opens with no error message. | V01 `screenshots/11a-V01-start.png` |
+| 2 | The add-device API fails/times out. | The modal keeps the input and shows error/retry; the list has no fake item. | V02 `attachments/11-add-11-the-add-device-api-fails.json` |
+
+#### 4.12 TC-3195-ADD-12 — Edge · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **T2** (`./tools/agent-login.sh app T2`; skip if already logged in as T2) and go to the screen of #3195 §4.8 Adding a device. | The screen opens with no error message. | V01 `screenshots/12a-V01-start.png` |
+| 2 | The device is assigned by C1 while the modal is open. | The backend returns conflict/duplicate; the app does not overwrite and asks to refresh. | V02 `screenshots/12-add-12-the-device-is-assigned-by.png` |
 
 ## 5. Overall expected result
 
@@ -79,9 +169,9 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-3195-08/` with `screenshots/`, `video/`, `attachments/` right before starting. Every artifact of this task goes into this folder only.
 2. Record a **video of the whole run**: continuously from before the first case to the end, without cuts. iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-3195-08.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen.
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
 4. API steps: save request and response (status + body, token masked) as the `.json` named in section 4, in `attachments/`.
-5. Write `test-reports/TT-3195-08/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+5. Write `test-reports/TT-3195-08/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 6. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 7. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -98,12 +188,12 @@ test-reports/TT-3195-08/
     └── ...
 ```
 
-Every file the task must produce (11 screenshots, 1 attachments, 1 video):
+Every file the task must produce (23 screenshots, 1 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 12 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (12 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (23 files in total) |
 | `attachments/NN-<case>-<step>.json` | request + response of every API step, token masked |
 | `video/TT-3195-08.mp4` | the whole run, every case, ending on the result summary |
 

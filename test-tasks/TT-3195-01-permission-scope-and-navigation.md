@@ -4,7 +4,7 @@
 |---|---|
 | Test task | **TT-3195-01** · 8 cases |
 | Source | Ticket #3195 – Pond detail: info, crop, water quality, devices · §4.1 Permission, scope and navigation · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
-| Surface | iOS app – Maestro on iOS Simulator; API – Playwright `request` / curl |
+| Surface | iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`); API – curl / Playwright `request`, run by the agent |
 | Phase | Phase 1 |
 | Priority | P0 (cases: P0 8 · P1 0 · P2 0) |
 | URL | API (Dev): **https://dev-api.aquax.vn** · iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · on UAT: the value of `$AQX_API_BASE` |
@@ -22,18 +22,20 @@ Prove that **permission, scope and navigation** in ticket #3195 behaves as the t
 
 1. TT-SMOKE has passed on the same build (smoke gate).
 2. API: `$AQX_API_BASE` = https://dev-api.aquax.vn on Dev, with the bearer token of the account named in the case; tokens are masked in every saved file.
-3. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+3. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
 4. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 5. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 6. Dev / UAT only, never production; never the App Store demo accounts.
+7. Log in **before** the recording starts: `./tools/agent-login.sh app <code>`. The password goes from the env file straight to the app or browser and is never shown.
+8. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
-- P1: defined by ticket #3195 test data (Test plan Q-19)
-- T1: defined by ticket #3195 test data (Test plan Q-19)
-- T2: defined by ticket #3195 test data (Test plan Q-19)
-- U1: defined by ticket #3195 test data (Test plan Q-19)
-- P2: defined by ticket #3195 test data (Test plan Q-19)
+- **P1**: pond of F1 assigned to U1.
+- **T1**: pond technician · account `AQX_TECHNICIAN_EMAIL` / `AQX_TECHNICIAN_PASSWORD`, role TECHNICIAN (Kỹ thuật tại hồ).
+- **T2**: another pond technician · account `AQX_T2_EMAIL` / `AQX_T2_PASSWORD`, role TECHNICIAN · not in every env file yet (BA, Q-19): cases that need it are BLOCKED until it exists.
+- **U1**: active pond assistant who can view the screens and is assigned P1, P2 of F1 · account `AQX_MANAGER_EMAIL` / `AQX_MANAGER_PASSWORD`, role MANAGER (Hỗ trợ viên).
+- **P2**: pond of F1 assigned to U1.
 - No real personal data; synthetic names, phones and emails only.
 
 ## 4. Test steps (Cases)
@@ -50,6 +52,67 @@ One row per case. Run them in order; each row names the account (data code), the
 | 6 | TC-3195-ACCESS-06 | Negative/API | P0 | 1. T1/U1 call the rename/add/delete device API directly with an out-of-scope pond/device. | The backend enforces permission/scope; mapping and device name are unchanged. | `attachments/06-access-06-t1-u1-call-the-rename.json` |
 | 7 | TC-3195-ACCESS-07 | Negative | P0 | 1. The API returns P2's devices/sensors/alerts/incidents in P1's response. | The client removes wrong-context data; it is not counted, listed or linked. | `attachments/07-access-07-the-api-returns-p2-s.json` |
 | 8 | TC-3195-ACCESS-08 | Edge | P0 | 1. The session expires or the role is revoked while on the detail. | The app asks to log in again/refresh; actions do not continue with the old token. | `screenshots/08-access-08-the-session-expires-or-the.png` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-3195-ACCESS-01 — Happy · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **T1** (`./tools/agent-login.sh app T1`; skip if already logged in as T1) and go to the screen of #3195 §4.1 Permission, scope and navigation. | The screen opens with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | T1 opens P1's detail from the "Ao nuôi" (ponds) list. | Loads the correct P1 data and P1's devices within T1's scope. | V02 `screenshots/01-access-01-t1-opens-p1-s-detail.png` |
+
+#### 4.2 TC-3195-ACCESS-02 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.1 Permission, scope and navigation. | The screen opens with no error message. | V01 `screenshots/02a-V01-start.png` |
+| 2 | U1/T2 use navigation/deep link to open P1 without permission. | App/backend block it; no farm, crop, water, device, alert or incident info is rendered. | V02 `screenshots/02-access-02-u1-t2-use-navigation-deep.png` |
+
+#### 4.3 TC-3195-ACCESS-03 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **T1** (`./tools/agent-login.sh app T1`; skip if already logged in as T1) and go to the screen of #3195 §4.1 Permission, scope and navigation. | The screen opens with no error message. | V01 `screenshots/03a-V01-start.png` |
+| 2 | T1 edits the route/deviceId/pondId to P2. | Backend/client block it; P2 data is not fetched or rendered. | V02 `screenshots/03-access-03-t1-edits-the-route-deviceid.png` |
+
+#### 4.4 TC-3195-ACCESS-04 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.1 Permission, scope and navigation. | The screen opens with no error message. | V01 `screenshots/04a-V01-start.png` |
+| 2 | Use cache/preload/back stack to view P2 after the assignment was revoked. | Cache does not bypass permission; out-of-scope data does not appear. | V02 `screenshots/04-access-04-use-cache-preload-back-stack.png` |
+
+#### 4.5 TC-3195-ACCESS-05 — Edge · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.1 Permission, scope and navigation. | The screen opens with no error message. | V01 `screenshots/05a-V01-start.png` |
+| 2 | Revoke P1 while the detail or a device modal is open, then submit an action. | The request is rejected; the app shows that permission/context changed and does not fake an update. | V02 `screenshots/05-access-05-revoke-p1-while-the-detail.png` |
+
+#### 4.6 TC-3195-ACCESS-06 — Negative/API · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Get a bearer token for **T1** (login API, or the session saved by `./tools/agent-login.sh web T1`). Never print the token. | Token received; nothing secret shown on screen or in logs. | — |
+| 2 | T1/U1 call the rename/add/delete device API directly with an out-of-scope pond/device. | The backend enforces permission/scope; mapping and device name are unchanged. | V01 `attachments/06-access-06-t1-u1-call-the-rename.json` |
+| 3 | Send the matching read (GET) request again. | The response still matches the expected result above. | V02 `attachments/06a-V02-read-again.json` |
+
+#### 4.7 TC-3195-ACCESS-07 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Get a bearer token for **U1** (login API, or the session saved by `./tools/agent-login.sh web U1`). Never print the token. | Token received; nothing secret shown on screen or in logs. | — |
+| 2 | The API returns P2's devices/sensors/alerts/incidents in P1's response. | The client removes wrong-context data; it is not counted, listed or linked. | V01 `attachments/07-access-07-the-api-returns-p2-s.json` |
+
+#### 4.8 TC-3195-ACCESS-08 — Edge · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.1 Permission, scope and navigation. | The screen opens with no error message. | V01 `screenshots/08a-V01-start.png` |
+| 2 | The session expires or the role is revoked while on the detail. | The app asks to log in again/refresh; actions do not continue with the old token. | V02 `screenshots/08-access-08-the-session-expires-or-the.png` |
 
 ## 5. Overall expected result
 
@@ -72,9 +135,9 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-3195-01/` with `screenshots/`, `video/`, `attachments/` right before starting. Every artifact of this task goes into this folder only.
 2. Record a **video of the whole run**: continuously from before the first case to the end, without cuts. iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-3195-01.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen.
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
 4. API steps: save request and response (status + body, token masked) as the `.json` named in section 4, in `attachments/`.
-5. Write `test-reports/TT-3195-01/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+5. Write `test-reports/TT-3195-01/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 6. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 7. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -92,12 +155,12 @@ test-reports/TT-3195-01/
     └── ...
 ```
 
-Every file the task must produce (6 screenshots, 2 attachments, 1 video):
+Every file the task must produce (12 screenshots, 3 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 8 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (8 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (12 files in total) |
 | `attachments/NN-<case>-<step>.json` | request + response of every API step, token masked |
 | `video/TT-3195-01.mp4` | the whole run, every case, ending on the result summary |
 

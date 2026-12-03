@@ -4,7 +4,7 @@
 |---|---|
 | Test task | **TT-3195-02** · 8 cases |
 | Source | Ticket #3195 – Pond detail: info, crop, water quality, devices · §4.2 Navigation and pond identification · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
-| Surface | iOS app – Maestro on iOS Simulator |
+| Surface | iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`) |
 | Phase | Phase 2 (cases also in Phase 3) |
 | Priority | P0 (cases: P0 2 · P1 4 · P2 2) |
 | URL | iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) |
@@ -21,16 +21,18 @@ Prove that **navigation and pond identification** in ticket #3195 behaves as the
 ## 2. Preconditions
 
 1. TT-SMOKE has passed on the same build (smoke gate).
-2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+2. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
 3. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 4. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 5. Dev / UAT only, never production; never the App Store demo accounts.
+6. Log in **before** the recording starts: `./tools/agent-login.sh app <code>`. The password goes from the env file straight to the app or browser and is never shown.
+7. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
-- P1: defined by ticket #3195 test data (Test plan Q-19)
-- P3: defined by ticket #3195 test data (Test plan Q-19)
-- P4: defined by ticket #3195 test data (Test plan Q-19)
+- **P1**: pond of F1 assigned to U1.
+- **P3**: pond of F1 or another farm, not assigned to U1.
+- **P4**: not defined yet: the ticket's own test data (BA, test plan Q-19). Read its meaning from the case steps; a case that cannot run without it is BLOCKED with the reason.
 - No real personal data; synthetic names, phones and emails only.
 
 ## 4. Test steps (Cases)
@@ -47,6 +49,67 @@ One row per case. Run them in order; each row names the account (data code), the
 | 6 | TC-3195-NAV-06 | Edge | P2 | 1. Keep search/filter when returning from detail. | Search/filter state is kept if the current flow supports it and the data is still valid. | `screenshots/06-nav-06-keep-search-filter-when-returning.png` |
 | 7 | TC-3195-NAV-07 | Edge | P2 | 1. The detail changes after returning to the list. | The list refreshes status/device count/time if policy requires. | `screenshots/07-nav-07-the-detail-changes-after-returning.png` |
 | 8 | TC-3195-NAV-08 | Negative | P1 | 1. Navigation to calibration, alert detail or incident detail fails. | P1's detail screen stays and shows a local error; context is not lost. | `screenshots/08-nav-08-navigation-to-calibration-alert-detail.png` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-3195-NAV-01 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.2 Navigation and pond identification. | The screen opens with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | Tap pond card P1. | Opens P1's detail using the stable pond identifier. | V02 `screenshots/01-nav-01-tap-pond-card-p1.png` |
+
+#### 4.2 TC-3195-NAV-02 — Edge · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.2 Navigation and pond identification. | The screen opens with no error message. | V01 `screenshots/02a-V01-start.png` |
+| 2 | P3/P4 have the same name; tap each card. | Each opens the correct pond by identifier; the name is not used as a unique key. | V02 `screenshots/02-nav-02-p3-p4-have-the-same.png` |
+
+#### 4.3 TC-3195-NAV-03 — Negative · P0
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.2 Navigation and pond identification. | The screen opens with no error message. | V01 `screenshots/03a-V01-start.png` |
+| 2 | The pond is revoked just before navigation. | The app blocks loading and reports the pond is no longer in scope. | V02 `screenshots/03-nav-03-the-pond-is-revoked-just.png` |
+
+#### 4.4 TC-3195-NAV-04 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.2 Navigation and pond identification. | The screen opens with no error message. | V01 `screenshots/04a-V01-start.png` |
+| 2 | Tap the back button in the header. | Returns to the pond list. | V02 `screenshots/04-nav-04-tap-the-back-button-in.png` |
+
+#### 4.5 TC-3195-NAV-05 — Happy · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.2 Navigation and pond identification. | The screen opens with no error message. | V01 `screenshots/05a-V01-start.png` |
+| 2 | Use the mobile OS back gesture/button. | Behaviour follows the navigation stack, without opening the wrong pond. | V02 `screenshots/05-nav-05-use-the-mobile-os-back.png` |
+
+#### 4.6 TC-3195-NAV-06 — Edge · P2
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.2 Navigation and pond identification. | The screen opens with no error message. | V01 `screenshots/06a-V01-start.png` |
+| 2 | Keep search/filter when returning from detail. | Search/filter state is kept if the current flow supports it and the data is still valid. | V02 `screenshots/06-nav-06-keep-search-filter-when-returning.png` |
+| 3 | Reload the screen (app: pull down or reopen it; web: F5) and look again. | The state after reload still matches the expected result above. | V03 `screenshots/06b-V03-after-reload.png` |
+
+#### 4.7 TC-3195-NAV-07 — Edge · P2
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.2 Navigation and pond identification. | The screen opens with no error message. | V01 `screenshots/07a-V01-start.png` |
+| 2 | The detail changes after returning to the list. | The list refreshes status/device count/time if policy requires. | V02 `screenshots/07-nav-07-the-detail-changes-after-returning.png` |
+
+#### 4.8 TC-3195-NAV-08 — Negative · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in as **U1** (`./tools/agent-login.sh app U1`; skip if already logged in as U1) and go to the screen of #3195 §4.2 Navigation and pond identification. | The screen opens with no error message. | V01 `screenshots/08a-V01-start.png` |
+| 2 | Navigation to calibration, alert detail or incident detail fails. | P1's detail screen stays and shows a local error; context is not lost. | V02 `screenshots/08-nav-08-navigation-to-calibration-alert-detail.png` |
 
 ## 5. Overall expected result
 
@@ -69,8 +132,8 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-3195-02/` with `screenshots/`, `video/` right before starting. Every artifact of this task goes into this folder only.
 2. Record a **video of the whole run**: continuously from before the first case to the end, without cuts. iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-3195-02.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen.
-4. Write `test-reports/TT-3195-02/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
+4. Write `test-reports/TT-3195-02/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 5. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 6. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -85,12 +148,12 @@ test-reports/TT-3195-02/
     └── ...
 ```
 
-Every file the task must produce (8 screenshots, 0 attachments, 1 video):
+Every file the task must produce (17 screenshots, 0 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 8 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (8 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (17 files in total) |
 | `video/TT-3195-02.mp4` | the whole run, every case, ending on the result summary |
 
 ## 7. Pass / Fail criteria

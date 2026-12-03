@@ -5,7 +5,7 @@
 | Test task | **TT-NFR-OPS** · 2 cases |
 | Source | cross-ticket group (see Group) · test plan [`TestPlan_AquaX.md`](../TestPlan_AquaX.md) (AQX-TP-001 v2.1), RTM §17 |
 | Group | NFR (cross-ticket, added in test plan v2.0) |
-| Surface | Web – Playwright; iOS app – Maestro on iOS Simulator (+ real iPhone for push/offline/camera) |
+| Surface | Web – browser, run by the agent (helpers: `playwright/`); iOS app – iOS Simulator, run by the agent (helpers: `maestro/step.sh`) (+ real iPhone for push/offline/camera) |
 | Phase | Phase 5 |
 | Priority | P1 (cases: P0 0 · P1 2 · P2 0) |
 | URL | Web (Dev): **https://dev-admin-portal.aquax.vn/ponds**, **https://dev-admin-portal.aquax.vn/activity-logs** (pages taken from the case steps; check on the first run) · iOS app: no URL (bundle `vn.aquax.app` on the iOS Simulator) · on UAT: the value of `$AQX_WEB_URL` |
@@ -23,11 +23,13 @@ Prove the flow or rule in the title for every case below. Added in test plan v2.
 
 1. screens stable (Phase 2 done) has passed on the same build (smoke gate).
 2. Web: `$AQX_WEB_URL` = https://dev-admin-portal.aquax.vn on Dev (Admin portal / Dashboard), Chrome via Playwright, viewport 1366×768 and 1920×1080.
-3. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator; Maestro CLI.
+3. iOS app: bundle `vn.aquax.app` installed from `$AQX_IOS_APP` (.app built with `-sdk iphonesimulator`) on a booted iOS Simulator. Prepare it with `./maestro/step.sh prepare` (boot + install) and `./maestro/step.sh launch` (fresh start, data cleared).
 4. The web opens without error at **https://dev-admin-portal.aquax.vn/ponds**, **https://dev-admin-portal.aquax.vn/activity-logs**.
 5. Accounts: from `aquax-accounts.local.env` (never committed, never printed): one account per data code used below.
 6. Build: build number and environment (Dev / UAT) written at the top of `test-report.md`.
 7. Dev / UAT only, never production; never the App Store demo accounts.
+8. Log in **before** the recording starts: `./tools/agent-login.sh app <code>` / `./tools/agent-login.sh web <code>` (saved web session). The password goes from the env file straight to the app or browser and is never shown.
+9. No script per case: the agent does every step below by hand. A helper script that fails or cannot start is not a stop: do that step by hand at once and note it in `agent-results.json` → `deviations`.
 
 ## 3. Test data
 
@@ -42,6 +44,26 @@ One row per case. Run them in order; each row names the account (data code), the
 |---|---|---|---|---|---|---|
 | 1 | TC-NFR-08 | Reliability | P1 | 1. Turn on Airplane mode and enter 2 feeding records for P1.<br>2. Turn off Airplane mode, wait for sync, open the history in the app and on the web. | Full sync with no duplicates, or the app clearly says offline is not supported (report to BA). | `screenshots/01-nfr-08-turn-on-airplane-mode-and.png`<br>`screenshots/02-nfr-08-turn-off-airplane-mode-wait.png` |
 | 2 | TC-NFR-09 | Audit | P1 | 1. Perform in turn: grant a permission, send a device command, close a crop, change an alert threshold, close an incident.<br>2. Open the audit log and find the 5 matching records. | 5/5 actions have complete audit records. | `screenshots/03-nfr-09-perform-in-turn-grant-a.png`<br>`screenshots/04-nfr-09-open-the-audit-log-and.png` |
+
+### Steps per case
+
+Each case is split into numbered steps, like the example card ST-01. Every step with a V-code needs one file saved under exactly that name (screenshot of the whole screen, web with the URL bar; API: request + response `.json`, token masked). The last step of a case uses the file in the Evidence column above. Write the labels / selectors you used in `agent-results.json` notes.
+
+#### 4.1 TC-NFR-08 — Reliability · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of NFR – offline sync and audit log. | The screen opens with no error message. | V01 `screenshots/01a-V01-start.png` |
+| 2 | Turn on Airplane mode and enter 2 feeding records for P1. | Done with no error message; the screen shows the result of this action. | V02 `screenshots/01-nfr-08-turn-on-airplane-mode-and.png` |
+| 3 | Turn off Airplane mode, wait for sync, open the history in the app and on the web. | Full sync with no duplicates, or the app clearly says offline is not supported (report to BA). | V03 `screenshots/02-nfr-08-turn-off-airplane-mode-wait.png` |
+
+#### 4.2 TC-NFR-09 — Audit · P1
+
+| # | Step | Expected | Evidence |
+|---|---|---|---|
+| 1 | Log in with the account section 3 names for this case and go to the screen of NFR – offline sync and audit log. | The screen opens with no error message. | V01 `screenshots/03a-V01-start.png` |
+| 2 | Perform in turn: grant a permission, send a device command, close a crop, change an alert threshold, close an incident. | Done with no error message; the screen shows the result of this action. | V02 `screenshots/03-nfr-09-perform-in-turn-grant-a.png` |
+| 3 | Open the audit log and find the 5 matching records. | 5/5 actions have complete audit records. | V03 `screenshots/04-nfr-09-open-the-audit-log-and.png` |
 
 ## 5. Overall expected result
 
@@ -58,8 +80,8 @@ One row per case. Run them in order; each row names the account (data code), the
 
 1. Create `test-reports/TT-NFR-OPS/` with `screenshots/`, `video/` right before starting. Every artifact of this task goes into this folder only.
 2. Record **one video of the run** (recommended): continuously from before the first case to the end, without cuts with the URL bar showing **https://dev-admin-portal.aquax.vn/ponds**, **https://dev-admin-portal.aquax.vn/activity-logs**. web: Playwright `recordVideo` plus a headed-browser screen recording so the URL bar is visible; iOS: `xcrun simctl io booted recordVideo`. Save it as `video/TT-NFR-OPS.mp4` (Playwright: `video/<case>.webm`). Log in **before** recording starts.
-3. **Take the screenshot named in the Evidence column of section 4 for each case** (one file per name), showing the whole screen (web: URL bar visible).
-4. Write `test-reports/TT-NFR-OPS/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. Scripts write it with `tools/write-reports.py`; a hand run fills `agent-results.json` first (skill `test-report-run`).
+3. **Take one file for every step with a V-code in section 4 (*Steps per case*)**, saved under exactly that name, showing the whole screen (web: URL bar visible). The last step of each case uses the name in the Evidence column of the Cases table.
+4. Write `test-reports/TT-NFR-OPS/test-report.md` from the template in section 9: expected vs actual vs PASS / FAIL / BLOCKED per case, embedded screenshots, video link, bug table, environment. The agent fills `agent-results.json` while running (skill `test-report-run`), then `python3 -I tools/write-reports.py agent <Task-ID>` writes the report.
 5. If a case FAILS: still take the evidence, write it in the report and the bug table (`BUG-<TASK>-NN`); **never change application code or data to make a case pass.** A step that cannot run (missing data, open BA question, blocking bug) → **BLOCKED** with the reason; go on with the next case.
 6. Never put a password, token, OTP or login email in a screenshot, log or report; reports name data codes (O1, U1, T1).
 
@@ -74,12 +96,12 @@ test-reports/TT-NFR-OPS/
     └── ...
 ```
 
-Every file the task must produce (4 screenshots, 0 attachments, 1 video):
+Every file the task must produce (6 screenshots, 0 attachments, 1 video):
 
 | Path | Must show |
 |---|---|
 | `test-report.md` | verdict, build, environment, 2 case rows (expected vs actual vs PASS/FAIL/BLOCKED), embedded screenshots, video link, bug table |
-| `screenshots/NN-<case>-<step>.png` | one per step listed in **Cases** (4 files in total) |
+| `screenshots/NN-….png`, `screenshots/NNa-V01-….png` | one per V-code step in section 4 (6 files in total) |
 | `video/TT-NFR-OPS.mp4` | the whole run, every case, ending on the result summary |
 
 ## 7. Pass / Fail criteria
