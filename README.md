@@ -1,4 +1,4 @@
-# AquaX testing v2.1
+# AquaX testing
 
 One repository for the test plan, the test tasks and the reusable test steps (evidence stays local). It combines the former
 `AquaX-Testing-v2.1/` (plan, tasks, reports) and `AquaX-Testing-v2.1_runner-backup/` (scripts) on 2026-12-02.
