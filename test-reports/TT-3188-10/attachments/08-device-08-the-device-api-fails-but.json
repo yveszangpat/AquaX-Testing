@@ -1,0 +1,20 @@
+{
+ "request": {
+  "method": "GET",
+  "url": "/api/dashboard/owner/devices?timePreset=TODAY&status=ALL",
+  "headers": {
+   "Authorization": "Bearer ***"
+  }
+ },
+ "response": {
+  "status": 500,
+  "body": {
+   "message": "fake 500 by QA"
+  }
+ },
+ "note": "faked in the test browser (Playwright route); other dashboard requests real",
+ "observed": {
+  "deviceSection": "Tình trạng thiết bị Không tải được khu vực này fake 500 by QA Thử lại",
+  "metricCards": "Tổng trang trại 1 Tổng hồ 2 Hồ ổn định 1 Hồ cần chú ý 0 Hồ nguy cấp 1 Cảnh báo hoạt động 12 Thiết bị offline 5"
+ }
+}

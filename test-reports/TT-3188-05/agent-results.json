@@ -1,0 +1,245 @@
+{
+ "tester": "Claude Code (Opus 5.5), run for the QA intern",
+ "device": "Chromium (Playwright chrome-headless-shell 159), 1366×768, vi-VN, timezone Asia/Ho_Chi_Minh (UTC for TIME-09); hand-run Playwright script",
+ "environment": "macOS · Node 24.5 · @playwright/test (repo playwright/) · Dev https://dev-admin-portal.aquax.vn",
+ "started": "10:49",
+ "ended": "10:51",
+ "summary": "TIME-01, 07, 09 FAIL (backend builds 'Hôm nay' and custom ranges on UTC dates, 7 h off Vietnam time: BUG-318805-01, BUG-318805-02); TIME-08 BLOCKED (no boundary data); 6 PASS",
+ "deviations": [
+  {
+   "item": "Account",
+   "required": "log in as Admin",
+   "actual": "Admin is sent from /dashboard to /unauthorized (01b); the cases ran as O1, the only role that opens the owner Dashboard"
+  },
+  {
+   "item": "Ranges",
+   "required": "check the query range",
+   "actual": "read from the requests the page sent and the 'timeRange' the filters response echoes (captured in the browser, attachments/); no direct API call"
+  },
+  {
+   "item": "Timezone (TIME-09)",
+   "required": "change timezone",
+   "actual": "same O1 session opened in two browser contexts, timezone Asia/Ho_Chi_Minh and UTC (Playwright timezoneId); no per-user timezone setting found in the app"
+  },
+  {
+   "item": "Login email / URL",
+   "required": "no login email; address bar visible",
+   "actual": "account email blurred; URL badge bottom left"
+  },
+  {
+   "item": "Smoke gate",
+   "required": "TT-SMOKE passed",
+   "actual": "TT-SMOKE partial; tester switched to web only"
+  }
+ ],
+ "cases": [
+  {
+   "case": "TC-3188-TIME-01",
+   "status": "FAIL",
+   "bug": "BUG-318805-01",
+   "actual": "'Hôm nay' timeRange from 2026-12-17T00:00:00Z (07:00 VN) (screenshot 01-time-01-choose-hom-nay-today.png)",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "'Hôm nay' timeRange from 2026-12-17T00:00:00Z (07:00 VN)"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-TIME-02",
+   "status": "PASS",
+   "actual": "'24 giờ qua': request ?timePreset=LAST_24H; timeRange 2026-12-14T03:49:10Z → 2026-12-15T03:49:10Z = now − 24 h → now",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Sliding 24 h window"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-TIME-03",
+   "status": "PASS",
+   "actual": "'7 ngày qua': ?timePreset=LAST_7D; timeRange 2026-12-08T03:49:22Z → 2026-12-15T03:49:22Z = now − 7 days → now",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Sliding 7-day window"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-TIME-04",
+   "status": "PASS",
+   "actual": "'Tùy chọn' shows two date pickers 'Từ ngày' and 'Đến ngày'; no request sent yet",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "From / To fields appear"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-TIME-05",
+   "status": "PASS",
+   "actual": "Only 'Từ ngày' 10/12/2026 set: both pickers marked red, message 'Vui lòng chọn đủ Từ ngày và Đến ngày.'; no dashboard request sent",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Validation at the missing field, no query",
+     "note": "while invalid, the pond table shows '0 ao — Chưa có hồ nuôi trong phạm vi hoặc bộ lọc hiện tại' (misleading empty state)"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-TIME-06",
+   "status": "PASS",
+   "actual": "From 10/12/2026, To 05/12/2026: 'Từ ngày không được lớn hơn Đến ngày.'; no dashboard request sent",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Date-range error, no query"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-TIME-07",
+   "status": "FAIL",
+   "bug": "BUG-318805-02",
+   "actual": "CUSTOM from=2026-12-09T17:00Z to=2026-12-15T16:59:59.999Z → backend timeRange 2026-12-09T00:00Z – 2026-12-15T23:59:59.999Z",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "CUSTOM from=2026-12-09T17:00Z to=2026-12-15T16:59:59.999Z → backend timeRange 2026-12-09T00:00Z – 2026-12-15T23:59:59.999Z"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-TIME-08",
+   "status": "BLOCKED",
+   "actual": "BA 17/12 (Q11): both ends included, from <= t < end date + 1 day. Still no record at exactly 00:00 / 23:59:59 in Dev."
+  },
+  {
+   "case": "TC-3188-TIME-09",
+   "status": "FAIL",
+   "bug": "BUG-318805-01 (repeat)",
+   "actual": "Displayed times follow the browser timezone (VN: feeding '16:46 15/12/26', header '15:05 2/12/26'; UTC browser: '09:46', '08:05'), but the 'Hôm nay' query is the same (?timePreset=TODAY) and the backend cuts the day at 00:00 UTC — the filter and the shown times use different timezones",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "Timestamps change with the browser timezone; the day filter does not (attachments/09b)",
+     "note": "Vietnam has no DST; screenshot 09 = UTC browser, 09b = VN browser"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-TIME-10",
+   "status": "PASS",
+   "actual": "F1 + 'Ổn định' selected, time 'Hôm nay' → '7 ngày qua': requests carry farmId + status + timePreset together (…farmId=…&timePreset=LAST_7D&status=STABLE); cards stay Tổng hồ 1, Ổn định 1, others 0; activity only QA-Ao không vụ 01",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Time change applied together with farm and status (AND)",
+     "note": "with this data the 7-day values equal today's"
+    }
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "id": "BUG-318805-01",
+   "bugs_list_id": "",
+   "case": "TC-3188-TIME-01",
+   "severity": "Medium",
+   "summary": "Dashboard 'Hôm nay' starts at 00:00 UTC (07:00 Vietnam time) instead of local midnight",
+   "steps": "1. Log in to the admin web as O1 (browser in Vietnam time). 2. Open /dashboard (default 'Hôm nay'). 3. Look at the timeRange in the /api/dashboard/owner/filters response.",
+   "expected": "from = 00:00 today in Asia/Ho_Chi_Minh (2026-12-14T17:00:00Z on 15/12) (AC-03, FR-03-003)",
+   "actual": "from = 2026-12-15T00:00:00Z: records between 00:00 and 07:00 Vietnam time fall outside 'Hôm nay'",
+   "role": "OWNER",
+   "module": "Web – Dashboard (time filter)",
+   "evidence": "attachments/01c-time-01-today-range.json"
+  },
+  {
+   "id": "BUG-318805-02",
+   "bugs_list_id": "",
+   "case": "TC-3188-TIME-07",
+   "severity": "Medium",
+   "summary": "Custom date range is shifted by the backend: 10/12–15/12 is applied as 9/12 07:00 – 16/12 06:59 Vietnam time",
+   "steps": "1. Log in as O1. 2. Time filter 'Tùy chọn'. 3. Từ ngày 10/12/2026, Đến ngày 15/12/2026.",
+   "expected": "Range 10/12 00:00:00 – 15/12 23:59:59 Vietnam time (the page sends exactly that: from=2026-12-09T17:00:00Z, to=2026-12-15T16:59:59.999Z)",
+   "actual": "Backend timeRange from 2026-12-09T00:00:00Z to 2026-12-15T23:59:59.999Z — takes the UTC date of 'from' (9/12) and stretches 'to' to the end of the UTC day",
+   "role": "OWNER",
+   "module": "Web – Dashboard (time filter)",
+   "evidence": "attachments/01b-time-requests-and-ranges.json"
+  }
+ ],
+ "overall": [
+  {
+   "n": 1,
+   "result": "Not met: TIME-01, 07, 09 FAIL; TIME-08 BLOCKED"
+  },
+  {
+   "n": 2,
+   "result": "Met: only O1's data; no crash or untranslated text"
+  }
+ ],
+ "video_note": "O1 Dashboard (VN timezone): Hôm nay, 24 giờ qua, 7 ngày qua, Tùy chọn with missing date, reversed dates and 10/12–15/12, then farm + status + time; URL badge; account email blurred. Admin check (01b) and the timezone comparison (09, 09b) are outside the video",
+ "notes": [
+  "Root cause seen across tasks: with the browser in UTC the feeding entered at 09:46 (Vietnam time, TT-SMOKE) shows as 09:46, so the app stores local time as if it were UTC; in Vietnam time it shows 16:46 (BUG-SMOKE-01). The day filters are cut in UTC too",
+  "Steps name Admin, but Admin cannot open the owner Dashboard: ask BA",
+  "BA 17/12: Q12 decision Asia/Ho_Chi_Minh → BUG-318805-01/02 stay open for BE; Q11 decision both ends included (from <= t < end+1 day); TIME-08 still needs records at 00:00 / 23:59:59"
+ ]
+}

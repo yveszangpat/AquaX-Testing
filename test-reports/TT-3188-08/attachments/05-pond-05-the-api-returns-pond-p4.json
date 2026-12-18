@@ -1,0 +1,243 @@
+{
+ "run": "2026-12-17T05:20:44.370Z",
+ "as": "O1 (OWNER)",
+ "note": "GET only, Authorization header omitted; emails/phones masked",
+ "F3": {
+  "id": "b123a62a-6db0-48c1-86a6-5a3f8b9ec968",
+  "name": "Trại thử Operator (xoá sau khi test)"
+ },
+ "F3_closed": {
+  "id": "3952e3d2-f5ed-4750-8ed3-3a87f4a63f08",
+  "name": "QA-Farm ngoài phạm vi"
+ },
+ "P4": {
+  "id": "bea37e45-c264-4cbb-bacb-f87254e10d9b",
+  "name": "Ao thử 1"
+ },
+ "calls": [
+  {
+   "method": "GET",
+   "url": "/api/dashboard/owner/ponds?timePreset=TODAY&status=ALL&farmId=b123a62a-6db0-48c1-86a6-5a3f8b9ec968",
+   "status": 403,
+   "body": {
+    "message": "Không có quyền truy cập trang trại này.",
+    "error": "Forbidden",
+    "statusCode": 403
+   },
+   "oos_hits": []
+  },
+  {
+   "method": "GET",
+   "url": "/api/dashboard/owner/ponds?timePreset=TODAY&status=ALL&pondId=bea37e45-c264-4cbb-bacb-f87254e10d9b",
+   "status": 400,
+   "body": {
+    "message": [
+     "property pondId should not exist"
+    ],
+    "error": "Bad Request",
+    "statusCode": 400
+   },
+   "oos_hits": []
+  },
+  {
+   "method": "GET",
+   "url": "/api/dashboard/owner/ponds?timePreset=TODAY&status=ALL",
+   "status": 200,
+   "body": {
+    "data": [
+     {
+      "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+      "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+      "farmName": "Thanh Chiêm Aqua Farm",
+      "name": "Ao Thanh Chiêm 01",
+      "status": "CRITICAL",
+      "statusLabel": "Nguy cấp",
+      "issueReason": "Lệnh thiết bị quá hạn phản hồi",
+      "metrics": [
+       {
+        "parameter": "PH",
+        "label": "pH",
+        "value": 7.9,
+        "unit": "pH",
+        "measuredAt": "2026-10-29T04:36:17.112Z",
+        "status": "NORMAL",
+        "thresholdMin": 7.5,
+        "thresholdMax": 8.5
+       },
+       {
+        "parameter": "DO",
+        "label": "DO",
+        "value": 4.2,
+        "unit": "mg/L",
+        "measuredAt": "2026-10-29T04:37:17.112Z",
+        "status": "NORMAL",
+        "thresholdMin": 4,
+        "thresholdMax": 7
+       },
+       {
+        "parameter": "SALINITY",
+        "label": "Độ mặn",
+        "value": 12.4,
+        "unit": "ppt",
+        "measuredAt": "2026-10-29T04:37:17.112Z",
+        "status": "NORMAL",
+        "thresholdMin": 8,
+        "thresholdMax": 25
+       },
+       {
+        "parameter": "ORP",
+        "label": "ORP",
+        "value": 236,
+        "unit": "mV",
+        "measuredAt": "2026-10-29T04:37:17.112Z",
+        "status": "NORMAL",
+        "thresholdMin": 200,
+        "thresholdMax": 300
+       },
+       {
+        "parameter": "ALKALINITY",
+        "label": "Kiềm",
+        "value": 118,
+        "unit": "mg/L",
+        "measuredAt": "2026-10-29T04:37:17.112Z",
+        "status": "NORMAL",
+        "thresholdMin": 80,
+        "thresholdMax": 160
+       },
+       {
+        "parameter": "TEMPERATURE",
+        "label": "Nhiệt độ",
+        "value": 29.1,
+        "unit": "°C",
+        "measuredAt": "2026-10-29T04:37:17.112Z",
+        "status": "NORMAL",
+        "thresholdMin": 24,
+        "thresholdMax": 32
+       }
+      ],
+      "alertCount": 13,
+      "deviceOnline": 1,
+      "deviceWarning": 0,
+      "deviceOffline": 4,
+      "assignedTo": {
+       "id": "9c76e3c9-37d8-4d87-b7b8-157a93d61489",
+       "fullName": "Trần Minh Kỹ",
+       "email": "<email>",
+       "phone": "<phone>"
+      },
+      "feeding": {
+       "amount": 42,
+       "unit": "kg",
+       "feedType": "Thức ăn viên 2mm",
+       "feedingAt": "2026-10-29T07:00:00.000Z",
+       "response": "STRONG"
+      },
+      "updatedAt": "2026-12-17T05:10:00.036Z"
+     },
+     {
+      "id": "b9aaf4da-477d-4667-a327-f2f2c07824f3",
+      "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+      "farmName": "Thanh Chiêm Aqua Farm",
+      "name": "QA-Ao không vụ 01",
+      "status": "STABLE",
+      "statusLabel": "Ổn định",
+      "issueReason": null,
+      "metrics": [],
+      "alertCount": 0,
+      "deviceOnline": 0,
+      "deviceWarning": 0,
+      "deviceOffline": 0,
+      "assignedTo": null,
+      "feeding": {
+       "amount": 3,
+       "unit": "kg",
+       "feedType": "Thức ăn viên 3mm",
+       "feedingAt": "2026-12-15T09:46:00.000Z",
+       "response": "WEAK"
+      },
+      "updatedAt": "2026-12-02T08:05:22.415Z"
+     }
+    ],
+    "message": "Lấy danh sách hồ thành công."
+   },
+   "oos_hits": []
+  },
+  {
+   "method": "GET",
+   "url": "/api/dashboard/owner/ponds-to-handle?timePreset=TODAY&status=ALL&farmId=b123a62a-6db0-48c1-86a6-5a3f8b9ec968",
+   "status": 403,
+   "body": {
+    "message": "Không có quyền truy cập trang trại này.",
+    "error": "Forbidden",
+    "statusCode": 403
+   },
+   "oos_hits": []
+  },
+  {
+   "method": "GET",
+   "url": "/api/dashboard/owner/ponds-to-handle?timePreset=TODAY&status=ALL&pondId=bea37e45-c264-4cbb-bacb-f87254e10d9b",
+   "status": 400,
+   "body": {
+    "message": [
+     "property pondId should not exist"
+    ],
+    "error": "Bad Request",
+    "statusCode": 400
+   },
+   "oos_hits": []
+  },
+  {
+   "method": "GET",
+   "url": "/api/dashboard/owner/ponds-to-handle?timePreset=TODAY&status=ALL",
+   "status": 200,
+   "body": {
+    "data": [
+     {
+      "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+      "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+      "farmName": "Thanh Chiêm Aqua Farm",
+      "name": "Ao Thanh Chiêm 01",
+      "status": "CRITICAL",
+      "statusLabel": "Nguy cấp",
+      "issueReason": "Lệnh thiết bị quá hạn phản hồi",
+      "currentMetric": null,
+      "firstProblemAt": "2026-10-29T04:35:17.112Z",
+      "updatedAt": "2026-12-17T05:10:00.036Z",
+      "deviceStatus": {
+       "online": 1,
+       "warning": 0,
+       "offline": 4
+      },
+      "assignedTo": {
+       "id": "9c76e3c9-37d8-4d87-b7b8-157a93d61489",
+       "fullName": "Trần Minh Kỹ",
+       "email": "<email>",
+       "phone": "<phone>"
+      },
+      "feeding": {
+       "amount": 42,
+       "unit": "kg",
+       "feedType": "Thức ăn viên 2mm",
+       "feedingAt": "2026-10-29T07:00:00.000Z",
+       "response": "STRONG"
+      },
+      "suggestion": "Ưu tiên kiểm tra hồ và xử lý cảnh báo nguy cấp."
+     }
+    ],
+    "message": "Lấy hồ cần xử lý thành công."
+   },
+   "oos_hits": []
+  },
+  {
+   "method": "GET",
+   "url": "/api/dashboard/owner/ponds/bea37e45-c264-4cbb-bacb-f87254e10d9b",
+   "status": 403,
+   "body": {
+    "message": "Không có quyền truy cập hồ này.",
+    "error": "Forbidden",
+    "statusCode": 403
+   },
+   "oos_hits": []
+  }
+ ]
+}

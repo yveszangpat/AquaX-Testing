@@ -1,0 +1,110 @@
+{
+ "agent": [
+  {
+   "case": "TC-INT-05",
+   "tool": "agent",
+   "status": "FAIL",
+   "detail": "Record made in the app reaches P1's web history with the same values but the time is 7 h later (00:00 → 07:00); read status: app part done, web part not possible Web P1 Lịch sử on 17/12: the 00:00 record of 17/12 shows '2026-12-17 07:00'; activity log shows a 09:00 record at 16:00 (screenshot 02-int-05-open-p1-s-history-on.png)",
+   "title": "",
+   "bug": "BUG-INT05-01",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "U1 logged in; Home 'Tất cả trang trại', AO NUÔI 2, SỰ CỐ 5, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "T1: Nhật ký → + → 'Thêm bản ghi' → 'Thanh Chiêm Aqua Farm · Ao Thanh Chiêm 01' → 'Nhật ký môi trường'; saved 16/12/2026 00:00 pH Sáng 7.8, pH Chiều 8.0, Kiềm 120 → 'Nhật ký nuôi' shows '1 bản ghi' 00:00 Trần Minh Kỹ 7.8 / 8 / 120, no error",
+     "note": "done as T1, see deviations"
+    },
+    {
+     "n": 3,
+     "status": "FAIL",
+     "actual": "Admin web /ponds/1733b523… → 'Lịch sử': 'Ghi nhận chỉ số nước — pH sáng: 7.80 • pH chiều: 8 • Độ kiềm: 120, Bởi: Trần Minh Kỹ' at '2026-12-16 07:00' while the app saved and shows 00:00 (7 h later on the web)",
+     "note": ""
+    },
+    {
+     "n": 4,
+     "status": "BLOCKED",
+     "actual": "App part done: T1 'Thông báo' '1 chưa đọc' (03a) → opened 'Ticket mới: QA-INT03…' → back: '0 chưa đọc', item 'Đã đọc' (03). Web part not possible: T1 has no web access (/unauthorized, TT-3214-04) and the web 'Thông báo' page is per user; U1 has no notification list in the app",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  }
+ ],
+ "agent_meta": {
+  "tester": "Claude Code (Opus 5.5), run for the QA intern",
+  "device": "iPhone 17 Pro Simulator (iOS 26.5), Maestro 2.12.1 via maestro/step.sh · web: Chromium (Playwright headless), 1366×768, vi-VN, hand-run script",
+  "environment": "macOS · Xcode Simulator iOS 26.5 · Maestro 2.12.1 · Node 24.5 · @playwright/test · Dev https://dev-admin-portal.aquax.vn · build 1.0.0 (202609241355)",
+  "started": "16:34",
+  "ended": "09:22 (17/12)",
+  "summary": "FAIL: record time differs app 00:00 vs web 07:00 (BUG-INT05-01); step 4 web part blocked",
+  "deviations": [
+   {
+    "item": "Account for step 2",
+    "required": "U1 records the environment entry in the app",
+    "actual": "done as T1: U1 (Hỗ trợ viên) has no 'Nhật ký' tab and P1's page has only 'Báo sự cố'; US-LOG-001 names Kỹ thuật tại hồ as the actor (task data U1 vs story actor: ask BA)"
+   },
+   {
+    "item": "Login",
+    "required": "log in before the recording",
+    "actual": "tools/agent-login.sh app T1 / U1 with the video stopped; video in two parts (TT-INT-05.mp4, TT-INT-05-part2.mp4)"
+   },
+   {
+    "item": "URL in web shot",
+    "required": "address bar visible",
+    "actual": "headless browser: URL badge added by JS at the bottom left"
+   },
+   {
+    "item": "Record time",
+    "required": "—",
+    "actual": "time picker set 00:00 (first value of the list); pH sáng 7.8, pH chiều 8.0, Độ kiềm 120"
+   },
+   {
+    "item": "Step 4 shots",
+    "required": "in the task video",
+    "actual": "taken during the TT-INT-03 run on 17/12 (same notification 'Ticket mới: QA-INT03…')"
+   },
+   {
+    "item": "Login email in web shot",
+    "required": "no login email in screenshots",
+    "actual": "Admin email in the sidebar of 02-int-05-open-p1-s-history-on.png covered with a grey box after capture"
+   }
+  ],
+  "overall": [
+   {
+    "n": 1,
+    "result": "Not met: the P0 integration case is BLOCKED"
+   },
+   {
+    "n": 2,
+    "result": "not assessed (flow not run)"
+   }
+  ],
+  "video_note": "TT-INT-05.mp4: T1 adds the environment record (16:40–16:49); TT-INT-05-part2.mp4: U1 looks for the notification list (16:52–16:54); web steps and the read-state shots (17/12) not in the video; web (Playwright, emails blurred): TT-INT-05-web-1.webm",
+  "bugs": [
+   {
+    "id": "BUG-INT05-01",
+    "bugs_list_id": "",
+    "case": "TC-INT-05",
+    "severity": "High",
+    "summary": "Environment record time differs by +7 h between app and web (00:00 in the app → 07:00 on the web)",
+    "steps": "1. App, T1: Nhật ký → + → P1 'Ao Thanh Chiêm 01' → Nhật ký môi trường; Giờ 00:00, pH 7.8 / 8.0, Kiềm 120 → Lưu nhật ký. 2. Admin web: Ao nuôi → Ao Thanh Chiêm 01 → Lịch sử.",
+    "expected": "Same date and time on the web as entered in the app (16/12/2026 00:00, Asia/Ho_Chi_Minh)",
+    "actual": "App list shows 00:00; web history shows '2026-12-16 07:00' for the same record (the earlier O1 record also shows 07:00)",
+    "role": "TECHNICIAN (app) / ADMIN (web)",
+    "module": "Nhật ký môi trường – app ↔ web",
+    "evidence": "screenshots/01-int-05-record-an-environment-entry-in.png, screenshots/02-int-05-open-p1-s-history-on.png"
+   }
+  ],
+  "data_left": "Environment record on P1 'Ao Thanh Chiêm 01' 16/12/2026 00:00 (pH 7.8 / 8.0, Kiềm 120) by T1; not deleted",
+  "notes": [
+   "U1 (Hỗ trợ viên) has no notification bell on any tab (Trang chủ, Trang trại, Sự cố, Cá nhân); T1 has it on the Nhật ký header — see TT-3187-01"
+  ]
+ }
+}

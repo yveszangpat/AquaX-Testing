@@ -1,0 +1,98 @@
+{
+ "tester": "Claude Code (Opus 5.5), run for the QA intern",
+ "device": "Chromium (Playwright chrome-headless-shell), 1366×768, vi-VN, Asia/Ho_Chi_Minh; hand-run Playwright script",
+ "environment": "macOS · Node 24.5 · @playwright/test (repo playwright/) · Dev https://dev-admin-portal.aquax.vn",
+ "started": "14:12",
+ "ended": "14:13",
+ "summary": "Both cases BLOCKED: offline sync needs the app in Airplane mode; the audit check needs 5 actions that change shared Dev data (permission, device command, crop close, threshold, incident close)",
+ "deviations": [
+  {
+   "item": "Scope",
+   "required": "web, iOS and Android",
+   "actual": "tester asked for the web part only; app (iOS/Android) steps were not run"
+  },
+  {
+   "item": "Login email / phone on screen",
+   "required": "no login email in screenshots / video",
+   "actual": "emails and phone numbers blurred by an injected style (test browser only)"
+  },
+  {
+   "item": "URL in video",
+   "required": "address bar visible",
+   "actual": "headless recorder: URL badge added by JS at the bottom left"
+  },
+  {
+   "item": "API reads",
+   "required": "call the API directly (Q-18)",
+   "actual": "no direct API call (Q-18 open); responses are the page's own requests captured in the test browser, token never stored"
+  },
+  {
+   "item": "Smoke gate",
+   "required": "TT-SMOKE passed on the same build",
+   "actual": "TT-SMOKE partial (SM-01..04 PASS); tester switched to web only"
+  },
+  {
+   "item": "NFR-09 (17/12)",
+   "required": "five actions in one run",
+   "actual": "tester approved data changes; grant and crop close were done in TT-3214-04 / TT-FARMLOG the same morning (QA user, QA pond); device command sent to P1's Đèn (offline, state stays OFF); DO threshold changed and put back; incident close tried on the QA ticket TCK-f7a91899"
+  }
+ ],
+ "cases": [
+  {
+   "case": "TC-NFR-08",
+   "status": "BLOCKED",
+   "actual": "Airplane mode and offline feeding records are app steps (real iPhone); not in this web run"
+  },
+  {
+   "case": "TC-NFR-09",
+   "status": "FAIL",
+   "bug": "BUG-NFROPS-01",
+   "actual": "grant 13:02:27, revoke 13:02:43, DO threshold 13:02:59 / 13:03:09: none in Nhật ký hoạt động (screenshot 04-nfr-09-open-the-audit-log-and.png)",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin P1 'Ao Thanh Chiêm 01' page, no error"
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "grant 13:02:27, revoke 13:02:43, DO threshold 13:02:59 / 13:03:09: none in Nhật ký hoạt động"
+    },
+    {
+     "n": 3,
+     "status": "FAIL",
+     "actual": "grant 13:02:27, revoke 13:02:43, DO threshold 13:02:59 / 13:03:09: none in Nhật ký hoạt động"
+    }
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "id": "BUG-NFROPS-01",
+   "bugs_list_id": "",
+   "case": "TC-NFR-09",
+   "severity": "High",
+   "summary": "Activity / audit log misses permission grant, crop close and alert-threshold change",
+   "steps": "1. Admin: give a farm to a user and remove it (Quản lý người dùng → Gán nông trại / Gỡ). 2. Owner app: Đóng vụ on a pond. 3. Admin pond → Chỉ số nước → Cài ngưỡng DO → change Max → Lưu ngưỡng. 4. Admin → Nhật ký hoạt động, today.",
+   "expected": "One record per action with actor, time and object (NFR-13, FR-01-008)",
+   "actual": "Only device commands appear ('Bật đèn' 11:37); no record for the grant (~10:45), crop close (11:32) or threshold change (11:39)",
+   "role": "ADMIN / OWNER",
+   "module": "Web – Nhật ký hoạt động",
+   "evidence": "screenshots/04-nfr-09-open-the-audit-log-and.png"
+  }
+ ],
+ "overall": [
+  {
+   "n": 1,
+   "result": "Not met: 2 BLOCKED"
+  },
+  {
+   "n": 2,
+   "result": "not assessed"
+  }
+ ],
+ "video_note": "Admin web 14:12–14:13: activity log (read-only); URL badge bottom left; email blurred; web (Playwright, emails blurred): TT-NFR-OPS-web-1.webm, TT-NFR-OPS-web-2.webm, TT-NFR-OPS-web-3.webm, TT-NFR-OPS-web-4.webm, TT-NFR-OPS-web-5.webm, TT-NFR-OPS-web-6.webm, TT-NFR-OPS-web-7.webm, TT-NFR-OPS-web-8.webm, TT-NFR-OPS-web-9.webm, TT-NFR-OPS-web-10.webm",
+ "data_left": " 17/12: TURN_ON command for P1 Đèn pending (device offline); DO threshold back to 4–7; TCK-f7a91899 still open (cannot be closed).",
+ "notes": []
+}

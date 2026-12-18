@@ -1,0 +1,128 @@
+{
+ "note": "clicking the F1 card in Sức khỏe trang trại (captured in the browser, no direct API call)",
+ "urlAfter": "https://dev-admin-portal.aquax.vn/dashboard",
+ "shows404": true,
+ "apiResponses": [
+  {
+   "url": "/api/dashboard/owner/farms/6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+   "status": 200,
+   "body": {
+    "data": {
+     "id": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+     "code": "FARM_THANH_CHIEM",
+     "name": "Thanh Chiêm Aqua Farm",
+     "address": "Làng Thanh Chiêm",
+     "ward": "Thanh Chiêm",
+     "province": null,
+     "region": "Đà Nẵng",
+     "status": "ACTIVE",
+     "owner": {
+      "id": "69f4901e-6897-4cdf-9585-787e93248fd7",
+      "fullName": "Nguyễn Văn Hải",
+      "email": "<OWNER email>",
+      "phone": "<TECHNICIAN phone>"
+     },
+     "summary": {
+      "totalPonds": 2,
+      "stablePonds": 1,
+      "attentionPonds": 0,
+      "criticalPonds": 1
+     },
+     "ponds": [
+      {
+       "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+       "name": "Ao Thanh Chiêm 01",
+       "status": "CRITICAL",
+       "statusLabel": "Nguy cấp",
+       "issueReason": "Thiết bị mất kết nối",
+       "metrics": [
+        {
+         "parameter": "PH",
+         "label": "pH",
+         "value": 7.9,
+         "unit": "pH",
+         "measuredAt": "2026-10-29T04:36:17.112Z",
+         "status": "NORMAL",
+         "thresholdMin": 7.5,
+         "thresholdMax": 8.5
+        },
+        {
+         "parameter": "DO",
+         "label": "DO",
+         "value": 4.2,
+         "unit": "mg/L",
+         "measuredAt": "2026-10-29T04:37:17.112Z",
+         "status": "NORMAL",
+         "thresholdMin": 4,
+         "thresholdMax": null
+        },
+        {
+         "parameter": "SALINITY",
+         "label": "Độ mặn",
+         "value": 12.4,
+         "unit": "ppt",
+         "measuredAt": "2026-10-29T04:37:17.112Z",
+         "status": "NORMAL",
+         "thresholdMin": 8,
+         "thresholdMax": 25
+        },
+        {
+         "parameter": "ORP",
+         "label": "ORP",
+         "value": 236,
+         "unit": "mV",
+         "measuredAt": "2026-10-29T04:37:17.112Z",
+         "status": "NORMAL",
+         "thresholdMin": 200,
+         "thresholdMax": 300
+        },
+        {
+         "parameter": "ALKALINITY",
+         "label": "Kiềm",
+         "value": 118,
+         "unit": "mg/L",
+         "measuredAt": "2026-10-29T04:37:17.112Z",
+         "status": "NORMAL",
+         "thresholdMin": 80,
+         "thresholdMax": 160
+        },
+        {
+         "parameter": "TEMPERATURE",
+         "label": "Nhiệt độ",
+         "value": 29.1,
+         "unit": "°C",
+         "measuredAt": "2026-10-29T04:37:17.112Z",
+         "status": "NORMAL",
+         "thresholdMin": 24,
+         "thresholdMax": 32
+        }
+       ],
+       "alertCount": 12,
+       "deviceOnline": 0,
+       "deviceWarning": 0,
+       "deviceOffline": 5
+      },
+      {
+       "id": "b9aaf4da-477d-4667-a327-f2f2c07824f3",
+       "name": "QA-Ao không vụ 01",
+       "status": "STABLE",
+       "statusLabel": "Ổn định",
+       "issueReason": null,
+       "metrics": [],
+       "alertCount": 0,
+       "deviceOnline": 0,
+       "deviceWarning": 0,
+       "deviceOffline": 0
+      }
+     ],
+     "lastUpdatedAt": "2026-12-02T08:05:22.415Z"
+    },
+    "message": "Lấy chi tiết trang trại thành công."
+   }
+  }
+ ],
+ "consoleErrors": [
+  "TypeError: Cannot read properties of undefined (reading 'color')\n    at fK (https://dev-admin-portal.aquax.vn/assets/index-ClX0KEiS.js:395:317907)\n    at po (https://dev-admin-portal.aquax.vn/assets/index-ClX0KEiS.js:29:47553)\n    at oc (https://dev-admin-portal.aquax.vn/assets/index-ClX0KEiS.js:29:",
+  "React Router caught the following error during render TypeError: Cannot read properties of undefined (reading 'color')\n    at fK (https://dev-admin-portal.aquax.vn/assets/index-ClX0KEiS.js:395:317907)\n    at po (https://dev-admin-portal.aquax.vn/assets/index-ClX0KEiS.js:29:47553)\n    at oc (https://"
+ ]
+}

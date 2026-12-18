@@ -1,0 +1,23 @@
+{
+ "request": {
+  "method": "GET",
+  "url": "/api/dashboard/owner/filters",
+  "headers": {
+   "Authorization": "Bearer ***"
+  }
+ },
+ "response": {
+  "status": 500,
+  "body": {
+   "message": "fake 500 by QA"
+  }
+ },
+ "note": "faked in the test browser (Playwright route)",
+ "observed": {
+  "farmOptions": [
+   "Tất cả trang trại"
+  ],
+  "retryButtons": 1,
+  "shows404": false
+ }
+}

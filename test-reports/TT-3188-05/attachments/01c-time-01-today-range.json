@@ -1,0 +1,17 @@
+{
+ "note": "filters response the Dashboard page received on first load with the default 'Hôm nay' (browser timezone Asia/Ho_Chi_Minh, UTC+7)",
+ "machineNowUTC": "2026-12-15T03:50:37.209Z",
+ "vnLocalNow": "2026-12-15 10:50:37",
+ "expectedFromForVnMidnight": "2026-12-14T17:00:00.000Z",
+ "responses": [
+  {
+   "request": "/api/dashboard/owner/filters?timePreset=TODAY&status=ALL",
+   "status": 200,
+   "timeRange": {
+    "preset": "TODAY",
+    "from": "2026-12-15T00:00:00.000Z",
+    "to": "2026-12-15T03:50:31.928Z"
+   }
+  }
+ ]
+}

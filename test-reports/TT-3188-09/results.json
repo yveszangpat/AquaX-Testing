@@ -1,0 +1,276 @@
+{
+ "agent": [
+  {
+   "case": "TC-3188-ALERT-01",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "01/10–15/12: counts 11 · 1 · 0 (critical · warning · info) = alerts response summary; list of O1's alerts (Ao Thanh Chiêm 01)",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Counts by severity and list shown",
+     "note": "the list shows 7 of 12 alerts with no 'see more'; the WARNING alert (DO giảm gần ngưỡng) is never listed — ask BA whethe"
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-ALERT-02",
+   "tool": "agent",
+   "status": "FAIL",
+   "detail": "list badge 'CRITICAL'; drawer 'Mức độ CRITICAL', 'Trạng thái NEW', history 'NEW → NEW … Alert escalated automatically…' (screenshot 02-alert-02-check-an-alert-item.png)",
+   "title": "",
+   "bug": "BUG-318809-01",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "list badge 'CRITICAL'; drawer 'Mức độ CRITICAL', 'Trạng thái NEW', history 'NEW → NEW … Alert escalated automatically…'",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-ALERT-03",
+   "tool": "agent",
+   "status": "BLOCKED",
+   "detail": "Partly checked 17/12 (Q-18 approved): alerts?farmId=<F3> → 403 and O1's alerts response has no F3 / P4 item, but P4 has no alert: A1 needs sensor data over the threshold from Dev (Sơn, BA Q5) (TT-3188-01 attachment 05).",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-ALERT-04",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "Click first alert → GET …/alerts/6f546778… and drawer 'Chi tiết' for ALT-MVT33U0B (Thiết bị mất kết nối, Ao Thanh Chiêm 01, Thanh Chiêm Aqua Farm, 12:10 29/10/26) = the item clicked",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Drawer of the right alert",
+     "note": "drawer also shows 'Mức độ CRITICAL', 'Trạng thái NEW', history 'NEW → NEW … Alert escalated automatically after exceedin"
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-ALERT-05",
+   "tool": "agent",
+   "status": "FAIL",
+   "detail": "description, value, threshold, parameter, pond name = null (faked): no crash; items show '-' for the pond but the content line becomes the raw code 'DEVICE_OFFLINE: -' / 'SENSOR_OFFLINE: -'. Real device alerts already have value/threshold null; drawer shows 'Giá trị -' and 'Ngưỡng - - -'",
+   "title": "",
+   "bug": "BUG-318809-01",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "No crash, but the fallback is a raw enum, not a clear text",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-ALERT-06",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "'Hôm nay': '0 0 0 — Không có cảnh báo trong khoảng thời gian đã chọn'; with alerts API 500: 'Không tải được khu vực này' + 'Thử lại' — the two states differ",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Empty state distinct from error",
+     "note": "error state shows the backend message raw (06b)"
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-ALERT-07",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "Alerts response changed so the first critical alert is resolved; after 'Làm mới' the counts go 11 → 10 and that alert leaves the list",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Refresh follows the backend",
+     "note": "change faked in the test browser; no realtime push checked (no alert in Dev was changed)"
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-ALERT-08",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "The alert drawer has no acknowledge / close / escalate actions; only the 'Đóng' button (O1). Nothing to widen; detail opens",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Only the detail view, no handling actions",
+     "note": "run as O1, not U1; screenshot 08b = bottom of the drawer"
+    }
+   ],
+   "result_note": ""
+  }
+ ],
+ "agent_meta": {
+  "tester": "Claude Code (Opus 5.5), run for the QA intern",
+  "device": "Chromium (Playwright chrome-headless-shell 159), 1366×768, vi-VN, Asia/Ho_Chi_Minh; hand-run Playwright script",
+  "environment": "macOS · Node 24.5 · @playwright/test (repo playwright/) · Dev https://dev-admin-portal.aquax.vn",
+  "started": "11:20",
+  "ended": "11:30",
+  "summary": "ALERT-02 and 05 FAIL: raw English codes on the alerts (CRITICAL, NEW, DEVICE_OFFLINE, ISO times, English history) and no status on list items (BUG-318809-01, BUG-318809-02); P0 ALERT-03 BLOCKED (no P4/F3); 01, 04, 06, 07, 08 PASS",
+  "deviations": [
+   {
+    "item": "Account",
+    "required": "log in as U1",
+    "actual": "U1 (MANAGER) is sent from /dashboard to /unauthorized (01b); the cases ran as O1, the only role that opens the owner Dashboard"
+   },
+   {
+    "item": "Data set (A1)",
+    "required": "A1 not defined (Q-19)",
+    "actual": "used the 12 open alerts of Ao Thanh Chiêm 01 (11 critical device/sensor offline, 1 warning DO) from 29/10/2026; time filter 'Tùy chọn' 01/10/2026–15/12/2026 because 'Hôm nay' has none"
+   },
+   {
+    "item": "Faked responses",
+    "required": "alert status change (07), missing fields (05), API error (06 compare)",
+    "actual": "alerts response changed in the test browser by a Playwright route (first alert removed as resolved / detail fields null / 500); no alert in Dev was changed"
+   },
+   {
+    "item": "Login email / URL",
+    "required": "no login email; address bar visible",
+    "actual": "account email blurred; URL badge bottom left"
+   },
+   {
+    "item": "Smoke gate",
+    "required": "TT-SMOKE passed",
+    "actual": "TT-SMOKE partial; tester switched to web only"
+   }
+  ],
+  "overall": [
+   {
+    "n": 1,
+    "result": "Not met: ALERT-02, 05 FAIL; P0 ALERT-03 BLOCKED"
+   },
+   {
+    "n": 2,
+    "result": "Not met: untranslated codes and raw timestamps on the alerts"
+   }
+  ],
+  "video_note": "O1 Dashboard: alerts empty for Hôm nay, range 01/10–15/12, click first alert → drawer, faked resolve + Làm mới, faked null fields, faked 500; URL badge; account email blurred. U1 check (01b) and the drawer bottom (08b) outside the video",
+  "bugs": [
+   {
+    "id": "BUG-318809-01",
+    "bugs_list_id": "",
+    "case": "TC-3188-ALERT-02",
+    "severity": "Medium",
+    "summary": "Dashboard alerts show raw English codes and ISO times instead of Vietnamese text",
+    "steps": "1. Log in to the admin web as O1. 2. /dashboard, time 'Tùy chọn' 01/10/2026–15/12/2026. 3. Look at the 'Cảnh báo' list, then open an alert.",
+    "expected": "Severity, status and history in Vietnamese ('Nguy cấp', 'Mới'…); times as dd/MM HH:mm; no raw code (#3188 §4.9, section 5 item 2)",
+    "actual": "List: 'CRITICAL', description '…không phản hồi từ 2026-10-29T04:38:17.112Z'. Drawer: 'Mức độ CRITICAL', 'Trạng thái NEW', history 'NEW → NEW … Alert escalated automatically after exceeding threshold'. With no description: 'DEVICE_OFFLINE: -'",
+    "role": "OWNER",
+    "module": "Web – Dashboard (alerts)",
+    "evidence": "screenshots/04-alert-04-click-an-alert-card-item.png"
+   },
+   {
+    "id": "BUG-318809-02",
+    "bugs_list_id": "",
+    "case": "TC-3188-ALERT-02",
+    "severity": "Low",
+    "summary": "Alert list item on the Dashboard has no status",
+    "steps": "1. Log in as O1. 2. /dashboard, 'Tùy chọn' 01/10/2026–15/12/2026. 3. Look at any item in 'Cảnh báo'.",
+    "expected": "Item shows severity, pond, content, value/threshold, time and status (TC-3188-ALERT-02)",
+    "actual": "No status on the item (response has status NEW / PROCESSING); status only in the drawer",
+    "role": "OWNER",
+    "module": "Web – Dashboard (alerts)",
+    "evidence": "screenshots/02-alert-02-check-an-alert-item.png"
+   },
+   {
+    "bugs_list_id": "",
+    "id": "BUG-318809-03",
+    "case": "TC-3188-ALERT-01",
+    "severity": "Medium",
+    "summary": "Alert list (7 of 12) and device list (4 of 5) are cut with no 'Xem tất cả'",
+    "steps": "1. Web as O1, Dashboard, range with 12 open alerts. 2. Look at the Cảnh báo and Thiết bị sections.",
+    "expected": "BA 17/12 (Q19): most severe first plus 'Xem tất cả (n)'",
+    "actual": "Only 7 of 12 alerts and 4 of 5 devices, no way to see the rest; the DO WARNING alert never shows (15/12)",
+    "role": "OWNER",
+    "module": "Web – Owner Dashboard",
+    "evidence": "screenshots of ALERT-01 / TT-3188-10 DEVICE-01"
+   }
+  ],
+  "notes": [
+   "Steps name U1, but MANAGER cannot open the owner Dashboard: ask BA",
+   "Card 'Cảnh báo hoạt động' 12 counts all open alerts while the section follows the time filter (0 for Hôm nay)",
+   "Bell icon top right shows 1 — not part of this task",
+   "BA 17/12 (Q18): card = open now, section = raised in range; card should be renamed 'Cảnh báo đang mở' (difference intended)"
+  ]
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "note": "opened in a browser with no login (no token sent): only checks whether plain HTTP is answered or redirected",
+ "request": {
+  "method": "GET",
+  "url": "http://dev-api.aquax.vn/api/users",
+  "headers": {}
+ },
+ "hops": [
+  "301 http://dev-api.aquax.vn/api/users",
+  "401 https://dev-api.aquax.vn/api/users"
+ ],
+ "final_url": "https://dev-api.aquax.vn/api/users",
+ "error": null,
+ "final_body_start": "<html><head><meta name=\"color-scheme\" content=\"light dark\"><meta charset=\"utf-8\"></head><body><pre>{\"message\":\"Missing or invalid authorization header\",\"error\":\"Unauthorized\",\"statusCode\":401}</pre><div class=\"json-formatter-container\"></div></body></html>"
+}

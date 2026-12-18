@@ -1,0 +1,192 @@
+{
+ "agent": [
+  {
+   "case": "TC-NFR-01",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "O1, 5 cold loads of /dashboard: last data request done at 1000 / 976 / 900 / 1081 / 918 ms (median 976 ms); LCP median 680 ms; load event median 367 ms; 8 dashboard requests each",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Login page, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Dashboard 'Tổng quan giám sát' loaded, no error",
+     "note": ""
+    },
+    {
+     "n": 3,
+     "status": "PASS",
+     "actual": "Median 0.98 s ≤ 3 s",
+     "note": "attachment 02 (all runs)"
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-NFR-02",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "GET /api/ponds/<P1>/water-timeseries, U1 token, 10 calls each: 24H p95 183 ms (98–183), 30D p95 141 ms (97–141), all 200 — target p95 ≤ 1 s met. Caveat: P1 has one sensor reading (29/10/2026), so every series holds 1 point and the response is 1356 bytes for both ranges; rerun when real sensor data exists",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "U1 (MANAGER) token from the saved web session, not printed",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "24H × 10: all 200, attachment 03",
+     "note": ""
+    },
+    {
+     "n": 3,
+     "status": "PASS",
+     "actual": "30D × 10: all 200; web 'Chỉ số nước' → '30 ngày' (04)",
+     "note": ""
+    },
+    {
+     "n": 4,
+     "status": "PASS",
+     "actual": "p95 24H 183 ms, 30D 141 ms (nearest-rank), table 05",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-NFR-03",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "O1, 18/12/2026 13:40: export form, farm Thanh Chiêm Aqua Farm, pond Ao Thanh Chiêm 01, 18/12/2025–18/12/2026 (366 ngày), 11/11 columns, XLSX. 'Xuất file' → POST /api/reports/excel 202, job status 'completed' after 2.9 s; list row RPT-20261218-DCDDAE98 'Hoàn thành 7 KB'; download confirm → file in 0.7 s. File bao-cao-moi-truong-nuoc_2025-12-18.xlsx, sheet 'Water Monitoring': only Ao Thanh Chiêm 01 (1 row, 2026-10-29), no other pond or farm. Dev has only this one reading in the 12 months, so the time is for a 7 KB file, not the '~3.7 MB' the form estimates (screenshot 07-nfr-03-open-the-file-and",
+   "title": "",
+   "bug": "BUG-NFRPERF-01",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 opens /reports/export?type=water; form shows with no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Pond Ao Thanh Chiêm 01, 18/12/2025–18/12/2026, XLSX; 'Xuất file' → job completed in 2.9 s (POST 202 → GET 'completed'), row 'Hoàn thành 7 KB' (screenshot 06b-nfr-03-job-completed.png)",
+     "note": ""
+    },
+    {
+     "n": 3,
+     "status": "PASS",
+     "actual": "File opened: 1 row, pond Ao Thanh Chiêm 01 only; total time from 'Xuất file' to file ≈ 3.6 s ≤ 30 s; no out-of-scope data",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-NFR-07",
+   "tool": "agent",
+   "status": "BLOCKED",
+   "detail": "Push timing needs the iPhone app (real iPhone for push); not in this web run",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [],
+   "result_note": ""
+  }
+ ],
+ "agent_meta": {
+  "tester": "Claude Code (Opus 5.5), run for the QA intern",
+  "device": "Chromium (Playwright chrome-headless-shell), 1366×768, vi-VN, Asia/Ho_Chi_Minh; hand-run Playwright script",
+  "environment": "macOS · Node 24.5 · @playwright/test (repo playwright/) · Dev https://dev-admin-portal.aquax.vn",
+  "started": "14:10",
+  "ended": "14:15",
+  "summary": "NFR-01 PASS (Dashboard data done in 976 ms median of 5); NFR-02 BLOCKED (direct API, Q-18); NFR-03 BLOCKED (export runs as a background job, file not opened); NFR-07 BLOCKED (push on iPhone / app)",
+  "deviations": [
+   {
+    "item": "Scope",
+    "required": "web, iOS and Android",
+    "actual": "tester asked for the web part only; app (iOS/Android) steps were not run"
+   },
+   {
+    "item": "Login email / phone on screen",
+    "required": "no login email in screenshots / video",
+    "actual": "emails and phone numbers blurred by an injected style (test browser only)"
+   },
+   {
+    "item": "URL in video",
+    "required": "address bar visible",
+    "actual": "headless recorder: URL badge added by JS at the bottom left"
+   },
+   {
+    "item": "API reads",
+    "required": "call the API directly (Q-18)",
+    "actual": "no direct API call (Q-18 open); responses are the page's own requests captured in the test browser, token never stored"
+   },
+   {
+    "item": "Smoke gate",
+    "required": "TT-SMOKE passed on the same build",
+    "actual": "TT-SMOKE partial (SM-01..04 PASS); tester switched to web only"
+   },
+   {
+    "item": "Disable cache (NFR-01)",
+    "required": "DevTools > Network > Disable cache",
+    "actual": "each of the 5 runs in a new headless browser context (empty cache); times measured in the page (navigation start → last /api/dashboard response, LCP) from this Mac on the office network"
+   },
+   {
+    "item": "NFR-02 (17/12)",
+    "required": "sensor history API",
+    "actual": "BA 17/12 Q-18 approval (GET only); endpoint found from the web: /api/ponds/<id>/water-timeseries?range=24H|30D; timed from the test Mac with node fetch"
+   },
+   {
+    "item": "Export (NFR-03)",
+    "required": "click Export Excel and time it; open the file",
+    "actual": "'Xuất file' starts a background job; time measured from the click to job 'completed' (page's own API poll), file downloaded from 'Báo cáo gần đây' after the tester's OK (18/12). Dev has 1 reading in the range, so the file is 7 KB"
+   }
+  ],
+  "overall": [
+   {
+    "n": 1,
+    "result": "Not met: 3 BLOCKED"
+   },
+   {
+    "n": 2,
+    "result": "Met: O1 sees only F1"
+   }
+  ],
+  "video_note": "Part 1 (14:10–14:13): Admin report pages; the 5 timed O1 loads ran in separate browsers (screenshot 01 = run 5). Part 2 (18/12 13:40–13:42): export form, 'Xuất file', job completed, download confirm. URL and time badge at the top; email replaced by <email>",
+  "bugs": [
+   {
+    "id": "BUG-NFRPERF-01",
+    "bugs_list_id": "",
+    "case": "TC-NFR-03",
+    "severity": "Medium",
+    "summary": "Water-quality report shows the same reading at 04:00 on the web but 11:00 in the exported Excel file",
+    "steps": "1. Log in as O1 on the Admin web.\n2. Reports > export water quality for Ao Thanh Chiêm 01, 18/12/2025–18/12/2026, XLSX.\n3. Open the report with the eye icon and look at 'Bảng dữ liệu chi tiết'.\n4. Download the file and open it.",
+    "expected": "Web and file show the same time in Vietnam time (UTC+7): the reading taken 2026-10-29 04:37 UTC shows as 11:xx in both.",
+    "actual": "Web report table and chart show 2026-10-29 04:00 (UTC); the Excel file shows 2026-10-29 11:00 (UTC+7). Also the file header reads 'AquaX - 6facd8c4-…' (farm ID) instead of the farm name.",
+    "role": "Owner",
+    "module": "Reports / Excel export",
+    "evidence": "screenshots/07d-nfr-03-web-report-time.png, screenshots/07-nfr-03-open-the-file-and-check.png, attachments/06-nfr-03-export-job-timing.json"
+   }
+  ],
+  "notes": [
+   "NFR-02: range=24H returns the 29/10 reading although it is outside the last 24 hours (series falls back to the last value) — ask BA / BE (OBS)",
+   "Data left on Dev: reports RPT-20261218-9230EBEB and RPT-20261218-DCDDAE98 (water quality, Ao Thanh Chiêm 01, 18/12/2025–18/12/2026) in 'Báo cáo gần đây'; the older RPT-20261215-5878B985 is also still there",
+   "NFR-03 file kept as attachments/07-nfr-03-export-file.xlsx (Dev data of P1, no personal data)"
+  ]
+ }
+}

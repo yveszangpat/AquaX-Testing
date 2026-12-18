@@ -1,0 +1,22 @@
+{
+ "request": {
+  "method": "GET",
+  "url": "/api/dashboard/owner/ponds/<Ao Thanh Chiêm 01 id>",
+  "headers": {
+   "Authorization": "Bearer ***"
+  }
+ },
+ "response": {
+  "status": 500,
+  "body": {
+   "message": "fake 500 by QA"
+  }
+ },
+ "note": "faked in the test browser (Playwright route)",
+ "observed": {
+  "drawerText": "Chi tiết Mã hồ POND_THANH_CHIEM_01 Hồ Ao Thanh Chiêm 01 Trang trại Thanh Chiêm Aqua Farm Trạng thái Nguy cấp Vấn đề Thiết bị mất kết nối Phụ trách Trần Minh Kỹ Cập nhật 12:45 29/10/26 Vụ nuôi hiện tại Loài Tôm thẻ chân trắng Ngày bắt đầu 27/9/26 Ngày nuôi 78 Số lượng / Mật độ 160000 · 67 Kích cỡ / T",
+  "retryButtons": 0,
+  "filtersBefore": "[\"Thanh Chiêm Aqua Farm\",\"Hôm nay\",\"Tất cả\"]",
+  "filtersAfterClose": "[\"Thanh Chiêm Aqua Farm\",\"Hôm nay\",\"Tất cả\"]"
+ }
+}

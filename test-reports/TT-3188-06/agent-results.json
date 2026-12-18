@@ -1,0 +1,153 @@
+{
+ "tester": "Claude Code (Opus 5.5), run for the QA intern",
+ "device": "Chromium (Playwright chrome-headless-shell 159), 1366×768, vi-VN, Asia/Ho_Chi_Minh; hand-run Playwright script",
+ "environment": "macOS · Node 24.5 · @playwright/test (repo playwright/) · Dev https://dev-admin-portal.aquax.vn",
+ "started": "10:52",
+ "ended": "10:53",
+ "summary": "All 6 PASS (run as O1); the 'Cần chú ý' result is empty because no pond in Dev has that status",
+ "deviations": [
+  {
+   "item": "Account",
+   "required": "log in as U1",
+   "actual": "U1 (MANAGER) is sent from /dashboard to /unauthorized (01b); the cases ran as O1, the only role that opens the owner Dashboard"
+  },
+  {
+   "item": "Data set",
+   "required": "F1 with P1 and P2",
+   "actual": "F1 = Thanh Chiêm Aqua Farm, P1 = Ao Thanh Chiêm 01 (Nguy cấp), P2 = QA-Ao không vụ 01 (Ổn định); no pond 'Cần chú ý'"
+  },
+  {
+   "item": "Login email / URL",
+   "required": "no login email; address bar visible",
+   "actual": "account email blurred; URL badge bottom left"
+  },
+  {
+   "item": "Smoke gate",
+   "required": "TT-SMOKE passed",
+   "actual": "TT-SMOKE partial; tester switched to web only"
+  }
+ ],
+ "cases": [
+  {
+   "case": "TC-3188-STATUSFILTER-01",
+   "status": "PASS",
+   "actual": "Status options: 'Tất cả', 'Nguy cấp', 'Cần chú ý', 'Ổn định'",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "The four expected options"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-STATUSFILTER-02",
+   "status": "PASS",
+   "actual": "'Nguy cấp': Tổng hồ 1, Nguy cấp 1, Ổn định 0; table only Ao Thanh Chiêm 01; to-handle, farm health (1 ao, 1 nguy) and devices (5 offline of Ao Thanh Chiêm 01) only the critical pond",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Only critical entities shown"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-STATUSFILTER-03",
+   "status": "PASS",
+   "actual": "'Ổn định': Tổng hồ 1, Ổn định 1, others 0; table only QA-Ao không vụ 01; devices Online 0/0. 'Cần chú ý': all 0, every section shows its empty state (no pond with that status in Dev)",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Each status shows only its own ponds, no mixing",
+     "note": "extra shot 03b = 'Cần chú ý'"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-STATUSFILTER-04",
+   "status": "PASS",
+   "actual": "'Tất cả': back to Tổng hồ 2 (1 ổn định, 1 nguy cấp), 12 alerts, 5 offline, both ponds in the table",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "All data shown"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-STATUSFILTER-05",
+   "status": "PASS",
+   "actual": "F1 + '7 ngày qua' + 'Nguy cấp': requests carry farmId, timePreset=LAST_7D and status=CRITICAL together; only Ao Thanh Chiêm 01 shown",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "AND of the three filters"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-STATUSFILTER-06",
+   "status": "PASS",
+   "actual": "'Cần chú ý' (no match): every card 0; empty states 'Chưa có hồ nuôi trong phạm vi hoặc bộ lọc hiện tại' + 'Tải lại', 'Không có sự cố đang mở', 'Không có trang trại phù hợp với bộ lọc', 'Không có hoạt động gần đây'; filter bar keeps 'Cần chú ý' so it can be changed",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Clear empty state, filters kept",
+     "note": "header shows 'Cập nhật -' while empty"
+    }
+   ]
+  }
+ ],
+ "bugs": [],
+ "overall": [
+  {
+   "n": 1,
+   "result": "Met: all 6 PASS (no P0 in this task)"
+  },
+  {
+   "n": 2,
+   "result": "Met: only O1's data; no crash or untranslated text"
+  }
+ ],
+ "video_note": "O1 Dashboard: status dropdown, Nguy cấp, Cần chú ý (empty), Ổn định, Tất cả, then F1 + 7 ngày qua + Nguy cấp; URL badge; account email blurred. U1 check (01b) outside the video",
+ "notes": [
+  "Steps name U1, but MANAGER cannot open the owner Dashboard: ask BA",
+  "With 'Nguy cấp' the card 'Cảnh báo hoạt động' says 12 while the Alerts section says 0 'Không có cảnh báo trong khoảng thời gian đã chọn' — the card counts all open alerts, the section only today's: ask BA which is intended",
+  "Empty-state pond table offers 'Tải lại' (reload) rather than a way to clear the filter"
+ ]
+}

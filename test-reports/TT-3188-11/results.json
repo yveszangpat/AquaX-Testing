@@ -1,0 +1,234 @@
+{
+ "agent": [
+  {
+   "case": "TC-3188-ACTIVITY-01",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "01/10–15/12: the response has 20 activities, all of O1's ponds (Ao Thanh Chiêm 01, QA-Ao không vụ 01), shown in the section",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Activity of in-scope ponds shown",
+     "note": "20 items in one response — possibly a cap; no 'see more'"
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-ACTIVITY-02",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "Order follows occurredAt descending: 15/12 09:46Z, 08:00Z, 03:22Z, 00:45Z, 00:00Z, 2/12 08:35Z, 08:10Z, 29/10 07:00Z, 05:10Z…",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Newest first",
+     "note": "the feeding entered at 09:46 shows as 16:46 (BUG-SMOKE-01)"
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-ACTIVITY-03",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "Item: 'Cho ăn 3 kg' · 'QA-Ao không vụ 01 · 16:46 15/12/26' · 'Thức ăn viên 3mm' · actor 'Nguyễn Văn Hải'",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Pond, content, time and actor",
+     "note": "incident items show raw 'Device ID: <uuid> · Hub: …'; alert items show the raw ISO time in the text (BUG-318809-01)"
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-ACTIVITY-04",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "Types in the list: FEEDING, ENVIRONMENT, INCIDENT, LIFECYCLE (harvest update), ALERT, DEVICE (command 'Bật Sục oxy dev3') — not only alerts",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "All operational event types appear",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-ACTIVITY-05",
+   "tool": "agent",
+   "status": "FAIL",
+   "detail": "CUSTOM from=2026-12-09T17:00Z to=2026-12-15T16:59:59.999Z → backend timeRange 2026-12-09T00:00Z – 2026-12-15T23:59:59.999Z",
+   "title": "",
+   "bug": "BUG-318805-02 (repeat)",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "CUSTOM from=2026-12-09T17:00Z to=2026-12-15T16:59:59.999Z → backend timeRange 2026-12-09T00:00Z – 2026-12-15T23:59:59.999Z",
+     "note": "backend shifts custom ranges by the UTC day, see BUG-318805-02"
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-ACTIVITY-06",
+   "tool": "agent",
+   "status": "BLOCKED",
+   "detail": "Partly checked 17/12 (Q-18 approved): activities?farmId=<F3> → 403 and O1's activities have no F3 / P4 item, but no activity on F3 / P4 is known to exist (TT-3188-01 attachment 05).",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-ACTIVITY-07",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "'Hôm nay' + 'Cần chú ý': 'Không có hoạt động gần đây'",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Clear empty state",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-ACTIVITY-08",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "activities 500 after real data was shown: section switches to 'Không tải được khu vực này' + 'Thử lại'; the old list is not kept",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Error + retry, no stale list",
+     "note": "backend message shown raw"
+    }
+   ],
+   "result_note": ""
+  }
+ ],
+ "agent_meta": {
+  "tester": "Claude Code (Opus 5.5), run for the QA intern",
+  "device": "Chromium (Playwright chrome-headless-shell 159), 1366×768, vi-VN, Asia/Ho_Chi_Minh; hand-run Playwright script",
+  "environment": "macOS · Node 24.5 · @playwright/test (repo playwright/) · Dev https://dev-admin-portal.aquax.vn",
+  "started": "11:33",
+  "ended": "11:35",
+  "summary": "ACTIVITY-05 FAIL: range 29/10–29/10 also returns an activity of 28/10 13:30 (same cause as BUG-318805-02); P0 ACTIVITY-06 BLOCKED (no P4/F3); 01, 02, 03, 04, 07, 08 PASS",
+  "deviations": [
+   {
+    "item": "Account",
+    "required": "log in as U1",
+    "actual": "U1 (MANAGER) is sent from /dashboard to /unauthorized (01b); the cases ran as O1, the only role that opens the owner Dashboard"
+   },
+   {
+    "item": "Data set (ACT1)",
+    "required": "ACT1",
+    "actual": "existing Dev activity of Thanh Chiêm Aqua Farm 28/10–15/12/2026 (feeding, water quality, incidents, harvest update, alerts, device command), part of it left by TT-SMOKE; time filter 'Tùy chọn'"
+   },
+   {
+    "item": "Activity API failure (08)",
+    "required": "activity API fails",
+    "actual": "/api/dashboard/owner/activities answered 500 by a Playwright route after real data had loaded; Dev unchanged"
+   },
+   {
+    "item": "Login email / URL",
+    "required": "no login email; address bar visible",
+    "actual": "account email blurred; login emails in captured responses replaced by '<ROLE email>'; URL badge bottom left"
+   },
+   {
+    "item": "Smoke gate",
+    "required": "TT-SMOKE passed",
+    "actual": "TT-SMOKE partial; tester switched to web only"
+   }
+  ],
+  "overall": [
+   {
+    "n": 1,
+    "result": "Not met: ACTIVITY-05 FAIL (BUG-318805-02); P0 ACTIVITY-06 BLOCKED"
+   },
+   {
+    "n": 2,
+    "result": "Not met: raw IDs / ISO times inside activity text"
+   }
+  ],
+  "video_note": "O1 Dashboard: activity for Hôm nay, range 01/10–15/12, 01/10–28/10, 29/10–29/10, Hôm nay + Cần chú ý (empty), activities faked 500; URL badge; account email blurred. U1 check (01b) outside the video",
+  "notes": [
+   "Steps name U1, but MANAGER cannot open the owner Dashboard: ask BA",
+   "Activity response carries the actor's login email (not shown on screen) — check in TT-NFR-SEC",
+   "Dev activity includes QA test items (QA-SM06, QA-SM08) left by smoke runs"
+  ]
+ }
+}

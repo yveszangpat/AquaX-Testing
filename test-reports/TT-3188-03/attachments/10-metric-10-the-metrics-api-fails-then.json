@@ -1,0 +1,39 @@
+{
+ "request": {
+  "method": "GET",
+  "url": "/api/dashboard/owner/summary?timePreset=TODAY&status=ALL",
+  "headers": {
+   "Authorization": "Bearer ***"
+  }
+ },
+ "response": {
+  "status": 500,
+  "body": {
+   "message": "fake 500 by QA"
+  }
+ },
+ "note": "first call faked 500 in the test browser; retry answered by Dev",
+ "retry": {
+  "status": 200,
+  "body": {
+   "data": {
+    "summary": {
+     "totalFarms": 1,
+     "totalPonds": 2,
+     "stablePonds": 1,
+     "attentionPonds": 0,
+     "criticalPonds": 1,
+     "activeAlerts": 12,
+     "offlineDevices": 5
+    },
+    "lastUpdatedAt": "2026-12-02T08:05:22.415Z"
+   },
+   "message": "Lấy metrics dashboard thành công."
+  }
+ },
+ "observed": {
+  "retryButtons": [
+   "Thử lại"
+  ]
+ }
+}

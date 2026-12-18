@@ -1,0 +1,254 @@
+{
+ "tester": "Claude Code (Opus 5.5), run for the QA intern",
+ "device": "Chromium (Playwright chrome-headless-shell), 1366×768, vi-VN, Asia/Ho_Chi_Minh; hand-run Playwright script",
+ "environment": "macOS · Node 24.5 · @playwright/test (repo playwright/) · Dev https://dev-admin-portal.aquax.vn",
+ "started": "13:31",
+ "ended": "13:33",
+ "summary": "MAP-04 FAIL and MAP-08 FAIL (old Technician label 'Kỹ thuật viên' still on the user summary card, the assign page and notifications); MAP-07 BLOCKED (no DB access); 7 PASS",
+ "deviations": [
+  {
+   "item": "Account",
+   "required": "log in as U1 / T1 (case data code)",
+   "actual": "U1 (MANAGER) and T1 (TECHNICIAN) are sent to /unauthorized on the admin web; the web cases ran as Admin (tools/agent-login.sh web Admin). P1 = U1's user (role key MANAGER, 'Lê Thanh Quản'), P2 = T1's user (TECHNICIAN, 'Trần Minh Kỹ')"
+  },
+  {
+   "item": "Scope",
+   "required": "web, iOS and Android",
+   "actual": "tester asked for the web part only; app (iOS/Android) checks of this task were not run"
+  },
+  {
+   "item": "Login email / phone on screen",
+   "required": "no login email in screenshots / video",
+   "actual": "emails and phone numbers blurred by an injected style (test browser only)"
+  },
+  {
+   "item": "URL in video",
+   "required": "address bar visible",
+   "actual": "headless recorder: URL badge added by JS at the bottom left"
+  },
+  {
+   "item": "API reads",
+   "required": "call the API directly (Q-18)",
+   "actual": "no direct API call (Q-18 open); responses are the page's own requests captured in the test browser, token never stored"
+  },
+  {
+   "item": "Smoke gate",
+   "required": "TT-SMOKE passed on the same build",
+   "actual": "TT-SMOKE partial (SM-01..04 PASS); tester switched to web only"
+  },
+  {
+   "item": "Legacy display text (MAP-10)",
+   "required": "the API returns legacy values with the old display text",
+   "actual": "faked in the test browser with Playwright route: /api/users list answered with extra fields roleName/roleLabel = 'Quản lý' / 'KTV' / 'Kỹ thuật viên'; the real backend was not changed"
+  },
+  {
+   "item": "Before / after release (MAP-05, 06)",
+   "required": "compare the API before and after the release",
+   "actual": "no capture from before the release exists; the current key is compared with the key names in the ticket (MANAGER / TECHNICIAN)"
+  }
+ ],
+ "cases": [
+  {
+   "case": "TC-3214-MAP-01",
+   "status": "PASS",
+   "actual": "User list row and detail badge of P1 (role key MANAGER) read 'Hỗ trợ viên'",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Row 'Lê Thanh Quản … Hỗ trợ viên'; detail page badges 'Hỗ trợ viên', 'Hoạt động'"
+    }
+   ]
+  },
+  {
+   "case": "TC-3214-MAP-02",
+   "status": "PASS",
+   "actual": "User list row and detail badge of P2 (role key TECHNICIAN) read 'Kỹ thuật tại hồ'",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Row 'Trần Minh Kỹ … Kỹ thuật tại hồ'; detail page badges 'Kỹ thuật tại hồ', 'Hoạt động'"
+    }
+   ]
+  },
+  {
+   "case": "TC-3214-MAP-03",
+   "status": "PASS",
+   "actual": "Text scan of 12 admin pages: 'Quản lý' appears only as the verb in menu / page titles ('Quản lý tài khoản', 'Quản lý người dùng', 'Quản lý sự cố'), never as a role label",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "No role label 'Quản lý' on /users, /users/assign-technician, /users/create, /farms, /ponds, /iot-devices, /reports, /tickets, /activity-logs, /alerts, /notifications, /settings"
+    }
+   ]
+  },
+  {
+   "case": "TC-3214-MAP-04",
+   "status": "FAIL",
+   "bug": "BUG-321401-01",
+   "actual": "Old Technician label shown: /users summary card 'KỸ THUẬT VIÊN 1' and button 'Gán kỹ thuật viên'; /users/assign-technician title 'Gán kỹ thuật viên', 'Phân công kỹ thuật viên cho nông trại và hồ', 'Danh sách kỹ thuật viên'; /notifications 'Kỹ thuật viên đã bắt đầu xử lý sự cố TCK-1c804809'. ('KTV' only in QA test ticket titles, not counted)",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users"
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "'Kỹ thuật viên' found on /users, /users/assign-technician and /notifications",
+     "note": "extra shots 04b (summary card), 04c (notifications)"
+    }
+   ]
+  },
+  {
+   "case": "TC-3214-MAP-05",
+   "status": "PASS",
+   "actual": "GET /api/users/<P1 id> returns roles ['MANAGER']; list request /api/users?page=1&take=10 unchanged; reload returns the same",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin session from tools/agent-login.sh; token not printed or saved"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "roles ['MANAGER']",
+     "note": "page's own request, no direct call (Q-18); no before-release capture"
+    },
+    {
+     "n": 3,
+     "status": "PASS",
+     "actual": "After reload the list returns MANAGER for P1"
+    }
+   ]
+  },
+  {
+   "case": "TC-3214-MAP-06",
+   "status": "PASS",
+   "actual": "GET /api/users/<P2 id> returns roles ['TECHNICIAN']; the assign page asks /api/users?role=TECHNICIAN&isActive=true; reload returns the same",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin session; token not printed or saved"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "roles ['TECHNICIAN']",
+     "note": "page's own request, no direct call (Q-18)"
+    },
+    {
+     "n": 3,
+     "status": "PASS",
+     "actual": "After reload the list returns TECHNICIAN for P2"
+    }
+   ]
+  },
+  {
+   "case": "TC-3214-MAP-07",
+   "status": "BLOCKED",
+   "actual": "Database enum, role records and migrations cannot be checked from the web (no DB / repository access for QA); the API returns MANAGER / TECHNICIAN (screenshots 07, 07b)"
+  },
+  {
+   "case": "TC-3214-MAP-08",
+   "status": "FAIL",
+   "bug": "BUG-321401-01 (repeat)",
+   "actual": "Role filter and create-form role selector both list 'Hỗ trợ viên', 'Kỹ thuật tại hồ', 'Chủ hộ', but other screens show 'kỹ thuật viên' for the same role, so not every screen takes the label from one mapping (i18n / config source not reviewed)",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users"
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "Filter and form use the new labels; summary card, assign page and notifications use 'kỹ thuật viên'",
+     "note": "extra shot 08b (create form)"
+    }
+   ]
+  },
+  {
+   "case": "TC-3214-MAP-09",
+   "status": "PASS",
+   "actual": "Users list, user detail and pond assignments return raw MANAGER / TECHNICIAN / OWNER; the UI shows 'Hỗ trợ viên' / 'Kỹ thuật tại hồ' / 'Chủ hộ' and no raw enum anywhere",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin session"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "3 endpoints saved; no MANAGER / TECHNICIAN text in the UI"
+    }
+   ]
+  },
+  {
+   "case": "TC-3214-MAP-10",
+   "status": "PASS",
+   "actual": "With roleName/roleLabel = 'Quản lý' / 'KTV' / 'Kỹ thuật viên' added to the list response, rows show 'Hỗ trợ viên' and 'Kỹ thuật tại hồ' (mapped from the role key)",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin session"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "UI maps by key; old text from the response not shown",
+     "note": "response faked in the test browser; extra shot 10b"
+    }
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "id": "BUG-321401-01",
+   "bugs_list_id": "",
+   "case": "TC-3214-MAP-04",
+   "severity": "Medium",
+   "summary": "Admin web: old Technician label 'Kỹ thuật viên' still shown on the user summary card, assign page and notifications",
+   "steps": "1. Log in to the admin web as Admin. 2. Open /users and look at the summary cards and buttons. 3. Click 'Gán kỹ thuật viên'. 4. Open /notifications.",
+   "expected": "Technician is called 'Kỹ thuật tại hồ' everywhere in current UI (#3214 §4.1, AC-02)",
+   "actual": "'KỸ THUẬT VIÊN 1' card, 'Gán kỹ thuật viên' button and page title, 'Phân công kỹ thuật viên…', 'Danh sách kỹ thuật viên', notification 'Kỹ thuật viên đã bắt đầu xử lý sự cố …'",
+   "role": "ADMIN",
+   "module": "Web – Users / Notifications",
+   "evidence": "screenshots/04-map-04-search-h1-for-the-technician.png, screenshots/04b-map-04-users-summary-card.png, screenshots/04c-map-04-notifications.png"
+  }
+ ],
+ "overall": [
+  {
+   "n": 1,
+   "result": "Not met: MAP-04 and MAP-08 FAIL, MAP-07 BLOCKED"
+  },
+  {
+   "n": 2,
+   "result": "Met: only test data of F1; no crash, no console error, no raw enum"
+  }
+ ],
+ "video_note": "Admin on /users from the first open through all 10 cases (detail pages, 12-page scan, assign page, notifications, filters, create form, faked legacy response); URL badge bottom left; email and phone blurred",
+ "notes": []
+}

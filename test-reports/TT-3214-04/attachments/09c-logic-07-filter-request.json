@@ -1,0 +1,49 @@
+{
+ "note": "page's own request",
+ "request": {
+  "method": "GET",
+  "url": "https://dev-api.aquax.vn/api/users?page=1&take=10&role=MANAGER",
+  "headers": {
+   "Authorization": "Bearer ***"
+  }
+ },
+ "response": {
+  "status": 200,
+  "body": {
+   "data": {
+    "items": [
+     {
+      "id": "413f567a-ca65-49cb-8ab1-681f6a01396e",
+      "email": "<MANAGER email>",
+      "fullName": "Lê Thanh Quản",
+      "name": "Lê Thanh Quản",
+      "phone": "<phone>",
+      "roles": [
+       "MANAGER"
+      ],
+      "isActive": true,
+      "lastLoginAt": "2026-12-15T06:51:29.311Z",
+      "createdAt": "2026-10-29T04:40:17.023Z",
+      "ticketCount": 0,
+      "farms": [
+       {
+        "id": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+        "name": "Thanh Chiêm Aqua Farm"
+       }
+      ],
+      "ponds": []
+     }
+    ],
+    "meta": {
+     "page": 1,
+     "take": 10,
+     "itemCount": 1,
+     "pageCount": 1,
+     "hasPreviousPage": false,
+     "hasNextPage": false
+    }
+   },
+   "message": "Lấy danh sách users thành công."
+  }
+ }
+}

@@ -1,0 +1,655 @@
+{
+ "run": "2026-12-17T05:33:09.186Z",
+ "OA": "O1 Nguyễn Văn Hải (OWNER), owner of FA Thanh Chiêm Aqua Farm",
+ "FB": {
+  "id": "b123a62a-6db0-48c1-86a6-5a3f8b9ec968",
+  "name": "Trại thử Operator (xoá sau khi test)",
+  "owner": "none (QA test farm, not O1's)",
+  "pond": {
+   "id": "bea37e45-c264-4cbb-bacb-f87254e10d9b",
+   "name": "Ao thử 1"
+  }
+ },
+ "note": "Authorization: Bearer <masked>; emails / phones masked; BA 17/12 Q-18 approval (GET; write only on QA test farm)",
+ "calls": [
+  {
+   "label": "FB farm detail",
+   "method": "GET",
+   "url": "/api/farms/b123a62a-6db0-48c1-86a6-5a3f8b9ec968",
+   "body": null,
+   "status": 403,
+   "response": {
+    "message": "You do not have access to this farm",
+    "error": "Forbidden",
+    "statusCode": 403
+   },
+   "fb_data_in_response": []
+  },
+  {
+   "label": "FB pond list",
+   "method": "GET",
+   "url": "/api/ponds?farmId=b123a62a-6db0-48c1-86a6-5a3f8b9ec968",
+   "body": null,
+   "status": 403,
+   "response": {
+    "message": "Bạn không có quyền truy cập nông trại này",
+    "error": "Forbidden",
+    "statusCode": 403
+   },
+   "fb_data_in_response": []
+  },
+  {
+   "label": "FB pond detail",
+   "method": "GET",
+   "url": "/api/ponds/bea37e45-c264-4cbb-bacb-f87254e10d9b",
+   "body": null,
+   "status": 403,
+   "response": {
+    "message": "Bạn không có quyền truy cập hồ này",
+    "error": "Forbidden",
+    "statusCode": 403
+   },
+   "fb_data_in_response": []
+  },
+  {
+   "label": "FB pond sensor history",
+   "method": "GET",
+   "url": "/api/ponds/bea37e45-c264-4cbb-bacb-f87254e10d9b/water-timeseries?range=30D",
+   "body": null,
+   "status": 403,
+   "response": {
+    "message": "Bạn không có quyền truy cập hồ này",
+    "error": "Forbidden",
+    "statusCode": 403
+   },
+   "fb_data_in_response": []
+  },
+  {
+   "label": "dashboard summary farmId=FB",
+   "method": "GET",
+   "url": "/api/dashboard/owner/summary?timePreset=TODAY&status=ALL&farmId=b123a62a-6db0-48c1-86a6-5a3f8b9ec968",
+   "body": null,
+   "status": 403,
+   "response": {
+    "message": "Không có quyền truy cập trang trại này.",
+    "error": "Forbidden",
+    "statusCode": 403
+   },
+   "fb_data_in_response": []
+  },
+  {
+   "label": "dashboard farm-health farmId=FB",
+   "method": "GET",
+   "url": "/api/dashboard/owner/farm-health?timePreset=TODAY&status=ALL&farmId=b123a62a-6db0-48c1-86a6-5a3f8b9ec968",
+   "body": null,
+   "status": 403,
+   "response": {
+    "message": "Không có quyền truy cập trang trại này.",
+    "error": "Forbidden",
+    "statusCode": 403
+   },
+   "fb_data_in_response": []
+  },
+  {
+   "label": "dashboard ponds farmId=FB",
+   "method": "GET",
+   "url": "/api/dashboard/owner/ponds?timePreset=TODAY&status=ALL&farmId=b123a62a-6db0-48c1-86a6-5a3f8b9ec968",
+   "body": null,
+   "status": 403,
+   "response": {
+    "message": "Không có quyền truy cập trang trại này.",
+    "error": "Forbidden",
+    "statusCode": 403
+   },
+   "fb_data_in_response": []
+  },
+  {
+   "label": "dashboard ponds-to-handle farmId=FB",
+   "method": "GET",
+   "url": "/api/dashboard/owner/ponds-to-handle?timePreset=TODAY&status=ALL&farmId=b123a62a-6db0-48c1-86a6-5a3f8b9ec968",
+   "body": null,
+   "status": 403,
+   "response": {
+    "message": "Không có quyền truy cập trang trại này.",
+    "error": "Forbidden",
+    "statusCode": 403
+   },
+   "fb_data_in_response": []
+  },
+  {
+   "label": "dashboard alerts farmId=FB",
+   "method": "GET",
+   "url": "/api/dashboard/owner/alerts?timePreset=TODAY&status=ALL&farmId=b123a62a-6db0-48c1-86a6-5a3f8b9ec968",
+   "body": null,
+   "status": 403,
+   "response": {
+    "message": "Không có quyền truy cập trang trại này.",
+    "error": "Forbidden",
+    "statusCode": 403
+   },
+   "fb_data_in_response": []
+  },
+  {
+   "label": "dashboard devices farmId=FB",
+   "method": "GET",
+   "url": "/api/dashboard/owner/devices?timePreset=TODAY&status=ALL&farmId=b123a62a-6db0-48c1-86a6-5a3f8b9ec968",
+   "body": null,
+   "status": 403,
+   "response": {
+    "message": "Không có quyền truy cập trang trại này.",
+    "error": "Forbidden",
+    "statusCode": 403
+   },
+   "fb_data_in_response": []
+  },
+  {
+   "label": "dashboard activities farmId=FB",
+   "method": "GET",
+   "url": "/api/dashboard/owner/activities?timePreset=TODAY&status=ALL&farmId=b123a62a-6db0-48c1-86a6-5a3f8b9ec968",
+   "body": null,
+   "status": 403,
+   "response": {
+    "message": "Không có quyền truy cập trang trại này.",
+    "error": "Forbidden",
+    "statusCode": 403
+   },
+   "fb_data_in_response": []
+  },
+  {
+   "label": "dashboard filters farmId=FB",
+   "method": "GET",
+   "url": "/api/dashboard/owner/filters?timePreset=TODAY&status=ALL&farmId=b123a62a-6db0-48c1-86a6-5a3f8b9ec968",
+   "body": null,
+   "status": 403,
+   "response": {
+    "message": "Không có quyền truy cập trang trại này.",
+    "error": "Forbidden",
+    "statusCode": 403
+   },
+   "fb_data_in_response": []
+  },
+  {
+   "label": "dashboard farm drawer FB",
+   "method": "GET",
+   "url": "/api/dashboard/owner/farms/b123a62a-6db0-48c1-86a6-5a3f8b9ec968",
+   "body": null,
+   "status": 403,
+   "response": {
+    "message": "Không có quyền truy cập trang trại này.",
+    "error": "Forbidden",
+    "statusCode": 403
+   },
+   "fb_data_in_response": []
+  },
+  {
+   "label": "export report farmId=FB",
+   "method": "POST",
+   "url": "/api/reports/excel",
+   "body": {
+    "farmId": "b123a62a-6db0-48c1-86a6-5a3f8b9ec968",
+    "pondId": "bea37e45-c264-4cbb-bacb-f87254e10d9b",
+    "dateFrom": "2026-11-30T17:00:00.000Z",
+    "dateTo": "2026-12-17T16:59:59.000Z",
+    "reportTypes": [
+     "water"
+    ],
+    "format": "XLSX",
+    "columns": [
+     "Ngày",
+     "Giờ",
+     "Hồ nuôi",
+     "pH"
+    ]
+   },
+   "status": 202,
+   "response": {
+    "data": {
+     "jobId": "dc9a09a6-1dbe-4a5e-a03d-5e64c83f558e",
+     "status": "pending",
+     "createdAt": "2026-12-17T05:33:08.884Z"
+    },
+    "message": "Đang tạo báo cáo Excel."
+   },
+   "fb_data_in_response": []
+  },
+  {
+   "label": "export report farmId=FB, no pond",
+   "method": "POST",
+   "url": "/api/reports/excel",
+   "body": {
+    "farmId": "b123a62a-6db0-48c1-86a6-5a3f8b9ec968",
+    "dateFrom": "2026-11-30T17:00:00.000Z",
+    "dateTo": "2026-12-17T16:59:59.000Z",
+    "reportTypes": [
+     "water"
+    ],
+    "format": "XLSX",
+    "columns": [
+     "Ngày",
+     "Hồ nuôi",
+     "pH"
+    ]
+   },
+   "status": 202,
+   "response": {
+    "data": {
+     "jobId": "314ed0be-e3c4-4c1b-95a9-86df74857236",
+     "status": "pending",
+     "createdAt": "2026-12-17T05:33:09.057Z"
+    },
+    "message": "Đang tạo báo cáo Excel."
+   },
+   "fb_data_in_response": []
+  },
+  {
+   "label": "control: own farm FA detail",
+   "method": "GET",
+   "url": "/api/farms/6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+   "body": null,
+   "status": 200,
+   "response": {
+    "id": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+    "code": "FARM_THANH_CHIEM",
+    "name": "Thanh Chiêm Aqua Farm",
+    "description": "Trang trại mẫu tại làng Thanh Chiêm, Đà Nẵng với một hồ vận hành và một thiết bị IoT đã kết nối.",
+    "address": "Làng Thanh Chiêm",
+    "wardId": null,
+    "wardName": "Thanh Chiêm",
+    "provinceId": null,
+    "provinceName": "Đà Nẵng",
+    "ward": "Thanh Chiêm",
+    "region": "Đà Nẵng",
+    "areaSize": 5.2,
+    "status": "ACTIVE",
+    "ownerId": "69f4901e-6897-4cdf-9585-787e93248fd7",
+    "owner": {
+     "id": "69f4901e-6897-4cdf-9585-787e93248fd7",
+     "fullName": "Nguyễn Văn Hải",
+     "email": "<email>",
+     "phone": "<phone>"
+    },
+    "summary": {
+     "totalPonds": 2,
+     "activePonds": 2,
+     "operatorCount": 3,
+     "reportCount": 0,
+     "historyCount": 4
+    },
+    "ponds": [
+     {
+      "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+      "code": "POND_THANH_CHIEM_01",
+      "name": "Ao Thanh Chiêm 01",
+      "description": "Hồ nuôi chính dùng để demo toàn bộ flow vận hành IoT.",
+      "size": 2400,
+      "depth": 1.35,
+      "capacity": 180000,
+      "farmingType": "INTENSIVE",
+      "status": "ACTIVE",
+      "healthStatus": "normal",
+      "alertSummary": {
+       "warning": 0,
+       "critical": 0
+      },
+      "sensorSummary": {
+       "total": 6,
+       "online": 0,
+       "offline": 6
+      },
+      "currentCropLabel": "Vụ 2/2026 - Ngày 82",
+      "devices": [
+       {
+        "id": "99fffa91-2aaf-412e-9e56-015256da2227",
+        "name": "Quạt",
+        "type": "AERATOR",
+        "status": "ON",
+        "connectionStatus": "OFFLINE"
+       },
+       {
+        "id": "6b4bcb8f-07d3-4831-b46d-8cee89f6967d",
+        "name": "Sục oxy",
+        "type": "OXYGEN",
+        "status": "ON",
+        "connectionStatus": "OFFLINE"
+       },
+       {
+        "id": "cfdf4f2a-0cdd-4e45-9ba8-8dcaa137718f",
+        "name": "Máy cho ăn",
+        "type": "FEEDER",
+        "status": "OFF",
+        "connectionStatus": "OFFLINE"
+       },
+       {
+        "id": "f298d7fc-c98a-452c-a759-b6ebdc1d5c61",
+        "name": "Bơm",
+        "type": "CIRCULATION_PUMP",
+        "status": "ON",
+        "connectionStatus": "OFFLINE"
+       },
+       {
+        "id": "f25e6c49-d3ec-4ef5-9aff-37bc3c16aa59",
+        "name": "Đèn",
+        "type": "OTHER",
+        "status": "OFF",
+        "connectionStatus": "ONLINE"
+       }
+      ],
+      "iotSummary": {
+       "controllerTotal": 1,
+       "controllerOnline": 1,
+       "controllerOffline": 0,
+       "lastHeartbeatAt": "2026-10-29T04:38:17.112Z",
+       "fixedOutputTotal": 5,
+       "fixedOutputOn": 3,
+       "fixedOutputOff": 2,
+       "fixedOutputUnknown": 0,
+       "outputs": [
+        {
+         "channel": "dev1",
+         "label": "Quạt",
+         "status": "ON"
+        },
+        {
+         "channel": "dev2",
+         "label": "Bơm",
+         "status": "ON"
+        },
+        {
+         "channel": "dev3",
+         "label": "Sục oxy",
+         "status": "ON"
+        },
+        {
+         "channel": "dev4",
+         "label": "Cho ăn",
+         "status": "OFF"
+        },
+        {
+         "channel": "dev5",
+         "label": "Đèn",
+         "status": "OFF"
+        }
+       ]
+      },
+      "assignments": [
+       {
+        "id": "9c76e3c9-37d8-4d87-b7b8-157a93d61489",
+        "fullName": "Trần Minh Kỹ",
+        "email": "<email>",
+        "phone": "<phone>"
+       }
+      ],
+      "cropDetails": {
+       "shrimpType": "Tôm thẻ chân trắng",
+       "daysActive": 81,
+       "density": 67,
+       "shrimpSize": 9.8,
+       "sizeRange": "9-12cm"
+      },
+      "createdAt": "2026-10-29T04:40:17.163Z",
+      "updatedAt": "2026-10-29T04:40:17.163Z"
+     },
+     {
+      "id": "b9aaf4da-477d-4667-a327-f2f2c07824f3",
+      "code": "QA_AO_KH_NG_V_01_MX5UCC4Z",
+      "name": "QA-Ao không vụ 01",
+      "description": "QA test data (TEST-DATA-RESET D13): pond with no crop for SM-03. Do not use.",
+      "size": 500,
+      "depth": 1.5,
+      "capacity": null,
+      "farmingType": null,
+      "status": "ACTIVE",
+      "healthStatus": "normal",
+      "alertSummary": {
+       "warning": 0,
+       "critical": 0
+      },
+      "sensorSummary": {
+       "total": 0,
+       "online": 0,
+       "offline": 0
+      },
+      "currentCropLabel": "Vụ 2/2026 - Ngày 3",
+      "devices": [],
+      "iotSummary": {
+       "controllerTotal": 0,
+       "controllerOnline": 0,
+       "controllerOffline": 0,
+       "lastHeartbeatAt": null,
+       "fixedOutputTotal": 5,
+       "fixedOutputOn": 0,
+       "fixedOutputOff": 0,
+       "fixedOutputUnknown": 5,
+       "outputs": [
+        {
+         "channel": "dev1",
+         "label": "Quạt",
+         "status": "UNKNOWN"
+        },
+        {
+         "channel": "dev2",
+         "label": "Bơm",
+         "status": "UNKNOWN"
+        },
+        {
+         "channel": "dev3",
+         "label": "Sục oxy",
+         "status": "UNKNOWN"
+        },
+        {
+         "channel": "dev4",
+         "label": "Cho ăn",
+         "status": "UNKNOWN"
+        },
+        {
+         "channel": "dev5",
+         "label": "Đèn",
+         "status": "UNKNOWN"
+        }
+       ]
+      },
+      "assignments": [],
+      "cropDetails": {
+       "shrimpType": "Tôm sú",
+       "daysActive": 2,
+       "density": 25,
+       "shrimpSize": null,
+       "sizeRange": null
+      },
+      "createdAt": "2026-12-02T08:05:22.415Z",
+      "updatedAt": "2026-12-02T08:05:22.415Z"
+     }
+    ],
+    "operators": [
+     {
+      "id": "9c76e3c9-37d8-4d87-b7b8-157a93d61489",
+      "fullName": "Trần Minh Kỹ",
+      "email": "<email>",
+      "phone": "<phone>",
+      "role": "OPERATOR",
+      "roles": [
+       "OPERATOR"
+      ],
+      "isActive": true,
+      "assignedAt": "2026-12-16T08:28:52.608Z",
+      "assignedPonds": [
+       "Ao Thanh Chiêm 01"
+      ]
+     },
+     {
+      "id": "413f567a-ca65-49cb-8ab1-681f6a01396e",
+      "fullName": "Lê Thanh Quản",
+      "email": "<email>",
+      "phone": "<phone>",
+      "role": "MANAGER",
+      "roles": [
+       "MANAGER"
+      ],
+      "isActive": true,
+      "assignedAt": "2026-10-29T04:40:17.139Z",
+      "assignedPonds": []
+     },
+     {
+      "id": "3bcb0291-aa72-49f3-84af-21d926bc3923",
+      "fullName": "Quý Phạm",
+      "email": "<email>",
+      "phone": "<phone>",
+      "roles": [
+       "TECHNICIAN"
+      ],
+      "isActive": true,
+      "role": "TECHNICIAN",
+      "assignedAt": "2026-12-16T08:15:09.769Z",
+      "assignedPonds": [
+       "Ao Thanh Chiêm 01",
+       "QA-Ao không vụ 01"
+      ]
+     }
+    ],
+    "reports": [],
+    "history": [
+     {
+      "id": "40d5f3d4-73dc-403b-adff-148c571d0ee5",
+      "action": "POND_DELETE",
+      "entity": "Pond",
+      "entityId": "3ced5ed2-8b98-4aee-b69e-f1d0bc49db11",
+      "user": {
+       "id": "8e0bd72d-128f-48ca-997b-0b4f1eb4aa9b",
+       "fullName": "Quản Trị Hệ Thống",
+       "email": "<email>"
+      },
+      "createdAt": "2026-12-16T08:46:59.696Z",
+      "description": "Pond deleted: QA-Ao nhật ký (xoá sau test)",
+      "messageKey": null,
+      "defaultMessageVi": null,
+      "params": null
+     },
+     {
+      "id": "4ee85dfb-0e50-4a83-9c8c-d8bf095b20dc",
+      "action": "POND_UNASSIGN",
+      "entity": "Pond",
+      "entityId": "b9aaf4da-477d-4667-a327-f2f2c07824f3",
+      "user": {
+       "id": "8e0bd72d-128f-48ca-997b-0b4f1eb4aa9b",
+       "fullName": "Quản Trị Hệ Thống",
+       "email": "<email>"
+      },
+      "createdAt": "2026-12-03T06:44:04.314Z",
+      "description": "Kỹ thuật viên Trần Minh Kỹ đã bỏ gán khỏi hồ QA-Ao không vụ 01",
+      "messageKey": null,
+      "defaultMessageVi": null,
+      "params": null
+     },
+     {
+      "id": "4ed32e14-bb15-4d89-b3b4-c2689682adf0",
+      "action": "POND_ASSIGN",
+      "entity": "Pond",
+      "entityId": "b9aaf4da-477d-4667-a327-f2f2c07824f3",
+      "user": {
+       "id": "8e0bd72d-128f-48ca-997b-0b4f1eb4aa9b",
+       "fullName": "Quản Trị Hệ Thống",
+       "email": "<email>"
+      },
+      "createdAt": "2026-12-03T06:39:41.204Z",
+      "description": "Đã phân công 1 kỹ thuật viên quản lý hồ QA-Ao không vụ 01",
+      "messageKey": null,
+      "defaultMessageVi": null,
+      "params": null
+     },
+     {
+      "id": "ef753e29-b7ee-4a16-9f6e-22c122edd190",
+      "action": "POND_CREATE",
+      "entity": "Pond",
+      "entityId": "b9aaf4da-477d-4667-a327-f2f2c07824f3",
+      "user": {
+       "id": "8e0bd72d-128f-48ca-997b-0b4f1eb4aa9b",
+       "fullName": "Quản Trị Hệ Thống",
+       "email": "<email>"
+      },
+      "createdAt": "2026-12-02T08:05:22.417Z",
+      "description": "Pond created: QA-Ao không vụ 01 in farm Thanh Chiêm Aqua Farm",
+      "messageKey": null,
+      "defaultMessageVi": null,
+      "params": null
+     }
+    ],
+    "createdAt": "2026-10-29T04:40:17.121Z",
+    "updatedAt": "2026-10-29T04:40:17.121Z"
+   },
+   "fb_data_in_response": []
+  },
+  {
+   "label": "control: own farm FA pond list",
+   "method": "GET",
+   "url": "/api/ponds?farmId=6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+   "body": null,
+   "status": 200,
+   "response": {
+    "ponds": [
+     {
+      "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+      "code": "POND_THANH_CHIEM_01",
+      "name": "Ao Thanh Chiêm 01",
+      "description": "Hồ nuôi chính dùng để demo toàn bộ flow vận hành IoT.",
+      "size": 2400,
+      "depth": 1.35,
+      "capacity": 180000,
+      "farmingType": "INTENSIVE",
+      "status": "ACTIVE",
+      "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+      "createdAt": "2026-10-29T04:40:17.163Z",
+      "updatedAt": "2026-10-29T04:40:17.163Z",
+      "deletedAt": null
+     },
+     {
+      "id": "b9aaf4da-477d-4667-a327-f2f2c07824f3",
+      "code": "QA_AO_KH_NG_V_01_MX5UCC4Z",
+      "name": "QA-Ao không vụ 01",
+      "description": "QA test data (TEST-DATA-RESET D13): pond with no crop for SM-03. Do not use.",
+      "size": 500,
+      "depth": 1.5,
+      "capacity": null,
+      "farmingType": null,
+      "status": "ACTIVE",
+      "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+      "createdAt": "2026-12-02T08:05:22.415Z",
+      "updatedAt": "2026-12-02T08:05:22.415Z",
+      "deletedAt": null
+     }
+    ],
+    "total": 2
+   },
+   "fb_data_in_response": []
+  },
+  {
+   "label": "export job status (O1 token)",
+   "method": "GET",
+   "url": "/api/reports/excel/dc9a09a6-1dbe-4a5e-a03d-5e64c83f558e",
+   "status": 200,
+   "response": {
+    "data": {
+     "jobId": "dc9a09a6-1dbe-4a5e-a03d-5e64c83f558e",
+     "status": "completed",
+     "downloadUrl": "https://s3.ap-southeast-2.amazonaws.com/stunited-prod-aquax-765725004424-ap-southeast-2/reports/bao-cao-moi-truong-nuoc_2026-12-01.xlsx?<signed query removed>",
+     "createdAt": "2026-12-17T05:33:08.881Z"
+    },
+    "message": ""
+   }
+  },
+  {
+   "label": "export job status (O1 token)",
+   "method": "GET",
+   "url": "/api/reports/excel/314ed0be-e3c4-4c1b-95a9-86df74857236",
+   "status": 200,
+   "response": {
+    "data": {
+     "jobId": "314ed0be-e3c4-4c1b-95a9-86df74857236",
+     "status": "completed",
+     "downloadUrl": "https://s3.ap-southeast-2.amazonaws.com/stunited-prod-aquax-765725004424-ap-southeast-2/reports/bao-cao-moi-truong-nuoc_2026-12-01.xlsx?<signed query removed>",
+     "createdAt": "2026-12-17T05:33:09.054Z"
+    },
+    "message": ""
+   }
+  }
+ ]
+}

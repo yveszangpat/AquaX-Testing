@@ -1,0 +1,302 @@
+{
+ "agent": [
+  {
+   "case": "TC-3214-CONS-01",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "Manager reads 'Hỗ trợ viên' in the list, detail badge, role filter, create / edit form and 'Vô hiệu hóa' popup; summary card 'HỖ TRỢ VIÊN' (card style); no notification names a Manager",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Same label in list, detail, filter, form, popup",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-CONS-02",
+   "tool": "agent",
+   "status": "FAIL",
+   "detail": "Technician reads 'Kỹ thuật tại hồ' in the list, detail, filter, form, /ponds and /settings, but 'kỹ thuật viên' on the /users card and button, the assign page (3×) and notifications (3×)",
+   "title": "",
+   "bug": "BUG-321401-01 (repeat)",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "Two labels for the same role",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-CONS-03",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "Text scan of 12 admin pages: 'Hỗ trợ viên' on /users only; 'Quản lý' never used as a role label (only as the verb in titles)",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "No page mixes 'Hỗ trợ viên' and 'Quản lý' for Manager",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-CONS-04",
+   "tool": "agent",
+   "status": "FAIL",
+   "detail": "/users shows 'Kỹ thuật tại hồ' (row) together with 'KỸ THUẬT VIÊN' (card) and 'Gán kỹ thuật viên' (button); /users/assign-technician 'kỹ thuật viên' 3×; 'KTV' only in QA ticket titles",
+   "title": "",
+   "bug": "BUG-321401-01 (repeat)",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "/users mixes 'Kỹ thuật tại hồ' and 'kỹ thuật viên'",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-CONS-05",
+   "tool": "agent",
+   "status": "BLOCKED",
+   "detail": "The phrases 'Thêm Hỗ trợ viên', 'Danh sách Hỗ trợ viên' and 'Người phụ trách: Hỗ trợ viên' do not exist in the admin web; the label appears only as a badge / card / popup line ('Lê Thanh Quản · Hỗ trợ viên'), all correct. BA to confirm N/A",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-CONS-06",
+   "tool": "agent",
+   "status": "FAIL",
+   "detail": "Settings sentence 'Cài đặt SLA, tự động phân công Kỹ thuật tại hồ và leo thang khi quá hạn phản hồi' is fine, but assignment sentences use the old label ('Phân công kỹ thuật viên cho nông trại và hồ'); no ticket or report sentence uses the label",
+   "title": "",
+   "bug": "BUG-321401-01 (repeat)",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "Assignment text uses 'kỹ thuật viên'",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-CONS-07",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "Statuses stay statuses: /users 'Hoạt động', /iot-devices 'Online'; no status replaced by a role label",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Status and role columns separate",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-CONS-08",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "Every new-label text node is exactly 'Hỗ trợ viên' or 'Kỹ thuật tại hồ' (plus the upper-case card 'HỖ TRỢ VIÊN'), NFC-encoded, no double spaces",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Diacritics, casing and spacing correct",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-CONS-09",
+   "tool": "agent",
+   "status": "FAIL",
+   "detail": "(faked roles null) the whole /users page 404 (screenshot 09-cons-09-check-the-label-for-empty.png)",
+   "title": "",
+   "bug": "BUG-321405-01",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "(faked roles null) the whole /users page 404",
+     "note": "response faked in the test browser; attachment 09b"
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-CONS-10",
+   "tool": "agent",
+   "status": "FAIL",
+   "detail": "Content scan of the 12 admin pages (static and dynamic text): new labels in list / detail / filter / form / settings / ponds, old label on the users card, assign page and notifications",
+   "title": "",
+   "bug": "BUG-321401-01 (repeat)",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "Not consistent across static and dynamic text",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  }
+ ],
+ "agent_meta": {
+  "tester": "Claude Code (Opus 5.5), run for the QA intern",
+  "device": "Chromium (Playwright chrome-headless-shell), 1366×768, vi-VN, Asia/Ho_Chi_Minh; hand-run Playwright script",
+  "environment": "macOS · Node 24.5 · @playwright/test (repo playwright/) · Dev https://dev-admin-portal.aquax.vn",
+  "started": "13:57",
+  "ended": "13:59",
+  "summary": "CONS-02, 04, 06, 10 FAIL (old label 'kỹ thuật viên' next to 'Kỹ thuật tại hồ', BUG-321401-01); CONS-09 FAIL (users page crashes on a null role, BUG-321405-01); CONS-05 BLOCKED (phrases not in the UI); 4 PASS",
+  "deviations": [
+   {
+    "item": "Account",
+    "required": "log in as U1 / T1 (case data code)",
+    "actual": "U1 (MANAGER) and T1 (TECHNICIAN) are sent to /unauthorized on the admin web; the web cases ran as Admin (tools/agent-login.sh web Admin). P1 = U1's user (role key MANAGER, 'Lê Thanh Quản'), P2 = T1's user (TECHNICIAN, 'Trần Minh Kỹ')"
+   },
+   {
+    "item": "Scope",
+    "required": "web, iOS and Android",
+    "actual": "tester asked for the web part only; app (iOS/Android) checks of this task were not run"
+   },
+   {
+    "item": "Login email / phone on screen",
+    "required": "no login email in screenshots / video",
+    "actual": "emails and phone numbers blurred by an injected style (test browser only)"
+   },
+   {
+    "item": "URL in video",
+    "required": "address bar visible",
+    "actual": "headless recorder: URL badge added by JS at the bottom left"
+   },
+   {
+    "item": "API reads",
+    "required": "call the API directly (Q-18)",
+    "actual": "no direct API call (Q-18 open); responses are the page's own requests captured in the test browser, token never stored"
+   },
+   {
+    "item": "Smoke gate",
+    "required": "TT-SMOKE passed on the same build",
+    "actual": "TT-SMOKE partial (SM-01..04 PASS); tester switched to web only"
+   },
+   {
+    "item": "Faked API responses",
+    "required": "the API returns unusual role values / errors",
+    "actual": "the users list response was changed in the test browser only (Playwright route); the real backend was not changed"
+   }
+  ],
+  "overall": [
+   {
+    "n": 1,
+    "result": "Not met: 5 FAIL (4 × BUG-321401-01, 1 × BUG-321405-01)"
+   },
+   {
+    "n": 2,
+    "result": "Not met: faked null role crashes the users page; no data outside F1"
+   }
+  ],
+  "video_note": "Admin web 13:57–13:59: 12-page scan, filter, cancelled popup, settings, IoT devices, faked users list (crash); URL badge bottom left; email and phone blurred",
+  "bugs": [
+   {
+    "id": "BUG-321405-01",
+    "bugs_list_id": "",
+    "case": "TC-3214-CONS-09",
+    "severity": "High",
+    "summary": "Admin web /users: the whole page crashes when one user in the list has roles null",
+    "steps": "1. Log in to the admin web as Admin. 2. Let /api/users return a user with roles: null (faked in the test browser). 3. Open /users.",
+    "expected": "The row shows an empty / fallback role; the other rows and the page keep working (#3214 §4.7 AC-12)",
+    "actual": "Whole page replaced by the 404 page 'Không tìm thấy trang bạn yêu cầu.'; console 'TypeError: Cannot read properties of null (reading \\'0\\')' and 'React Router caught the following error during render'; no rows shown",
+    "role": "ADMIN",
+    "module": "Web – Users",
+    "evidence": "screenshots/09-cons-09-check-the-label-for-empty.png, attachments/09b-cons-09-mocked-list.json"
+   }
+  ]
+ }
+}

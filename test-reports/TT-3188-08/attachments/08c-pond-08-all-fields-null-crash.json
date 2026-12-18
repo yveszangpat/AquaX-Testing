@@ -1,0 +1,24 @@
+{
+ "note": "real ponds-to-handle response with every detail field set to null in the test browser (Playwright route); Dev unchanged",
+ "fakedResponse": {
+  "data": [
+   {
+    "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+    "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+    "farmName": "Thanh Chiêm Aqua Farm",
+    "name": "Ao Thanh Chiêm 01",
+    "status": "CRITICAL",
+    "statusLabel": "Nguy cấp",
+    "issueReason": null,
+    "currentMetric": null,
+    "firstProblemAt": null,
+    "updatedAt": null,
+    "deviceStatus": null,
+    "assignedTo": null,
+    "feeding": null,
+    "suggestion": null
+   }
+  ],
+  "message": "Lấy hồ cần xử lý thành công."
+ }
+}

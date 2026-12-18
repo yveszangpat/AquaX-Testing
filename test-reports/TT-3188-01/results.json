@@ -1,0 +1,242 @@
+{
+ "agent": [
+  {
+   "case": "TC-3188-AUTH-01",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "Login page '/login' ('Đăng nhập AquaX', no alert) → O1 logged in → URL /dashboard, heading 'Tổng quan giám sát', user 'Nguyễn Văn Hải'; no error",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "New context at https://dev-admin-portal.aquax.vn/login: 'Đăng nhập AquaX', Email / Mật khẩu fields, no alert",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "After 'Đăng nhập' the URL is /dashboard with 'Tổng quan giám sát'; no error",
+     "note": "screenshot is the first recorded frame after login"
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-AUTH-02",
+   "tool": "agent",
+   "status": "BLOCKED",
+   "detail": "BA 17/12 (Q3): QA creates O2 / O3 on the Admin Portal. Not done: creating a user fails on Dev ('Không thể gửi email tạo tài khoản', BUG-321407-03) and new accounts need the tester's OK.",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-AUTH-03",
+   "tool": "agent",
+   "status": "BLOCKED",
+   "detail": "BA 17/12 (Q3): QA creates O2 / O3 on the Admin Portal. Not done: creating a user fails on Dev ('Không thể gửi email tạo tài khoản', BUG-321407-03) and new accounts need the tester's OK.",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-AUTH-04",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "O1 Dashboard: farm filter options only 'Tất cả trang trại', 'Thanh Chiêm Aqua Farm'; Tổng trang trại 1, Tổng hồ 2 (Ao Thanh Chiêm 01, QA-Ao không vụ 01, both 'Thanh Chiêm Aqua Farm'); devices 0/5 online of Ao Thanh Chiêm 01; recent activity only QA-Ao không vụ 01; nothing from another farm",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Filter list, pond table, farm health, devices and activity show only Thanh Chiêm Aqua Farm and its 2 ponds",
+     "note": "extra shot 04b-auth-04-farm-filter-options.png; F2 (a second farm of O1) does not exist in Dev data"
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-AUTH-05",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "GET as O1 with F3 / P4 ids: every dashboard endpoint with farmId=<F3> → 403 'Không có quyền truy cập trang trại này.'; /owner/farms/<F3> and the closed farm → 403; /owner/ponds/<P4> → 403 'Không có quyền truy cập hồ này.'; pondId param → 400 (not supported); O1's own responses contain no F3 / P4 id or name (attachment 05)",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 web /dashboard opens, no error (17/12)",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "34 GET calls with F3 / P4 ids: 403 / 400, no out-of-scope data (attachment 05)",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-AUTH-06",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "Run on a QA farm (BA Q7): Admin gave 'Trại thử Operator' to O1 12:23:13 ('Gán nông trại thành công.'), O1 selected it (1 farm, 1 pond, shot 06c); Admin removed it 12:23:27 ('Gỡ nông trại thành công.'); O1 reload 12:23:39: 'Tất cả trang trại', Tổng trang trại 1, Tổng hồ 2, farm options only Thanh Chiêm Aqua Farm (shot 06)",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 web /dashboard opens, no error (17/12)",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "QA farm given then removed; after reload options / counts / lists show only F1 (06c → 06)",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-AUTH-07",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "With the session made invalid, 'Làm mới' got 401 on /api/dashboard/owner/* and the app went to /login ('Đăng nhập AquaX', empty fields); reload stays on /login; no dashboard data or other user's data shown",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "401 on farm-health, ponds, activities, alerts, filters → redirect to /login (07b after click, 07 after reload); no old data on screen",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-AUTH-08",
+   "tool": "agent",
+   "status": "BLOCKED",
+   "detail": "BA 17/12 (Q3): QA creates O2 / O3 on the Admin Portal. Not done: creating a user fails on Dev ('Không thể gửi email tạo tài khoản', BUG-321407-03) and new accounts need the tester's OK.",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [],
+   "result_note": ""
+  }
+ ],
+ "agent_meta": {
+  "tester": "Claude Code (Opus 5.5), run for the QA intern",
+  "device": "Chromium (Playwright chrome-headless-shell 159), 1366×768, locale vi-VN, timezone Asia/Ho_Chi_Minh; hand-run Playwright script by the agent",
+  "environment": "macOS · Node 24.5 · @playwright/test (repo playwright/) · Dev https://dev-admin-portal.aquax.vn",
+  "started": "10:05",
+  "ended": "10:07",
+  "summary": "Partial: AUTH-01, 04, 07 PASS; AUTH-02, 03 BLOCKED (no O2, Q-19); AUTH-05 BLOCKED (API permission Q-18, F3/P4 undefined); AUTH-06 BLOCKED (no dedicated farm/pond to revoke); AUTH-08 BLOCKED (no owner account without farms)",
+  "deviations": [
+   {
+    "item": "Login (AUTH-01)",
+    "required": "log in on video in a new private window",
+    "actual": "fresh browser context without video for the login screen and the typing of the O1 login; the recording starts on the Dashboard right after login (login email must not be on video)"
+   },
+   {
+    "item": "Login email on screen",
+    "required": "no login email in screenshots / video",
+    "actual": "the sidebar shows the account email under the user name; the run blurs that text with an injected style (test browser only, app unchanged)"
+   },
+   {
+    "item": "URL in video",
+    "required": "address bar visible",
+    "actual": "headless recorder: URL badge added by JS at the bottom left (references/conventions.md)"
+   },
+   {
+    "item": "Session expiry (AUTH-07)",
+    "required": "the session expires while viewing",
+    "actual": "expiry simulated: localStorage 'aquax.auth.token' replaced by an invalid value and the refresh-token cookie cleared, then 'Làm mới' and a reload"
+   },
+   {
+    "item": "Smoke gate",
+    "required": "TT-SMOKE passed on the same build",
+    "actual": "TT-SMOKE is partial (SM-01..04 PASS, SM-05..08 not run); the tester asked to switch to web only"
+   },
+   {
+    "item": "Viewport",
+    "required": "1366×768 and 1920×1080",
+    "actual": "1366×768 only"
+   },
+   {
+    "item": "TC-3188-AUTH-06 (17/12)",
+    "required": "revoke O1's access to F1 / P1, then restore",
+    "actual": "tester approved data changes; the revoke is refused while O1 has an open ticket in F1 (TCK-f7a91899, cannot be closed: BUG-INT03-01); rerun after that ticket is closed, or with an owner without open tickets"
+   },
+   {
+    "item": "Scope cases (17/12)",
+    "required": "F3 / P4 from Q-19 (O2's farm)",
+    "actual": "BA answer 17/12 (Q-18 approved, GET only on QA accounts): used existing out-of-scope QA data instead: F3 = 'Trại thử Operator (xoá sau khi test)' (QA farm, no owner, pond P4 'Ao thử 1'), plus closed farm 'QA-Farm ngoài phạm vi'"
+   }
+  ],
+  "overall": [
+   {
+    "n": 1,
+    "result": "Not met yet: 3 PASS, 5 BLOCKED (accounts / data Q-19, API permission Q-18)"
+   },
+   {
+    "n": 2,
+    "result": "Met for what ran: only O1's farm and ponds shown; no raw error or untranslated text"
+   }
+  ],
+  "video_note": "from the O1 Dashboard right after login, through AUTH-04 and AUTH-07 to the login page after the session expired; URL badge bottom left; account email blurred; web (Playwright, emails blurred): TT-3188-01-web-1; 17/12 scope / revoke runs (O1, emails blurred): TT-3188-01-web-2",
+  "bugs": [
+   {
+    "bugs_list_id": "",
+    "id": "BUG-318801-02",
+    "case": "TC-3188-AUTH-01",
+    "severity": "Medium",
+    "summary": "iOS Home shows THIẾT BỊ 0/0 while the owner has 5 devices (web)",
+    "steps": "1. iOS app, log in as O1. 2. Home → THIẾT BỊ. 3. Web Dashboard as O1 → Thiết bị.",
+    "expected": "Same device count as the web (BA Q23: web is right, 5 devices)",
+    "actual": "iOS Home 0/0, web 5 devices (0/5 online) for the same owner (15/12)",
+    "role": "OWNER",
+    "module": "iOS – Home",
+    "evidence": "notes of TT-3188-01 / TT-SMOKE"
+   }
+  ],
+  "rerun": "needs O2, an owner without farms, a dedicated F1/P1 and F3/P4 (Q-19) and API permission (Q-18) for the BLOCKED cases",
+  "notes": [
+   "Dashboard header 'Cập nhật 15:05 2/12/26' although records were added today (15/12/26)",
+   "Recent activity shows the feeding entered at 09:46 as 16:46 15/12/26 and the water log entered 00:45 as 07:45 — same +7 h shift as BUG-SMOKE-01 (TT-SMOKE, app), so it comes from the stored data / backend, not only the app",
+   "Web shows 5 devices (0/5 online) for Ao Thanh Chiêm 01 while the iOS app Home shows THIẾT BỊ 0/0 for the same owner",
+   "BA 17/12 (Q7): revoke tests moved to a QA farm. The earlier try on F1 (shot 06b) was refused: 'Không thể gỡ phạm vi nông trại. Người dùng đang xử lý 1 ticket trong nông trại này.' (open QA ticket TCK-f7a91899)",
+   "BA 17/12 (Q21): 'Cập nhật' = latest sensor reading of the ponds in the filter. On 17/12 the header showed 'Cập nhật 12:10 17/12/26' = P1's latest reading, so the 2/12 value seen on 15/12 no longer shows",
+   "MANAGER (U1) opens /dashboard and sees 1 farm / 2 ponds (screenshot 01c-manager-dashboard.png). iOS Home device count (BUG-318801-02) not checked on 17/12 (app build unchanged). Admin /unauthorized text as in BUG-318802-03. Dashboard responses carry contact data as in BUG-318803-01: ponds 1 email + 1 phone, ponds-to-handle 1 + 1, activities 4 emails"
+  ]
+ }
+}

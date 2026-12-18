@@ -1,0 +1,253 @@
+{
+ "agent": [
+  {
+   "case": "TC-3188-FARM-01",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "'Sức khỏe trang trại' shows one card, Thanh Chiêm Aqua Farm = the one farm in farm-health / filters responses (no F2 exists to check a second card)",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "One card per farm in scope",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-FARM-02",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "Card F1: name 'Thanh Chiêm Aqua Farm', area 'Thanh Chiêm', badge 'Nguy cấp', 2 Ao · 1 Ổn · 0 Chú ý · 1 Nguy, 12 Cảnh báo, 0 Online · 0 TB cảnh báo · 5 Offline — same as the farm-health response (attachments/02b)",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "All required fields present",
+     "note": "at 1366 px the labels 'Cảnh b…' and 'TB cản…' are cut off"
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-FARM-03",
+   "tool": "agent",
+   "status": "BLOCKED",
+   "detail": "BA 17/12: rule Q9 = worst pond status ('Chưa có dữ liệu' if no pond has data); no pond 'Cần chú ý' in Dev: needs WARNING sensor data from Dev (Sơn, Q6).",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-FARM-04",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "Card F1 (Thanh Chiêm Aqua Farm) counts only its 2 ponds and their devices; F3's pond 'Ao thử 1' is in no response or card; farm-health?farmId=<F3> → 403 (shot 04, TT-3188-01 attachment 05)",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 web /dashboard opens, no error (17/12)",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "card F1 counts only its own 2 ponds / devices; farm-health?farmId=<F3> 403 (04)",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-FARM-05",
+   "tool": "agent",
+   "status": "FAIL",
+   "detail": "click farm card → '404 Không tìm thấy trang' (screenshot 05-farm-05-click-card-f1.png)",
+   "title": "",
+   "bug": "BUG-318807-01",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "click farm card → '404 Không tìm thấy trang'",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-FARM-06",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "F1 + 'Cần chú ý': the section shows 'Không có trang trại phù hợp với bộ lọc'; no old figures left; other sections empty too",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Card follows the filter",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-FARM-07",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "farm-health 500 (faked): only this section shows 'Không tải được khu vực này' + 'Thử lại'; metric cards, pond table, to-handle and devices keep working",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Error + retry inside the section only",
+     "note": "section-level, not per farm (one request for all cards); the backend message is shown raw ('fake 500 by QA')"
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-FARM-08",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "All farms + 'Cần chú ý' (no farm matches): 'Không có trang trại phù hợp với bộ lọc' with an empty illustration, no mock cards",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Clear empty state",
+     "note": "an owner with no farm at all does not exist in Dev (Q-19); checked via the filter"
+    }
+   ],
+   "result_note": ""
+  }
+ ],
+ "agent_meta": {
+  "tester": "Claude Code (Opus 5.5), run for the QA intern",
+  "device": "Chromium (Playwright chrome-headless-shell 159), 1366×768, vi-VN, Asia/Ho_Chi_Minh; hand-run Playwright script",
+  "environment": "macOS · Node 24.5 · @playwright/test (repo playwright/) · Dev https://dev-admin-portal.aquax.vn",
+  "started": "11:02",
+  "ended": "11:12",
+  "summary": "FARM-05 FAIL: clicking the farm card crashes the Dashboard to a 404 page (BUG-318807-01, High). FARM-03 and P0 FARM-04 BLOCKED (no 'Cần chú ý' pond, no F3 in Dev). 01, 02, 06, 07, 08 PASS",
+  "deviations": [
+   {
+    "item": "Account",
+    "required": "log in as U1",
+    "actual": "U1 (MANAGER) is sent from /dashboard to /unauthorized (01b); the cases ran as O1, the only role that opens the owner Dashboard"
+   },
+   {
+    "item": "Data set",
+    "required": "F1, F2 (no pond of U1), F3 (outside)",
+    "actual": "Dev has only F1 = Thanh Chiêm Aqua Farm (P1 Ao Thanh Chiêm 01 Nguy cấp, P2 QA-Ao không vụ 01 Ổn định); no F2, no F3, no 'Cần chú ý' pond"
+   },
+   {
+    "item": "Farm card failure (FARM-07)",
+    "required": "API fails for one farm",
+    "actual": "one farm-health request returns all cards, so a per-farm failure cannot be made; the whole farm-health request answered 500 by a Playwright route in the test browser"
+   },
+   {
+    "item": "Login email / URL",
+    "required": "no login email; address bar visible",
+    "actual": "account email blurred; URL badge bottom left"
+   },
+   {
+    "item": "Smoke gate",
+    "required": "TT-SMOKE passed",
+    "actual": "TT-SMOKE partial; tester switched to web only"
+   },
+   {
+    "item": "Scope cases (17/12)",
+    "required": "F3 / P4 from Q-19 (O2's farm)",
+    "actual": "BA answer 17/12 (Q-18 approved, GET only on QA accounts): used existing out-of-scope QA data instead: F3 = 'Trại thử Operator (xoá sau khi test)' (QA farm, no owner, pond P4 'Ao thử 1'), plus closed farm 'QA-Farm ngoài phạm vi'"
+   }
+  ],
+  "overall": [
+   {
+    "n": 1,
+    "result": "Not met: FARM-05 FAIL; P0 FARM-04 BLOCKED (no F3)"
+   },
+   {
+    "n": 2,
+    "result": "Not met: page crash on card click; raw backend message in the section error"
+   }
+  ],
+  "video_note": "O1 Dashboard: farm health card, click on the card → 404 crash, reload, F1 + Cần chú ý, all farms + Cần chú ý, farm-health faked 500; URL badge; account email blurred. U1 check (01b) outside the video",
+  "bugs": [
+   {
+    "id": "BUG-318807-01",
+    "bugs_list_id": "",
+    "case": "TC-3188-FARM-05",
+    "severity": "High",
+    "summary": "Owner Dashboard crashes to a 404 page when the farm card in 'Sức khỏe trang trại' is clicked",
+    "steps": "1. Log in to the admin web as O1. 2. Open /dashboard. 3. In 'Sức khỏe trang trại', click the card 'Thanh Chiêm Aqua Farm'.",
+    "expected": "The farm detail drawer for F1 opens (TC-3188-FARM-05)",
+    "actual": "GET /api/dashboard/owner/farms/<id> = 200, then console 'TypeError: Cannot read properties of undefined (reading 'color')' and the whole page shows '404 Không tìm thấy trang bạn yêu cầu.' at /dashboard. The farm detail response has status 'ACTIVE' (a farm lifecycle value) while the cards use CRITICAL/STABLE — likely the missing colour. 3/3",
+    "role": "OWNER",
+    "module": "Web – Dashboard (farm health)",
+    "evidence": "screenshots/05-farm-05-click-card-f1.png"
+   }
+  ],
+  "notes": [
+   "Steps name U1, but MANAGER cannot open the owner Dashboard: ask BA",
+   "Same crash pattern as BUG-318802-02 (farm-health '{}' → whole page 404): the Dashboard has no error boundary per section"
+  ]
+ }
+}

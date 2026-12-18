@@ -1,0 +1,262 @@
+{
+ "agent": [
+  {
+   "case": "TC-3188-DEVICE-01",
+   "tool": "agent",
+   "status": "FAIL",
+   "detail": "labels 'Online' / 'Offline'",
+   "title": "",
+   "bug": "BUG-318810-01",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "labels 'Online' / 'Offline'",
+     "note": "real data in 01c; faked mixed data in 01"
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-DEVICE-02",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "Status 'Ổn định' (no warning/offline device in that set): 'Online 0/0', 0 Online · 0 Cảnh báo · 0 Offline all shown, 'Không có thiết bị cần chú ý'",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Zero metrics stay visible",
+     "note": "the set has no online device either (the stable pond has no device)"
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-DEVICE-03",
+   "tool": "agent",
+   "status": "BLOCKED",
+   "detail": "Partly checked 17/12 (Q-18 approved): devices?farmId=<F3> → 403 and O1's devices response has no F3 / P4 item, but P4 has no device, so there is nothing out of scope to leak (TT-3188-01 attachment 05).",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-DEVICE-04",
+   "tool": "agent",
+   "status": "FAIL",
+   "detail": "(faked) online + power OFF device shows badge 'Cảnh báo' while counted Online (screenshot 04-device-04-a-device-is-powered-off.png)",
+   "title": "",
+   "bug": "BUG-318810-02",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "(faked) online + power OFF device shows badge 'Cảnh báo' while counted Online",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-DEVICE-05",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "Click item 'Bơm dev2 - Ao Thanh Chiêm 01' → GET …/devices/f298d7fc… and 'Chi tiết' drawer of that device",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Device drawer opens for D2",
+     "note": "clicking the 'Offline' metric opens nothing (05b) — only items are clickable"
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-DEVICE-06",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "Drawer: name, type 'WATER_PUMP', 'Kết nối OFFLINE', 'Nguồn ON', 'Heartbeat cuối -', 'Dữ liệu cuối 12:10 29/10/26', 'Sự cố gần nhất Thiết bị offline từ 12:10 29/10/26', pond, farm",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "All required fields present",
+     "note": "type and status as raw codes (same kind as BUG-318809-01); device code 'THANH_CHIEM_AERATOR_001-dev2' for a water pump"
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-DEVICE-07",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "Status 'Cần chú ý' (no device in scope): 'Online 0/0', 0 · 0 · 0 and 'Không có thiết bị cần chú ý'; Dashboard fine",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Zero metrics + empty text, no break",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-DEVICE-08",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "devices 500: section shows 'Không tải được khu vực này' + 'Thử lại', no zero counts; other sections and cards load (card 'Thiết bị offline 5' comes from the summary request)",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Error + retry, no fake zeros",
+     "note": "backend message shown raw"
+    }
+   ],
+   "result_note": ""
+  }
+ ],
+ "agent_meta": {
+  "tester": "Claude Code (Opus 5.5), run for the QA intern",
+  "device": "Chromium (Playwright chrome-headless-shell 159), 1366×768, vi-VN, Asia/Ho_Chi_Minh; hand-run Playwright script",
+  "environment": "macOS · Node 24.5 · @playwright/test (repo playwright/) · Dev https://dev-admin-portal.aquax.vn",
+  "started": "11:28",
+  "ended": "11:29",
+  "summary": "DEVICE-01 FAIL (labels 'Online'/'Offline' in English, BUG-318810-01) and DEVICE-04 FAIL (online device with power OFF gets a 'Cảnh báo' badge while counted Online, BUG-318810-02); P0 DEVICE-03 BLOCKED (no P4); 02, 05, 06, 07, 08 PASS",
+  "deviations": [
+   {
+    "item": "Account",
+    "required": "log in as Admin",
+    "actual": "Admin is sent from /dashboard to /unauthorized (01b); the cases ran as O1, the only role that opens the owner Dashboard"
+   },
+   {
+    "item": "Data set",
+    "required": "D1 Online, D2 Warning/Offline",
+    "actual": "Dev has 5 devices of Ao Thanh Chiêm 01, all OFFLINE (01c). D1 online / D2 warning and 'power OFF but online' made by changing the devices response in the test browser (Playwright route); D2 for the drawer = Bơm dev2 (real, offline)"
+   },
+   {
+    "item": "Device API failure (08)",
+    "required": "device API fails",
+    "actual": "/api/dashboard/owner/devices answered 500 by a Playwright route; Dev unchanged"
+   },
+   {
+    "item": "Login email / URL",
+    "required": "no login email; address bar visible",
+    "actual": "account email blurred; URL badge bottom left"
+   },
+   {
+    "item": "Smoke gate",
+    "required": "TT-SMOKE passed",
+    "actual": "TT-SMOKE partial; tester switched to web only"
+   }
+  ],
+  "overall": [
+   {
+    "n": 1,
+    "result": "Not met: DEVICE-01, 04 FAIL; P0 DEVICE-03 BLOCKED"
+   },
+   {
+    "n": 2,
+    "result": "Not met: English labels and raw codes (type, status)"
+   }
+  ],
+  "video_note": "O1 Dashboard: device section with real data (all offline), click Bơm dev2 → drawer, click 'Offline' metric, status Ổn định and Cần chú ý, faked mixed statuses, faked 500; URL badge; account email blurred. Admin check (01b) outside the video",
+  "bugs": [
+   {
+    "id": "BUG-318810-01",
+    "bugs_list_id": "",
+    "case": "TC-3188-DEVICE-01",
+    "severity": "Low",
+    "summary": "Device status metrics labelled 'Online' / 'Offline' in English instead of 'Trực tuyến' / 'Ngoại tuyến'",
+    "steps": "1. Log in to the admin web as O1. 2. Open /dashboard. 3. Look at 'Tình trạng thiết bị'.",
+    "expected": "Metrics 'Trực tuyến' / 'Cảnh báo' / 'Ngoại tuyến' (TC-3188-DEVICE-01)",
+    "actual": "'Online 0/5', '0 Online', '0 Cảnh báo', '5 Offline' and item badges 'Offline'",
+    "role": "OWNER",
+    "module": "Web – Dashboard (device status)",
+    "evidence": "screenshots/01c-device-01-real-data-all-offline.png"
+   },
+   {
+    "id": "BUG-318810-02",
+    "bugs_list_id": "",
+    "case": "TC-3188-DEVICE-04",
+    "severity": "Low",
+    "summary": "Device that is online but powered OFF is counted Online yet shows a 'Cảnh báo' badge in the list",
+    "steps": "1. Log in as O1. 2. Open /dashboard with a device whose connectionStatus is ONLINE and powerStatus OFF (made here by changing the devices response in the test browser). 3. Compare the metric counts with the item badge.",
+    "expected": "Item mapped by connection status like the counts (TC-3188-DEVICE-04)",
+    "actual": "Counts '1 Online · 1 Cảnh báo · 3 Offline', but two items show 'Cảnh báo' (the online/power-OFF one and the warning one). BA to confirm whether power OFF should be a warning",
+    "role": "OWNER",
+    "module": "Web – Dashboard (device status)",
+    "evidence": "screenshots/04b-device-04-power-off-but-online.png"
+   }
+  ],
+  "notes": [
+   "Steps name Admin, but Admin cannot open the owner Dashboard: ask BA",
+   "List shows 4 of 5 offline devices (Đèn dev5 missing) with no 'see more' — ask BA whether the list is capped",
+   "BA 17/12: Q15 'Trực tuyến' / 'Ngoại tuyến' → BUG-318810-01 stays open; Q14 connected + switched off = 'Trực tuyến' + power 'Tắt', not 'Cảnh báo' (BUG-318810-02)"
+  ]
+ }
+}

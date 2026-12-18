@@ -1,0 +1,20 @@
+{
+ "request": {
+  "method": "GET",
+  "url": "/api/dashboard/owner/farm-health?timePreset=TODAY&status=ALL",
+  "headers": {
+   "Authorization": "Bearer ***"
+  }
+ },
+ "response": {
+  "status": 500,
+  "body": {
+   "message": "fake 500 by QA"
+  }
+ },
+ "note": "faked in the test browser (Playwright route). The API returns all farm cards in one response, so a failure for one farm only cannot be made from the UI",
+ "observed": {
+  "shows404": false,
+  "farmHealthSection": "Sức khỏe trang trại Không tải được khu vực này fake 500 by QA Thử lại"
+ }
+}

@@ -1,0 +1,283 @@
+{
+ "tester": "Claude Code (Opus 5.5), run for the QA intern",
+ "device": "Chromium (Playwright chrome-headless-shell 159), 1366×768, vi-VN, Asia/Ho_Chi_Minh; hand-run Playwright script",
+ "environment": "macOS · Node 24.5 · @playwright/test (repo playwright/) · Dev https://dev-admin-portal.aquax.vn",
+ "started": "11:36",
+ "ended": "11:45",
+ "summary": "P0 DRAWER-08 FAIL: a reopened pond drawer shows cached data without asking the backend (BUG-318812-01); DRAWER-01/02 FAIL (farm drawer crashes, BUG-318807-01); DRAWER-07 FAIL at F5 (BUG-318804-01); P0 DRAWER-09 BLOCKED; 03, 04, 05, 06, 10 PASS",
+ "deviations": [
+  {
+   "item": "Account",
+   "required": "log in as U1",
+   "actual": "U1 (MANAGER) is sent from /dashboard to /unauthorized (01b); the cases ran as O1, the only role that opens the owner Dashboard"
+  },
+  {
+   "item": "Data set",
+   "required": "F1, P1/P2 of U1, P3 not of U1, A1",
+   "actual": "F1 = Thanh Chiêm Aqua Farm; pond drawer = Ao Thanh Chiêm 01; device drawer = Bơm dev2; alert drawer = ALT-MVT33U0B (A1 not defined, Q-19); no pond outside O1's scope"
+  },
+  {
+   "item": "Deleted / revoked / failing drawer (08, 10)",
+   "required": "object deleted or API fails",
+   "actual": "pond detail answered 404 / 403 / 500 by a Playwright route in the test browser; nothing deleted in Dev"
+  },
+  {
+   "item": "Login email / URL",
+   "required": "no login email; address bar visible",
+   "actual": "account email blurred; technician email/phone replaced in attachments; URL badge bottom left"
+  },
+  {
+   "item": "Smoke gate",
+   "required": "TT-SMOKE passed",
+   "actual": "TT-SMOKE partial; tester switched to web only"
+  },
+  {
+   "item": "Scope cases (17/12)",
+   "required": "F3 / P4 from Q-19 (O2's farm)",
+   "actual": "BA answer 17/12 (Q-18 approved, GET only on QA accounts): used existing out-of-scope QA data instead: F3 = 'Trại thử Operator (xoá sau khi test)' (QA farm, no owner, pond P4 'Ao thử 1'), plus closed farm 'QA-Farm ngoài phạm vi'"
+  }
+ ],
+ "cases": [
+  {
+   "case": "TC-3188-DRAWER-01",
+   "status": "FAIL",
+   "bug": "BUG-318807-01 (repeat)",
+   "actual": "click farm card → '404 Không tìm thấy trang' (screenshot 01-drawer-01-open-the-farm-detail-drawer.png)",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "click farm card → '404 Không tìm thấy trang'"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-DRAWER-02",
+   "status": "FAIL",
+   "bug": "BUG-318807-01 (repeat)",
+   "actual": "click farm card → '404 Không tìm thấy trang' (screenshot 02-drawer-02-check-the-pond-list-in.png)",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "click farm card → '404 Không tìm thấy trang'"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-DRAWER-03",
+   "status": "PASS",
+   "actual": "Pond drawer (from the pond table): status, problem, assignee, crop (Tôm thẻ chân trắng, 27/9/26, ngày 78…), last feeding, water quality, active alerts, connected devices, open incidents",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "All sections per design",
+     "note": "'Sự cố đang mở: Không có sự cố đang mở' while 'Hồ cần xử lý' says '1 mở'; feeding response 'STRONG' and alert levels raw codes (BUG-318809-01)"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-DRAWER-04",
+   "status": "PASS",
+   "actual": "Water: pH 7.9 pH, DO 4.2 mg/L, Độ mặn 12.4 ppt, ORP 236 mV, Kiềm 118 mg/L, Nhiệt độ 29.1 °C, measured 11:36–11:37 29/10/26 (= 04:36Z), thresholds — same as the pond detail response and the pond table",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Value / unit / time / status match",
+     "note": "status as 'NORMAL'; DO threshold with no max shown as '4 - - mg/L'"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-DRAWER-05",
+   "status": "PASS",
+   "actual": "Device drawer for Bơm dev2: code, name, type, connection OFFLINE, power ON, heartbeat '-', last data 12:10 29/10/26, last incident 'Thiết bị offline từ 12:10 29/10/26', pond Ao Thanh Chiêm 01",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Right device and fields",
+     "note": "type / status raw codes"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-DRAWER-06",
+   "status": "PASS",
+   "actual": "Alert drawer ALT-MVT33U0B: level, title, pond, farm, metric/value/threshold ('-' for a device alert), status, 'Phát sinh 12:10 29/10/26', 'Cập nhật 12:45 29/10/26', history",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "All fields of the alert",
+     "note": "'CRITICAL', 'NEW' and English history text (BUG-318809-01)"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-DRAWER-07",
+   "status": "FAIL",
+   "bug": "BUG-318804-01 (repeat)",
+   "actual": "after F5 filters reset to 'Tất cả trang trại / Hôm nay / Tất cả' (screenshot 07-drawer-07-close-each-drawer-with-the.png)",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Drawer closes, filters kept"
+    },
+    {
+     "n": 3,
+     "status": "FAIL",
+     "actual": "after F5 filters reset to 'Tất cả trang trại / Hôm nay / Tất cả'"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-DRAWER-08",
+   "status": "FAIL",
+   "bug": "BUG-318812-01",
+   "actual": "(faked 404) reopen sends 0 requests, old detail 'POND_THANH_CHIEM_01' shown (screenshot 08-drawer-08-the-object-is-deleted-revoked.png)",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "(faked 404) reopen sends 0 requests, old detail 'POND_THANH_CHIEM_01' shown"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-DRAWER-09",
+   "status": "PASS",
+   "actual": "P1 drawer has no links to other objects; drawer request edited from P1 to P4: 403 → drawer shows 'Không tải được chi tiết — Không có quyền truy cập hồ này.' + 'Thử lại', no P4 data (shot 09)",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 web /dashboard opens, no error (17/12)"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "drawer request edited P1 → P4: 403, drawer shows 'Không tải được chi tiết — Không có quyền truy cập hồ này.' (09)"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-DRAWER-10",
+   "status": "PASS",
+   "actual": "Fresh page, pond detail 500: drawer shows 'Không tải được chi tiết' + 'Thử lại'; dashboard filters and table unchanged",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Error + retry in the drawer",
+     "note": "in the recorded run the drawer had been opened before, so the cached data showed instead (10b, BUG-318812-01); backend message shown raw"
+    }
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "id": "BUG-318812-01",
+   "bugs_list_id": "",
+   "case": "TC-3188-DRAWER-08",
+   "severity": "Medium",
+   "summary": "Reopening a pond drawer shows cached detail without asking the backend, so a deleted or revoked pond still shows its old data",
+   "steps": "1. Log in as O1, open /dashboard. 2. Open the drawer of Ao Thanh Chiêm 01 from the pond table, close it. 3. Make the pond unavailable (here: pond detail answers 404/403 in the test browser). 4. Open the drawer again.",
+   "expected": "The drawer reloads and shows not found / no permission, not old data (TC-3188-DRAWER-08)",
+   "actual": "No request to /api/dashboard/owner/ponds/<id> is sent on reopen; the full old detail is shown",
+   "role": "OWNER",
+   "module": "Web – Dashboard (detail drawers)",
+   "evidence": "screenshots/08c-drawer-08-cached-then-404.png"
+  },
+  {
+   "bugs_list_id": "",
+   "id": "BUG-318812-02",
+   "case": "TC-3188-DRAWER-03",
+   "severity": "Low",
+   "summary": "Pond drawer says 'Không có sự cố đang mở' while 'Hồ cần xử lý' shows 1 open for the same pond",
+   "steps": "1. Web as O1, Dashboard. 2. 'Hồ cần xử lý': Ao Thanh Chiêm 01 '1 mở'. 3. Open the pond drawer → 'Sự cố đang mở'.",
+   "expected": "BA 17/12 (Q20): drawer uses the same source, shows the 1 open incident",
+   "actual": "17/12: 'Hồ cần xử lý 1 mở' vs drawer 'Không có sự cố đang mở'",
+   "role": "OWNER",
+   "module": "Web – Owner Dashboard drawer",
+   "evidence": "screenshots/03b-drawer-03-open-incidents-17-12.png"
+  },
+  {
+   "bugs_list_id": "",
+   "id": "BUG-318812-03",
+   "case": "TC-3188-DRAWER-03",
+   "severity": "Low",
+   "summary": "Culture day on web is one less than the rule and the app",
+   "steps": "1. Web as O1, open the drawer of Ao Thanh Chiêm 01 (stocked 27/9/26). 2. Compare with the iOS app.",
+   "expected": "BA 17/12 (Q22): (today − stocking date) + 1 = 82 on 17/12, same on web and app",
+   "actual": "Web 'Ngày nuôi 81' at 12:10 17/12; iOS 'DOC 82' (15/12: 78 vs 79, web changed during the day)",
+   "role": "OWNER",
+   "module": "Web – Owner Dashboard drawer",
+   "evidence": "screenshots/03b-drawer-03-open-incidents-17-12.png"
+  }
+ ],
+ "overall": [
+  {
+   "n": 1,
+   "result": "Not met: P0 DRAWER-08 FAIL, P0 DRAWER-09 BLOCKED; DRAWER-01, 02, 07 FAIL"
+  },
+  {
+   "n": 2,
+   "result": "Not met: farm drawer crash; raw codes in drawers"
+  }
+ ],
+ "video_note": "O1 Dashboard: farm card click → 404 crash, pond drawer (top / water / bottom), close button and click outside, device drawer, alert drawer, F5, pond detail faked 404 / 403 / 500 after a first open (cached data); URL badge; account email blurred. U1 check (01b) and the fresh/cached probe (08c, 10c) outside the video",
+ "notes": [
+  "Steps name U1, but MANAGER cannot open the owner Dashboard: ask BA",
+  "Pond drawer 'Ngày nuôi 78' vs iOS 'Ngày 79' (see TT-3188-04)",
+  "Drawer 'Ngày nuôi 81' (rule gives 82) and 'Không có sự cố đang mở' while 'Hồ cần xử lý' shows '1 mở' (BUG-318812-02 / -03)"
+ ]
+}

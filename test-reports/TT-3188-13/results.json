@@ -1,0 +1,275 @@
+{
+ "agent": [
+  {
+   "case": "TC-3188-COMMON-01",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "All dashboard APIs delayed 7 s: spinners in the sections (7), 'Cập nhật -', 'Làm mới' spinning; no old numbers",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Loading state, no stale numbers",
+     "note": "section headers already show '0 ao' / '0 mở' / '0 0 0' while loading"
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-COMMON-02",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "farm-health and activities delayed 9 s: metric cards, pond table, devices, alerts shown; only those two sections loading",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Sections load independently, page not blank",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-COMMON-03",
+   "tool": "agent",
+   "status": "FAIL",
+   "detail": "(all 500) 8 separate 'Không tải được …' + 'Internal server error' (screenshot 03-common-03-all-apis-fail.png)",
+   "title": "",
+   "bug": "BUG-318813-01",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "(all 500) 8 separate 'Không tải được …' + 'Internal server error'",
+     "note": "no fallback to mock / other account — met"
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-COMMON-04",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "ponds, alerts, activities 500: only those three sections show error + retry; metric cards, farm health, devices, ponds to handle work. After F5 the same three fail and the rest work",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Only failing sections in error",
+     "note": ""
+    },
+    {
+     "n": 3,
+     "status": "PASS",
+     "actual": "Same state after reload",
+     "note": "farm filter resets after F5 (BUG-318804-01); pond section header '2 ao' before reload, '0 ao' after"
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-COMMON-05",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "Activities 500 once, then real: 'Thử lại' sends activities?farmId=…&timePreset=LAST_7D&status=ALL and shows the 5 items once; filters 'Thanh Chiêm Aqua Farm' / '7 ngày qua' kept",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Right scope and filter, no duplicates",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-COMMON-06",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "Backend change faked (alerts +1, a new activity): after 'Làm mới' card 12 → 13, header 'Cập nhật 11:42 15/12/26', new activity on top; filters kept",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Refresh shows the new data, filters kept",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-COMMON-07",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "Status 'Nguy cấp' (responses delayed 6 s) then at once 'Ổn định': after the late 'Nguy cấp' responses arrive the page shows 'Ổn định' data (Tổng hồ 1, table QA-Ao không vụ 01)",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Late responses do not overwrite newer data",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-COMMON-08",
+   "tool": "agent",
+   "status": "FAIL",
+   "detail": "(faked) 'Tổng hồ' empty, 'Cảnh báo hoạt động' 'abc' (screenshot 08-common-08-a-null-invalid-value-in.png)",
+   "title": "",
+   "bug": "BUG-318813-02",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "(faked) 'Tổng hồ' empty, 'Cảnh báo hoạt động' 'abc'",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  }
+ ],
+ "agent_meta": {
+  "tester": "Claude Code (Opus 5.5), run for the QA intern",
+  "device": "Chromium (Playwright chrome-headless-shell 159), 1366×768, vi-VN, Asia/Ho_Chi_Minh; hand-run Playwright script",
+  "environment": "macOS · Node 24.5 · @playwright/test (repo playwright/) · Dev https://dev-admin-portal.aquax.vn",
+  "started": "11:41",
+  "ended": "11:43",
+  "summary": "P0 COMMON-03 FAIL: when every API fails there is no overall error, only 8 separate raw errors next to '0' counts (BUG-318813-01); COMMON-08 FAIL: a null metric shows blank and an invalid one shows 'abc' (BUG-318813-02); 01, 02, 04, 05, 06, P0 07 PASS",
+  "deviations": [
+   {
+    "item": "Account",
+    "required": "log in as Admin",
+    "actual": "Admin is sent from /dashboard to /unauthorized (01b); the cases ran as O1, the only role that opens the owner Dashboard"
+   },
+   {
+    "item": "Slow / failing / changed / out-of-order / invalid responses",
+    "required": "as in each step",
+    "actual": "made in the test browser by Playwright routes (delay, 500, changed JSON); no data in Dev was changed"
+   },
+   {
+    "item": "Login email / URL",
+    "required": "no login email; address bar visible",
+    "actual": "account email blurred; URL badge bottom left with the fault being faked"
+   },
+   {
+    "item": "Smoke gate",
+    "required": "TT-SMOKE passed",
+    "actual": "TT-SMOKE partial; tester switched to web only"
+   }
+  ],
+  "overall": [
+   {
+    "n": 1,
+    "result": "Not met: P0 COMMON-03 FAIL; COMMON-08 FAIL"
+   },
+   {
+    "n": 2,
+    "result": "Not met: raw backend messages in the section errors"
+   }
+  ],
+  "video_note": "O1 Dashboard: all APIs delayed (loading), two sections delayed, all 500, three sections 500 + F5, retry succeeding, faked backend update + Làm mới, out-of-order status filter, null/invalid metric; URL badge names each fault; account email blurred. Admin check (01b) outside the video",
+  "bugs": [
+   {
+    "id": "BUG-318813-01",
+    "bugs_list_id": "",
+    "case": "TC-3188-COMMON-03",
+    "severity": "Low",
+    "summary": "When all Dashboard APIs fail there is no overall error state; 8 separate raw errors appear next to '0' counts",
+    "steps": "1. Log in as O1. 2. Make every /api/dashboard/owner/* request fail (here: 500 in the test browser). 3. Open /dashboard.",
+    "expected": "One overall error state with Retry (TC-3188-COMMON-03)",
+    "actual": "Filter bar and 7 sections each show 'Không tải được …', the raw backend message and 'Thử lại'; headers show '0 ao', '0 mở', '0 0 0' as if there were no data",
+    "role": "OWNER",
+    "module": "Web – Dashboard (states)",
+    "evidence": "screenshots/03-common-03-all-apis-fail.png"
+   },
+   {
+    "id": "BUG-318813-02",
+    "bugs_list_id": "",
+    "case": "TC-3188-COMMON-08",
+    "severity": "Low",
+    "summary": "Dashboard metric card shows nothing for a null value and the raw text for an invalid one",
+    "steps": "1. Log in as O1. 2. Summary response with totalPonds = null and activeAlerts = 'abc' (here: changed in the test browser). 3. Open /dashboard.",
+    "expected": "A placeholder such as '-' for both; other metrics unaffected (TC-3188-COMMON-08)",
+    "actual": "'Tổng hồ' empty, 'Cảnh báo hoạt động' shows 'abc'",
+    "role": "OWNER",
+    "module": "Web – Dashboard (metric cards)",
+    "evidence": "screenshots/08-common-08-a-null-invalid-value-in.png"
+   }
+  ],
+  "notes": [
+   "Steps name Admin, but Admin cannot open the owner Dashboard: ask BA",
+   "BA 17/12 (Q17): all APIs failing → one page-level error with one retry; BUG-318813-01 stays open"
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "note": "no direct API call (Q-18 open): the internal value is read from the request the page itself built",
+ "request": {
+  "method": "PUT",
+  "url": "https://dev-api.aquax.vn/api/users/413f567a-ca65-49cb-8ab1-681f6a01396e",
+  "headers": {
+   "Authorization": "Bearer ***"
+  },
+  "body": {
+   "fullName": "Lê Thanh Quản",
+   "phone": "<phone>",
+   "isActive": true,
+   "role": "MANAGER"
+  }
+ },
+ "role_value_sent": "MANAGER"
+}
