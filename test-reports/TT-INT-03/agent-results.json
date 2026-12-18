@@ -1,0 +1,91 @@
+{
+ "tester": "Claude Code (Opus 5.5), run for the QA intern",
+ "device": "iPhone 17 Pro Simulator (iOS 26.5), Maestro 2.12.1 via maestro/step.sh · web: Chromium (Playwright headless), 1366×768, vi-VN, hand-run script",
+ "environment": "macOS · iOS 26.5 Simulator · Maestro 2.12.1 · Node 24.5 · @playwright/test · Dev https://dev-admin-portal.aquax.vn · build 1.0.0 (202609241355)",
+ "started": "16:54 (16/12)",
+ "ended": "09:25 (17/12)",
+ "summary": "FAIL: T1 has no Accept / Update / Complete in the app (BUG-INT03-01); step 5 blocked by it and by U1 having no notification list",
+ "deviations": [
+  {
+   "item": "Assign (step 3)",
+   "required": "assign to T1",
+   "actual": "done on the Admin web (/tickets/…/assign): the app's 'Phân công xử lý' list for U1 offers only Lê Thanh Quản and Quý Phạm, not T1"
+  },
+  {
+   "item": "Login",
+   "required": "log in before the recording",
+   "actual": "tools/agent-login.sh app U1 / T1 with the video stopped; app video in two parts; a part recorded overnight after the app logged out was deleted (it showed the login email)"
+  },
+  {
+   "item": "Emails in the app",
+   "required": "no login email in screenshots / video",
+   "actual": "the app's 'Phân công xử lý' list shows each person's email; it is in TT-INT-03.mp4 (~16:58–17:03) and must be blurred before the video is pushed; screenshots avoid that part"
+  },
+  {
+   "item": "URL / email on web",
+   "required": "address bar visible, no email",
+   "actual": "headless browser: URL badge added by JS; emails blurred by an injected style (test browser only)"
+  }
+ ],
+ "cases": [
+  {
+   "case": "TC-INT-03",
+   "status": "FAIL",
+   "bug": "BUG-INT03-01",
+   "actual": "Incident created by U1 and assigned to T1 on the web; T1 gets 'Ticket mới: QA-INT03…' but the ticket detail has no Accept / Update / Complete action, so the flow stops at 'Đã tiếp nhận'",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "U1 logged in; tab 'Sự cố' opens 'Quản lý sự cố và hỗ trợ', no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "P1 'Ao Thanh Chiêm 01' → 'Báo sự cố' → description 'QA-INT03 1612 Quat suc khi Ao Thanh Chiem 01 dung' → 'Gửi yêu cầu hỗ trợ': list shows 'Trung bình, Mới, Yêu cầu hỗ trợ, QA-INT03…' (Mới 3 → 4); detail 'Ao Thanh Chiêm 01 · Thanh Chiêm Aqua Farm', Người tạo Lê Thanh Quản, 2026-12-16 16:58",
+     "note": "category set to 'Chất lượng nước' by the app"
+    },
+    {
+     "n": 3,
+     "status": "PASS",
+     "actual": "Admin web TCK-f7a91899 → Phân công → 'Trần Minh Kỹ' → Phân công → 'Xác nhận phân công': 'Chuyển trạng thái: Đã phân công', 'Đã phân công cho Trần Minh Kỹ'",
+     "note": "done on the web, see deviations"
+    },
+    {
+     "n": 4,
+     "status": "FAIL",
+     "actual": "T1: notification 'Ticket mới: QA-INT03 … 17:03 16-12, Khẩn' opens 'Chi tiết sự cố' (status 'Đã tiếp nhận', timeline Mới → Đã tiếp nhận by Quản Trị Hệ Thống 17:03); no Accept / Update / Complete button anywhere on the page; T1 has no 'Sự cố' tab and the Home 'SỰ CỐ' card does not open a list"
+    },
+    {
+     "n": 5,
+     "status": "BLOCKED",
+     "actual": "Not reached: ticket cannot be completed (step 4); U1 also has no notification bell on any tab (TT-INT-05 notes)"
+    }
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "id": "BUG-INT03-01",
+   "bugs_list_id": "",
+   "case": "TC-INT-03",
+   "severity": "Critical",
+   "summary": "Technician cannot accept, update or complete an assigned ticket in the app",
+   "steps": "1. U1 creates an incident on P1 in the app. 2. Admin web assigns it to T1 (Trần Minh Kỹ). 3. App as T1: open the notification 'Ticket mới: …' → Chi tiết sự cố; scroll the whole page.",
+   "expected": "Accept, update (note) and complete / close actions for the assignee (US-TK-005, FR-09-005)",
+   "actual": "Only read-only detail, 'Phân công xử lý' list and photo upload; status stays 'Đã tiếp nhận'",
+   "role": "TECHNICIAN",
+   "module": "App – Sự cố / Ticket",
+   "evidence": "screenshots/03-int-03-t1-accepts-updates-and-completes.png"
+  }
+ ],
+ "overall": [],
+ "video_note": "TT-INT-03.mp4: U1 creates the incident from P1 (app, 16:54–17:03); TT-INT-03-part2.mp4: T1 opens the notification and the ticket detail (17/12 09:21–09:25); web assignment not in the app video; web (Playwright, emails blurred): TT-INT-03-web-1.webm, TT-INT-03-web-2.webm",
+ "data_left": "Ticket TCK-f7a91899 'QA-INT03 1612 Quat suc khi Ao Thanh Chiem 01 dung' on P1, assigned to T1, status Đã tiếp nhận; not closed",
+ "rerun": "close or delete TCK-f7a91899 first",
+ "notes": [
+  "Priority differs: app list/detail 'Trung bình', web detail 'Trung bình', web assign form default 'Cao', notification label 'Khẩn'",
+  "Web ticket info shows 'Chưa có vụ nuôi' for P1 while the app shows an active crop (Ngày 81)",
+  "Pond technician shown in the app is now 'Quý Phạm' (was Trần Minh Kỹ on 03/12)"
+ ]
+}

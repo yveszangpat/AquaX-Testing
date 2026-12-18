@@ -1,0 +1,98 @@
+{
+ "request": {
+  "method": "GET",
+  "url": "/api/dashboard/owner/devices?timePreset=TODAY&status=ALL",
+  "headers": {
+   "Authorization": "Bearer ***"
+  }
+ },
+ "response": {
+  "status": 200,
+  "body": {
+   "data": {
+    "online": 0,
+    "warning": 0,
+    "offline": 5,
+    "items": [
+     {
+      "id": "f298d7fc-c98a-452c-a759-b6ebdc1d5c61",
+      "name": "Bơm dev2 - Ao Thanh Chiêm 01",
+      "type": "WATER_PUMP",
+      "status": "OFFLINE",
+      "connectionStatus": "OFFLINE",
+      "powerStatus": "ON",
+      "lastCommandAt": null,
+      "lastResponseAt": "2026-10-29T04:38:17.112Z",
+      "updatedAt": "2026-10-29T05:10:00.311Z",
+      "pondId": "1733b523-9878-4f72-a30a-e85b60e4390f",
+      "pondName": "Ao Thanh Chiêm 01",
+      "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+      "farmName": null
+     },
+     {
+      "id": "cfdf4f2a-0cdd-4e45-9ba8-8dcaa137718f",
+      "name": "Máy cho ăn dev4 - Ao Thanh Chiêm 01",
+      "type": "FEEDER",
+      "status": "OFFLINE",
+      "connectionStatus": "OFFLINE",
+      "powerStatus": "OFF",
+      "lastCommandAt": null,
+      "lastResponseAt": "2026-10-29T04:38:17.112Z",
+      "updatedAt": "2026-10-29T05:10:00.338Z",
+      "pondId": "1733b523-9878-4f72-a30a-e85b60e4390f",
+      "pondName": "Ao Thanh Chiêm 01",
+      "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+      "farmName": null
+     },
+     {
+      "id": "99fffa91-2aaf-412e-9e56-015256da2227",
+      "name": "Quạt dev1 - Ao Thanh Chiêm 01",
+      "type": "AERATOR",
+      "status": "OFFLINE",
+      "connectionStatus": "OFFLINE",
+      "powerStatus": "ON",
+      "lastCommandAt": null,
+      "lastResponseAt": "2026-10-29T04:38:17.112Z",
+      "updatedAt": "2026-10-29T05:10:00.269Z",
+      "pondId": "1733b523-9878-4f72-a30a-e85b60e4390f",
+      "pondName": "Ao Thanh Chiêm 01",
+      "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+      "farmName": null
+     },
+     {
+      "id": "6b4bcb8f-07d3-4831-b46d-8cee89f6967d",
+      "name": "Sục oxy dev3 - Ao Thanh Chiêm 01",
+      "type": "OXYGEN",
+      "status": "OFFLINE",
+      "connectionStatus": "OFFLINE",
+      "powerStatus": "ON",
+      "lastCommandAt": "2026-10-29T04:33:17.112Z",
+      "lastResponseAt": "2026-10-29T04:38:17.112Z",
+      "updatedAt": "2026-10-29T05:10:00.325Z",
+      "pondId": "1733b523-9878-4f72-a30a-e85b60e4390f",
+      "pondName": "Ao Thanh Chiêm 01",
+      "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+      "farmName": null
+     },
+     {
+      "id": "f25e6c49-d3ec-4ef5-9aff-37bc3c16aa59",
+      "name": "Đèn dev5 - Ao Thanh Chiêm 01",
+      "type": "OTHER",
+      "status": "OFFLINE",
+      "connectionStatus": "OFFLINE",
+      "powerStatus": "OFF",
+      "lastCommandAt": null,
+      "lastResponseAt": "2026-10-29T04:38:17.112Z",
+      "updatedAt": "2026-10-29T05:10:00.349Z",
+      "pondId": "1733b523-9878-4f72-a30a-e85b60e4390f",
+      "pondName": "Ao Thanh Chiêm 01",
+      "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+      "farmName": null
+     }
+    ]
+   },
+   "message": "Lấy tình trạng thiết bị thành công."
+  }
+ },
+ "note": "captured from the page"
+}

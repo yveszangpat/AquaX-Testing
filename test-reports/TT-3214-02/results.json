@@ -1,0 +1,532 @@
+{
+ "agent": [
+  {
+   "case": "TC-3214-UI-01",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "The admin sidebar has no menu item named after a role; the only module label for Manager is the /users summary card 'HỖ TRỢ VIÊN' (upper-case card heading style, like the other cards), spelled correctly",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Sidebar: Quản lý tài khoản, Nông trại, Ao nuôi, … Cài đặt; card 'HỖ TRỢ VIÊN'",
+     "note": "the card shows 0 although one active Manager exists, see BUG-321404-01 (TT-3214-04)"
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-UI-02",
+   "tool": "agent",
+   "status": "FAIL",
+   "detail": "Button and page reached from the users module read 'Gán kỹ thuật viên' (old label) instead of 'Kỹ thuật tại hồ'",
+   "title": "",
+   "bug": "BUG-321401-01 (repeat)",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "'Gán kỹ thuật viên' button; card 'KỸ THUẬT VIÊN'",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-UI-03",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "There is no page titled after Managers; the Manager list is /users filtered by 'Hỗ trợ viên' (title 'Quản lý người dùng', 1 row 'Lê Thanh Quản · Hỗ trợ viên'). After F5 the role filter resets to 'Tất cả vai trò' and the row reads 'Hỗ trợ viên'",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Filter 'Hỗ trợ viên' → 1 row with 'Hỗ trợ viên'",
+     "note": ""
+    },
+    {
+     "n": 3,
+     "status": "PASS",
+     "actual": "After F5 the label is 'Hỗ trợ viên' (filter not kept in the URL)",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-UI-04",
+   "tool": "agent",
+   "status": "FAIL",
+   "detail": "Technician page /users/assign-technician has title 'Gán kỹ thuật viên', subtitle 'Phân công kỹ thuật viên cho nông trại và hồ' and section 'Danh sách kỹ thuật viên'; same after F5",
+   "title": "",
+   "bug": "BUG-321401-01 (repeat)",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "Title 'Gán kỹ thuật viên'",
+     "note": ""
+    },
+    {
+     "n": 3,
+     "status": "FAIL",
+     "actual": "Same after F5",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-UI-05",
+   "tool": "agent",
+   "status": "BLOCKED",
+   "detail": "The admin web has no breadcrumbs: the detail page shows only a back link 'Quay lại danh sách người dùng' and the user name with badge 'Hỗ trợ viên' (screenshot 05). BA to confirm N/A",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-UI-06",
+   "tool": "agent",
+   "status": "BLOCKED",
+   "detail": "/users has no tabs (0 role=tab elements); roles are chosen with the 'Tất cả vai trò' filter (screenshot 06). BA to confirm N/A",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-UI-07",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "Users table column 'VAI TRÒ' shows 'Hỗ trợ viên' for P1 (Lê Thanh Quản)",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Row 'Lê Thanh Quản … Hỗ trợ viên … Hoạt động'",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-UI-08",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "Users table column 'VAI TRÒ' shows 'Kỹ thuật tại hồ' for P2 (Trần Minh Kỹ)",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Row 'Trần Minh Kỹ … Kỹ thuật tại hồ … Hoạt động'",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-UI-09",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "P1 detail page: name, badges 'Hỗ trợ viên' and 'Hoạt động'; same after F5",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Badges 'Hỗ trợ viên', 'Hoạt động'",
+     "note": ""
+    },
+    {
+     "n": 3,
+     "status": "PASS",
+     "actual": "Same badges after F5",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-UI-10",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "P2 detail page: badges 'Kỹ thuật tại hồ' and 'Hoạt động'; same after F5",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Badges 'Kỹ thuật tại hồ', 'Hoạt động'",
+     "note": ""
+    },
+    {
+     "n": 3,
+     "status": "PASS",
+     "actual": "Same badges after F5",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-UI-11",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "Detail view of P1 shows role badge 'Hỗ trợ viên'",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Badge 'Hỗ trợ viên'",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-UI-12",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "Detail view of P2 shows role badge 'Kỹ thuật tại hồ'",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Badge 'Kỹ thuật tại hồ'",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-UI-13",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "At 1024×768 the role badge 'Kỹ thuật tại hồ' wraps to two lines inside its badge, no overlap; the table only has 3 rows on Dev and the right columns (status, last login, actions) need horizontal scrolling, as at 1366 (table width, not the label)",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Badge wraps 'Kỹ thuật / tại hồ'; no text overlap",
+     "note": "Dev has only 3 users, not 'many role rows'"
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-UI-14",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "Role filter options: 'Hỗ trợ viên', 'Kỹ thuật tại hồ', 'Chủ hộ'",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Options 'Hỗ trợ viên', 'Kỹ thuật tại hồ', 'Chủ hộ'",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-UI-15",
+   "tool": "agent",
+   "status": "BLOCKED",
+   "detail": "No search suggestions / autocomplete on the admin web: the search box 'Tìm theo tên, email...' searches name and email only; typing 'Hỗ trợ' shows no suggestion list and an empty table (screenshot 15). BA to confirm N/A",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-UI-16",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "Role selector in the create form lists 'Hỗ trợ viên', 'Kỹ thuật tại hồ', 'Chủ hộ'; the edit form of P1 shows 'Hỗ trợ viên'",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Create: 3 options with new labels; edit: 'Hỗ trợ viên'",
+     "note": "extra shot 16b (edit form, not saved)"
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-UI-17",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "'Vô hiệu hóa người dùng' popup for P1 shows 'Lê Thanh Quản … Hỗ trợ viên'; closed with 'Hủy'; after F5 the row is 'Hỗ trợ viên · Hoạt động'",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Popup shows 'Hỗ trợ viên'",
+     "note": ""
+    },
+    {
+     "n": 3,
+     "status": "PASS",
+     "actual": "After F5 row unchanged",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-UI-18",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "'Vô hiệu hóa người dùng' popup for P2 shows 'Trần Minh Kỹ … Kỹ thuật tại hồ' and the block reason ('đang xử lý 1 ticket…'); closed with 'Hủy'; same after F5",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Popup shows 'Kỹ thuật tại hồ'",
+     "note": ""
+    },
+    {
+     "n": 3,
+     "status": "PASS",
+     "actual": "After F5 row unchanged",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-UI-19",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "Create form: validation 'Vui lòng chọn vai trò.' and placeholder 'Chọn vai trò người dùng'; action tooltip 'Chỉnh sửa user'; no tooltip / placeholder / message carries a role name, old or new",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "No old label in tooltips, placeholders or validation",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-UI-20",
+   "tool": "agent",
+   "status": "FAIL",
+   "detail": "Empty state of the users table reads 'Trống' (no role text), but notifications read 'Kỹ thuật viên đã bắt đầu xử lý sự cố TCK-1c804809'",
+   "title": "",
+   "bug": "BUG-321401-01 (repeat)",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "Notification text uses the old label",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  }
+ ],
+ "agent_meta": {
+  "tester": "Claude Code (Opus 5.5), run for the QA intern",
+  "device": "Chromium (Playwright chrome-headless-shell), 1366×768, vi-VN, Asia/Ho_Chi_Minh; hand-run Playwright script",
+  "environment": "macOS · Node 24.5 · @playwright/test (repo playwright/) · Dev https://dev-admin-portal.aquax.vn",
+  "started": "13:35",
+  "ended": "13:38",
+  "summary": "UI-02, UI-04, UI-20 FAIL (old label 'Kỹ thuật viên' on the 'Gán kỹ thuật viên' button / page and in notifications, BUG-321401-01); UI-05, UI-06, UI-15 BLOCKED (no breadcrumb, tab or role autocomplete on the admin web); 14 PASS",
+  "deviations": [
+   {
+    "item": "Account",
+    "required": "log in as U1 / T1 (case data code)",
+    "actual": "U1 (MANAGER) and T1 (TECHNICIAN) are sent to /unauthorized on the admin web; the web cases ran as Admin (tools/agent-login.sh web Admin). P1 = U1's user (role key MANAGER, 'Lê Thanh Quản'), P2 = T1's user (TECHNICIAN, 'Trần Minh Kỹ')"
+   },
+   {
+    "item": "Scope",
+    "required": "web, iOS and Android",
+    "actual": "tester asked for the web part only; app (iOS/Android) checks of this task were not run"
+   },
+   {
+    "item": "Login email / phone on screen",
+    "required": "no login email in screenshots / video",
+    "actual": "emails and phone numbers blurred by an injected style (test browser only)"
+   },
+   {
+    "item": "URL in video",
+    "required": "address bar visible",
+    "actual": "headless recorder: URL badge added by JS at the bottom left"
+   },
+   {
+    "item": "Smoke gate",
+    "required": "TT-SMOKE passed on the same build",
+    "actual": "TT-SMOKE partial (SM-01..04 PASS); tester switched to web only"
+   },
+   {
+    "item": "Confirmation popups (UI-17, 18)",
+    "required": "open a confirmation popup",
+    "actual": "'Vô hiệu hóa' popup opened and closed with 'Hủy'; nothing was saved (row still 'Hoạt động' after F5)"
+   }
+  ],
+  "overall": [
+   {
+    "n": 1,
+    "result": "Not met: UI-02, UI-04, UI-20 FAIL; 3 BLOCKED (feature not present)"
+   },
+   {
+    "n": 2,
+    "result": "Met: only test data of F1; no crash. Console shows 401 responses from a background request (notification stream), no page error"
+   }
+  ],
+  "video_note": "Admin web from /users through all 20 cases (filters, detail pages, assign page, create / edit forms, 1024×768, cancelled 'Vô hiệu hóa' popups, notifications); URL badge bottom left; email and phone blurred"
+ }
+}

@@ -1,0 +1,321 @@
+{
+ "agent": [
+  {
+   "case": "TC-3188-METRIC-01",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "'Tổng trang trại 1 — Trong phạm vi quản lý'; summary.totalFarms 1; filters API lists one farm (Thanh Chiêm Aqua Farm)",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Total farms 1 = farms in O1's scope",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-METRIC-02",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "'Tổng hồ 2'; summary.totalPonds 2; ponds API 2 items (Ao Thanh Chiêm 01, QA-Ao không vụ 01), no duplicates, both in Thanh Chiêm Aqua Farm",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Pond total 2 matches the ponds response and table",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-METRIC-03",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "Hồ ổn định 1, Hồ cần chú ý 0, Hồ nguy cấp 1 = summary (stable 1, attention 0, critical 1) = table statuses (Nguy cấp, Ổn định)",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Three status counts correct",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-METRIC-04",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "'Cảnh báo hoạt động 12 — Chưa đóng' = summary.activeAlerts 12 = pond table alerts (12 + 0); stays 12 with farm / 7 days / Nguy cấp filters",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Active alerts 12 correct for O1's scope",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-METRIC-05",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "'Thiết bị offline 5' = summary.offlineDevices 5 = devices API 5 items with connectionStatus OFFLINE (Bơm, Máy cho ăn, Quạt, Sục oxy, Đèn of Ao Thanh Chiêm 01); 'Tình trạng thiết bị' Online 0/5",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Offline count matches the connection status",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-METRIC-06",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "'Hồ cần chú ý' shows 0 with label 'Cần theo dõi'; with status Nguy cấp 'Hồ ổn định' shows 0 with its label",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Zero values are shown with their labels",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-METRIC-07",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "Real backend does not return F3 / P4: summary / farm-health / ponds for O1 hold only Thanh Chiêm Aqua Farm (Tổng trang trại 1, Tổng hồ 2; 'Ao thử 1' absent); farmId=<F3> → 403 (TT-3188-01 attachment 05). The 'backend returns F3 data' premise cannot happen on the real API",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 web /dashboard opens, no error (17/12)",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "cards 1 farm / 2 ponds; no F3 / P4 entity in any response (07)",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-METRIC-08",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "Farm 'Thanh Chiêm Aqua Farm' + '7 ngày qua' + 'Nguy cấp': Tổng hồ 1, Ổn định 0, Chú ý 0, Nguy cấp 1, Cảnh báo 12, Offline 5 = summary for ?farmId=…&timePreset=LAST_7D&status=CRITICAL; table only Ao Thanh Chiêm 01; header 'Cập nhật 12:45 29/10/26'",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Metrics follow the filtered data set",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-METRIC-09",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "While summary was delayed 8 s the 'Làm mới' button showed a spinner and the old numbers stayed with their own time 'Cập nhật 15:05 2/12/26' (= lastUpdatedAt 2026-12-02T08:05Z); after load the same values",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Loading shown on the Refresh button; timestamp is the data's last update (extra shots 09b, 09c)",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3188-METRIC-10",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "summary 500 → metric cards replaced by 'Không tải được khu vực này' + the backend message + 'Thử lại'; no fake zeros; 'Thử lại' after the fault was removed brings back 1 / 2 / 1 / 0 / 1 / 12 / 5",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Error state with Retry; Retry reloads the correct numbers (extra shots 10b, 10c)",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  }
+ ],
+ "agent_meta": {
+  "tester": "Claude Code (Opus 5.5), run for the QA intern",
+  "device": "Chromium (Playwright chrome-headless-shell 159), 1366×768, vi-VN, Asia/Ho_Chi_Minh; hand-run Playwright script",
+  "environment": "macOS · Node 24.5 · @playwright/test (repo playwright/) · Dev https://dev-admin-portal.aquax.vn",
+  "started": "10:24",
+  "ended": "10:25",
+  "summary": "9 PASS; METRIC-07 BLOCKED (F3/P4 not defined, Q-19; needs a backend that returns out-of-scope data)",
+  "deviations": [
+   {
+    "item": "Account",
+    "required": "log in as U1",
+    "actual": "U1 (MANAGER) is sent from /dashboard to /unauthorized (screenshot 01b); the owner Dashboard only opens for OWNER, so the cases ran as O1"
+   },
+   {
+    "item": "Data set",
+    "required": "F1/F2 with many ponds and devices; ponds in all three statuses",
+    "actual": "Dev has one farm for O1 (Thanh Chiêm Aqua Farm) with 2 ponds (1 Nguy cấp, 1 Ổn định, none Cần chú ý) and 5 devices; counts checked on that data"
+   },
+   {
+    "item": "Compare with the backend",
+    "required": "compare with the backend",
+    "actual": "compared with the responses the Dashboard page itself received (captured in the browser, saved in attachments/); no direct API call (Q-18)"
+   },
+   {
+    "item": "Loading / failure (METRIC-09, 10)",
+    "required": "metrics API slow / failing",
+    "actual": "faked in the test browser with Playwright route: /api/dashboard/owner/summary delayed 8 s, then answered 500; Dev itself unchanged"
+   },
+   {
+    "item": "Login email / URL",
+    "required": "no login email; address bar visible",
+    "actual": "account email blurred by an injected style; login emails inside captured responses replaced by '<ROLE email>'; URL badge (with a note while a fault is faked) at the bottom left"
+   },
+   {
+    "item": "Smoke gate",
+    "required": "TT-SMOKE passed",
+    "actual": "TT-SMOKE partial; tester switched to web only"
+   },
+   {
+    "item": "Scope cases (17/12)",
+    "required": "F3 / P4 from Q-19 (O2's farm)",
+    "actual": "BA answer 17/12 (Q-18 approved, GET only on QA accounts): used existing out-of-scope QA data instead: F3 = 'Trại thử Operator (xoá sau khi test)' (QA farm, no owner, pond P4 'Ao thử 1'), plus closed farm 'QA-Farm ngoài phạm vi'"
+   }
+  ],
+  "overall": [
+   {
+    "n": 1,
+    "result": "Not met yet: METRIC-07 BLOCKED (P0 case, Q-19)"
+   },
+   {
+    "n": 2,
+    "result": "Met: only O1's farm; no crash; a failed section shows the backend 'message' text as is"
+   }
+  ],
+  "video_note": "O1 Dashboard: default metrics, filters (farm, 7 days, Nguy cấp), the 8 s delayed refresh and the faked 500 + Thử lại; URL badge with a note while a fault is faked; account email blurred. The U1 check (01b) is outside the video",
+  "bugs": [
+   {
+    "bugs_list_id": "",
+    "id": "BUG-318803-01",
+    "case": "TC-3188-METRIC-07",
+    "severity": "High",
+    "summary": "Owner Dashboard APIs send technicians' / users' email and phone to the owner",
+    "steps": "1. Web as O1, open /dashboard. 2. Look at responses of /api/dashboard/owner/ponds, ponds-to-handle, activities, farms/<id>.",
+    "expected": "BA 17/12 (Q26): only user id, display name, role",
+    "actual": "17/12: ponds 1 email + 1 phone, ponds-to-handle 1 + 1, activities 4 emails, farms/<F1> 1 + 1 (masked in TT-3188-01 attachment 05)",
+    "role": "OWNER",
+    "module": "BE – /api/dashboard/owner",
+    "evidence": "../TT-3188-01/attachments/05-auth-05-modify-the-filter-query-api.json"
+   }
+  ],
+  "notes": [
+   "Steps name U1, but MANAGER cannot open the owner Dashboard (/unauthorized, same as Admin in TT-3188-02): ask BA which role #3188 §4.3 is for",
+   "The metric cards have no loading state of their own; only the Refresh button spins (METRIC-09)",
+   "The ponds response the page receives includes the technician's login email (masked in attachments/02b) — check whether the owner Dashboard needs it (data exposure, TT-NFR-SEC)",
+   "Attachments 01b/02b/04b/05b are responses the page received; they hold ids and test names only"
+  ]
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "note": "page's own request; UI rows: Trần Minh Kỹ 'Kỹ thuật tại hồ', Nguyễn Văn Hải 'Chủ hộ', Lê Thanh Quản 'Hỗ trợ viên'",
+ "request": {
+  "method": "GET",
+  "url": "https://dev-api.aquax.vn/api/users?page=1&take=10",
+  "headers": {
+   "Authorization": "Bearer ***"
+  }
+ },
+ "response": {
+  "status": 200,
+  "body": {
+   "data": {
+    "items": [
+     {
+      "id": "9c76e3c9-37d8-4d87-b7b8-157a93d61489",
+      "email": "<TECHNICIAN email>",
+      "fullName": "Trần Minh Kỹ",
+      "name": "Trần Minh Kỹ",
+      "phone": "<phone>",
+      "roles": [
+       "TECHNICIAN"
+      ],
+      "isActive": true,
+      "lastLoginAt": "2026-12-15T06:51:31.801Z",
+      "createdAt": "2026-10-29T04:40:17.092Z",
+      "ticketCount": 2,
+      "farms": [
+       {
+        "id": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+        "name": "Thanh Chiêm Aqua Farm"
+       }
+      ],
+      "ponds": [
+       {
+        "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+        "name": "Ao Thanh Chiêm 01",
+        "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+        "farmName": "Thanh Chiêm Aqua Farm"
+       }
+      ]
+     },
+     {
+      "id": "69f4901e-6897-4cdf-9585-787e93248fd7",
+      "email": "<OWNER email>",
+      "fullName": "Nguyễn Văn Hải",
+      "name": "Nguyễn Văn Hải",
+      "phone": "<phone>",
+      "roles": [
+       "OWNER"
+      ],
+      "isActive": true,
+      "lastLoginAt": "2026-12-15T06:38:31.519Z",
+      "createdAt": "2026-10-29T04:40:17.089Z",
+      "ticketCount": 0,
+      "farms": [
+       {
+        "id": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+        "name": "Thanh Chiêm Aqua Farm"
+       }
+      ],
+      "ponds": [
+       {
+        "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+        "name": "Ao Thanh Chiêm 01",
+        "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+        "farmName": "Thanh Chiêm Aqua Farm"
+       },
+       {
+        "id": "b9aaf4da-477d-4667-a327-f2f2c07824f3",
+        "name": "QA-Ao không vụ 01",
+        "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+        "farmName": "Thanh Chiêm Aqua Farm"
+       }
+      ]
+     },
+     {
+      "id": "413f567a-ca65-49cb-8ab1-681f6a01396e",
+      "email": "<MANAGER email>",
+      "fullName": "Lê Thanh Quản",
+      "name": "Lê Thanh Quản",
+      "phone": "<phone>",
+      "roles": [
+       "MANAGER"
+      ],
+      "isActive": true,
+      "lastLoginAt": "2026-12-15T06:51:29.311Z",
+      "createdAt": "2026-10-29T04:40:17.023Z",
+      "ticketCount": 0,
+      "farms": [
+       {
+        "id": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+        "name": "Thanh Chiêm Aqua Farm"
+       }
+      ],
+      "ponds": []
+     }
+    ],
+    "meta": {
+     "page": 1,
+     "take": 10,
+     "itemCount": 3,
+     "pageCount": 1,
+     "hasPreviousPage": false,
+     "hasNextPage": false
+    }
+   },
+   "message": "Lấy danh sách users thành công."
+  }
+ }
+}

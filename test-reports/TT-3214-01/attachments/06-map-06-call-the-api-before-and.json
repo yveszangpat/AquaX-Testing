@@ -1,0 +1,55 @@
+{
+ "note": "captured from the page's own request in the test browser (no direct API call); token never stored",
+ "request": {
+  "method": "GET",
+  "url": "https://dev-api.aquax.vn/api/users/9c76e3c9-37d8-4d87-b7b8-157a93d61489",
+  "headers": {
+   "Authorization": "Bearer ***"
+  },
+  "body": null
+ },
+ "response": {
+  "status": 200,
+  "body": {
+   "data": {
+    "id": "9c76e3c9-37d8-4d87-b7b8-157a93d61489",
+    "email": "<TECHNICIAN email>",
+    "fullName": "Trần Minh Kỹ",
+    "phone": "<phone>",
+    "isActive": true,
+    "roles": [
+     "TECHNICIAN"
+    ],
+    "farmIds": [
+     "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e"
+    ],
+    "pondIds": [
+     "1733b523-9878-4f72-a30a-e85b60e4390f"
+    ],
+    "assignedFarms": [
+     {
+      "id": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+      "name": "Thanh Chiêm Aqua Farm",
+      "address": "Làng Thanh Chiêm",
+      "ward": "Thanh Chiêm",
+      "region": "Đà Nẵng",
+      "areaSize": 5.2
+     }
+    ],
+    "assignedPonds": [
+     {
+      "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+      "name": "Ao Thanh Chiêm 01",
+      "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+      "farmName": "Thanh Chiêm Aqua Farm",
+      "assignedAt": "2026-10-29T04:40:17.178Z"
+     }
+    ],
+    "lastLoginAt": "2026-12-15T04:23:37.480Z",
+    "createdAt": "2026-10-29T04:40:17.092Z",
+    "updatedAt": "2026-12-15T04:23:37.481Z"
+   },
+   "message": "Lấy chi tiết user thành công."
+  }
+ }
+}

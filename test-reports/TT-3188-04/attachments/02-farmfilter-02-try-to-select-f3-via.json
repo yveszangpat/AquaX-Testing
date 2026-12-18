@@ -1,0 +1,250 @@
+{
+ "run": "2026-12-17T05:20:44.370Z",
+ "as": "O1 (OWNER)",
+ "note": "GET only, Authorization header omitted; emails/phones masked",
+ "F3": {
+  "id": "b123a62a-6db0-48c1-86a6-5a3f8b9ec968",
+  "name": "Trại thử Operator (xoá sau khi test)"
+ },
+ "F3_closed": {
+  "id": "3952e3d2-f5ed-4750-8ed3-3a87f4a63f08",
+  "name": "QA-Farm ngoài phạm vi"
+ },
+ "P4": {
+  "id": "bea37e45-c264-4cbb-bacb-f87254e10d9b",
+  "name": "Ao thử 1"
+ },
+ "calls": [
+  {
+   "method": "GET",
+   "url": "/api/dashboard/owner/summary?timePreset=TODAY&status=ALL&farmId=b123a62a-6db0-48c1-86a6-5a3f8b9ec968",
+   "status": 403,
+   "body": {
+    "message": "Không có quyền truy cập trang trại này.",
+    "error": "Forbidden",
+    "statusCode": 403
+   },
+   "oos_hits": []
+  },
+  {
+   "method": "GET",
+   "url": "/api/dashboard/owner/farm-health?timePreset=TODAY&status=ALL&farmId=b123a62a-6db0-48c1-86a6-5a3f8b9ec968",
+   "status": 403,
+   "body": {
+    "message": "Không có quyền truy cập trang trại này.",
+    "error": "Forbidden",
+    "statusCode": 403
+   },
+   "oos_hits": []
+  },
+  {
+   "method": "GET",
+   "url": "/api/dashboard/owner/ponds?timePreset=TODAY&status=ALL&farmId=b123a62a-6db0-48c1-86a6-5a3f8b9ec968",
+   "status": 403,
+   "body": {
+    "message": "Không có quyền truy cập trang trại này.",
+    "error": "Forbidden",
+    "statusCode": 403
+   },
+   "oos_hits": []
+  },
+  {
+   "method": "GET",
+   "url": "/api/dashboard/owner/ponds-to-handle?timePreset=TODAY&status=ALL&farmId=b123a62a-6db0-48c1-86a6-5a3f8b9ec968",
+   "status": 403,
+   "body": {
+    "message": "Không có quyền truy cập trang trại này.",
+    "error": "Forbidden",
+    "statusCode": 403
+   },
+   "oos_hits": []
+  },
+  {
+   "method": "GET",
+   "url": "/api/dashboard/owner/alerts?timePreset=TODAY&status=ALL&farmId=b123a62a-6db0-48c1-86a6-5a3f8b9ec968",
+   "status": 403,
+   "body": {
+    "message": "Không có quyền truy cập trang trại này.",
+    "error": "Forbidden",
+    "statusCode": 403
+   },
+   "oos_hits": []
+  },
+  {
+   "method": "GET",
+   "url": "/api/dashboard/owner/devices?timePreset=TODAY&status=ALL&farmId=b123a62a-6db0-48c1-86a6-5a3f8b9ec968",
+   "status": 403,
+   "body": {
+    "message": "Không có quyền truy cập trang trại này.",
+    "error": "Forbidden",
+    "statusCode": 403
+   },
+   "oos_hits": []
+  },
+  {
+   "method": "GET",
+   "url": "/api/dashboard/owner/activities?timePreset=TODAY&status=ALL&farmId=b123a62a-6db0-48c1-86a6-5a3f8b9ec968",
+   "status": 403,
+   "body": {
+    "message": "Không có quyền truy cập trang trại này.",
+    "error": "Forbidden",
+    "statusCode": 403
+   },
+   "oos_hits": []
+  },
+  {
+   "method": "GET",
+   "url": "/api/dashboard/owner/filters?timePreset=TODAY&status=ALL&farmId=b123a62a-6db0-48c1-86a6-5a3f8b9ec968",
+   "status": 403,
+   "body": {
+    "message": "Không có quyền truy cập trang trại này.",
+    "error": "Forbidden",
+    "statusCode": 403
+   },
+   "oos_hits": []
+  },
+  {
+   "method": "GET",
+   "url": "/api/dashboard/owner/farms/b123a62a-6db0-48c1-86a6-5a3f8b9ec968",
+   "status": 403,
+   "body": {
+    "message": "Không có quyền truy cập trang trại này.",
+    "error": "Forbidden",
+    "statusCode": 403
+   },
+   "oos_hits": []
+  },
+  {
+   "method": "GET",
+   "url": "/api/dashboard/owner/farms/3952e3d2-f5ed-4750-8ed3-3a87f4a63f08",
+   "status": 403,
+   "body": {
+    "message": "Không có quyền truy cập trang trại này.",
+    "error": "Forbidden",
+    "statusCode": 403
+   },
+   "oos_hits": []
+  },
+  {
+   "method": "GET",
+   "url": "/api/dashboard/owner/farms/6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+   "status": 200,
+   "body": {
+    "data": {
+     "id": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+     "code": "FARM_THANH_CHIEM",
+     "name": "Thanh Chiêm Aqua Farm",
+     "address": "Làng Thanh Chiêm",
+     "ward": "Thanh Chiêm",
+     "province": null,
+     "region": "Đà Nẵng",
+     "status": "ACTIVE",
+     "owner": {
+      "id": "69f4901e-6897-4cdf-9585-787e93248fd7",
+      "fullName": "Nguyễn Văn Hải",
+      "email": "<email>",
+      "phone": "<phone>"
+     },
+     "summary": {
+      "totalPonds": 2,
+      "stablePonds": 1,
+      "attentionPonds": 0,
+      "criticalPonds": 1
+     },
+     "ponds": [
+      {
+       "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+       "name": "Ao Thanh Chiêm 01",
+       "status": "CRITICAL",
+       "statusLabel": "Nguy cấp",
+       "issueReason": "Lệnh thiết bị quá hạn phản hồi",
+       "metrics": [
+        {
+         "parameter": "PH",
+         "label": "pH",
+         "value": 7.9,
+         "unit": "pH",
+         "measuredAt": "2026-10-29T04:36:17.112Z",
+         "status": "NORMAL",
+         "thresholdMin": 7.5,
+         "thresholdMax": 8.5
+        },
+        {
+         "parameter": "DO",
+         "label": "DO",
+         "value": 4.2,
+         "unit": "mg/L",
+         "measuredAt": "2026-10-29T04:37:17.112Z",
+         "status": "NORMAL",
+         "thresholdMin": 4,
+         "thresholdMax": 7
+        },
+        {
+         "parameter": "SALINITY",
+         "label": "Độ mặn",
+         "value": 12.4,
+         "unit": "ppt",
+         "measuredAt": "2026-10-29T04:37:17.112Z",
+         "status": "NORMAL",
+         "thresholdMin": 8,
+         "thresholdMax": 25
+        },
+        {
+         "parameter": "ORP",
+         "label": "ORP",
+         "value": 236,
+         "unit": "mV",
+         "measuredAt": "2026-10-29T04:37:17.112Z",
+         "status": "NORMAL",
+         "thresholdMin": 200,
+         "thresholdMax": 300
+        },
+        {
+         "parameter": "ALKALINITY",
+         "label": "Kiềm",
+         "value": 118,
+         "unit": "mg/L",
+         "measuredAt": "2026-10-29T04:37:17.112Z",
+         "status": "NORMAL",
+         "thresholdMin": 80,
+         "thresholdMax": 160
+        },
+        {
+         "parameter": "TEMPERATURE",
+         "label": "Nhiệt độ",
+         "value": 29.1,
+         "unit": "°C",
+         "measuredAt": "2026-10-29T04:37:17.112Z",
+         "status": "NORMAL",
+         "thresholdMin": 24,
+         "thresholdMax": 32
+        }
+       ],
+       "alertCount": 13,
+       "deviceOnline": 1,
+       "deviceWarning": 0,
+       "deviceOffline": 4
+      },
+      {
+       "id": "b9aaf4da-477d-4667-a327-f2f2c07824f3",
+       "name": "QA-Ao không vụ 01",
+       "status": "STABLE",
+       "statusLabel": "Ổn định",
+       "issueReason": null,
+       "metrics": [],
+       "alertCount": 0,
+       "deviceOnline": 0,
+       "deviceWarning": 0,
+       "deviceOffline": 0
+      }
+     ],
+     "lastUpdatedAt": "2026-12-17T05:10:00.036Z"
+    },
+    "message": "Lấy chi tiết trang trại thành công."
+   },
+   "oos_hits": []
+  }
+ ],
+ "ui_request_edit": "17/12 ~12:15: page requests with farmId=<F1> rewritten in the browser to farmId=<F3>: all 16 calls (summary, filters, activities, devices, alerts, farm-health, ponds-to-handle, ponds; twice) answered 403 'Không có quyền truy cập trang trại này.'; page falls back to 'Tất cả trang trại' with O1's own data, no message (screenshot 02c)",
+ "url_query": "/dashboard?farmId=<F3>: ignored, filter 'Tất cả trang trại', 'Ao thử 1' not shown"
+}

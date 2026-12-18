@@ -1,0 +1,48 @@
+{
+ "note": "O1 session; each run in a new browser context (empty cache, same as Disable cache); time from navigation start to the last /api/dashboard response",
+ "runs": [
+  {
+   "run": 1,
+   "lastDataRequestDone_ms": 1000,
+   "dashboardRequests": 8,
+   "domContentLoaded": 368,
+   "load": 369,
+   "lcp_ms": 704
+  },
+  {
+   "run": 2,
+   "lastDataRequestDone_ms": 976,
+   "dashboardRequests": 8,
+   "domContentLoaded": 366,
+   "load": 367,
+   "lcp_ms": 680
+  },
+  {
+   "run": 3,
+   "lastDataRequestDone_ms": 900,
+   "dashboardRequests": 8,
+   "domContentLoaded": 325,
+   "load": 326,
+   "lcp_ms": 616
+  },
+  {
+   "run": 4,
+   "lastDataRequestDone_ms": 1081,
+   "dashboardRequests": 8,
+   "domContentLoaded": 472,
+   "load": 473,
+   "lcp_ms": 796
+  },
+  {
+   "run": 5,
+   "lastDataRequestDone_ms": 918,
+   "dashboardRequests": 8,
+   "domContentLoaded": 279,
+   "load": 280,
+   "lcp_ms": 612
+  }
+ ],
+ "median_lastDataRequestDone_ms": 976,
+ "median_lcp_ms": 680,
+ "median_load_ms": 367
+}

@@ -1,0 +1,13 @@
+{
+ "note": "real ponds-to-handle response with these fields set to null in the test browser (Playwright route); Dev unchanged",
+ "nulledFields": [
+  "issueReason",
+  "currentMetric",
+  "firstProblemAt",
+  "updatedAt",
+  "assignedTo",
+  "feeding",
+  "suggestion"
+ ],
+ "cardText": "1 mở Ao Thanh Chiêm 01 Nguy cấp - Bắt đầu - · cập nhật - Thiết bị: 0 online, 0 cảnh báo, 5 offline Phụ trách: - Cho ăn: - Tình trạng thiết bị Online 0/5 0 Online 0 Cảnh báo 5 Offline Bơm dev2 - Ao Tha"
+}

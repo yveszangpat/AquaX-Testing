@@ -1,0 +1,32 @@
+{
+ "request": {
+  "method": "GET",
+  "url": "/api/dashboard/owner/summary?timePreset=TODAY&status=ALL",
+  "headers": {
+   "Authorization": "Bearer ***"
+  }
+ },
+ "response": {
+  "status": 200,
+  "body": {
+   "data": {
+    "summary": {
+     "totalFarms": 1,
+     "totalPonds": 2,
+     "stablePonds": 1,
+     "attentionPonds": 0,
+     "criticalPonds": 1,
+     "activeAlerts": 12,
+     "offlineDevices": 5
+    },
+    "lastUpdatedAt": "2026-12-02T08:05:22.415Z"
+   },
+   "message": "Lấy metrics dashboard thành công."
+  }
+ },
+ "note": "summary delayed 8 s in the test browser (route); observed during the delay",
+ "observed": {
+  "spinnersDuringLoad": 0,
+  "header": "Cập nhật 15:05 2/12/26"
+ }
+}

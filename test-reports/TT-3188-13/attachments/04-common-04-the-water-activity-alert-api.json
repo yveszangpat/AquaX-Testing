@@ -1,0 +1,35 @@
+{
+ "request": {
+  "method": "GET",
+  "url": "/api/dashboard/owner/{ponds,alerts,activities}?…",
+  "headers": {
+   "Authorization": "Bearer ***"
+  }
+ },
+ "response": {
+  "status": 500,
+  "body": {
+   "message": "fake 500 by QA"
+  }
+ },
+ "note": "faked in the test browser (Playwright route); summary, farm-health, devices, ponds-to-handle, filters real",
+ "observed": {
+  "beforeReload": {
+   "cards": "Tổng trang trại 1 Tổng hồ 2 Hồ ổn định 1 Hồ cần chú ý 0 Hồ nguy cấp 1 Cảnh báo hoạt động 12 Thiết bị offline 5",
+   "farmHealth": "Sức khỏe trang trại Thanh Chiêm Aqua Farm Thanh Chiêm Nguy cấp 2 Ao 1 Ổn 0 Chú ý 1 Nguy 12 Cảnh báo 0 Online 0 TB cảnh báo 5 Offline",
+   "devices": "Tình trạng thiết bị Online 0/5 0 Online 0 Cảnh báo 5 Offline Bơm dev2 - Ao Thanh Chiêm 01 Ao Thanh Chiêm 01 · WATER_PUMP Offline Máy cho ăn dev4 - Ao Thanh Chiêm 01 Ao Thanh Chiêm 01 · FEEDER Offline Quạt dev1 - Ao Thanh",
+   "toHandle": "Hồ cần xử lý 1 mở Ao Thanh Chiêm 01 Nguy cấp Thiết bị mất kết nối Bắt đầu 11:35 29/10/26 · cập nhật 12:45 29/10/26 Thiết bị: 0 online, 0 cảnh báo, 5 offline Phụ trách: Trần Minh Kỹ Cho ăn: 42 kg Thức ăn viên 2mm · 14:00 ",
+   "ponds": "Điều phối ao nuôi 2 ao Không tải được khu vực này fake 500 by QA Thử lại",
+   "alerts": "Cảnh báo 0 0 0 Không tải được khu vực này fake 500 by QA Thử lại",
+   "activity": "Hoạt động gần đây Không tải được khu vực này fake 500 by QA Thử lại",
+   "filters": "[\"Thanh Chiêm Aqua Farm\",\"Hôm nay\",\"Tất cả\"]"
+  },
+  "afterReload": {
+   "cards": "Tổng trang trại 1 Tổng hồ 2 Hồ ổn định 1 Hồ cần chú ý 0 Hồ nguy cấp 1 Cảnh báo hoạt động 12 Thiết bị offline 5",
+   "ponds": "Điều phối ao nuôi 0 ao Không tải được khu vực này fake 500 by QA Thử lại",
+   "alerts": "Cảnh báo 0 0 0 Không tải được khu vực này fake 500 by QA Thử lại",
+   "activity": "Hoạt động gần đây Không tải được khu vực này fake 500 by QA Thử lại",
+   "filters": "[\"Tất cả trang trại\",\"Hôm nay\",\"Tất cả\"]"
+  }
+ }
+}

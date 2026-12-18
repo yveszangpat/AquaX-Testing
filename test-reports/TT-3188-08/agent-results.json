@@ -1,0 +1,201 @@
+{
+ "tester": "Claude Code (Opus 5.5), run for the QA intern",
+ "device": "Chromium (Playwright chrome-headless-shell 159), 1366×768, vi-VN, Asia/Ho_Chi_Minh; hand-run Playwright script",
+ "environment": "macOS · Node 24.5 · @playwright/test (repo playwright/) · Dev https://dev-admin-portal.aquax.vn",
+ "started": "11:10",
+ "ended": "11:20",
+ "summary": "POND-02 FAIL (card has no farm name, BUG-318808-01); POND-04 and P0 POND-05 BLOCKED (no attention pond; P4 not defined, Q-19); 01, 03, 06, 07, 08 PASS.",
+ "deviations": [
+  {
+   "item": "Account",
+   "required": "log in as U1",
+   "actual": "U1 (MANAGER) is sent from /dashboard to /unauthorized (01b); the cases ran as O1, the only role that opens the owner Dashboard"
+  },
+  {
+   "item": "Data set",
+   "required": "P3 (pond not assigned to U1), P4 (out of scope)",
+   "actual": "P3 taken as Ao Thanh Chiêm 01, the only pond needing action in Dev; P4 not defined (Q-19)"
+  },
+  {
+   "item": "Null / stale data (POND-08)",
+   "required": "issue/value data null or stale",
+   "actual": "fields of the real ponds-to-handle response set to null by a Playwright route in the test browser; Dev unchanged"
+  },
+  {
+   "item": "Login email / phone / URL",
+   "required": "no personal data; address bar visible",
+   "actual": "account email blurred; technician email and phone replaced in attachments; URL badge bottom left"
+  },
+  {
+   "item": "Smoke gate",
+   "required": "TT-SMOKE passed",
+   "actual": "TT-SMOKE partial; tester switched to web only"
+  },
+  {
+   "item": "Scope cases (17/12)",
+   "required": "F3 / P4 from Q-19 (O2's farm)",
+   "actual": "BA answer 17/12 (Q-18 approved, GET only on QA accounts): used existing out-of-scope QA data instead: F3 = 'Trại thử Operator (xoá sau khi test)' (QA farm, no owner, pond P4 'Ao thử 1'), plus closed farm 'QA-Farm ngoài phạm vi'"
+  }
+ ],
+ "cases": [
+  {
+   "case": "TC-3188-POND-01",
+   "status": "PASS",
+   "actual": "'Hồ cần xử lý' — '1 mở': Ao Thanh Chiêm 01 (Nguy cấp); the stable pond QA-Ao không vụ 01 is not listed",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Only the pond with an issue is shown"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-POND-02",
+   "status": "FAIL",
+   "bug": "BUG-318808-01",
+   "actual": "'Hồ cần xử lý' card has no farm name (screenshot 02-pond-02-check-card-p3.png)",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "'Hồ cần xử lý' card has no farm name"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-POND-03",
+   "status": "PASS",
+   "actual": "Card also shows 'Thiết bị: 0 online, 0 cảnh báo, 5 offline', 'Phụ trách: Trần Minh Kỹ', 'Cho ăn: 42 kg Thức ăn viên 2mm · 14:00 29/10/26' and suggestion 'Ưu tiên kiểm tra hồ và xử lý cảnh báo nguy cấp.'",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Device, assignee, feeding and suggestion shown"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-POND-04",
+   "status": "BLOCKED",
+   "actual": "BA 17/12: order rule Q10 = severity, then longest-open alert, then name A–Z; needs a 'Cần chú ý' pond (WARNING data from Sơn, Q6)."
+  },
+  {
+   "case": "TC-3188-POND-05",
+   "status": "PASS",
+   "actual": "Pond table / ponds-to-handle hold only Ao Thanh Chiêm 01 and QA-Ao không vụ 01; P4 'Ao thử 1' absent from list, counts and search; drawer API /owner/ponds/<P4> → 403 'Không có quyền truy cập hồ này.' (shot 05b, attachment 05)",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 web /dashboard opens, no error (17/12)"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "P4 absent from list / counts / search; /owner/ponds/<P4> 403 (05b, attachment 05)"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-POND-06",
+   "status": "PASS",
+   "actual": "clicking the card of Ao Thanh Chiêm 01 opens the pond drawer 'Chi tiết' (Mã hồ POND_THANH_CHIEM_01, crop, feeding…). The first run reported FAIL because the agent's script looked for the wrong drawer element (.ant-drawer-content); the app was not changed (same build index-ClX0KEiS.js)",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Pond drawer opens from the card",
+     "note": "first-run FAIL withdrawn: agent selector error"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-POND-07",
+   "status": "PASS",
+   "actual": "Status 'Ổn định': '0 mở — Không có sự cố đang mở' with an empty illustration",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Positive empty state",
+     "note": "wording 'Không có sự cố đang mở' instead of the example 'Không có hồ cần xử lý'"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-POND-08",
+   "status": "PASS",
+   "actual": "issueReason, currentMetric, firstProblemAt, updatedAt, assignedTo, feeding, suggestion = null: card shows '-' for cause, start, update, assignee and feeding; no 0 or invented cause (screenshot 08)",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Clear placeholders",
+     "note": "if deviceStatus is also null the whole page crashes to 404 (screenshot 08c, in the video); the real data is 47 days old (cập nhật 29/10/26) and has no stale marker other than the date"
+    }
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "id": "BUG-318808-01",
+   "bugs_list_id": "",
+   "case": "TC-3188-POND-02",
+   "severity": "Low",
+   "summary": "'Hồ cần xử lý' card does not show the farm of the pond",
+   "steps": "1. Log in to the admin web as O1. 2. Open /dashboard. 3. Look at the card Ao Thanh Chiêm 01 in 'Hồ cần xử lý'.",
+   "expected": "Card has pond name, farm, status, cause/metric, value and update time (TC-3188-POND-02)",
+   "actual": "No farm name on the card, although the ponds-to-handle response carries farmName 'Thanh Chiêm Aqua Farm'",
+   "role": "OWNER",
+   "module": "Web – Dashboard (ponds needing action)",
+   "evidence": "screenshots/02-pond-02-check-card-p3.png"
+  }
+ ],
+ "overall": [
+  {
+   "n": 1,
+   "result": "Not met: POND-02 FAIL; P0 POND-05 BLOCKED"
+  },
+  {
+   "n": 2,
+   "result": "Met for real data: only O1's ponds; the page crashes only with a faked null deviceStatus"
+  }
+ ],
+ "video_note": "O1 Dashboard: Hồ cần xử lý section, click on the card (nothing opens), status Ổn định (empty), then every detail field faked null → page 404 (crash on null deviceStatus); URL badge; account email blurred. U1 check (01b) and the null view with deviceStatus kept (08) are outside the video",
+ "notes": [
+  "Steps name U1, but MANAGER cannot open the owner Dashboard: ask BA",
+  "Crash on deviceStatus = null: ask BE whether it can be null (a pond with no device); if so this is a bug of the same kind as BUG-318807-01",
+  "The ponds-to-handle response sends the technician's email and phone to the owner — check in TT-NFR-SEC"
+ ]
+}

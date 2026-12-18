@@ -1,0 +1,234 @@
+{
+ "note": "captured from the page's own request in the test browser (no direct API call); token never stored",
+ "request": {
+  "method": "GET",
+  "url": "https://dev-api.aquax.vn/api/tickets?page=1&take=5",
+  "headers": {
+   "Authorization": "Bearer ***"
+  },
+  "body": null
+ },
+ "response": {
+  "status": 200,
+  "body": {
+   "data": {
+    "items": [
+     {
+      "id": "b4085883-f4f9-4888-92e0-e8a8aa9feaa2",
+      "code": "TCK-997dfd51",
+      "title": "QA-SM06 Báo hỏng Quạt",
+      "description": "Heartbeat: dev1 · Device ID: 99fffa91-2aaf-412e-9e56-015256da2227 · Hub: THANH_CHIEM_AERATOR_001\n\nQA-SM06 test fault report from the agent smoke run 15-12, please ignore.",
+      "type": "EQUIPMENT_FAILURE",
+      "severity": "LOW",
+      "status": "NEW",
+      "pondId": "1733b523-9878-4f72-a30a-e85b60e4390f",
+      "deviceId": "99fffa91-2aaf-412e-9e56-015256da2227",
+      "sourceAlertId": null,
+      "assignedToId": null,
+      "assignedById": null,
+      "assignedAt": null,
+      "slaResponseAt": "2026-12-16T03:22:02.992Z",
+      "slaResolutionAt": "2026-12-18T03:22:02.992Z",
+      "slaStatus": "ON_TIME",
+      "firstResponseAt": null,
+      "resolvedAt": null,
+      "resolvedNotes": null,
+      "escalatedAt": null,
+      "escalationCount": 0,
+      "metadata": {
+       "idempotencyKey": "device-ticket-1733b523-9878-4f72-a30a-e85b60e4390f-5fe7693d-7de4-45ea-aa0a-a4e58cd069b2-dev1-1797304716239-xfd6y2xxlc"
+      },
+      "createdById": "69f4901e-6897-4cdf-9585-787e93248fd7",
+      "createdAt": "2026-12-15T03:22:02.995Z",
+      "updatedAt": "2026-12-15T03:22:02.995Z",
+      "pond": {
+       "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+       "name": "Ao Thanh Chiêm 01",
+       "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+       "farmName": "Thanh Chiêm Aqua Farm",
+       "currentCrop": null
+      },
+      "device": {
+       "id": "99fffa91-2aaf-412e-9e56-015256da2227",
+       "name": "Quạt dev1 - Ao Thanh Chiêm 01",
+       "code": "THANH_CHIEM_AERATOR_001-dev1",
+       "status": "ON",
+       "connectionStatus": "OFFLINE"
+      },
+      "createdBy": {
+       "id": "69f4901e-6897-4cdf-9585-787e93248fd7",
+       "fullName": "Nguyễn Văn Hải"
+      }
+     },
+     {
+      "id": "79c6a495-619c-47c2-8a30-dba0d4f86133",
+      "code": "TCK-007d335a",
+      "title": "QA-SM08 Sự cố cho KTV",
+      "description": "QA test data (TEST-DATA-RESET D6) for SM-08: the technician accepts and completes it.",
+      "type": "EQUIPMENT_FAILURE",
+      "severity": "LOW",
+      "status": "CLOSED",
+      "pondId": "1733b523-9878-4f72-a30a-e85b60e4390f",
+      "deviceId": "f25e6c49-d3ec-4ef5-9aff-37bc3c16aa59",
+      "sourceAlertId": null,
+      "assignedToId": "9c76e3c9-37d8-4d87-b7b8-157a93d61489",
+      "assignedById": "8e0bd72d-128f-48ca-997b-0b4f1eb4aa9b",
+      "assignedAt": "2026-12-02T08:38:48.894Z",
+      "slaResponseAt": "2026-12-03T08:35:43.088Z",
+      "slaResolutionAt": "2026-12-05T08:35:43.088Z",
+      "slaStatus": null,
+      "firstResponseAt": "2026-12-02T08:38:48.894Z",
+      "resolvedAt": "2026-12-03T06:41:19.399Z",
+      "resolvedNotes": "QA NFR-09 audit-log check",
+      "escalatedAt": null,
+      "escalationCount": 0,
+      "metadata": {
+       "result": "Closed for test",
+       "rootCause": "QA NFR-09: seeded demo fault report",
+       "actionTaken": "QA NFR-09 audit-log check"
+      },
+      "createdById": "8e0bd72d-128f-48ca-997b-0b4f1eb4aa9b",
+      "createdAt": "2026-12-02T08:35:43.088Z",
+      "updatedAt": "2026-12-03T06:41:28.370Z",
+      "pond": {
+       "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+       "name": "Ao Thanh Chiêm 01",
+       "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+       "farmName": "Thanh Chiêm Aqua Farm",
+       "currentCrop": null
+      },
+      "device": {
+       "id": "f25e6c49-d3ec-4ef5-9aff-37bc3c16aa59",
+       "name": "Đèn dev5 - Ao Thanh Chiêm 01",
+       "code": "THANH_CHIEM_AERATOR_001-dev5",
+       "status": "OFF",
+       "connectionStatus": "OFFLINE"
+      },
+      "assignedTo": {
+       "id": "9c76e3c9-37d8-4d87-b7b8-157a93d61489",
+       "fullName": "Trần Minh Kỹ"
+      },
+      "createdBy": {
+       "id": "8e0bd72d-128f-48ca-997b-0b4f1eb4aa9b",
+       "fullName": "Quản Trị Hệ Thống"
+      }
+     },
+     {
+      "id": "156a5209-c37e-4d9f-a999-6c47700866b3",
+      "code": "TCK-1c804809",
+      "title": "QA-SM08 Sự cố cho KTV",
+      "description": "QA test data (TEST-DATA-RESET D6) for SM-08: the technician accepts and completes it.",
+      "type": "EQUIPMENT_FAILURE",
+      "severity": "LOW",
+      "status": "RESOLVED",
+      "pondId": "1733b523-9878-4f72-a30a-e85b60e4390f",
+      "deviceId": "f25e6c49-d3ec-4ef5-9aff-37bc3c16aa59",
+      "sourceAlertId": null,
+      "assignedToId": null,
+      "assignedById": null,
+      "assignedAt": null,
+      "slaResponseAt": "2026-12-03T08:10:01.865Z",
+      "slaResolutionAt": "2026-12-05T08:10:01.865Z",
+      "slaStatus": null,
+      "firstResponseAt": "2026-12-15T03:40:59.116Z",
+      "resolvedAt": "2026-12-15T03:43:46.242Z",
+      "resolvedNotes": "QA-SM08 resolved by agent smoke run",
+      "escalatedAt": null,
+      "escalationCount": 0,
+      "metadata": {
+       "result": "QA-SM08 resolved by agent smoke run",
+       "rootCause": "QA-SM08 resolved by agent smoke run",
+       "actionTaken": "QA-SM08 resolved by agent smoke run"
+      },
+      "createdById": "8e0bd72d-128f-48ca-997b-0b4f1eb4aa9b",
+      "createdAt": "2026-12-02T08:10:01.867Z",
+      "updatedAt": "2026-12-15T03:43:46.244Z",
+      "pond": {
+       "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+       "name": "Ao Thanh Chiêm 01",
+       "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+       "farmName": "Thanh Chiêm Aqua Farm",
+       "currentCrop": null
+      },
+      "device": {
+       "id": "f25e6c49-d3ec-4ef5-9aff-37bc3c16aa59",
+       "name": "Đèn dev5 - Ao Thanh Chiêm 01",
+       "code": "THANH_CHIEM_AERATOR_001-dev5",
+       "status": "OFF",
+       "connectionStatus": "OFFLINE"
+      },
+      "createdBy": {
+       "id": "8e0bd72d-128f-48ca-997b-0b4f1eb4aa9b",
+       "fullName": "Quản Trị Hệ Thống"
+      }
+     },
+     {
+      "id": "bd15814f-e3cf-4fa3-a56b-ed7a2b851b04",
+      "code": "TICKET_THANH_CHIEM_001",
+      "title": "Theo dõi DO sau khi bật sục khí IoT",
+      "description": "Kiểm tra lại DO và tình trạng máy sục khí tại Ao Thanh Chiêm 01.",
+      "type": "SYSTEM_GENERATED",
+      "severity": "MEDIUM",
+      "status": "PROCESSING",
+      "pondId": "1733b523-9878-4f72-a30a-e85b60e4390f",
+      "deviceId": "6b4bcb8f-07d3-4831-b46d-8cee89f6967d",
+      "sourceAlertId": "dca425f8-3973-4d01-93b3-61795b3960c5",
+      "assignedToId": "9c76e3c9-37d8-4d87-b7b8-157a93d61489",
+      "assignedById": "413f567a-ca65-49cb-8ab1-681f6a01396e",
+      "assignedAt": "2026-10-29T04:36:17.112Z",
+      "slaResponseAt": "2026-10-30T04:40:17.112Z",
+      "slaResolutionAt": "2026-10-31T04:40:17.112Z",
+      "slaStatus": "OVERDUE",
+      "firstResponseAt": "2026-10-29T04:37:17.112Z",
+      "resolvedAt": null,
+      "resolvedNotes": null,
+      "escalatedAt": null,
+      "escalationCount": 0,
+      "metadata": {
+       "source": "seed-flow",
+       "alertCode": "ALERT_THANH_CHIEM_DO_LOW"
+      },
+      "createdById": "8e0bd72d-128f-48ca-997b-0b4f1eb4aa9b",
+      "createdAt": "2026-10-29T04:36:17.112Z",
+      "updatedAt": "2026-11-30T09:37:25.320Z",
+      "pond": {
+       "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+       "name": "Ao Thanh Chiêm 01",
+       "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+       "farmName": "Thanh Chiêm Aqua Farm",
+       "currentCrop": null
+      },
+      "device": {
+       "id": "6b4bcb8f-07d3-4831-b46d-8cee89f6967d",
+       "name": "Sục oxy dev3 - Ao Thanh Chiêm 01",
+       "code": "THANH_CHIEM_AERATOR_001-dev3",
+       "status": "ON",
+       "connectionStatus": "OFFLINE"
+      },
+      "assignedTo": {
+       "id": "9c76e3c9-37d8-4d87-b7b8-157a93d61489",
+       "fullName": "Trần Minh Kỹ"
+      },
+      "createdBy": {
+       "id": "8e0bd72d-128f-48ca-997b-0b4f1eb4aa9b",
+       "fullName": "Quản Trị Hệ Thống"
+      }
+     }
+    ],
+    "stats": {
+     "total": 4,
+     "open": 3,
+     "critical": 0,
+     "overdue": 2
+    },
+    "meta": {
+     "page": 1,
+     "take": 5,
+     "itemCount": 4,
+     "pageCount": 1
+    }
+   },
+   "message": "Ticket list"
+  }
+ }
+}

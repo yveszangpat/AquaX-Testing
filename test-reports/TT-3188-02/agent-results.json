@@ -1,0 +1,242 @@
+{
+ "tester": "Claude Code (Opus 5.5), run for the QA intern",
+ "device": "Chromium (Playwright chrome-headless-shell 159), 1366×768 (+1920×1080, 1024×768, 768×1024 in LAYOUT-05), vi-VN, Asia/Ho_Chi_Minh; hand-run Playwright script",
+ "environment": "macOS · Node 24.5 · @playwright/test (repo playwright/) · Dev https://dev-admin-portal.aquax.vn",
+ "started": "10:13",
+ "ended": "10:20",
+ "summary": "LAYOUT-06 FAIL (status filter default 'Tất cả', not 'Tất cả tình trạng'); LAYOUT-08 FAIL (one empty section response turns the whole Dashboard into a 404 page); 6 PASS",
+ "deviations": [
+  {
+   "item": "Account",
+   "required": "log in as Admin",
+   "actual": "Admin is sent from /dashboard to /unauthorized (screenshot 01b); #3188 is the farm-owner Dashboard and LAYOUT-02 expects the owner's account info, so every case ran as O1 (saved session from tools/agent-login.sh web O1)"
+  },
+  {
+   "item": "Login email on screen",
+   "required": "no login email in screenshots / video",
+   "actual": "account email under the user name blurred by an injected style (test browser only)"
+  },
+  {
+   "item": "URL in video",
+   "required": "address bar visible",
+   "actual": "headless recorder: URL badge added by JS at the bottom left"
+  },
+  {
+   "item": "Backend omits a section (LAYOUT-08)",
+   "required": "the backend omits a section/config",
+   "actual": "faked in the test browser with Playwright route: /api/dashboard/owner/farm-health answered 200 '{}' and /api/dashboard/owner/alerts answered 500; the real backend was not changed"
+  },
+  {
+   "item": "Smoke gate",
+   "required": "TT-SMOKE passed on the same build",
+   "actual": "TT-SMOKE partial (SM-01..04 PASS); tester switched to web only"
+  }
+ ],
+ "cases": [
+  {
+   "case": "TC-3188-LAYOUT-01",
+   "status": "PASS",
+   "actual": "Sidebar logo + 'AquaX / Hệ thống quản trị', h1 'Tổng quan giám sát', description 'Theo dõi sức khỏe trang trại và hồ nuôi trong phạm vi quản lý.'; no error text",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Logo, title and description shown",
+     "note": "extra shot 01b: Admin gets /unauthorized"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-LAYOUT-02",
+   "status": "PASS",
+   "actual": "Account block (sidebar bottom) shows avatar 'N', 'Nguyễn Văn Hải' and the account email; clicking opens a menu with the same info, 'Cài đặt' and 'Đăng xuất'",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Account info + 'Cài đặt' (profile/settings) + 'Đăng xuất'",
+     "note": "account block is at the bottom of the sidebar, not in a top header; no Figma at hand to compare"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-LAYOUT-03",
+   "status": "PASS",
+   "actual": "Filter row under the title: search 'Tìm hồ nuôi' (x 327) then Farm 'Tất cả trang trại' (x 568), Time 'Hôm nay' (x 841), Status 'Tất cả' (x 1026), all at y≈200, then 'Làm mới'",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Farm, Time, Status in one row in that order"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-LAYOUT-04",
+   "status": "PASS",
+   "actual": "Present: metric cards (Tổng trang trại, Tổng hồ, Hồ ổn định/cần chú ý/nguy cấp, Cảnh báo hoạt động, Thiết bị offline), 'Sức khỏe trang trại', 'Hồ cần xử lý', 'Cảnh báo', 'Tình trạng thiết bị', 'Hoạt động gần đây', plus pond table 'Điều phối ao nuôi'",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "All six section types found (full-page screenshot)"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-LAYOUT-05",
+   "status": "PASS",
+   "actual": "At 1920×1080, 1024×768 and 768×1024: no horizontal scroll (scrollWidth − width = 0), cards stack in 2 columns at 768 without overlap (checked by eye), farm filter opens and lists its options; after F5 the same",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Layout intact at 3 sizes; filters usable at 768 px",
+     "note": "extra shots 05c-layout-05-desktop-1920.png, 05c-layout-05-tablet-1024.png; browser zoom not tried"
+    },
+    {
+     "n": 3,
+     "status": "PASS",
+     "actual": "After reload: no overflow, no error, same layout"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-LAYOUT-06",
+   "status": "FAIL",
+   "actual": "status filter 'Tất cả' (screenshot 06-layout-06-open-the-dashboard-for-the.png)",
+   "bug": "BUG-318802-01",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard"
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "status filter 'Tất cả'"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-LAYOUT-07",
+   "status": "PASS",
+   "actual": "Time set to '7 ngày qua', then F5: filters reset to 'Tất cả trang trại' / 'Hôm nay' / 'Tất cả' (URL has no query); farm list only 'Thanh Chiêm Aqua Farm'",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Filters reset to defaults after reload; no out-of-scope data",
+     "note": "no written policy found on keep vs reset; reset observed"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-LAYOUT-08",
+   "status": "FAIL",
+   "actual": "farm-health '{}' (faked) → whole page '404 Không tìm thấy trang' (screenshot 08-layout-08-the-backend-omits-a-section.png)",
+   "bug": "BUG-318802-02",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard"
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "farm-health '{}' (faked) → whole page '404 Không tìm thấy trang'",
+     "note": "extra shot 08b: alerts 500 alone is handled (section error text shows the backend message as is)"
+    }
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "id": "BUG-318802-01",
+   "bugs_list_id": "",
+   "case": "TC-3188-LAYOUT-06",
+   "severity": "Low",
+   "summary": "Owner Dashboard: status filter default label is 'Tất cả' instead of 'Tất cả tình trạng'",
+   "steps": "1. Log in to the admin web as O1. 2. Open /dashboard for the first time.",
+   "expected": "Default filters 'Tất cả trang trại', 'Hôm nay', 'Tất cả tình trạng' (TC-3188-LAYOUT-06, AC-03)",
+   "actual": "Status filter shows 'Tất cả'",
+   "role": "OWNER",
+   "module": "Web – Dashboard",
+   "evidence": "screenshots/06-layout-06-open-the-dashboard-for-the.png"
+  },
+  {
+   "id": "BUG-318802-02",
+   "bugs_list_id": "",
+   "case": "TC-3188-LAYOUT-08",
+   "severity": "Medium",
+   "summary": "Owner Dashboard shows a full 404 page when the farm-health section returns no data",
+   "steps": "1. Log in to the admin web as O1. 2. Make GET /api/dashboard/owner/farm-health return 200 with '{}' (faked in the browser). 3. Open /dashboard.",
+   "expected": "The Dashboard still renders; only 'Sức khỏe trang trại' shows a placeholder / error (AC-03)",
+   "actual": "The whole page is '404 Không tìm thấy trang bạn yêu cầu. Về trang chủ' at /dashboard; all other APIs answered 200",
+   "role": "OWNER",
+   "module": "Web – Dashboard",
+   "evidence": "screenshots/08-layout-08-the-backend-omits-a-section.png"
+  },
+  {
+   "bugs_list_id": "",
+   "id": "BUG-318802-03",
+   "case": "TC-3188-LAYOUT-01",
+   "severity": "Low",
+   "summary": "/unauthorized text names role ADMIN even for an Admin",
+   "steps": "1. Log in to the web as Admin. 2. Open /dashboard.",
+   "expected": "BA 17/12 (Q2): 'Bạn không có quyền truy cập trang này. Vui lòng liên hệ quản trị viên nếu cần được cấp quyền.'",
+   "actual": "'Khu vực quản trị hiện chỉ mở cho role ADMIN' while 'Role hiện tại Admin' (OBS-318802-01)",
+   "role": "ADMIN",
+   "module": "Web – /unauthorized",
+   "evidence": "screenshots/01b (Admin /unauthorized)"
+  }
+ ],
+ "overall": [
+  {
+   "n": 1,
+   "result": "Not met: LAYOUT-06 and LAYOUT-08 FAIL (P1)"
+  },
+  {
+   "n": 2,
+   "result": "Met: only O1's farm shown; no raw error, apart from the backend message shown as is in a failed section (08b)"
+  }
+ ],
+ "video_note": "O1 Dashboard from the first open through LAYOUT-06, 01–05 (incl. resizes), 07 and 08 (faked responses); URL badge bottom left; account email blurred. The Admin check (01b) and the alerts-500 shot (08b) were taken outside the video",
+ "notes": [
+  "Admin (role ADMIN) opening /dashboard is sent to /unauthorized with the text 'Khu vực quản trị hiện chỉ mở cho role ADMIN' while the page itself says 'Role hiện tại Admin' — contradictory message (OBS-318802-01); the task files of #3188 name Admin as the account, which looks wrong for an owner Dashboard: ask BA",
+  "Header 'Cập nhật 15:05 2/12/26' stays at 2 Dec although data was added on 15 Dec (also seen in TT-3188-01)",
+  "BA 17/12: Q16 decision 'Tất cả tình trạng' → BUG-318802-01 stays open; Q1 ADMIN is not a Dashboard user (cases naming Admin run as OWNER)"
+ ]
+}

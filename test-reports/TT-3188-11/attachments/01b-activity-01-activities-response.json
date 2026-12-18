@@ -1,0 +1,312 @@
+{
+ "note": "activities response the Dashboard page received for 01/10–15/12/2026 (captured in the browser, no direct API call)",
+ "activities": {
+  "url": "/api/dashboard/owner/activities?timePreset=CUSTOM&status=ALL&from=2026-09-30T17:00:00.000Z&to=2026-12-15T16:59:59.999Z",
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "id": "5b12a2d3-601c-41d3-af47-cfdb960d131a",
+     "type": "FEEDING",
+     "title": "Cho ăn 3 kg",
+     "description": "Thức ăn viên 3mm",
+     "occurredAt": "2026-12-15T09:46:00.000Z",
+     "pondId": "b9aaf4da-477d-4667-a327-f2f2c07824f3",
+     "pondName": "QA-Ao không vụ 01",
+     "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+     "farmName": "Thanh Chiêm Aqua Farm",
+     "actor": {
+      "id": "69f4901e-6897-4cdf-9585-787e93248fd7",
+      "fullName": "Nguyễn Văn Hải",
+      "email": "<OWNER email>"
+     },
+     "relatedId": "5b12a2d3-601c-41d3-af47-cfdb960d131a"
+    },
+    {
+     "id": "3874701c-6707-4bd2-9ec3-812de5503a26",
+     "type": "ENVIRONMENT",
+     "title": "Cập nhật chất lượng nước",
+     "description": null,
+     "occurredAt": "2026-12-15T08:00:00.000Z",
+     "pondId": "1733b523-9878-4f72-a30a-e85b60e4390f",
+     "pondName": "Ao Thanh Chiêm 01",
+     "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+     "farmName": "Thanh Chiêm Aqua Farm",
+     "actor": {
+      "id": "69f4901e-6897-4cdf-9585-787e93248fd7",
+      "fullName": "Nguyễn Văn Hải",
+      "email": "<OWNER email>"
+     },
+     "relatedId": "3874701c-6707-4bd2-9ec3-812de5503a26"
+    },
+    {
+     "id": "b4085883-f4f9-4888-92e0-e8a8aa9feaa2",
+     "type": "INCIDENT",
+     "title": "QA-SM06 Báo hỏng Quạt",
+     "description": "Heartbeat: dev1 · Device ID: 99fffa91-2aaf-412e-9e56-015256da2227 · Hub: THANH_CHIEM_AERATOR_001\n\nQA-SM06 test fault report from the agent smoke run 15-12, please ignore.",
+     "occurredAt": "2026-12-15T03:22:02.995Z",
+     "pondId": "1733b523-9878-4f72-a30a-e85b60e4390f",
+     "pondName": "Ao Thanh Chiêm 01",
+     "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+     "farmName": "Thanh Chiêm Aqua Farm",
+     "actor": {
+      "id": "69f4901e-6897-4cdf-9585-787e93248fd7",
+      "fullName": "Nguyễn Văn Hải",
+      "email": "<OWNER email>"
+     },
+     "relatedId": "b4085883-f4f9-4888-92e0-e8a8aa9feaa2"
+    },
+    {
+     "id": "a7dc6226-4dde-4d85-94df-40fb88526c5a",
+     "type": "ENVIRONMENT",
+     "title": "Cập nhật chất lượng nước",
+     "description": null,
+     "occurredAt": "2026-12-15T00:45:00.000Z",
+     "pondId": "b9aaf4da-477d-4667-a327-f2f2c07824f3",
+     "pondName": "QA-Ao không vụ 01",
+     "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+     "farmName": "Thanh Chiêm Aqua Farm",
+     "actor": {
+      "id": "69f4901e-6897-4cdf-9585-787e93248fd7",
+      "fullName": "Nguyễn Văn Hải",
+      "email": "<OWNER email>"
+     },
+     "relatedId": "a7dc6226-4dde-4d85-94df-40fb88526c5a"
+    },
+    {
+     "id": "6eaa235f-d052-40a9-b74b-7502a77a0d30",
+     "type": "LIFECYCLE",
+     "title": "Cập nhật sản lượng",
+     "description": "0 kg",
+     "occurredAt": "2026-12-15T00:00:00.000Z",
+     "pondId": "b9aaf4da-477d-4667-a327-f2f2c07824f3",
+     "pondName": "QA-Ao không vụ 01",
+     "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+     "farmName": "Thanh Chiêm Aqua Farm",
+     "actor": {
+      "id": "69f4901e-6897-4cdf-9585-787e93248fd7",
+      "fullName": "Nguyễn Văn Hải",
+      "email": "<OWNER email>"
+     },
+     "relatedId": "6eaa235f-d052-40a9-b74b-7502a77a0d30"
+    },
+    {
+     "id": "79c6a495-619c-47c2-8a30-dba0d4f86133",
+     "type": "INCIDENT",
+     "title": "QA-SM08 Sự cố cho KTV",
+     "description": "QA test data (TEST-DATA-RESET D6) for SM-08: the technician accepts and completes it.",
+     "occurredAt": "2026-12-02T08:35:43.088Z",
+     "pondId": "1733b523-9878-4f72-a30a-e85b60e4390f",
+     "pondName": "Ao Thanh Chiêm 01",
+     "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+     "farmName": "Thanh Chiêm Aqua Farm",
+     "actor": {
+      "id": "8e0bd72d-128f-48ca-997b-0b4f1eb4aa9b",
+      "fullName": "Quản Trị Hệ Thống",
+      "email": "<ADMIN email>"
+     },
+     "relatedId": "79c6a495-619c-47c2-8a30-dba0d4f86133"
+    },
+    {
+     "id": "156a5209-c37e-4d9f-a999-6c47700866b3",
+     "type": "INCIDENT",
+     "title": "QA-SM08 Sự cố cho KTV",
+     "description": "QA test data (TEST-DATA-RESET D6) for SM-08: the technician accepts and completes it.",
+     "occurredAt": "2026-12-02T08:10:01.867Z",
+     "pondId": "1733b523-9878-4f72-a30a-e85b60e4390f",
+     "pondName": "Ao Thanh Chiêm 01",
+     "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+     "farmName": "Thanh Chiêm Aqua Farm",
+     "actor": {
+      "id": "8e0bd72d-128f-48ca-997b-0b4f1eb4aa9b",
+      "fullName": "Quản Trị Hệ Thống",
+      "email": "<ADMIN email>"
+     },
+     "relatedId": "156a5209-c37e-4d9f-a999-6c47700866b3"
+    },
+    {
+     "id": "b6aca13c-a257-43ba-9556-0e097d20f5bd",
+     "type": "FEEDING",
+     "title": "Cho ăn 42 kg",
+     "description": "Thức ăn viên 2mm",
+     "occurredAt": "2026-10-29T07:00:00.000Z",
+     "pondId": "1733b523-9878-4f72-a30a-e85b60e4390f",
+     "pondName": "Ao Thanh Chiêm 01",
+     "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+     "farmName": "Thanh Chiêm Aqua Farm",
+     "actor": {
+      "id": "69f4901e-6897-4cdf-9585-787e93248fd7",
+      "fullName": "Nguyễn Văn Hải",
+      "email": "<OWNER email>"
+     },
+     "relatedId": "b6aca13c-a257-43ba-9556-0e097d20f5bd"
+    },
+    {
+     "id": "6f546778-15d6-4ab5-8be0-6d8ab4b2401d",
+     "type": "ALERT",
+     "title": "Thiết bị mất kết nối",
+     "description": "Thiết bị Đèn dev5 - Ao Thanh Chiêm 01 (OTHER) không phản hồi từ 2026-10-29T04:38:17.112Z",
+     "occurredAt": "2026-10-29T05:10:00.351Z",
+     "pondId": "1733b523-9878-4f72-a30a-e85b60e4390f",
+     "pondName": "Ao Thanh Chiêm 01",
+     "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+     "farmName": "Thanh Chiêm Aqua Farm",
+     "actor": null,
+     "relatedId": "6f546778-15d6-4ab5-8be0-6d8ab4b2401d"
+    },
+    {
+     "id": "ffe48a52-fdf8-4d79-9e18-9403331c65e3",
+     "type": "ALERT",
+     "title": "Thiết bị mất kết nối",
+     "description": "Thiết bị Máy cho ăn dev4 - Ao Thanh Chiêm 01 (FEEDER) không phản hồi từ 2026-10-29T04:38:17.112Z",
+     "occurredAt": "2026-10-29T05:10:00.341Z",
+     "pondId": "1733b523-9878-4f72-a30a-e85b60e4390f",
+     "pondName": "Ao Thanh Chiêm 01",
+     "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+     "farmName": "Thanh Chiêm Aqua Farm",
+     "actor": null,
+     "relatedId": "ffe48a52-fdf8-4d79-9e18-9403331c65e3"
+    },
+    {
+     "id": "c6665e95-a3ad-437e-9117-69fdbb73ec80",
+     "type": "ALERT",
+     "title": "Thiết bị mất kết nối",
+     "description": "Thiết bị Sục oxy dev3 - Ao Thanh Chiêm 01 (OXYGEN) không phản hồi từ 2026-10-29T04:38:17.112Z",
+     "occurredAt": "2026-10-29T05:10:00.328Z",
+     "pondId": "1733b523-9878-4f72-a30a-e85b60e4390f",
+     "pondName": "Ao Thanh Chiêm 01",
+     "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+     "farmName": "Thanh Chiêm Aqua Farm",
+     "actor": null,
+     "relatedId": "c6665e95-a3ad-437e-9117-69fdbb73ec80"
+    },
+    {
+     "id": "01f18200-bddd-4674-b2d7-fbf2ce09d8cb",
+     "type": "ALERT",
+     "title": "Thiết bị mất kết nối",
+     "description": "Thiết bị Bơm dev2 - Ao Thanh Chiêm 01 (WATER_PUMP) không phản hồi từ 2026-10-29T04:38:17.112Z",
+     "occurredAt": "2026-10-29T05:10:00.314Z",
+     "pondId": "1733b523-9878-4f72-a30a-e85b60e4390f",
+     "pondName": "Ao Thanh Chiêm 01",
+     "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+     "farmName": "Thanh Chiêm Aqua Farm",
+     "actor": null,
+     "relatedId": "01f18200-bddd-4674-b2d7-fbf2ce09d8cb"
+    },
+    {
+     "id": "39503e28-ca08-4eae-b1c8-41bb6d315020",
+     "type": "ALERT",
+     "title": "Thiết bị mất kết nối",
+     "description": "Thiết bị Quạt dev1 - Ao Thanh Chiêm 01 (AERATOR) không phản hồi từ 2026-10-29T04:38:17.112Z",
+     "occurredAt": "2026-10-29T05:10:00.281Z",
+     "pondId": "1733b523-9878-4f72-a30a-e85b60e4390f",
+     "pondName": "Ao Thanh Chiêm 01",
+     "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+     "farmName": "Thanh Chiêm Aqua Farm",
+     "actor": null,
+     "relatedId": "39503e28-ca08-4eae-b1c8-41bb6d315020"
+    },
+    {
+     "id": "59bc72f8-f15e-4bf1-bc79-11eb1ccb3389",
+     "type": "ALERT",
+     "title": "Sensor mất kết nối",
+     "description": "Sensor Sensor độ kiềm - Ao Thanh Chiêm 01 (ALKALINITY) không có dữ liệu từ 2026-10-29T04:37:17.112Z",
+     "occurredAt": "2026-10-29T05:10:00.245Z",
+     "pondId": "1733b523-9878-4f72-a30a-e85b60e4390f",
+     "pondName": "Ao Thanh Chiêm 01",
+     "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+     "farmName": "Thanh Chiêm Aqua Farm",
+     "actor": null,
+     "relatedId": "59bc72f8-f15e-4bf1-bc79-11eb1ccb3389"
+    },
+    {
+     "id": "42a8c2f7-ce7a-4c64-ad67-35ce2ca18e21",
+     "type": "ALERT",
+     "title": "Sensor mất kết nối",
+     "description": "Sensor Sensor ORP - Ao Thanh Chiêm 01 (ORP) không có dữ liệu từ 2026-10-29T04:37:17.112Z",
+     "occurredAt": "2026-10-29T05:10:00.226Z",
+     "pondId": "1733b523-9878-4f72-a30a-e85b60e4390f",
+     "pondName": "Ao Thanh Chiêm 01",
+     "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+     "farmName": "Thanh Chiêm Aqua Farm",
+     "actor": null,
+     "relatedId": "42a8c2f7-ce7a-4c64-ad67-35ce2ca18e21"
+    },
+    {
+     "id": "bac5a21d-9642-44e2-b532-8877d9a78dcd",
+     "type": "ALERT",
+     "title": "Sensor mất kết nối",
+     "description": "Sensor Sensor độ mặn - Ao Thanh Chiêm 01 (SALINITY) không có dữ liệu từ 2026-10-29T04:37:17.112Z",
+     "occurredAt": "2026-10-29T05:10:00.207Z",
+     "pondId": "1733b523-9878-4f72-a30a-e85b60e4390f",
+     "pondName": "Ao Thanh Chiêm 01",
+     "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+     "farmName": "Thanh Chiêm Aqua Farm",
+     "actor": null,
+     "relatedId": "bac5a21d-9642-44e2-b532-8877d9a78dcd"
+    },
+    {
+     "id": "c2f3b4e3-f16e-4e7a-94b6-6e73fe909c4a",
+     "type": "ALERT",
+     "title": "Sensor mất kết nối",
+     "description": "Sensor Sensor nhiệt độ - Ao Thanh Chiêm 01 (TEMPERATURE) không có dữ liệu từ 2026-10-29T04:37:17.112Z",
+     "occurredAt": "2026-10-29T05:10:00.185Z",
+     "pondId": "1733b523-9878-4f72-a30a-e85b60e4390f",
+     "pondName": "Ao Thanh Chiêm 01",
+     "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+     "farmName": "Thanh Chiêm Aqua Farm",
+     "actor": null,
+     "relatedId": "c2f3b4e3-f16e-4e7a-94b6-6e73fe909c4a"
+    },
+    {
+     "id": "2510dfe8-9eb8-4987-b8d6-7d95bc9c16d5",
+     "type": "ALERT",
+     "title": "Sensor mất kết nối",
+     "description": "Sensor Sensor pH - Ao Thanh Chiêm 01 (PH) không có dữ liệu từ 2026-10-29T04:36:17.112Z",
+     "occurredAt": "2026-10-29T05:10:00.165Z",
+     "pondId": "1733b523-9878-4f72-a30a-e85b60e4390f",
+     "pondName": "Ao Thanh Chiêm 01",
+     "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+     "farmName": "Thanh Chiêm Aqua Farm",
+     "actor": null,
+     "relatedId": "2510dfe8-9eb8-4987-b8d6-7d95bc9c16d5"
+    },
+    {
+     "id": "c28a7522-b62d-4114-a626-150b99cda8d3",
+     "type": "DEVICE",
+     "title": "Bật Sục oxy dev3 - Ao Thanh Chiêm 01",
+     "description": "Trạng thái lệnh: SUCCESS",
+     "occurredAt": "2026-10-29T04:40:17.615Z",
+     "pondId": "1733b523-9878-4f72-a30a-e85b60e4390f",
+     "pondName": "Ao Thanh Chiêm 01",
+     "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+     "farmName": "Thanh Chiêm Aqua Farm",
+     "actor": {
+      "id": "413f567a-ca65-49cb-8ab1-681f6a01396e",
+      "fullName": "Lê Thanh Quản",
+      "email": "<MANAGER email>"
+     },
+     "relatedId": "6b4bcb8f-07d3-4831-b46d-8cee89f6967d"
+    },
+    {
+     "id": "bd15814f-e3cf-4fa3-a56b-ed7a2b851b04",
+     "type": "INCIDENT",
+     "title": "Theo dõi DO sau khi bật sục khí IoT",
+     "description": "Kiểm tra lại DO và tình trạng máy sục khí tại Ao Thanh Chiêm 01.",
+     "occurredAt": "2026-10-29T04:36:17.112Z",
+     "pondId": "1733b523-9878-4f72-a30a-e85b60e4390f",
+     "pondName": "Ao Thanh Chiêm 01",
+     "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+     "farmName": "Thanh Chiêm Aqua Farm",
+     "actor": {
+      "id": "8e0bd72d-128f-48ca-997b-0b4f1eb4aa9b",
+      "fullName": "Quản Trị Hệ Thống",
+      "email": "<ADMIN email>"
+     },
+     "relatedId": "bd15814f-e3cf-4fa3-a56b-ed7a2b851b04"
+    }
+   ],
+   "message": "Lấy hoạt động gần đây thành công."
+  }
+ }
+}

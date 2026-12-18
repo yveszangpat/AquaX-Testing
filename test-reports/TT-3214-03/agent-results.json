@@ -1,0 +1,274 @@
+{
+ "tester": "Claude Code (Opus 5.5), run for the QA intern",
+ "device": "Chromium (Playwright chrome-headless-shell), 1366×768, vi-VN, Asia/Ho_Chi_Minh; hand-run Playwright script",
+ "environment": "macOS · Node 24.5 · @playwright/test (repo playwright/) · Dev https://dev-admin-portal.aquax.vn",
+ "started": "13:46",
+ "ended": "13:50",
+ "summary": "FLOW-02, FLOW-14 FAIL (old label 'kỹ thuật viên', BUG-321401-01); FLOW-03, FLOW-12 FAIL (Manager shown as 'Kỹ thuật tại hồ phụ trách' / 'Chủ hộ tôm', BUG-321403-01); 8 BLOCKED (no Manager ticket / second farm on Dev, assignments not changed on shared data, no role shown in assignee / actor contexts, no role filter or column in reports); 3 PASS",
+ "deviations": [
+  {
+   "item": "Account",
+   "required": "log in as U1 / T1 (case data code)",
+   "actual": "U1 (MANAGER) and T1 (TECHNICIAN) are sent to /unauthorized on the admin web; the web cases ran as Admin (tools/agent-login.sh web Admin). P1 = U1's user (role key MANAGER, 'Lê Thanh Quản'), P2 = T1's user (TECHNICIAN, 'Trần Minh Kỹ')"
+  },
+  {
+   "item": "Scope",
+   "required": "web, iOS and Android",
+   "actual": "tester asked for the web part only; app (iOS/Android) checks of this task were not run"
+  },
+  {
+   "item": "Login email / phone on screen",
+   "required": "no login email in screenshots / video",
+   "actual": "emails and phone numbers blurred by an injected style (test browser only)"
+  },
+  {
+   "item": "URL in video",
+   "required": "address bar visible",
+   "actual": "headless recorder: URL badge added by JS at the bottom left"
+  },
+  {
+   "item": "API reads",
+   "required": "call the API directly (Q-18)",
+   "actual": "no direct API call (Q-18 open); responses are the page's own requests captured in the test browser, token never stored"
+  },
+  {
+   "item": "Smoke gate",
+   "required": "TT-SMOKE passed on the same build",
+   "actual": "TT-SMOKE partial (SM-01..04 PASS); tester switched to web only"
+  },
+  {
+   "item": "Data changes",
+   "required": "create / update an assignment (FLOW-07)",
+   "actual": "not done: the only farm and ponds on Dev hold pre-existing assignments used by other tasks; 'Gán nông trại' and 'Phân công lại' dialogs were opened and cancelled"
+  },
+  {
+   "item": "FLOW-12 screenshots",
+   "required": "in the task video",
+   "actual": "the event list item is in a stacked layout at 1366 px; 12 and 12b were retaken in a second short run (13:50) after a scripted click on the event, outside the video"
+  },
+  {
+   "item": "FLOW-07 (17/12)",
+   "required": "create or update an assignment",
+   "actual": "tester approved data changes on 17/12; the QA ticket TCK-f7a91899 (made in TT-INT-03) was reassigned to the same technician with a note, no shared assignment changed"
+  }
+ ],
+ "cases": [
+  {
+   "case": "TC-3214-FLOW-01",
+   "status": "BLOCKED",
+   "actual": "Context part met: P1 detail header 'Lê Thanh Quản · Hỗ trợ viên', dialog 'Gán nông trại cho Lê Thanh Quản … theo vai trò hiện tại'. Payload part not checked: Dev has one farm and it is already assigned to P1 ('Đã gán cho user này'), so nothing could be sent (needs F2, Q-19)"
+  },
+  {
+   "case": "TC-3214-FLOW-02",
+   "status": "FAIL",
+   "bug": "BUG-321401-01 (repeat)",
+   "actual": "Assignment flow for P2 is the page 'Gán kỹ thuật viên' with 'Phân công kỹ thuật viên cho nông trại và hồ' and 'Danh sách kỹ thuật viên' (old label); P2 listed by name only. Payload not sent (nothing saved)",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error"
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "Old label 'kỹ thuật viên' in title, subtitle and list heading"
+    }
+   ]
+  },
+  {
+   "case": "TC-3214-FLOW-03",
+   "status": "FAIL",
+   "bug": "BUG-321403-01",
+   "actual": "P1 history labels 'Hỗ trợ viên: Lê Thanh Quản' (correct); QA-Ao không vụ 01 detail shows the Manager as 'Kỹ thuật viên vận hành phụ trách Lê Thanh Quản' while /ponds says 'Chưa gán Kỹ thuật viên vận hành' (screenshot 03-flow-03-open-an-assignment-list-containing.png)",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error"
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "P1 history labels 'Hỗ trợ viên: Lê Thanh Quản' (correct); QA-Ao không vụ 01 detail shows the Manager as 'Kỹ thuật viên vận hành phụ trách Lê Thanh Quản' while /ponds says 'Chưa gán Kỹ thuật viên vận hành'",
+     "note": "extra shots 03b (pond detail), 03c (pond list), taken 14:06 outside the video"
+    }
+   ]
+  },
+  {
+   "case": "TC-3214-FLOW-04",
+   "status": "BLOCKED",
+   "actual": "No ticket on Dev has P1 (Manager) as assignee or requester: 4 tickets, assignee '-' or Trần Minh Kỹ, created by Admin or O1 (list response saved). Needs test data (Q-19)"
+  },
+  {
+   "case": "TC-3214-FLOW-05",
+   "status": "BLOCKED",
+   "actual": "Ticket TICKET_THANH_CHIEM_001 (assignee P2): list column 'NGƯỜI XỬ LÝ' and detail 'NGƯỜI XỬ LÝ Trần Minh Kỹ' show the name only, no role label; the timeline note from 29/10 'Kỹ thuật viên đã tiếp nhận kiểm tra.' is stored history text; 'Phân công lại' opened no dialog. BA to confirm whether the role should be shown (extra shots 05b, 05c)"
+  },
+  {
+   "case": "TC-3214-FLOW-06",
+   "status": "BLOCKED",
+   "actual": "Alert detail 'Chi tiết cảnh báo' (ALT-MVT33U0B) has no actor / owner / assignee field (Command ID '-', Resolved '-'); no alert on Dev names P1 or P2"
+  },
+  {
+   "case": "TC-3214-FLOW-07",
+   "status": "FAIL",
+   "bug": "BUG-321404-02 (repeat)",
+   "actual": "Reassignment of TCK-f7a91899 works ('Phân công lại cho Trần Minh Kỹ: QA-FLOW07 …', 11:11 17/12) and stays after F5, but the assign page labels the role 'Kỹ thuật viên vận hành' ('Chọn Kỹ thuật viên vận hành', 'Hiển thị 1 Kỹ thuật viên vận hành'), not 'Kỹ thuật tại hồ'; the ticket shows the assignee by name only",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin ticket TCK-f7a91899 detail, NGƯỜI XỬ LÝ Trần Minh Kỹ, no error"
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "'Phân công lại' → /assign 'Chọn Kỹ thuật viên vận hành và thiết lập SLA' → Trần Minh Kỹ + note → confirm: timeline 'Phân công lại cho Trần Minh Kỹ: QA-FLOW07 17/12 …', 'Phân công lúc: 11:11 17/12/2026'; label 'Kỹ thuật viên vận hành' instead of 'Kỹ thuật tại hồ'"
+    },
+    {
+     "n": 3,
+     "status": "PASS",
+     "actual": "After F5 the same timeline entry and NGƯỜI XỬ LÝ Trần Minh Kỹ"
+    }
+   ]
+  },
+  {
+   "case": "TC-3214-FLOW-08",
+   "status": "BLOCKED",
+   "actual": "Reports have no filter, column or summary by role: /reports/incidents filters 'Nông trại', 'Hồ nuôi', 'Trạng thái', 'Khoảng thời gian'; detail table columns MÃ SỰ CỐ, NGÀY, AO NUÔI, LOẠI, MÔ TẢ, MỨC ĐỘ, TRẠNG THÁI… BA to confirm N/A"
+  },
+  {
+   "case": "TC-3214-FLOW-09",
+   "status": "BLOCKED",
+   "actual": "Same as FLOW-08: no report on /reports filters or groups by Technician. BA to confirm N/A"
+  },
+  {
+   "case": "TC-3214-FLOW-10",
+   "status": "BLOCKED",
+   "actual": "No export holds role labels: the only report RPT-20261203-5E259E81 is a water-quality report; report pages export ponds / incidents without person or role columns. File not downloaded"
+  },
+  {
+   "case": "TC-3214-FLOW-11",
+   "status": "PASS",
+   "actual": "/users with print media emulated: roles read 'Kỹ thuật tại hồ', 'Chủ hộ', 'Hỗ trợ viên' with diacritics intact",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Print view keeps the new labels",
+     "note": "print emulated in headless Chromium (no print dialog)"
+    }
+   ]
+  },
+  {
+   "case": "TC-3214-FLOW-12",
+   "status": "FAIL",
+   "bug": "BUG-321403-01 (repeat)",
+   "actual": "P1 history labels 'Hỗ trợ viên: Lê Thanh Quản' (correct); QA-Ao không vụ 01 detail shows the Manager as 'Kỹ thuật viên vận hành phụ trách Lê Thanh Quản' while /ponds says 'Chưa gán Kỹ thuật viên vận hành' (screenshot 12-flow-12-open-an-audit-display-timeline.png)",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error"
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "P1 history labels 'Hỗ trợ viên: Lê Thanh Quản' (correct); QA-Ao không vụ 01 detail shows the Manager as 'Kỹ thuật viên vận hành phụ trách Lê Thanh Quản' while /ponds says 'Chưa gán Kỹ thuật viên vận hành'",
+     "note": "extra shot 12c (14:06, outside the video)"
+    }
+   ]
+  },
+  {
+   "case": "TC-3214-FLOW-13",
+   "status": "PASS",
+   "actual": "Stored history keeps its text: ticket timeline note of 29/10/2026 'Kỹ thuật viên đã tiếp nhận kiểm tra.' with author and time; QA ticket titles 'QA-SM08 Sự cố cho KTV' unchanged; same after F5",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Old text kept only in dated timeline / ticket content"
+    },
+    {
+     "n": 3,
+     "status": "PASS",
+     "actual": "Same after F5"
+    }
+   ]
+  },
+  {
+   "case": "TC-3214-FLOW-14",
+   "status": "FAIL",
+   "bug": "BUG-321401-01 (repeat)",
+   "actual": "In-app notifications built from the event read 'Kỹ thuật viên đã bắt đầu xử lý sự cố TCK-1c804809' and 'Kỹ thuật viên bắt đầu xử lý phiếu sự cố TCK-007d335a' (15/12/2026)",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error"
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "Notification text uses the old label"
+    }
+   ]
+  },
+  {
+   "case": "TC-3214-FLOW-15",
+   "status": "PASS",
+   "actual": "Help texts: /settings 'Cài đặt SLA, tự động phân công Kỹ thuật tại hồ và leo thang khi quá hạn phản hồi'; /knowledge has no role name, old or new",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Only the new label in help / settings text"
+    }
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "id": "BUG-321403-01",
+   "bugs_list_id": "",
+   "case": "TC-3214-FLOW-03",
+   "severity": "Medium",
+   "summary": "Admin web pond pages: Manager (Hỗ trợ viên) shown as 'Kỹ thuật tại hồ phụ trách' and as 'Chủ hộ tôm'",
+   "steps": "1. Log in to the admin web as Admin. 2. Open /ponds → 'Xem chi tiết' on QA-Ao không vụ 01. 3. Open Ao Thanh Chiêm 01 → tab 'Lịch sử'.",
+   "expected": "A Manager is labelled 'Hỗ trợ viên' (or not listed as the pond technician); the pond list and the detail agree",
+   "actual": "QA-Ao không vụ 01 detail: 'Kỹ thuật tại hồ phụ trách Lê Thanh Quản' while /ponds says 'Chưa gán Kỹ thuật tại hồ'; Ao Thanh Chiêm 01 history: 'Nguồn: Chủ hộ tôm: Lê Thanh Quản', 'Bởi: Chủ hộ tôm: Lê Thanh Quản'",
+   "role": "ADMIN",
+   "module": "Web – Ponds",
+   "evidence": "screenshots/03b-flow-03-pond-detail-manager-as-technician.png, screenshots/03c-flow-03-pond-list-not-assigned.png, screenshots/12c-flow-12-pond-history-manager-as-owner.png"
+  }
+ ],
+ "overall": [
+  {
+   "n": 1,
+   "result": "Not met: FLOW-02, FLOW-03, FLOW-12, FLOW-14 FAIL; 8 BLOCKED"
+  },
+  {
+   "n": 2,
+   "result": "Met: only F1 test data; no crash, no console error. Activity-log detail shows units twice ('4.2 mg/L mg/Lmg/L') in the text layer, not assessed further"
+  }
+ ],
+ "video_note": "Admin web 13:46–13:48 through FLOW-01…15 (detail + 'Gán nông trại' dialog cancelled, assign page, tickets, alert dialog, incident report, print media, notifications, settings); FLOW-12 shots retaken at 13:50 and 03b, 03c, 12c taken at 14:06, outside the video; URL badge bottom left; email and phone blurred; web (Playwright, emails blurred): TT-3214-03-web-1.webm",
+ "data_left": " 17/12: TCK-f7a91899 got a reassignment note (closed later in TT-NFR-OPS).",
+ "notes": []
+}

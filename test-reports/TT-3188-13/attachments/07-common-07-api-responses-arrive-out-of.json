@@ -1,0 +1,25 @@
+{
+ "note": "status filter set to 'Nguy cấp' (its ponds/summary responses delayed 6 s in the test browser), then at once to 'Ổn định' (normal speed)",
+ "requests": [
+  "slow summary?timePreset=TODAY&status=CRITICAL",
+  "slow ponds?timePreset=TODAY&status=CRITICAL",
+  "fast summary?timePreset=TODAY&status=STABLE",
+  "fast ponds?timePreset=TODAY&status=STABLE",
+  "fast ponds?timePreset=TODAY&status=STABLE"
+ ],
+ "afterFastResponse": {
+  "rows": [
+   "Ao nuôi Trạng thái Chỉ số nước",
+   "QA-Ao không vụ 01 Thanh Chiêm "
+  ],
+  "cards": "Tổng trang trại 1 Tổng hồ 1 Hồ ổn định 1 Hồ cần chú ý 0 Hồ nguy cấp 0 Cảnh báo hoạt động 0 Thiết bị offline 0"
+ },
+ "afterLateResponse": {
+  "filters": "[\"Tất cả trang trại\",\"Hôm nay\",\"Ổn định\"]",
+  "rows": [
+   "Ao nuôi Trạng thái Chỉ số nước",
+   "QA-Ao không vụ 01 Thanh Chiêm "
+  ],
+  "cards": "Tổng trang trại 1 Tổng hồ 1 Hồ ổn định 1 Hồ cần chú ý 0 Hồ nguy cấp 0 Cảnh báo hoạt động 0 Thiết bị offline 0"
+ }
+}

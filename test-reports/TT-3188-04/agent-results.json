@@ -1,0 +1,239 @@
+{
+ "tester": "Claude Code (Opus 5.5), run for the QA intern",
+ "device": "Chromium (Playwright chrome-headless-shell 159), 1366×768, vi-VN, Asia/Ho_Chi_Minh; hand-run Playwright script",
+ "environment": "macOS · Node 24.5 · @playwright/test (repo playwright/) · Dev https://dev-admin-portal.aquax.vn",
+ "started": "10:33",
+ "ended": "10:34",
+ "summary": "FARMFILTER-07 FAIL (farm filter not kept after F5, BUG-318804-01); 02 and 05 BLOCKED (no farm outside O1 in Dev / no dedicated farm to revoke, Q-19); 01, 03, 04, 06, 08 PASS",
+ "deviations": [
+  {
+   "item": "Account",
+   "required": "log in as U1",
+   "actual": "U1 (MANAGER) is sent from /dashboard to /unauthorized (01b); the cases ran as O1, the only role that opens the owner Dashboard"
+  },
+  {
+   "item": "Data set",
+   "required": "F1 + F2 in scope, F3 outside",
+   "actual": "Dev has exactly one farm (Admin > Quản lý nông trại: Thanh Chiêm Aqua Farm) = F1; no F2, no F3"
+  },
+  {
+   "item": "Farm list failure (FARMFILTER-08)",
+   "required": "the farm list API fails",
+   "actual": "/api/dashboard/owner/filters answered 500 by a Playwright route in the test browser; Dev unchanged"
+  },
+  {
+   "item": "Login email / URL",
+   "required": "no login email; address bar visible",
+   "actual": "account email blurred; login emails in captured responses replaced by '<ROLE email>'; URL badge bottom left"
+  },
+  {
+   "item": "Smoke gate",
+   "required": "TT-SMOKE passed",
+   "actual": "TT-SMOKE partial; tester switched to web only"
+  },
+  {
+   "item": "TC-3188-FARMFILTER-05 (17/12)",
+   "required": "revoke O1's access to F1 / P1, then restore",
+   "actual": "tester approved data changes; the revoke is refused while O1 has an open ticket in F1 (TCK-f7a91899, cannot be closed: BUG-INT03-01); rerun after that ticket is closed, or with an owner without open tickets"
+  },
+  {
+   "item": "Scope cases (17/12)",
+   "required": "F3 / P4 from Q-19 (O2's farm)",
+   "actual": "BA answer 17/12 (Q-18 approved, GET only on QA accounts): used existing out-of-scope QA data instead: F3 = 'Trại thử Operator (xoá sau khi test)' (QA farm, no owner, pond P4 'Ao thử 1'), plus closed farm 'QA-Farm ngoài phạm vi'"
+  }
+ ],
+ "cases": [
+  {
+   "case": "TC-3188-FARMFILTER-01",
+   "status": "PASS",
+   "actual": "Farm dropdown: 'Tất cả trang trại', 'Thanh Chiêm Aqua Farm' = filters API farms ['Thanh Chiêm Aqua Farm'] = O1's farms",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Only O1's farm plus 'Tất cả trang trại'"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-FARMFILTER-02",
+   "status": "PASS",
+   "actual": "Farm select offers only 'Tất cả trang trại' / 'Thanh Chiêm Aqua Farm' (02b); /dashboard?farmId=<F3> is ignored; page requests edited F1 → F3: all 403 'Không có quyền truy cập trang trại này.', page falls back to O1's data, F3 never shown (02c, attachment 02)",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 web /dashboard opens, no error (17/12)"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "only F1 offered; URL query ignored; edited request → 403, no F3 data (02b, 02c, attachment 02)"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-FARMFILTER-03",
+   "status": "PASS",
+   "actual": "F1 selected: all 8 dashboard requests carry farmId=6facd8c4…; cards 1/2/1/0/1/12/5, ponds Ao Thanh Chiêm 01 + QA-Ao không vụ 01, farm health 'Thanh Chiêm Aqua Farm', devices Online 0/5, activity of QA-Ao không vụ 01 — all F1",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Every section shows F1 data only (F1 is the only farm, so the values equal 'all')"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-FARMFILTER-04",
+   "status": "PASS",
+   "actual": "F1 → 'Tất cả trang trại': cards, pond list, farm health, devices and activity identical to the first load",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "All-farm view restored (same values as the start)",
+     "note": "extra shot 04b with F1 selected before"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-FARMFILTER-05",
+   "status": "FAIL",
+   "actual": "QA farm given 13:02:27 and removed 13:02:43; 'Làm mới': no message, Tổng trang trại 2, farm in options (screenshot 05-farmfilter-05-f1-is-revoked-deleted-locked.png)",
+   "bug": "BUG-318804-02",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 web /dashboard opens, no error (17/12)"
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "QA farm given 13:02:27 and removed 13:02:43; 'Làm mới': no message, Tổng trang trại 2, farm in options"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-FARMFILTER-06",
+   "status": "PASS",
+   "actual": "F1 + '7 ngày qua' + 'Ổn định': Tổng hồ 1, Ổn định 1, Nguy cấp 0, Cảnh báo 0, Offline 0; table only QA-Ao không vụ 01; summary request …farmId=…&timePreset=LAST_7D&status=STABLE — AND logic, no other farm",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Combined filters narrow to the one stable pond of F1"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-FARMFILTER-07",
+   "status": "FAIL",
+   "bug": "BUG-318804-01",
+   "actual": "after F5 filters reset to 'Tất cả trang trại / Hôm nay / Tất cả' (screenshot 07-farmfilter-07-open-close-a-drawer-while.png)",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "F1 kept after closing the drawer",
+     "note": "extra shot 07c with the drawer open"
+    },
+    {
+     "n": 3,
+     "status": "FAIL",
+     "actual": "after F5 filters reset to 'Tất cả trang trại / Hôm nay / Tất cả'"
+    }
+   ]
+  },
+  {
+   "case": "TC-3188-FARMFILTER-08",
+   "status": "PASS",
+   "actual": "filters API 500: banner 'Không tải được bộ lọc' + 'Thử lại'; farm dropdown has only 'Tất cả trang trại' (no farm list of the system); metrics O1's",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on /dashboard, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Error + retry shown; no fallback to all farms of the system",
+     "note": "screenshots 08b (dropdown), 08c (page)"
+    }
+   ]
+  }
+ ],
+ "bugs": [
+  {
+   "id": "BUG-318804-01",
+   "bugs_list_id": "",
+   "case": "TC-3188-FARMFILTER-07",
+   "severity": "Low",
+   "summary": "Owner Dashboard: selected farm filter is lost after a browser reload (F5)",
+   "steps": "1. Log in to the admin web as O1. 2. Select farm 'Thanh Chiêm Aqua Farm'. 3. Press F5.",
+   "expected": "The F1 filter is still applied after reload (TC-3188-FARMFILTER-07 step 3)",
+   "actual": "Filters reset to 'Tất cả trang trại' / 'Hôm nay' / 'Tất cả'; the URL keeps no filter. Same as TC-3188-LAYOUT-07 — BA to confirm keep vs reset",
+   "role": "OWNER",
+   "module": "Web – Dashboard",
+   "evidence": "screenshots/07b-V03-after-reload.png"
+  },
+  {
+   "bugs_list_id": "",
+   "id": "BUG-318804-02",
+   "case": "TC-3188-FARMFILTER-05",
+   "severity": "Medium",
+   "summary": "After a farm is revoked, 'Làm mới' keeps the revoked farm in options and counts, with no message",
+   "steps": "1. Admin gives a QA farm to O1. 2. O1 Dashboard: select that farm. 3. Admin removes the farm from O1. 4. O1 clicks 'Làm mới'.",
+   "expected": "Filter clears the invalid farm, options reload, a message is shown, counts follow the new scope",
+   "actual": "Filter falls back to 'Tất cả trang trại' silently; Tổng trang trại 2 / Tổng hồ 3 (revoked farm still counted) and the farm still in the dropdown until F5",
+   "role": "OWNER",
+   "module": "Web – Owner Dashboard filter",
+   "evidence": "screenshots/05-farmfilter-05-f1-is-revoked-deleted-locked.png"
+  }
+ ],
+ "overall": [
+  {
+   "n": 1,
+   "result": "Not met: FARMFILTER-02 and 05 BLOCKED (P0, Q-19 / Q-18); 07 FAIL"
+  },
+  {
+   "n": 2,
+   "result": "Met: only O1's farm anywhere; no crash; failed section shows the backend message as is"
+  }
+ ],
+ "video_note": "O1 Dashboard: farm dropdown, F1 selected, F1 + 7 days + Ổn định, pond drawer open/close, F5, back to all farms, unknown farmId in the URL, filters API faked 500; URL badge; account email blurred. U1 check (01b) outside the video; 17/12 scope / revoke runs (O1, emails blurred): TT-3188-04-web-1, TT-3188-04-web-2, TT-3188-04-web-3, TT-3188-04-web-4, TT-3188-04-web-5",
+ "notes": [
+  "Steps name U1, but MANAGER cannot open the owner Dashboard (/unauthorized): ask BA",
+  "Pond drawer shows 'Ngày nuôi 78' for Ao Thanh Chiêm 01 (start 27/9/26) while the iOS app shows 'Ngày 79' today (15/12/26): day count differs by 1 between web and app",
+  "The page does not read farmId from the URL, so a link to a filtered Dashboard is not possible",
+  "FARMFILTER-02: when every call is 403 the page silently shows O1's own data; consider a message (OBS)",
+  "BA 17/12: Q13 filters must keep values after F5 → BUG-318804-01 stays open; Q24 filters in URL = nice to have"
+ ]
+}

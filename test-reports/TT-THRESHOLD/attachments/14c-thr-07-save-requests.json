@@ -1,0 +1,10 @@
+{
+ "note": "requests the threshold form sent; intercepted in the test browser and aborted (nothing saved)",
+ "requests": [
+  {
+   "method": "PUT",
+   "url": "/api/parameter-thresholds/bulk/1733b523-9878-4f72-a30a-e85b60e4390f",
+   "body": "{\"thresholds\":[{\"parameter\":\"DO\",\"minValue\":null,\"maxValue\":7}]}"
+  }
+ ]
+}

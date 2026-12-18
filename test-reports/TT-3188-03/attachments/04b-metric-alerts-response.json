@@ -1,0 +1,24 @@
+{
+ "request": {
+  "method": "GET",
+  "url": "/api/dashboard/owner/alerts?timePreset=TODAY&status=ALL",
+  "headers": {
+   "Authorization": "Bearer ***"
+  }
+ },
+ "response": {
+  "status": 200,
+  "body": {
+   "data": {
+    "summary": {
+     "critical": 0,
+     "warning": 0,
+     "info": 0
+    },
+    "items": []
+   },
+   "message": "Lấy cảnh báo dashboard thành công."
+  }
+ },
+ "note": "captured from the page"
+}

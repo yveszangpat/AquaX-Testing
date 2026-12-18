@@ -1,0 +1,47 @@
+{
+ "note": "requests the Dashboard page sent and the timeRange the filters response returned (captured in the browser, no direct API call)",
+ "machineNowUTC": "2026-12-15T03:49:09.156Z",
+ "browserTimezone": "Asia/Ho_Chi_Minh",
+ "today": {
+  "request": "summary?timePreset=LAST_24H&status=ALL",
+  "timeRange": {
+   "preset": "LAST_24H",
+   "from": "2026-12-14T03:49:10.552Z",
+   "to": "2026-12-15T03:49:10.552Z"
+  },
+  "at": "2026-12-15T03:49:17.149Z"
+ },
+ "h24": {
+  "request": "summary?timePreset=LAST_24H&status=ALL",
+  "timeRange": {
+   "preset": "LAST_24H",
+   "from": "2026-12-14T03:49:10.552Z",
+   "to": "2026-12-15T03:49:10.552Z"
+  },
+  "at": "2026-12-15T03:49:20.967Z"
+ },
+ "d7": {
+  "request": "summary?timePreset=LAST_7D&status=ALL",
+  "timeRange": {
+   "preset": "LAST_7D",
+   "from": "2026-12-08T03:49:22.154Z",
+   "to": "2026-12-15T03:49:22.154Z"
+  },
+  "at": "2026-12-15T03:49:24.808Z"
+ },
+ "custom": {
+  "values": [
+   "10/12/2026",
+   "15/12/2026"
+  ],
+  "requests": [
+   "summary?timePreset=CUSTOM&status=ALL&from=2026-12-09T17:00:00.000Z&to=2026-12-15T16:59:59.999Z",
+   "activities?timePreset=CUSTOM&status=ALL&from=2026-12-09T17:00:00.000Z&to=2026-12-15T16:59:59.999Z"
+  ],
+  "timeRange": {
+   "preset": "CUSTOM",
+   "from": "2026-12-09T00:00:00.000Z",
+   "to": "2026-12-15T23:59:59.999Z"
+  }
+ }
+}

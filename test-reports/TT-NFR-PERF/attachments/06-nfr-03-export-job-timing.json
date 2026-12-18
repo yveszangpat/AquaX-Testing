@@ -1,0 +1,73 @@
+{
+ "run": "2026-12-18 13:40:54 (UTC+7)",
+ "account": "O1 (OWNER), web session",
+ "note": "downloadUrl (signed S3 link) removed; token never stored",
+ "request": {
+  "method": "POST",
+  "url": "/api/reports/excel",
+  "body": {
+   "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+   "pondId": "1733b523-9878-4f72-a30a-e85b60e4390f",
+   "dateFrom": "2025-12-17T17:00:00.000Z",
+   "dateTo": "2026-12-18T16:59:59.000Z",
+   "reportTypes": [
+    "water"
+   ],
+   "format": "XLSX",
+   "columns": [
+    "Ngày",
+    "Giờ",
+    "Hồ nuôi",
+    "DO (mg/L)",
+    "pH",
+    "Nhiệt độ (°C)",
+    "Độ mặn (ppt)",
+    "Tảo (mV)",
+    "Độ kiềm (mg/L)",
+    "Người ghi",
+    "Ghi chú"
+   ]
+  },
+  "status": 202,
+  "response": {
+   "data": {
+    "jobId": "dcddae98-bd3e-4036-86c4-04410b882904",
+    "status": "pending",
+    "createdAt": "2026-12-18T06:40:54.450Z"
+   },
+   "message": "Đang tạo báo cáo Excel."
+  }
+ },
+ "poll": {
+  "url": "/api/reports/excel/dcddae98-bd3e-4036-86c4-04410b882904",
+  "completed_after_ms": 2860,
+  "final_status": "completed"
+ },
+ "list_row": "RPT-20261218-DCDDAE98 · Báo cáo chất lượng nước · Thanh Chiêm Aqua Farm · Ao Thanh Chiêm 01 · 18/12/2025 - 18/12/2026 · Hoàn thành · 7 KB",
+ "download": {
+  "file": "bao-cao-moi-truong-nuoc_2025-12-18.xlsx",
+  "bytes": 7101,
+  "confirm_to_file_ms": 726
+ },
+ "file_content": {
+  "sheet": "Water Monitoring",
+  "header": "AquaX - 6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+  "period": "18/12/2025 - 18/12/2026",
+  "rows": [
+   [
+    "2026-10-29",
+    "11:00",
+    "Ao Thanh Chiêm 01",
+    "4.5",
+    "7.9",
+    "29.1",
+    "12.4",
+    "236",
+    "118",
+    "",
+    ""
+   ]
+  ]
+ },
+ "sensor_reading_utc": "2026-10-29T04:37:17.112Z (from /api/ponds/<P1>/water-timeseries, NFR-02)"
+}

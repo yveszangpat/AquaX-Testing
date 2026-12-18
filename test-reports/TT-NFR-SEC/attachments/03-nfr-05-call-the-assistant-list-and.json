@@ -1,0 +1,788 @@
+{
+ "note": "page's own requests captured in the test browser (no direct API call); token never stored",
+ "responses": [
+  {
+   "request": {
+    "method": "GET",
+    "url": "/api/users?page=1&take=10",
+    "headers": {
+     "Authorization": "Bearer ***"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "items": [
+       {
+        "id": "9c76e3c9-37d8-4d87-b7b8-157a93d61489",
+        "email": "<TECHNICIAN email>",
+        "fullName": "Trần Minh Kỹ",
+        "name": "Trần Minh Kỹ",
+        "phone": "<phone>",
+        "roles": [
+         "TECHNICIAN"
+        ],
+        "isActive": true,
+        "lastLoginAt": "2026-12-15T06:51:31.801Z",
+        "createdAt": "2026-10-29T04:40:17.092Z",
+        "ticketCount": 2,
+        "farms": [
+         {
+          "id": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+          "name": "Thanh Chiêm Aqua Farm"
+         }
+        ],
+        "ponds": [
+         {
+          "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+          "name": "Ao Thanh Chiêm 01",
+          "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+          "farmName": "Thanh Chiêm Aqua Farm"
+         }
+        ]
+       },
+       {
+        "id": "69f4901e-6897-4cdf-9585-787e93248fd7",
+        "email": "<OWNER email>",
+        "fullName": "Nguyễn Văn Hải",
+        "name": "Nguyễn Văn Hải",
+        "phone": "<phone>",
+        "roles": [
+         "OWNER"
+        ],
+        "isActive": true,
+        "lastLoginAt": "2026-12-15T07:10:12.433Z",
+        "createdAt": "2026-10-29T04:40:17.089Z",
+        "ticketCount": 0,
+        "farms": [
+         {
+          "id": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+          "name": "Thanh Chiêm Aqua Farm"
+         }
+        ],
+        "ponds": [
+         {
+          "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+          "name": "Ao Thanh Chiêm 01",
+          "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+          "farmName": "Thanh Chiêm Aqua Farm"
+         },
+         {
+          "id": "b9aaf4da-477d-4667-a327-f2f2c07824f3",
+          "name": "QA-Ao không vụ 01",
+          "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+          "farmName": "Thanh Chiêm Aqua Farm"
+         }
+        ]
+       },
+       {
+        "id": "413f567a-ca65-49cb-8ab1-681f6a01396e",
+        "email": "<MANAGER email>",
+        "fullName": "Lê Thanh Quản",
+        "name": "Lê Thanh Quản",
+        "phone": "<phone>",
+        "roles": [
+         "MANAGER"
+        ],
+        "isActive": true,
+        "lastLoginAt": "2026-12-15T07:06:12.840Z",
+        "createdAt": "2026-10-29T04:40:17.023Z",
+        "ticketCount": 0,
+        "farms": [
+         {
+          "id": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+          "name": "Thanh Chiêm Aqua Farm"
+         }
+        ],
+        "ponds": []
+       }
+      ],
+      "meta": {
+       "page": 1,
+       "take": 10,
+       "itemCount": 3,
+       "pageCount": 1,
+       "hasPreviousPage": false,
+       "hasNextPage": false
+      }
+     },
+     "message": "Lấy danh sách users thành công."
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "url": "/api/users/summary",
+    "headers": {
+     "Authorization": "Bearer ***"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "stats": {
+       "totalUsers": 3,
+       "activeUsers": 3,
+       "technicians": 1,
+       "supportMembers": 0,
+       "disabledUsers": 0
+      },
+      "farms": [
+       {
+        "id": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+        "name": "Thanh Chiêm Aqua Farm",
+        "ponds": [
+         {
+          "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+          "name": "Ao Thanh Chiêm 01",
+          "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e"
+         },
+         {
+          "id": "b9aaf4da-477d-4667-a327-f2f2c07824f3",
+          "name": "QA-Ao không vụ 01",
+          "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e"
+         }
+        ]
+       }
+      ]
+     },
+     "message": "Lấy tổng quan users thành công."
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "url": "/api/users/summary",
+    "headers": {
+     "Authorization": "Bearer ***"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "stats": {
+       "totalUsers": 3,
+       "activeUsers": 3,
+       "technicians": 1,
+       "supportMembers": 0,
+       "disabledUsers": 0
+      },
+      "farms": [
+       {
+        "id": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+        "name": "Thanh Chiêm Aqua Farm",
+        "ponds": [
+         {
+          "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+          "name": "Ao Thanh Chiêm 01",
+          "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e"
+         },
+         {
+          "id": "b9aaf4da-477d-4667-a327-f2f2c07824f3",
+          "name": "QA-Ao không vụ 01",
+          "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e"
+         }
+        ]
+       }
+      ]
+     },
+     "message": "Lấy tổng quan users thành công."
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "url": "/api/users?page=1&take=10",
+    "headers": {
+     "Authorization": "Bearer ***"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "items": [
+       {
+        "id": "9c76e3c9-37d8-4d87-b7b8-157a93d61489",
+        "email": "<TECHNICIAN email>",
+        "fullName": "Trần Minh Kỹ",
+        "name": "Trần Minh Kỹ",
+        "phone": "<phone>",
+        "roles": [
+         "TECHNICIAN"
+        ],
+        "isActive": true,
+        "lastLoginAt": "2026-12-15T06:51:31.801Z",
+        "createdAt": "2026-10-29T04:40:17.092Z",
+        "ticketCount": 2,
+        "farms": [
+         {
+          "id": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+          "name": "Thanh Chiêm Aqua Farm"
+         }
+        ],
+        "ponds": [
+         {
+          "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+          "name": "Ao Thanh Chiêm 01",
+          "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+          "farmName": "Thanh Chiêm Aqua Farm"
+         }
+        ]
+       },
+       {
+        "id": "69f4901e-6897-4cdf-9585-787e93248fd7",
+        "email": "<OWNER email>",
+        "fullName": "Nguyễn Văn Hải",
+        "name": "Nguyễn Văn Hải",
+        "phone": "<phone>",
+        "roles": [
+         "OWNER"
+        ],
+        "isActive": true,
+        "lastLoginAt": "2026-12-15T07:10:12.433Z",
+        "createdAt": "2026-10-29T04:40:17.089Z",
+        "ticketCount": 0,
+        "farms": [
+         {
+          "id": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+          "name": "Thanh Chiêm Aqua Farm"
+         }
+        ],
+        "ponds": [
+         {
+          "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+          "name": "Ao Thanh Chiêm 01",
+          "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+          "farmName": "Thanh Chiêm Aqua Farm"
+         },
+         {
+          "id": "b9aaf4da-477d-4667-a327-f2f2c07824f3",
+          "name": "QA-Ao không vụ 01",
+          "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+          "farmName": "Thanh Chiêm Aqua Farm"
+         }
+        ]
+       },
+       {
+        "id": "413f567a-ca65-49cb-8ab1-681f6a01396e",
+        "email": "<MANAGER email>",
+        "fullName": "Lê Thanh Quản",
+        "name": "Lê Thanh Quản",
+        "phone": "<phone>",
+        "roles": [
+         "MANAGER"
+        ],
+        "isActive": true,
+        "lastLoginAt": "2026-12-15T07:06:12.840Z",
+        "createdAt": "2026-10-29T04:40:17.023Z",
+        "ticketCount": 0,
+        "farms": [
+         {
+          "id": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+          "name": "Thanh Chiêm Aqua Farm"
+         }
+        ],
+        "ponds": []
+       }
+      ],
+      "meta": {
+       "page": 1,
+       "take": 10,
+       "itemCount": 3,
+       "pageCount": 1,
+       "hasPreviousPage": false,
+       "hasNextPage": false
+      }
+     },
+     "message": "Lấy danh sách users thành công."
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "url": "/api/users?page=1&take=10",
+    "headers": {
+     "Authorization": "Bearer ***"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "items": [
+       {
+        "id": "9c76e3c9-37d8-4d87-b7b8-157a93d61489",
+        "email": "<TECHNICIAN email>",
+        "fullName": "Trần Minh Kỹ",
+        "name": "Trần Minh Kỹ",
+        "phone": "<phone>",
+        "roles": [
+         "TECHNICIAN"
+        ],
+        "isActive": true,
+        "lastLoginAt": "2026-12-15T06:51:31.801Z",
+        "createdAt": "2026-10-29T04:40:17.092Z",
+        "ticketCount": 2,
+        "farms": [
+         {
+          "id": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+          "name": "Thanh Chiêm Aqua Farm"
+         }
+        ],
+        "ponds": [
+         {
+          "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+          "name": "Ao Thanh Chiêm 01",
+          "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+          "farmName": "Thanh Chiêm Aqua Farm"
+         }
+        ]
+       },
+       {
+        "id": "69f4901e-6897-4cdf-9585-787e93248fd7",
+        "email": "<OWNER email>",
+        "fullName": "Nguyễn Văn Hải",
+        "name": "Nguyễn Văn Hải",
+        "phone": "<phone>",
+        "roles": [
+         "OWNER"
+        ],
+        "isActive": true,
+        "lastLoginAt": "2026-12-15T07:10:12.433Z",
+        "createdAt": "2026-10-29T04:40:17.089Z",
+        "ticketCount": 0,
+        "farms": [
+         {
+          "id": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+          "name": "Thanh Chiêm Aqua Farm"
+         }
+        ],
+        "ponds": [
+         {
+          "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+          "name": "Ao Thanh Chiêm 01",
+          "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+          "farmName": "Thanh Chiêm Aqua Farm"
+         },
+         {
+          "id": "b9aaf4da-477d-4667-a327-f2f2c07824f3",
+          "name": "QA-Ao không vụ 01",
+          "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+          "farmName": "Thanh Chiêm Aqua Farm"
+         }
+        ]
+       },
+       {
+        "id": "413f567a-ca65-49cb-8ab1-681f6a01396e",
+        "email": "<MANAGER email>",
+        "fullName": "Lê Thanh Quản",
+        "name": "Lê Thanh Quản",
+        "phone": "<phone>",
+        "roles": [
+         "MANAGER"
+        ],
+        "isActive": true,
+        "lastLoginAt": "2026-12-15T07:06:12.840Z",
+        "createdAt": "2026-10-29T04:40:17.023Z",
+        "ticketCount": 0,
+        "farms": [
+         {
+          "id": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+          "name": "Thanh Chiêm Aqua Farm"
+         }
+        ],
+        "ponds": []
+       }
+      ],
+      "meta": {
+       "page": 1,
+       "take": 10,
+       "itemCount": 3,
+       "pageCount": 1,
+       "hasPreviousPage": false,
+       "hasNextPage": false
+      }
+     },
+     "message": "Lấy danh sách users thành công."
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "url": "/api/users/summary",
+    "headers": {
+     "Authorization": "Bearer ***"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "stats": {
+       "totalUsers": 3,
+       "activeUsers": 3,
+       "technicians": 1,
+       "supportMembers": 0,
+       "disabledUsers": 0
+      },
+      "farms": [
+       {
+        "id": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+        "name": "Thanh Chiêm Aqua Farm",
+        "ponds": [
+         {
+          "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+          "name": "Ao Thanh Chiêm 01",
+          "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e"
+         },
+         {
+          "id": "b9aaf4da-477d-4667-a327-f2f2c07824f3",
+          "name": "QA-Ao không vụ 01",
+          "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e"
+         }
+        ]
+       }
+      ]
+     },
+     "message": "Lấy tổng quan users thành công."
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "url": "/api/users/413f567a-ca65-49cb-8ab1-681f6a01396e",
+    "headers": {
+     "Authorization": "Bearer ***"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "id": "413f567a-ca65-49cb-8ab1-681f6a01396e",
+      "email": "<MANAGER email>",
+      "fullName": "Lê Thanh Quản",
+      "phone": "<phone>",
+      "isActive": true,
+      "roles": [
+       "MANAGER"
+      ],
+      "farmIds": [
+       "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e"
+      ],
+      "pondIds": [],
+      "assignedFarms": [
+       {
+        "id": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+        "name": "Thanh Chiêm Aqua Farm",
+        "address": "Làng Thanh Chiêm",
+        "ward": "Thanh Chiêm",
+        "region": "Đà Nẵng",
+        "areaSize": 5.2
+       }
+      ],
+      "assignedPonds": [],
+      "lastLoginAt": "2026-12-15T07:06:12.840Z",
+      "createdAt": "2026-10-29T04:40:17.023Z",
+      "updatedAt": "2026-12-15T07:06:12.840Z"
+     },
+     "message": "Lấy chi tiết user thành công."
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "url": "/api/users/summary",
+    "headers": {
+     "Authorization": "Bearer ***"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "stats": {
+       "totalUsers": 3,
+       "activeUsers": 3,
+       "technicians": 1,
+       "supportMembers": 0,
+       "disabledUsers": 0
+      },
+      "farms": [
+       {
+        "id": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+        "name": "Thanh Chiêm Aqua Farm",
+        "ponds": [
+         {
+          "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+          "name": "Ao Thanh Chiêm 01",
+          "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e"
+         },
+         {
+          "id": "b9aaf4da-477d-4667-a327-f2f2c07824f3",
+          "name": "QA-Ao không vụ 01",
+          "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e"
+         }
+        ]
+       }
+      ]
+     },
+     "message": "Lấy tổng quan users thành công."
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "url": "/api/users?page=1&take=100&role=TECHNICIAN&isActive=true",
+    "headers": {
+     "Authorization": "Bearer ***"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "items": [
+       {
+        "id": "9c76e3c9-37d8-4d87-b7b8-157a93d61489",
+        "email": "<TECHNICIAN email>",
+        "fullName": "Trần Minh Kỹ",
+        "name": "Trần Minh Kỹ",
+        "phone": "<phone>",
+        "roles": [
+         "TECHNICIAN"
+        ],
+        "isActive": true,
+        "lastLoginAt": "2026-12-15T06:51:31.801Z",
+        "createdAt": "2026-10-29T04:40:17.092Z",
+        "ticketCount": 2,
+        "farms": [
+         {
+          "id": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+          "name": "Thanh Chiêm Aqua Farm"
+         }
+        ],
+        "ponds": [
+         {
+          "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+          "name": "Ao Thanh Chiêm 01",
+          "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+          "farmName": "Thanh Chiêm Aqua Farm"
+         }
+        ]
+       }
+      ],
+      "meta": {
+       "page": 1,
+       "take": 100,
+       "itemCount": 1,
+       "pageCount": 1,
+       "hasPreviousPage": false,
+       "hasNextPage": false
+      }
+     },
+     "message": "Lấy danh sách users thành công."
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "url": "/api/ponds/1733b523-9878-4f72-a30a-e85b60e4390f/assignments",
+    "headers": {
+     "Authorization": "Bearer ***"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "assignments": [
+      {
+       "id": "fc6e21bb-52c2-4380-b684-5d679edae71f",
+       "pondId": "1733b523-9878-4f72-a30a-e85b60e4390f",
+       "userId": "9c76e3c9-37d8-4d87-b7b8-157a93d61489",
+       "assignedById": "8e0bd72d-128f-48ca-997b-0b4f1eb4aa9b",
+       "createdAt": "2026-10-29T04:40:17.178Z",
+       "user": {
+        "id": "9c76e3c9-37d8-4d87-b7b8-157a93d61489",
+        "email": "<TECHNICIAN email>",
+        "fullName": "Trần Minh Kỹ",
+        "phone": "<phone>",
+        "roles": [
+         "TECHNICIAN"
+        ],
+        "isActive": true
+       }
+      },
+      {
+       "id": "farm-manager:413f567a-ca65-49cb-8ab1-681f6a01396e",
+       "pondId": "1733b523-9878-4f72-a30a-e85b60e4390f",
+       "userId": "413f567a-ca65-49cb-8ab1-681f6a01396e",
+       "assignedById": null,
+       "createdAt": "2026-10-29T04:40:17.139Z",
+       "user": {
+        "email": "<MANAGER email>",
+        "fullName": "Lê Thanh Quản",
+        "id": "413f567a-ca65-49cb-8ab1-681f6a01396e",
+        "isActive": true,
+        "phone": "<phone>",
+        "roles": [
+         "MANAGER"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "url": "/api/users/9c76e3c9-37d8-4d87-b7b8-157a93d61489",
+    "headers": {
+     "Authorization": "Bearer ***"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "id": "9c76e3c9-37d8-4d87-b7b8-157a93d61489",
+      "email": "<TECHNICIAN email>",
+      "fullName": "Trần Minh Kỹ",
+      "phone": "<phone>",
+      "isActive": true,
+      "roles": [
+       "TECHNICIAN"
+      ],
+      "farmIds": [
+       "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e"
+      ],
+      "pondIds": [
+       "1733b523-9878-4f72-a30a-e85b60e4390f"
+      ],
+      "assignedFarms": [
+       {
+        "id": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+        "name": "Thanh Chiêm Aqua Farm",
+        "address": "Làng Thanh Chiêm",
+        "ward": "Thanh Chiêm",
+        "region": "Đà Nẵng",
+        "areaSize": 5.2
+       }
+      ],
+      "assignedPonds": [
+       {
+        "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+        "name": "Ao Thanh Chiêm 01",
+        "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+        "farmName": "Thanh Chiêm Aqua Farm",
+        "assignedAt": "2026-10-29T04:40:17.178Z"
+       }
+      ],
+      "lastLoginAt": "2026-12-15T06:51:31.801Z",
+      "createdAt": "2026-10-29T04:40:17.092Z",
+      "updatedAt": "2026-12-15T06:51:31.801Z"
+     },
+     "message": "Lấy chi tiết user thành công."
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "url": "/api/ponds/b9aaf4da-477d-4667-a327-f2f2c07824f3/assignments",
+    "headers": {
+     "Authorization": "Bearer ***"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "assignments": [
+      {
+       "id": "farm-manager:413f567a-ca65-49cb-8ab1-681f6a01396e",
+       "pondId": "b9aaf4da-477d-4667-a327-f2f2c07824f3",
+       "userId": "413f567a-ca65-49cb-8ab1-681f6a01396e",
+       "assignedById": null,
+       "createdAt": "2026-10-29T04:40:17.139Z",
+       "user": {
+        "email": "<MANAGER email>",
+        "fullName": "Lê Thanh Quản",
+        "id": "413f567a-ca65-49cb-8ab1-681f6a01396e",
+        "isActive": true,
+        "phone": "<phone>",
+        "roles": [
+         "MANAGER"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "all_field_names": [
+  "0",
+  "1",
+  "2",
+  "activeUsers",
+  "address",
+  "areaSize",
+  "assignedAt",
+  "assignedById",
+  "assignedFarms",
+  "assignedPonds",
+  "assignments",
+  "createdAt",
+  "data",
+  "disabledUsers",
+  "email",
+  "farmId",
+  "farmIds",
+  "farmName",
+  "farms",
+  "fullName",
+  "hasNextPage",
+  "hasPreviousPage",
+  "id",
+  "isActive",
+  "itemCount",
+  "items",
+  "lastLoginAt",
+  "message",
+  "meta",
+  "name",
+  "page",
+  "pageCount",
+  "phone",
+  "pondId",
+  "pondIds",
+  "ponds",
+  "region",
+  "roles",
+  "stats",
+  "supportMembers",
+  "take",
+  "technicians",
+  "ticketCount",
+  "totalUsers",
+  "updatedAt",
+  "user",
+  "userId",
+  "ward"
+ ],
+ "sensitive_field_names": []
+}

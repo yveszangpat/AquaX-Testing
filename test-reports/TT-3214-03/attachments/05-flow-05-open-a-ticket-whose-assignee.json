@@ -1,0 +1,164 @@
+{
+ "note": "captured from the page's own request in the test browser (no direct API call); token never stored",
+ "request": {
+  "method": "GET",
+  "url": "https://dev-api.aquax.vn/api/tickets/bd15814f-e3cf-4fa3-a56b-ed7a2b851b04",
+  "headers": {
+   "Authorization": "Bearer ***"
+  },
+  "body": null
+ },
+ "response": {
+  "status": 200,
+  "body": {
+   "data": {
+    "id": "bd15814f-e3cf-4fa3-a56b-ed7a2b851b04",
+    "code": "TICKET_THANH_CHIEM_001",
+    "title": "Theo dõi DO sau khi bật sục khí IoT",
+    "description": "Kiểm tra lại DO và tình trạng máy sục khí tại Ao Thanh Chiêm 01.",
+    "type": "SYSTEM_GENERATED",
+    "severity": "MEDIUM",
+    "status": "PROCESSING",
+    "pondId": "1733b523-9878-4f72-a30a-e85b60e4390f",
+    "deviceId": "6b4bcb8f-07d3-4831-b46d-8cee89f6967d",
+    "sourceAlertId": "dca425f8-3973-4d01-93b3-61795b3960c5",
+    "assignedToId": "9c76e3c9-37d8-4d87-b7b8-157a93d61489",
+    "assignedById": "413f567a-ca65-49cb-8ab1-681f6a01396e",
+    "assignedAt": "2026-10-29T04:36:17.112Z",
+    "slaResponseAt": "2026-10-30T04:40:17.112Z",
+    "slaResolutionAt": "2026-10-31T04:40:17.112Z",
+    "slaStatus": "OVERDUE",
+    "firstResponseAt": "2026-10-29T04:37:17.112Z",
+    "resolvedAt": null,
+    "resolvedNotes": null,
+    "escalatedAt": null,
+    "escalationCount": 0,
+    "metadata": {
+     "source": "seed-flow",
+     "alertCode": "ALERT_THANH_CHIEM_DO_LOW"
+    },
+    "createdById": "8e0bd72d-128f-48ca-997b-0b4f1eb4aa9b",
+    "createdAt": "2026-10-29T04:36:17.112Z",
+    "updatedAt": "2026-11-30T09:37:25.320Z",
+    "pond": {
+     "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+     "name": "Ao Thanh Chiêm 01",
+     "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+     "farmName": "Thanh Chiêm Aqua Farm",
+     "currentCrop": {
+      "id": "f8740ab3-8aee-47c4-af75-8ff7a9abb122",
+      "label": "Tôm thẻ chân trắng",
+      "cultivationDays": 80
+     }
+    },
+    "device": {
+     "id": "6b4bcb8f-07d3-4831-b46d-8cee89f6967d",
+     "name": "Sục oxy dev3 - Ao Thanh Chiêm 01",
+     "code": "THANH_CHIEM_AERATOR_001-dev3",
+     "status": "ON",
+     "connectionStatus": "OFFLINE"
+    },
+    "assignedTo": {
+     "id": "9c76e3c9-37d8-4d87-b7b8-157a93d61489",
+     "fullName": "Trần Minh Kỹ"
+    },
+    "createdBy": {
+     "id": "8e0bd72d-128f-48ca-997b-0b4f1eb4aa9b",
+     "fullName": "Quản Trị Hệ Thống"
+    },
+    "waterParameters": [
+     {
+      "id": "ec41fb15-3fd9-4ad9-9bfa-c1fa7eeeac49",
+      "ticketId": "bd15814f-e3cf-4fa3-a56b-ed7a2b851b04",
+      "name": "DO",
+      "value": "4.2 mg/L",
+      "normal": "Bình thường: >= 4 mg/L",
+      "unit": "mg/L",
+      "status": "warning",
+      "createdAt": "2026-10-29T04:40:17.792Z"
+     },
+     {
+      "id": "90ee05b2-4690-4763-a25e-13a3d3248ee3",
+      "ticketId": "bd15814f-e3cf-4fa3-a56b-ed7a2b851b04",
+      "name": "pH",
+      "value": "7.9",
+      "normal": "Bình thường: 7.5 - 8.5",
+      "unit": "",
+      "status": "normal",
+      "createdAt": "2026-10-29T04:40:17.792Z"
+     },
+     {
+      "id": "2ca427e2-7051-4bee-b411-1cc5b89c8d0a",
+      "ticketId": "bd15814f-e3cf-4fa3-a56b-ed7a2b851b04",
+      "name": "Nhiệt độ",
+      "value": "29.1 °C",
+      "normal": "Bình thường: 24 - 32 °C",
+      "unit": "°C",
+      "status": "normal",
+      "createdAt": "2026-10-29T04:40:17.792Z"
+     },
+     {
+      "id": "ae0e40a4-cbc1-4363-a0f4-bf869664dfe7",
+      "ticketId": "bd15814f-e3cf-4fa3-a56b-ed7a2b851b04",
+      "name": "Độ mặn",
+      "value": "12.4 ppt",
+      "normal": "Bình thường: 8 - 25 ppt",
+      "unit": "ppt",
+      "status": "normal",
+      "createdAt": "2026-10-29T04:40:17.792Z"
+     },
+     {
+      "id": "6915b5d1-3b11-4448-a24f-67e0f77799e1",
+      "ticketId": "bd15814f-e3cf-4fa3-a56b-ed7a2b851b04",
+      "name": "ORP",
+      "value": "236 mV",
+      "normal": "Bình thường: 200 - 300 mV",
+      "unit": "mV",
+      "status": "normal",
+      "createdAt": "2026-10-29T04:40:17.792Z"
+     },
+     {
+      "id": "7be2ea1d-0a1c-4330-944a-4bb611806ec4",
+      "ticketId": "bd15814f-e3cf-4fa3-a56b-ed7a2b851b04",
+      "name": "Độ kiềm",
+      "value": "118 mg/L",
+      "normal": "Bình thường: 80 - 160 mg/L",
+      "unit": "mg/L",
+      "status": "normal",
+      "createdAt": "2026-10-29T04:40:17.792Z"
+     }
+    ],
+    "comments": [
+     {
+      "id": "c41eaa90-7d87-4901-a254-51f4d83e4351",
+      "ticketId": "bd15814f-e3cf-4fa3-a56b-ed7a2b851b04",
+      "content": "Đã nhận cảnh báo, thiết bị IoT phản hồi thành công.",
+      "createdById": "9c76e3c9-37d8-4d87-b7b8-157a93d61489",
+      "createdAt": "2026-10-29T04:38:17.112Z",
+      "createdBy": {
+       "id": "9c76e3c9-37d8-4d87-b7b8-157a93d61489",
+       "fullName": "Trần Minh Kỹ"
+      }
+     }
+    ],
+    "attachments": [],
+    "statusHistory": [
+     {
+      "id": "23386eb9-a37f-4ed7-be48-87dff8733838",
+      "ticketId": "bd15814f-e3cf-4fa3-a56b-ed7a2b851b04",
+      "fromStatus": "NEW",
+      "toStatus": "PROCESSING",
+      "changedById": "9c76e3c9-37d8-4d87-b7b8-157a93d61489",
+      "note": "Kỹ thuật viên đã tiếp nhận kiểm tra.",
+      "createdAt": "2026-10-29T04:37:17.112Z",
+      "changedBy": {
+       "id": "9c76e3c9-37d8-4d87-b7b8-157a93d61489",
+       "fullName": "Trần Minh Kỹ"
+      }
+     }
+    ]
+   },
+   "message": "Ticket detail"
+  }
+ }
+}

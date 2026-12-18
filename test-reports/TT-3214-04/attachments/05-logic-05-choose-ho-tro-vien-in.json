@@ -1,0 +1,24 @@
+{
+ "note": "request the edit form sent after choosing the role label; intercepted in the test browser and aborted (Playwright route), so nothing was saved",
+ "request": {
+  "method": "PUT",
+  "url": "https://dev-api.aquax.vn/api/users/413f567a-ca65-49cb-8ab1-681f6a01396e",
+  "headers": {
+   "Authorization": "Bearer ***"
+  },
+  "body": {
+   "fullName": "Lê Thanh Quản",
+   "phone": "<phone>",
+   "isActive": true,
+   "role": "MANAGER"
+  }
+ },
+ "response": {
+  "status": "not sent (aborted in the test browser)",
+  "body": null
+ },
+ "ui_message": [
+  "Network Error",
+  "Network Error"
+ ]
+}

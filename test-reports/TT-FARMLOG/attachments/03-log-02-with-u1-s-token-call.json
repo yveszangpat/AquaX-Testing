@@ -1,0 +1,156 @@
+{
+ "run": "2026-12-17T05:34:34.912Z",
+ "P3": {
+  "id": "bea37e45-c264-4cbb-bacb-f87254e10d9b",
+  "name": "Ao thử 1",
+  "farm": "Trại thử Operator (xoá sau khi test) — QA farm, not assigned to U1 / T1"
+ },
+ "note": "Authorization: Bearer <masked>; BA 17/12 Q-18 approval (write only on a QA test farm)",
+ "calls": [
+  {
+   "as": "U1 Lê Thanh Quản (MANAGER)",
+   "method": "POST",
+   "url": "/api/farming-logs/water",
+   "body": {
+    "pondId": "bea37e45-c264-4cbb-bacb-f87254e10d9b",
+    "date": "2026-12-17",
+    "appliedAt": "09:00",
+    "phMorning": 7.8,
+    "phAfternoon": 8,
+    "alkalinity": 120,
+    "notes": "QA-LOG02 17/12 out-of-scope create test",
+    "cropId": "00000000-0000-4000-8000-000000000000"
+   },
+   "cropId_note": "random UUID (P3 has no active crop)",
+   "status": 403,
+   "response": {
+    "message": "Bạn không có quyền truy cập hồ này",
+    "error": "Forbidden",
+    "statusCode": 403
+   }
+  },
+  {
+   "as": "T1 Trần Minh Kỹ (TECHNICIAN)",
+   "method": "POST",
+   "url": "/api/farming-logs/water",
+   "body": {
+    "pondId": "bea37e45-c264-4cbb-bacb-f87254e10d9b",
+    "date": "2026-12-17",
+    "appliedAt": "09:00",
+    "phMorning": 7.8,
+    "phAfternoon": 8,
+    "alkalinity": 120,
+    "notes": "QA-LOG02 17/12 out-of-scope create test",
+    "cropId": "00000000-0000-4000-8000-000000000000"
+   },
+   "cropId_note": "random UUID (P3 has no active crop)",
+   "status": 404,
+   "response": {
+    "message": "Không tìm thấy dữ liệu",
+    "error": "Not Found",
+    "statusCode": 404
+   }
+  },
+  {
+   "as": "U1 Lê Thanh Quản (MANAGER)",
+   "method": "POST",
+   "url": "/api/farming-logs/water",
+   "body": {
+    "pondId": "bea37e45-c264-4cbb-bacb-f87254e10d9b",
+    "date": "2026-12-17",
+    "appliedAt": "09:00",
+    "phMorning": 7.8,
+    "phAfternoon": 8,
+    "alkalinity": 120,
+    "notes": "QA-LOG02 17/12 out-of-scope create test",
+    "cropId": "f8740ab3-8aee-47c4-af75-8ff7a9abb122"
+   },
+   "cropId_note": "P1 active crop id (other pond)",
+   "status": 403,
+   "response": {
+    "message": "Bạn không có quyền truy cập hồ này",
+    "error": "Forbidden",
+    "statusCode": 403
+   }
+  },
+  {
+   "as": "T1 Trần Minh Kỹ (TECHNICIAN)",
+   "method": "POST",
+   "url": "/api/farming-logs/water",
+   "body": {
+    "pondId": "bea37e45-c264-4cbb-bacb-f87254e10d9b",
+    "date": "2026-12-17",
+    "appliedAt": "09:00",
+    "phMorning": 7.8,
+    "phAfternoon": 8,
+    "alkalinity": 120,
+    "notes": "QA-LOG02 17/12 out-of-scope create test",
+    "cropId": "f8740ab3-8aee-47c4-af75-8ff7a9abb122"
+   },
+   "cropId_note": "P1 active crop id (other pond)",
+   "status": 201,
+   "response": {
+    "data": {
+     "id": "388d3cee-c43d-4256-a09d-557dca361f70",
+     "pondId": "bea37e45-c264-4cbb-bacb-f87254e10d9b",
+     "cropId": "f8740ab3-8aee-47c4-af75-8ff7a9abb122",
+     "recordedById": "9c76e3c9-37d8-4d87-b7b8-157a93d61489",
+     "date": "2026-12-17T00:00:00.000Z",
+     "phMorning": 7.8,
+     "phAfternoon": 8,
+     "alkalinity": 120,
+     "temperature": null,
+     "salinity": null,
+     "do": null,
+     "orp": null,
+     "notes": "QA-LOG02 17/12 out-of-scope create test",
+     "appliedAt": "09:00",
+     "createdAt": "2026-12-17T05:34:34.988Z",
+     "updatedAt": "2026-12-17T05:34:34.988Z",
+     "recordedBy": {
+      "id": "9c76e3c9-37d8-4d87-b7b8-157a93d61489",
+      "fullName": "Trần Minh Kỹ"
+     }
+    },
+    "message": "Thành công"
+   }
+  }
+ ],
+ "after": [
+  {
+   "as": "ADMIN",
+   "url": "/api/farming-logs/water?pondId=bea37e45-c264-4cbb-bacb-f87254e10d9b",
+   "status": 200,
+   "items": 1,
+   "contains_new_record": true
+  },
+  {
+   "as": "TECHNICIAN",
+   "url": "/api/farming-logs/water?pondId=bea37e45-c264-4cbb-bacb-f87254e10d9b",
+   "status": 200,
+   "items": 1,
+   "contains_new_record": true
+  },
+  {
+   "as": "TECHNICIAN",
+   "url": "/api/farming-logs/water?pondId=1733b523-9878-4f72-a30a-e85b60e4390f",
+   "status": 200,
+   "items": 4,
+   "contains_new_record": false
+  },
+  {
+   "as": "ADMIN",
+   "url": "/api/ponds/bea37e45-c264-4cbb-bacb-f87254e10d9b/logs-tab?page=1&take=10",
+   "status": 200,
+   "items": 1,
+   "contains_new_record": true
+  },
+  {
+   "as": "ADMIN",
+   "url": "/api/ponds/1733b523-9878-4f72-a30a-e85b60e4390f/logs-tab?page=1&take=10",
+   "status": 200,
+   "items": 6,
+   "contains_new_record": false
+  }
+ ]
+}

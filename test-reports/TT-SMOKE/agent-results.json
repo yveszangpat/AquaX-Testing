@@ -1,0 +1,139 @@
+{
+ "tester": "Claude Code (Opus 5.5), run for the QA intern",
+ "device": "iPhone 17 Pro Simulator (iOS 26.5), driven by maestro/step.sh + xcrun simctl",
+ "environment": "macOS · Xcode (iOS 26.5 Simulator) · Maestro via maestro/step.sh · Dev, build 1.0.0 (202609241355)",
+ "started": "09:35",
+ "ended": "10:01",
+ "summary": "Partial run: TC-SM-01..04 PASS (BUG-SMOKE-01 time display in Nhật ký); TC-SM-05..08 not run yet — tester switched the round to web only",
+ "deviations": [
+  {
+   "item": "Login (all cases)",
+   "required": "log in with the case's account",
+   "actual": "tools/agent-login.sh app <code> before the recording / between video parts; typing of the login is not on video"
+  },
+  {
+   "item": "Simulator Apple Account",
+   "required": "clean device",
+   "actual": "a first try at 09:20 was dropped: an iOS 'Apple Account Verification' pop-up covered the app; the tester signed the Simulator out of its Apple Account and the run was restarted from TC-SM-01"
+  }
+ ],
+ "cases": [
+  {
+   "case": "TC-SM-01",
+   "status": "PASS",
+   "actual": "O1 (OWNER) logged in; Home 'Trang chủ' shows 'Tất cả trang trại', AO NUÔI 2 (1 tốt, 0 c.báo, 1 nguy), THIẾT BỊ 0/0, CẢNH BÁO 12, SỰ CỐ 0 'Đang mở', 'Việc cần làm' 2 quá hạn; no error text",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Fresh start (step.sh launch): login screen 'Đăng nhập' / 'Chào mừng trở lại!' with Email and Mật khẩu fields, no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "O1 email/password entered by tools/agent-login.sh; login screen gone, no error",
+     "note": "screenshot shows the screen right after login, not the typing"
+    },
+    {
+     "n": 3,
+     "status": "PASS",
+     "actual": "Home dashboard with pond/device/alert/incident cards and the task list; no error"
+    }
+   ]
+  },
+  {
+   "case": "TC-SM-02",
+   "status": "PASS",
+   "actual": "Farm list '1 trang trại · 2 ao đang nuôi' → 'Thanh Chiêm Aqua Farm' (Hoạt động, Đà Nẵng, 5.2 ha, Hồ nuôi (2)) → pond 'Ao Thanh Chiêm 01' (Tôm thẻ chân trắng, Ngày 79, 1 KTV · 1 hỗ trợ viên, Nhiệt độ 29.1 °C, Oxy hòa tan 4.2 mg/L, pH 7.9, Độ mặn 12.4 ppt); no error",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 on Home 'Trang chủ', no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Tab 'Trang trại': '1 trang trại · 2 ao đang nuôi', cards 1 / 2 / 12, farm 'Thanh Chiêm Aqua Farm'"
+    },
+    {
+     "n": 3,
+     "status": "PASS",
+     "actual": "Farm detail (04a, 2 hồ nuôi: Ao Thanh Chiêm 01, QA-Ao không vụ 01) then pond 'Ao Thanh Chiêm 01' with crop, staff and environment values; no error",
+     "note": "extra shot 04a-sm-02-farm-detail.png; latest sensor values dated 29-10"
+    }
+   ]
+  },
+  {
+   "case": "TC-SM-03",
+   "status": "PASS",
+   "actual": "Pond 'QA-Ao không vụ 01' ('Chưa có vụ nuôi, Chưa thả giống') → 'Vụ nuôi mới' → form 'Tạo vụ nuôi mới' filled (Tôm sú, 2026-12-15, 25 con/m², 12500 con, harvest 2027-03-15) → 'Tạo vụ nuôi': pond now shows 'Tôm sú, Ngày 1 · 500 m²', Ngày thả giống 15/12/2026, Dự kiến thu hoạch 15/03/2027; no error",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 in pond detail 'QA-Ao không vụ 01': 'Chưa có vụ nuôi', button 'Vụ nuôi mới', no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Form 'Tạo vụ nuôi mới' accepted Giống nuôi 'Tôm sú', Ngày thả giống 2026-12-15, Mật độ 25, Số lượng thả 12500, Dự kiến thu hoạch 2027-03-15; no validation message",
+     "note": "wheel pickers set with simulator swipes; optional Kích cỡ / Trọng lượng left empty"
+    },
+    {
+     "n": 3,
+     "status": "PASS",
+     "actual": "After 'Tạo vụ nuôi' the pond detail shows the new crop 'Tôm sú, Ngày 1' with the dates 15/12/2026 → 15/03/2027; no error"
+    }
+   ]
+  },
+  {
+   "case": "TC-SM-04",
+   "status": "PASS",
+   "actual": "Pond 'QA-Ao không vụ 01': feeding 'Thêm cho ăn' saved (09:46, 3 kg, Thức ăn viên 3mm, Ăn yếu) → pond shows 'Cữ sáng 09:46 — 3 kg', 'Cho ăn, 1/1 đã hoàn thành'; manual environment log saved (15/12/2026 00:45, pH 7.8 / 8.0, Kiềm 120, Nhiệt độ 29) → history 'Nhật ký nuôi' tab Môi trường lists '1 bản ghi' with those values; no error",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "O1 in pond detail 'QA-Ao không vụ 01' (crop from TC-SM-03), no error"
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Quick action 'Cho ăn' → form 'Thêm cho ăn' filled and saved (07b); tab 'Nhật ký' → '+' → 'Thêm bản ghi' → pond QA-Ao không vụ 01 → 'Nhật ký môi trường' form filled (07); no validation message",
+     "note": "extra shot 07b-sm-04-feeding-saved.png; the manual environment form is reached from the Nhật ký tab"
+    },
+    {
+     "n": 3,
+     "status": "PASS",
+     "actual": "'Lưu nhật ký' opens 'Nhật ký nuôi' → Môi trường, 15/12/2026, '1 bản ghi': 00:45, pH Sáng 7.8, pH Chiều 8, Kiềm 120, Nhiệt độ 29, Oxy/Độ mặn '--'; the Nhật ký timeline shows 'Cho ăn cữ 09:46 — 3kg' and 'Bắt đầu vụ nuôi'",
+     "note": "timeline times are 7 h off, see BUG-SMOKE-01"
+    }
+   ],
+   "bug": "BUG-SMOKE-01",
+   "result_note": "flow passes; time display bug noted"
+  }
+ ],
+ "bugs": [
+  {
+   "id": "BUG-SMOKE-01",
+   "bugs_list_id": "",
+   "case": "TC-SM-04",
+   "severity": "Medium",
+   "summary": "Nhật ký timeline shows record times 7 hours later than entered (feeding 09:46 shown at 16:46; crop start shown 07:00)",
+   "steps": "1. Log in as O1 on the app. 2. In pond 'QA-Ao không vụ 01' add a feeding at 09:46 (3 kg). 3. Open tab 'Nhật ký'.",
+   "expected": "The timeline item 'Cho ăn cữ 09:46 — 3kg' shows the time 09:46 (device local time)",
+   "actual": "The item shows 16:46 (+7 h); the crop created for 15/12/2026 shows 'Bắt đầu vụ nuôi' at 07:00 — looks like a UTC value shifted by +7 h twice",
+   "role": "OWNER",
+   "module": "App – Nhật ký (farm log timeline)",
+   "evidence": "screenshots/08b-sm-04-timeline-time.png"
+  }
+ ],
+ "overall": [],
+ "notes": [
+  "The create-crop form shows dates as 2026-12-15 (ISO) while the pond detail uses 15/12/2026"
+ ],
+ "data_left": "Crop 'Tôm sú' (15/12/2026 → 15/03/2027, 25 con/m², 12500 con) created on pond 'QA-Ao không vụ 01' (O1); feeding 09:46 3 kg and environment log 15/12/2026 00:45 (pH 7.8/8.0, Kiềm 120, 29 °C) on the same pond",
+ "video_note": "continuous from O1 Home (after login) through TC-SM-04 and the start of TC-SM-05; login before the recording",
+ "rerun": "TC-SM-03 needs a pond without a crop: 'QA-Ao không vụ 01' now has a crop (reset test data first). Continue with TC-SM-05..08"
+}

@@ -1,0 +1,236 @@
+{
+ "agent": [
+  {
+   "case": "TC-3214-RWD-01",
+   "tool": "agent",
+   "status": "FAIL",
+   "detail": "table 1140 px in 1066 px container (screenshot 01-rwd-01-check-the-standard-desktop-viewport.png)",
+   "title": "",
+   "bug": "BUG-321406-01",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "FAIL",
+     "actual": "table 1140 px in 1066 px container",
+     "note": "extra shot 01b (1920)"
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-RWD-02",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "768×1024 and 1024×768: cards wrap to 2–3 per row, filters shorten with '…', the table scrolls sideways (actions reached by scrolling); labels display in full",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Labels readable, table scrolls",
+     "note": "extra shot 02b (1024)"
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-RWD-03",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "'Kỹ thuật tại hồ' badge wraps to 2 lines (90×54 px), no overflow, no overlap with the name or scope columns",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Badge wraps cleanly",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-RWD-04",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "'Vô hiệu hóa người dùng' popup for P2 shows 'Kỹ thuật tại hồ' and the 3-line block reason in full; closed with 'Hủy'",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Popup sized to content",
+     "note": ""
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-RWD-05",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "The admin web is Vietnamese only (no language switcher; <html lang='en'>); every H1 screen shows the new labels where roles appear",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Vietnamese UI has both labels",
+     "note": "html lang attribute says 'en' though the text is Vietnamese"
+    }
+   ],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-RWD-06",
+   "tool": "agent",
+   "status": "BLOCKED",
+   "detail": "No other language: no switcher in the UI or /settings; with browser locale en-US the page stays in Vietnamese ('Hỗ trợ viên', 'Kỹ thuật tại hồ'). BA to confirm N/A",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-RWD-07",
+   "tool": "agent",
+   "status": "BLOCKED",
+   "detail": "Needs a test build with the translation key removed; labels are built into the deployed bundle and cannot be removed from the browser",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [],
+   "result_note": ""
+  },
+  {
+   "case": "TC-3214-RWD-08",
+   "tool": "agent",
+   "status": "PASS",
+   "detail": "Role cells are NFC Unicode ('Kỹ thuật tại hồ' 15 code points, 'Hỗ trợ viên' 11), font Inter with system fallbacks, copying the cell gives 'Kỹ thuật tại hồ' unchanged. No export holds role labels (TT-3214-03 FLOW-10)",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [
+    {
+     "n": 1,
+     "status": "PASS",
+     "actual": "Admin on /users, no error",
+     "note": ""
+    },
+    {
+     "n": 2,
+     "status": "PASS",
+     "actual": "Display and copy correct",
+     "note": "export not checked: no export with role labels"
+    }
+   ],
+   "result_note": ""
+  }
+ ],
+ "agent_meta": {
+  "tester": "Claude Code (Opus 5.5), run for the QA intern",
+  "device": "Chromium (Playwright chrome-headless-shell), 1366×768, vi-VN, Asia/Ho_Chi_Minh; hand-run Playwright script",
+  "environment": "macOS · Node 24.5 · @playwright/test (repo playwright/) · Dev https://dev-admin-portal.aquax.vn",
+  "started": "13:59",
+  "ended": "14:00",
+  "summary": "RWD-01 FAIL (at 1366×768 the users table cuts off the action buttons, BUG-321406-01); RWD-06, RWD-07 BLOCKED (no second language, no test build); 5 PASS",
+  "deviations": [
+   {
+    "item": "Account",
+    "required": "log in as U1 / T1 (case data code)",
+    "actual": "U1 (MANAGER) and T1 (TECHNICIAN) are sent to /unauthorized on the admin web; the web cases ran as Admin (tools/agent-login.sh web Admin). P1 = U1's user (role key MANAGER, 'Lê Thanh Quản'), P2 = T1's user (TECHNICIAN, 'Trần Minh Kỹ')"
+   },
+   {
+    "item": "Scope",
+    "required": "web, iOS and Android",
+    "actual": "tester asked for the web part only; app (iOS/Android) checks of this task were not run"
+   },
+   {
+    "item": "Login email / phone on screen",
+    "required": "no login email in screenshots / video",
+    "actual": "emails and phone numbers blurred by an injected style (test browser only)"
+   },
+   {
+    "item": "URL in video",
+    "required": "address bar visible",
+    "actual": "headless recorder: URL badge added by JS at the bottom left"
+   },
+   {
+    "item": "Smoke gate",
+    "required": "TT-SMOKE passed on the same build",
+    "actual": "TT-SMOKE partial (SM-01..04 PASS); tester switched to web only"
+   },
+   {
+    "item": "Viewports",
+    "required": "desktop and tablet",
+    "actual": "1366×768, 1920×1080, 768×1024, 1024×768 by resizing the headless browser"
+   }
+  ],
+  "overall": [
+   {
+    "n": 1,
+    "result": "Not met: RWD-01 FAIL; RWD-06 and RWD-07 BLOCKED"
+   },
+   {
+    "n": 2,
+    "result": "Met: no data outside F1, no crash"
+   }
+  ],
+  "video_note": "Admin web 13:59–14:00: /users at 1366, 1920, 768, 1024 widths, badge, popup, settings; the en-US locale shot (06) was taken in a second browser outside the video; URL badge bottom left; email and phone blurred",
+  "bugs": [
+   {
+    "id": "BUG-321406-01",
+    "bugs_list_id": "",
+    "case": "TC-3214-RWD-01",
+    "severity": "Low",
+    "summary": "Admin web /users at 1366×768: action buttons cut off, horizontal scroll needed",
+    "steps": "1. Log in to the admin web as Admin in a 1366×768 window. 2. Open /users.",
+    "expected": "Labels and row actions visible without hiding actions at the standard desktop viewport (#3214 §4.6, NFR-12)",
+    "actual": "Table 1140 px wide in a 1066 px container; 3 of 6 action buttons ('Chỉnh sửa', 'Vô hiệu hóa') outside the visible area",
+    "role": "ADMIN",
+    "module": "Web – Users",
+    "evidence": "screenshots/01-rwd-01-check-the-standard-desktop-viewport.png"
+   }
+  ]
+ }
+}

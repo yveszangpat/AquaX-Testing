@@ -1,0 +1,130 @@
+{
+ "request": {
+  "method": "GET",
+  "url": "/api/dashboard/owner/ponds?timePreset=TODAY&status=ALL",
+  "headers": {
+   "Authorization": "Bearer ***"
+  }
+ },
+ "response": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+     "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+     "farmName": "Thanh Chiêm Aqua Farm",
+     "name": "Ao Thanh Chiêm 01",
+     "status": "CRITICAL",
+     "statusLabel": "Nguy cấp",
+     "issueReason": "Thiết bị mất kết nối",
+     "metrics": [
+      {
+       "parameter": "PH",
+       "label": "pH",
+       "value": 7.9,
+       "unit": "pH",
+       "measuredAt": "2026-10-29T04:36:17.112Z",
+       "status": "NORMAL",
+       "thresholdMin": 7.5,
+       "thresholdMax": 8.5
+      },
+      {
+       "parameter": "DO",
+       "label": "DO",
+       "value": 4.2,
+       "unit": "mg/L",
+       "measuredAt": "2026-10-29T04:37:17.112Z",
+       "status": "NORMAL",
+       "thresholdMin": 4,
+       "thresholdMax": null
+      },
+      {
+       "parameter": "SALINITY",
+       "label": "Độ mặn",
+       "value": 12.4,
+       "unit": "ppt",
+       "measuredAt": "2026-10-29T04:37:17.112Z",
+       "status": "NORMAL",
+       "thresholdMin": 8,
+       "thresholdMax": 25
+      },
+      {
+       "parameter": "ORP",
+       "label": "ORP",
+       "value": 236,
+       "unit": "mV",
+       "measuredAt": "2026-10-29T04:37:17.112Z",
+       "status": "NORMAL",
+       "thresholdMin": 200,
+       "thresholdMax": 300
+      },
+      {
+       "parameter": "ALKALINITY",
+       "label": "Kiềm",
+       "value": 118,
+       "unit": "mg/L",
+       "measuredAt": "2026-10-29T04:37:17.112Z",
+       "status": "NORMAL",
+       "thresholdMin": 80,
+       "thresholdMax": 160
+      },
+      {
+       "parameter": "TEMPERATURE",
+       "label": "Nhiệt độ",
+       "value": 29.1,
+       "unit": "°C",
+       "measuredAt": "2026-10-29T04:37:17.112Z",
+       "status": "NORMAL",
+       "thresholdMin": 24,
+       "thresholdMax": 32
+      }
+     ],
+     "alertCount": 12,
+     "deviceOnline": 0,
+     "deviceWarning": 0,
+     "deviceOffline": 5,
+     "assignedTo": {
+      "id": "9c76e3c9-37d8-4d87-b7b8-157a93d61489",
+      "fullName": "Trần Minh Kỹ",
+      "email": "<TECHNICIAN email>",
+      "phone": "<TECHNICIAN phone>"
+     },
+     "feeding": {
+      "amount": 42,
+      "unit": "kg",
+      "feedType": "Thức ăn viên 2mm",
+      "feedingAt": "2026-10-29T07:00:00.000Z",
+      "response": "STRONG"
+     },
+     "updatedAt": "2026-10-29T05:45:00.199Z"
+    },
+    {
+     "id": "b9aaf4da-477d-4667-a327-f2f2c07824f3",
+     "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+     "farmName": "Thanh Chiêm Aqua Farm",
+     "name": "QA-Ao không vụ 01",
+     "status": "STABLE",
+     "statusLabel": "Ổn định",
+     "issueReason": null,
+     "metrics": [],
+     "alertCount": 0,
+     "deviceOnline": 0,
+     "deviceWarning": 0,
+     "deviceOffline": 0,
+     "assignedTo": null,
+     "feeding": {
+      "amount": 3,
+      "unit": "kg",
+      "feedType": "Thức ăn viên 3mm",
+      "feedingAt": "2026-12-15T09:46:00.000Z",
+      "response": "WEAK"
+     },
+     "updatedAt": "2026-12-02T08:05:22.415Z"
+    }
+   ],
+   "message": "Lấy danh sách hồ thành công."
+  }
+ },
+ "note": "captured from the page"
+}

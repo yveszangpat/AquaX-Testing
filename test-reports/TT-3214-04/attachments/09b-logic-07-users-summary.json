@@ -1,0 +1,22 @@
+{
+ "note": "page's own request",
+ "request": {
+  "method": "GET",
+  "url": "https://dev-api.aquax.vn/api/users/summary",
+  "headers": {
+   "Authorization": "Bearer ***"
+  }
+ },
+ "response": {
+  "status": 200,
+  "body": {
+   "stats": {
+    "totalUsers": 3,
+    "activeUsers": 3,
+    "technicians": 1,
+    "supportMembers": 0,
+    "disabledUsers": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "request": {
+  "method": "GET",
+  "url": "/api/dashboard/owner/activities?timePreset=TODAY&status=ALL",
+  "headers": {
+   "Authorization": "Bearer ***"
+  }
+ },
+ "response": {
+  "status": 500,
+  "body": {
+   "message": "fake 500 by QA"
+  }
+ },
+ "note": "faked in the test browser (Playwright route) after the section had loaded real data; other requests real",
+ "observed": {
+  "activitySection": "Hoạt động gần đây Không tải được khu vực này fake 500 by QA Thử lại"
+ }
+}

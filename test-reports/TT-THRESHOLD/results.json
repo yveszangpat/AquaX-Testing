@@ -1,0 +1,132 @@
+{
+ "agent": [
+  {
+   "case": "TC-THR-01",
+   "tool": "agent",
+   "status": "BLOCKED",
+   "detail": "Sending pH readings needs the sensor data channel or a mock (Q-18); the web has no way to send a reading. Ranges shown for P1 on the web (pond detail 'Chỉ số nước'): pH 7.5–8.5, DO 4–7 mg/L, Temp 24–32 °C, Mặn 8–25 ppt, ORP 200–300 mV, Kiềm 80–160 mg/L — pH matches the test data (7.50–8.50)",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [],
+   "result_note": ""
+  },
+  {
+   "case": "TC-THR-02",
+   "tool": "agent",
+   "status": "BLOCKED",
+   "detail": "Same as THR-01 (no way to send DO readings, Q-18). Web DO range 4–7 mg/L; the test data expects an alert at 4.00 ('DO > 4'), while the web shows 4 as inside the range — BA to confirm",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [],
+   "result_note": ""
+  },
+  {
+   "case": "TC-THR-03",
+   "tool": "agent",
+   "status": "BLOCKED",
+   "detail": "Same as THR-01 (Q-18). Web salinity range 8–25 ppt, but the test data uses 5.0–30.0 ‰ — BA to confirm which limits are right",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [],
+   "result_note": ""
+  },
+  {
+   "case": "TC-THR-04",
+   "tool": "agent",
+   "status": "BLOCKED",
+   "detail": "Same as THR-01 (Q-18). Web temperature range 24–32 °C, but the test data uses 23.0–32.0 °C — BA to confirm",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [],
+   "result_note": ""
+  },
+  {
+   "case": "TC-THR-05",
+   "tool": "agent",
+   "status": "BLOCKED",
+   "detail": "Same as THR-01 (Q-18). Web alkalinity range 80–160 mg/L, but the test data uses 80–180 — BA to confirm",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [],
+   "result_note": ""
+  },
+  {
+   "case": "TC-THR-06",
+   "tool": "agent",
+   "status": "BLOCKED",
+   "detail": "Bad readings (null, 'abc', pH 2, DO 30, all zero) and a pH 9.0 reading for P3 need the sensor channel / API (Q-18); P3 does not exist on Dev (Q-19); the U1 check is in the app",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [],
+   "result_note": ""
+  },
+  {
+   "case": "TC-THR-07",
+   "tool": "agent",
+   "status": "BLOCKED",
+   "detail": "Steps 2–3 seen: pH min 8.5 / max 7.5 → 'Ngưỡng Min không được lớn hơn Max', no request sent; DO min 'abc' → the number field takes no letters, stays empty, and 'Lưu ngưỡng' sends {parameter: 'DO', minValue: null, maxValue: 7} (aborted, nothing saved) — an empty field clears the minimum, as the help text 'Để trống nếu không dùng ngưỡng' says. After F5 ranges unchanged. Step 4 (assistant's token on the update API) needs Q-18",
+   "title": "",
+   "bug": "",
+   "supersedes": "",
+   "steps": [],
+   "result_note": ""
+  }
+ ],
+ "agent_meta": {
+  "tester": "Claude Code (Opus 5.5), run for the QA intern",
+  "device": "Chromium (Playwright chrome-headless-shell), 1366×768, vi-VN, Asia/Ho_Chi_Minh; hand-run Playwright script",
+  "environment": "macOS · Node 24.5 · @playwright/test (repo playwright/) · Dev https://dev-admin-portal.aquax.vn",
+  "started": "14:07",
+  "ended": "14:08",
+  "summary": "All 7 cases BLOCKED: readings can only be sent through the sensor channel / API (Q-18) and U1's app is out of this web run. The web threshold form rejects min > max; the web's ranges differ from the test data for temperature, salinity and alkalinity (BA question)",
+  "deviations": [
+   {
+    "item": "Scope",
+    "required": "web, iOS and Android",
+    "actual": "tester asked for the web part only; app (iOS/Android) steps were not run"
+   },
+   {
+    "item": "Login email / phone on screen",
+    "required": "no login email in screenshots / video",
+    "actual": "emails and phone numbers blurred by an injected style (test browser only)"
+   },
+   {
+    "item": "URL in video",
+    "required": "address bar visible",
+    "actual": "headless recorder: URL badge added by JS at the bottom left"
+   },
+   {
+    "item": "API reads",
+    "required": "call the API directly (Q-18)",
+    "actual": "no direct API call (Q-18 open); responses are the page's own requests captured in the test browser, token never stored"
+   },
+   {
+    "item": "Smoke gate",
+    "required": "TT-SMOKE passed on the same build",
+    "actual": "TT-SMOKE partial (SM-01..04 PASS); tester switched to web only"
+   },
+   {
+    "item": "Threshold form (THR-07)",
+    "required": "enter invalid thresholds and save",
+    "actual": "entered on P1's 'Cài ngưỡng' form as Admin; any save request was intercepted and aborted in the test browser, so nothing was saved (ranges unchanged after F5)"
+   }
+  ],
+  "overall": [
+   {
+    "n": 1,
+    "result": "Not met: 7 BLOCKED (P0)"
+   },
+   {
+    "n": 2,
+    "result": "Met for what was seen: no false alert, no out-of-scope data"
+   }
+  ],
+  "video_note": "Admin web 14:07–14:08: P1 pond detail ranges, pH and DO threshold forms with aborted save, reload; URL badge bottom left; email blurred"
+ }
+}

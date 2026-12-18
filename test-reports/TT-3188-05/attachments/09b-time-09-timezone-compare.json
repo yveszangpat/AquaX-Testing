@@ -1,0 +1,16 @@
+{
+ "Asia/Ho_Chi_Minh": {
+  "alerts": "0 0 0",
+  "alertsEmpty": true,
+  "activity": "Cho ăn 3 kg QA-Ao không vụ 01 · 16:46 15/12/26 Thức ăn viên 3mm Nguyễn Văn Hải Cập nhật chất lượng nước Ao Tha",
+  "header": "15:05 2/12/26",
+  "summaryQuery": "?timePreset=TODAY&status=ALL"
+ },
+ "UTC": {
+  "alerts": "0 0 0",
+  "alertsEmpty": true,
+  "activity": "Cho ăn 3 kg QA-Ao không vụ 01 · 09:46 15/12/26 Thức ăn viên 3mm Nguyễn Văn Hải Cập nhật chất lượng nước Ao Tha",
+  "header": "08:05 2/12/26",
+  "summaryQuery": "?timePreset=TODAY&status=ALL"
+ }
+}

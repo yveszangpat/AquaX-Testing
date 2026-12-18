@@ -1,0 +1,378 @@
+{
+ "run": "2026-12-17T05:30:53.914Z",
+ "note": "GET only; Authorization: Bearer <masked>; timed from the test Mac (node fetch, keep-alive), Dev",
+ "batches": [
+  {
+   "role": "MANAGER",
+   "request": "GET /api/ponds/1733b523-9878-4f72-a30a-e85b60e4390f/water-timeseries?range=24H",
+   "calls": [
+    {
+     "i": 1,
+     "status": 200,
+     "ms": 183,
+     "bytes": 1356
+    },
+    {
+     "i": 2,
+     "status": 200,
+     "ms": 98,
+     "bytes": 1356
+    },
+    {
+     "i": 3,
+     "status": 200,
+     "ms": 112,
+     "bytes": 1356
+    },
+    {
+     "i": 4,
+     "status": 200,
+     "ms": 128,
+     "bytes": 1356
+    },
+    {
+     "i": 5,
+     "status": 200,
+     "ms": 103,
+     "bytes": 1356
+    },
+    {
+     "i": 6,
+     "status": 200,
+     "ms": 178,
+     "bytes": 1356
+    },
+    {
+     "i": 7,
+     "status": 200,
+     "ms": 115,
+     "bytes": 1356
+    },
+    {
+     "i": 8,
+     "status": 200,
+     "ms": 121,
+     "bytes": 1356
+    },
+    {
+     "i": 9,
+     "status": 200,
+     "ms": 104,
+     "bytes": 1356
+    },
+    {
+     "i": 10,
+     "status": 200,
+     "ms": 181,
+     "bytes": 1356
+    }
+   ],
+   "min": 98,
+   "median": 121,
+   "p95": 183,
+   "max": 183,
+   "sample_response_first_call": {
+    "pondId": "1733b523-9878-4f72-a30a-e85b60e4390f",
+    "generatedAt": "2026-12-17T05:30:54.446Z",
+    "source": "sensor",
+    "parameters": [
+     {
+      "type": "PH",
+      "label": "pH",
+      "unit": "",
+      "value": 7.9,
+      "precision": 1,
+      "safeMin": 7.5,
+      "safeMax": 8.5,
+      "delta": 0,
+      "status": "normal",
+      "series": [
+       {
+        "timestamp": "2026-10-29T04:37:17.112Z",
+        "label": "04:37",
+        "value": 7.9
+       }
+      ]
+     },
+     {
+      "type": "DO",
+      "label": "DO",
+      "unit": "mg/L",
+      "value": 4.2,
+      "precision": 1,
+      "safeMin": 4,
+      "safeMax": 7,
+      "delta": 0,
+      "status": "normal",
+      "series": [
+       {
+        "timestamp": "2026-10-29T04:37:17.112Z",
+        "label": "04:37",
+        "value": 4.2
+       }
+      ]
+     },
+     {
+      "type": "TEMPERATURE",
+      "label": "Temp",
+      "unit": "°C",
+      "value": 29.1,
+      "precision": 1,
+      "safeMin": 24,
+      "safeMax": 32,
+      "delta": 0,
+      "status": "normal",
+      "series": [
+       {
+        "timestamp": "2026-10-29T04:37:17.112Z",
+        "label": "04:37",
+        "value": 29.1
+       }
+      ]
+     },
+     {
+      "type": "SALINITY",
+      "label": "Mặn",
+      "unit": "ppt",
+      "value": 12.4,
+      "precision": 1,
+      "safeMin": 8,
+      "safeMax": 25,
+      "delta": 0,
+      "status": "normal",
+      "series": [
+       {
+        "timestamp": "2026-10-29T04:37:17.112Z",
+        "label": "04:37",
+        "value": 12.4
+       }
+      ]
+     },
+     {
+      "type": "ORP",
+      "label": "ORP",
+      "unit": "mV",
+      "value": 236,
+      "precision": 0,
+      "safeMin": 200,
+      "safeMax": 300,
+      "delta": 0,
+      "status": "normal",
+      "series": [
+       {
+        "timestamp": "2026-10-29T04:37:17.112Z",
+        "label": "04:37",
+        "value": 236
+       }
+      ]
+     },
+     {
+      "type": "ALKALINITY",
+      "label": "Kiềm",
+      "unit": "mg/L",
+      "value": 118,
+      "precision": 0,
+      "safeMin": 80,
+      "safeMax": 160,
+      "delta": 0,
+      "status": "normal",
+      "series": [
+       {
+        "timestamp": "2026-10-29T04:37:17.112Z",
+        "label": "04:37",
+        "value": 118
+       }
+      ]
+     }
+    ]
+   },
+   "points_hint": 6
+  },
+  {
+   "role": "MANAGER",
+   "request": "GET /api/ponds/1733b523-9878-4f72-a30a-e85b60e4390f/water-timeseries?range=30D",
+   "calls": [
+    {
+     "i": 1,
+     "status": 200,
+     "ms": 97,
+     "bytes": 1356
+    },
+    {
+     "i": 2,
+     "status": 200,
+     "ms": 141,
+     "bytes": 1356
+    },
+    {
+     "i": 3,
+     "status": 200,
+     "ms": 98,
+     "bytes": 1356
+    },
+    {
+     "i": 4,
+     "status": 200,
+     "ms": 99,
+     "bytes": 1356
+    },
+    {
+     "i": 5,
+     "status": 200,
+     "ms": 99,
+     "bytes": 1356
+    },
+    {
+     "i": 6,
+     "status": 200,
+     "ms": 97,
+     "bytes": 1356
+    },
+    {
+     "i": 7,
+     "status": 200,
+     "ms": 131,
+     "bytes": 1356
+    },
+    {
+     "i": 8,
+     "status": 200,
+     "ms": 98,
+     "bytes": 1356
+    },
+    {
+     "i": 9,
+     "status": 200,
+     "ms": 99,
+     "bytes": 1356
+    },
+    {
+     "i": 10,
+     "status": 200,
+     "ms": 114,
+     "bytes": 1356
+    }
+   ],
+   "min": 97,
+   "median": 99,
+   "p95": 141,
+   "max": 141,
+   "sample_response_first_call": {
+    "pondId": "1733b523-9878-4f72-a30a-e85b60e4390f",
+    "generatedAt": "2026-12-17T05:30:55.756Z",
+    "source": "sensor",
+    "parameters": [
+     {
+      "type": "PH",
+      "label": "pH",
+      "unit": "",
+      "value": 7.9,
+      "precision": 1,
+      "safeMin": 7.5,
+      "safeMax": 8.5,
+      "delta": 0,
+      "status": "normal",
+      "series": [
+       {
+        "timestamp": "2026-10-29T04:37:17.112Z",
+        "label": "10-29",
+        "value": 7.9
+       }
+      ]
+     },
+     {
+      "type": "DO",
+      "label": "DO",
+      "unit": "mg/L",
+      "value": 4.2,
+      "precision": 1,
+      "safeMin": 4,
+      "safeMax": 7,
+      "delta": 0,
+      "status": "normal",
+      "series": [
+       {
+        "timestamp": "2026-10-29T04:37:17.112Z",
+        "label": "10-29",
+        "value": 4.2
+       }
+      ]
+     },
+     {
+      "type": "TEMPERATURE",
+      "label": "Temp",
+      "unit": "°C",
+      "value": 29.1,
+      "precision": 1,
+      "safeMin": 24,
+      "safeMax": 32,
+      "delta": 0,
+      "status": "normal",
+      "series": [
+       {
+        "timestamp": "2026-10-29T04:37:17.112Z",
+        "label": "10-29",
+        "value": 29.1
+       }
+      ]
+     },
+     {
+      "type": "SALINITY",
+      "label": "Mặn",
+      "unit": "ppt",
+      "value": 12.4,
+      "precision": 1,
+      "safeMin": 8,
+      "safeMax": 25,
+      "delta": 0,
+      "status": "normal",
+      "series": [
+       {
+        "timestamp": "2026-10-29T04:37:17.112Z",
+        "label": "10-29",
+        "value": 12.4
+       }
+      ]
+     },
+     {
+      "type": "ORP",
+      "label": "ORP",
+      "unit": "mV",
+      "value": 236,
+      "precision": 0,
+      "safeMin": 200,
+      "safeMax": 300,
+      "delta": 0,
+      "status": "normal",
+      "series": [
+       {
+        "timestamp": "2026-10-29T04:37:17.112Z",
+        "label": "10-29",
+        "value": 236
+       }
+      ]
+     },
+     {
+      "type": "ALKALINITY",
+      "label": "Kiềm",
+      "unit": "mg/L",
+      "value": 118,
+      "precision": 0,
+      "safeMin": 80,
+      "safeMax": 160,
+      "delta": 0,
+      "status": "normal",
+      "series": [
+       {
+        "timestamp": "2026-10-29T04:37:17.112Z",
+        "label": "10-29",
+        "value": 118
+       }
+      ]
+     }
+    ]
+   },
+   "points_hint": 6
+  }
+ ]
+}

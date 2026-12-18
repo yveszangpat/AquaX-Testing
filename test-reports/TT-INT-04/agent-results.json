@@ -1,0 +1,55 @@
+{
+ "tester": "Claude Code (Opus 5.5), run for the QA intern",
+ "device": "Chromium (Playwright chrome-headless-shell), 1366×768, vi-VN, Asia/Ho_Chi_Minh; hand-run Playwright script",
+ "environment": "macOS · Node 24.5 · @playwright/test (repo playwright/) · Dev https://dev-admin-portal.aquax.vn",
+ "started": "14:17",
+ "ended": "14:17",
+ "summary": "BLOCKED: Account S1 does not exist (Q-19)",
+ "deviations": [
+  {
+   "item": "Scope",
+   "required": "web, iOS and Android",
+   "actual": "tester asked for the web part only; app (iOS/Android) steps were not run"
+  },
+  {
+   "item": "Login email / phone on screen",
+   "required": "no login email in screenshots / video",
+   "actual": "emails and phone numbers blurred by an injected style (test browser only)"
+  },
+  {
+   "item": "URL in video",
+   "required": "address bar visible",
+   "actual": "headless recorder: URL badge added by JS at the bottom left"
+  },
+  {
+   "item": "API reads",
+   "required": "call the API directly (Q-18)",
+   "actual": "no direct API call (Q-18 open); responses are the page's own requests captured in the test browser, token never stored"
+  },
+  {
+   "item": "Smoke gate",
+   "required": "TT-SMOKE passed on the same build",
+   "actual": "TT-SMOKE partial (SM-01..04 PASS); tester switched to web only"
+  }
+ ],
+ "cases": [
+  {
+   "case": "TC-INT-04",
+   "status": "BLOCKED",
+   "actual": "Account S1 does not exist (Q-19); O1 cannot assign on the web (O1 /users → /unauthorized; only /dashboard opens), and the S1 check is in the app. Web now (Admin): assignments 'Lê Thanh Quản: Ao Thanh Chiêm 01, QA-Ao không vụ 01', 'Trần Minh Kỹ: Ao Thanh Chiêm 01'"
+  }
+ ],
+ "bugs": [],
+ "overall": [
+  {
+   "n": 1,
+   "result": "Not met: the P0 integration case is BLOCKED"
+  },
+  {
+   "n": 2,
+   "result": "not assessed (flow not run)"
+  }
+ ],
+ "video_note": "Admin web: assign page; O1 /unauthorized shot (01c) in a second browser; URL badge bottom left; email and phone blurred",
+ "notes": []
+}

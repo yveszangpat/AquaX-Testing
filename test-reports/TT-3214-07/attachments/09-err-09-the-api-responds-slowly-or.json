@@ -1,0 +1,20 @@
+{
+ "note": "users list answered by the test browser (Playwright route) after a 6 s delay with status 500; the real backend was not changed",
+ "request": {
+  "method": "GET",
+  "url": "https://dev-api.aquax.vn/api/users?page=1&take=10",
+  "headers": {
+   "Authorization": "Bearer ***"
+  }
+ },
+ "response": {
+  "status": 500,
+  "body": {
+   "statusCode": 500,
+   "message": "Internal server error (mocked)"
+  }
+ },
+ "requests_seen": 2,
+ "ui_while_loading": "TỔNG NGƯỜI DÙNG 3 ĐANG HOẠT ĐỘNG 3 KỸ THUẬT VIÊN 1 HỖ TRỢ VIÊN 0 BỊ VÔ HIỆU HÓA 0 Tất cả vai trò Tất cả trạng thái Tất cả nông trại NGƯỜI DÙNG VAI TRÒ PHẠM VI ĐƯỢC GÁN TRẠNG THÁI ĐĂNG NHẬP LẦN CUỐI THAO TÁC NGƯỜI DÙNG VAI TRÒ PHẠM VI ĐƯỢC GÁN TRẠNG THÁI ĐĂNG NHẬP LẦN CUỐI THAO TÁC ",
+ "ui_after_error": "TỔNG NGƯỜI DÙNG 3 ĐANG HOẠT ĐỘNG 3 KỸ THUẬT VIÊN 1 HỖ TRỢ VIÊN 0 BỊ VÔ HIỆU HÓA 0 Tất cả vai trò Tất cả trạng thái Tất cả nông trại NGƯỜI DÙNG VAI TRÒ PHẠM VI ĐƯỢC GÁN TRẠNG THÁI ĐĂNG NHẬP LẦN CUỐI THAO TÁC NGƯỜI DÙNG VAI TRÒ PHẠM VI ĐƯỢC GÁN TRẠNG THÁI ĐĂNG NHẬP LẦN CUỐI THAO TÁC "
+}

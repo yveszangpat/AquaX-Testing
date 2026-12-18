@@ -1,0 +1,292 @@
+{
+ "note": "users list response modified in the test browser (Playwright route); the real backend was not changed",
+ "response": {
+  "status": 200,
+  "body": {
+   "data": {
+    "items": [
+     {
+      "id": "mock-0",
+      "email": "<TECHNICIAN email>",
+      "fullName": "QA mock 1 ([\"MANAGER\"])",
+      "name": "Trần Minh Kỹ",
+      "phone": "<phone>",
+      "roles": [
+       "MANAGER"
+      ],
+      "isActive": true,
+      "lastLoginAt": "2026-12-15T06:51:31.801Z",
+      "createdAt": "2026-10-29T04:40:17.092Z",
+      "ticketCount": 2,
+      "farms": [
+       {
+        "id": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+        "name": "Thanh Chiêm Aqua Farm"
+       }
+      ],
+      "ponds": [
+       {
+        "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+        "name": "Ao Thanh Chiêm 01",
+        "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+        "farmName": "Thanh Chiêm Aqua Farm"
+       }
+      ]
+     },
+     {
+      "id": "mock-1",
+      "email": "<OWNER email>",
+      "fullName": "QA mock 2 ([\"TECHNICIAN\"])",
+      "name": "Nguyễn Văn Hải",
+      "phone": "<phone>",
+      "roles": [
+       "TECHNICIAN"
+      ],
+      "isActive": true,
+      "lastLoginAt": "2026-12-15T06:38:31.519Z",
+      "createdAt": "2026-10-29T04:40:17.089Z",
+      "ticketCount": 0,
+      "farms": [
+       {
+        "id": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+        "name": "Thanh Chiêm Aqua Farm"
+       }
+      ],
+      "ponds": [
+       {
+        "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+        "name": "Ao Thanh Chiêm 01",
+        "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+        "farmName": "Thanh Chiêm Aqua Farm"
+       },
+       {
+        "id": "b9aaf4da-477d-4667-a327-f2f2c07824f3",
+        "name": "QA-Ao không vụ 01",
+        "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+        "farmName": "Thanh Chiêm Aqua Farm"
+       }
+      ]
+     },
+     {
+      "id": "mock-2",
+      "email": "<MANAGER email>",
+      "fullName": "QA mock 3 ([\"OWNER\"])",
+      "name": "Lê Thanh Quản",
+      "phone": "<phone>",
+      "roles": [
+       "OWNER"
+      ],
+      "isActive": true,
+      "lastLoginAt": "2026-12-15T06:51:29.311Z",
+      "createdAt": "2026-10-29T04:40:17.023Z",
+      "ticketCount": 0,
+      "farms": [
+       {
+        "id": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+        "name": "Thanh Chiêm Aqua Farm"
+       }
+      ],
+      "ponds": []
+     },
+     {
+      "id": "mock-3",
+      "email": "<TECHNICIAN email>",
+      "fullName": "QA mock 4 (null)",
+      "name": "Trần Minh Kỹ",
+      "phone": "<phone>",
+      "roles": null,
+      "isActive": true,
+      "lastLoginAt": "2026-12-15T06:51:31.801Z",
+      "createdAt": "2026-10-29T04:40:17.092Z",
+      "ticketCount": 2,
+      "farms": [
+       {
+        "id": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+        "name": "Thanh Chiêm Aqua Farm"
+       }
+      ],
+      "ponds": [
+       {
+        "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+        "name": "Ao Thanh Chiêm 01",
+        "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+        "farmName": "Thanh Chiêm Aqua Farm"
+       }
+      ]
+     },
+     {
+      "id": "mock-4",
+      "email": "<OWNER email>",
+      "fullName": "QA mock 5 ([])",
+      "name": "Nguyễn Văn Hải",
+      "phone": "<phone>",
+      "roles": [],
+      "isActive": true,
+      "lastLoginAt": "2026-12-15T06:38:31.519Z",
+      "createdAt": "2026-10-29T04:40:17.089Z",
+      "ticketCount": 0,
+      "farms": [
+       {
+        "id": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+        "name": "Thanh Chiêm Aqua Farm"
+       }
+      ],
+      "ponds": [
+       {
+        "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+        "name": "Ao Thanh Chiêm 01",
+        "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+        "farmName": "Thanh Chiêm Aqua Farm"
+       },
+       {
+        "id": "b9aaf4da-477d-4667-a327-f2f2c07824f3",
+        "name": "QA-Ao không vụ 01",
+        "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+        "farmName": "Thanh Chiêm Aqua Farm"
+       }
+      ]
+     },
+     {
+      "id": "mock-5",
+      "email": "<MANAGER email>",
+      "fullName": "QA mock 6 ([\"TECHNICIAN\"])",
+      "name": "Lê Thanh Quản",
+      "phone": "<phone>",
+      "roles": [
+       "TECHNICIAN"
+      ],
+      "isActive": true,
+      "lastLoginAt": "2026-12-15T06:51:29.311Z",
+      "createdAt": "2026-10-29T04:40:17.023Z",
+      "ticketCount": 0,
+      "farms": [
+       {
+        "id": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+        "name": "Thanh Chiêm Aqua Farm"
+       }
+      ],
+      "ponds": []
+     },
+     {
+      "id": "mock-6",
+      "email": "<TECHNICIAN email>",
+      "fullName": "QA mock 7 ([\"MANAGER\"])",
+      "name": "Trần Minh Kỹ",
+      "phone": "<phone>",
+      "roles": [
+       "MANAGER"
+      ],
+      "isActive": true,
+      "lastLoginAt": "2026-12-15T06:51:31.801Z",
+      "createdAt": "2026-10-29T04:40:17.092Z",
+      "ticketCount": 2,
+      "farms": [
+       {
+        "id": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+        "name": "Thanh Chiêm Aqua Farm"
+       }
+      ],
+      "ponds": [
+       {
+        "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+        "name": "Ao Thanh Chiêm 01",
+        "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+        "farmName": "Thanh Chiêm Aqua Farm"
+       }
+      ]
+     },
+     {
+      "id": "mock-7",
+      "email": "<OWNER email>",
+      "fullName": "QA mock 8 ([\"MANAGER\"])",
+      "name": "Nguyễn Văn Hải",
+      "phone": "<phone>",
+      "roles": [
+       "MANAGER"
+      ],
+      "isActive": true,
+      "lastLoginAt": "2026-12-15T06:38:31.519Z",
+      "createdAt": "2026-10-29T04:40:17.089Z",
+      "ticketCount": 0,
+      "farms": [
+       {
+        "id": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+        "name": "Thanh Chiêm Aqua Farm"
+       }
+      ],
+      "ponds": [
+       {
+        "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+        "name": "Ao Thanh Chiêm 01",
+        "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+        "farmName": "Thanh Chiêm Aqua Farm"
+       },
+       {
+        "id": "b9aaf4da-477d-4667-a327-f2f2c07824f3",
+        "name": "QA-Ao không vụ 01",
+        "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+        "farmName": "Thanh Chiêm Aqua Farm"
+       }
+      ]
+     },
+     {
+      "id": "mock-8",
+      "email": "<MANAGER email>",
+      "fullName": "QA mock 9 ([\"TECHNICIAN\"])",
+      "name": "Lê Thanh Quản",
+      "phone": "<phone>",
+      "roles": [
+       "TECHNICIAN"
+      ],
+      "isActive": true,
+      "lastLoginAt": "2026-12-15T06:51:29.311Z",
+      "createdAt": "2026-10-29T04:40:17.023Z",
+      "ticketCount": 0,
+      "farms": [
+       {
+        "id": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+        "name": "Thanh Chiêm Aqua Farm"
+       }
+      ],
+      "ponds": []
+     },
+     {
+      "id": "mock-9",
+      "email": "<TECHNICIAN email>",
+      "fullName": "QA mock 10 (no field)",
+      "name": "Trần Minh Kỹ",
+      "phone": "<phone>",
+      "isActive": true,
+      "lastLoginAt": "2026-12-15T06:51:31.801Z",
+      "createdAt": "2026-10-29T04:40:17.092Z",
+      "ticketCount": 2,
+      "farms": [
+       {
+        "id": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+        "name": "Thanh Chiêm Aqua Farm"
+       }
+      ],
+      "ponds": [
+       {
+        "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+        "name": "Ao Thanh Chiêm 01",
+        "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+        "farmName": "Thanh Chiêm Aqua Farm"
+       }
+      ]
+     }
+    ],
+    "meta": {
+     "page": 1,
+     "take": 10,
+     "itemCount": 10,
+     "pageCount": 1,
+     "hasPreviousPage": false,
+     "hasNextPage": false
+    }
+   },
+   "message": "Lấy danh sách users thành công."
+  }
+ },
+ "ui_rows": []
+}

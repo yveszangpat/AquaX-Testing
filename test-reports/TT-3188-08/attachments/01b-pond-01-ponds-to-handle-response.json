@@ -1,0 +1,43 @@
+{
+ "note": "response the Dashboard page received (captured in the browser, no direct API call)",
+ "pondsToHandle": {
+  "url": "/api/dashboard/owner/ponds-to-handle?timePreset=TODAY&status=ALL",
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "id": "1733b523-9878-4f72-a30a-e85b60e4390f",
+     "farmId": "6facd8c4-6b0b-4ee1-9680-4ef27aebeb0e",
+     "farmName": "Thanh Chiêm Aqua Farm",
+     "name": "Ao Thanh Chiêm 01",
+     "status": "CRITICAL",
+     "statusLabel": "Nguy cấp",
+     "issueReason": "Thiết bị mất kết nối",
+     "currentMetric": null,
+     "firstProblemAt": "2026-10-29T04:35:17.112Z",
+     "updatedAt": "2026-10-29T05:45:00.199Z",
+     "deviceStatus": {
+      "online": 0,
+      "warning": 0,
+      "offline": 5
+     },
+     "assignedTo": {
+      "id": "9c76e3c9-37d8-4d87-b7b8-157a93d61489",
+      "fullName": "Trần Minh Kỹ",
+      "email": "<TECHNICIAN email>",
+      "phone": "<TECHNICIAN phone>"
+     },
+     "feeding": {
+      "amount": 42,
+      "unit": "kg",
+      "feedType": "Thức ăn viên 2mm",
+      "feedingAt": "2026-10-29T07:00:00.000Z",
+      "response": "STRONG"
+     },
+     "suggestion": "Ưu tiên kiểm tra hồ và xử lý cảnh báo nguy cấp."
+    }
+   ],
+   "message": "Lấy hồ cần xử lý thành công."
+  }
+ }
+}
